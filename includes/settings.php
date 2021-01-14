@@ -1,0 +1,283 @@
+<?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
+
+
+/**
+ * Start: Settings tab
+ **/
+
+// from: https://www.speakinginbytes.com/2014/07/woocommerce-settings-tab/
+class WCPTI_Settings_Tab {
+
+	/**
+	 * Bootstraps the class and hooks required actions & filters.
+	 *
+	 */
+	public static function init() {
+		add_filter( 'woocommerce_settings_tabs_array', __CLASS__ . '::add_settings_tab', 50 );
+		add_action( 'woocommerce_settings_tabs_wcpti_settings_tab', __CLASS__ . '::settings_tab' ); // the first parameter is a concatenated field…
+		add_action( 'woocommerce_update_options_wcpti_settings_tab', __CLASS__ . '::update_settings' ); // the first parameter is a concatenated field…
+	}
+
+
+	/**
+	 * Add a new settings tab to the WooCommerce settings tabs array.
+	 *
+	 * @param array $settings_tabs Array of WooCommerce setting tabs & their labels, excluding the Subscription tab.
+	 * @return array $settings_tabs Array of WooCommerce setting tabs & their labels, including the Subscription tab.
+	 */
+	public static function add_settings_tab( $settings_tabs ) {
+		$settings_tabs['wcpti_settings_tab'] = __( 'Gyta BuyBack', 'wcpti-settings-tab' );
+		return $settings_tabs;
+	}
+
+
+	/**
+	 * Uses the WooCommerce admin fields API to output settings via the @see woocommerce_admin_fields() function.
+	 *
+	 * @uses woocommerce_admin_fields()
+	 * @uses self::get_settings()
+	 */
+	public static function settings_tab() {
+		woocommerce_admin_fields( self::get_settings() );
+	}
+
+
+	/**
+	 * Uses the WooCommerce options API to save settings via the @see woocommerce_update_options() function.
+	 *
+	 * @uses woocommerce_update_options()
+	 * @uses self::get_settings()
+	 */
+	public static function update_settings() {
+		woocommerce_update_options( self::get_settings() );
+	}
+
+
+	/**
+	 * Get all the settings for this plugin for @see woocommerce_admin_fields() function.
+	 *
+	 * @return array Array of settings for @see woocommerce_admin_fields() function.
+	 */
+	public static function get_settings() {
+		
+		$easypost_service_levels = array();
+		
+		$easypost_service_levels['usps.ParcelSelect'] = "USPS - ParcelSelect";
+		$easypost_service_levels['usps.Priority'] = "USPS - Priority";
+		$easypost_service_levels['usps.Express'] = "USPS - Express";
+		$easypost_service_levels['ups.Ground'] = "UPS - Ground";
+		$easypost_service_levels['ups.UPSStandard'] = "UPS - UPSStandard";
+		$easypost_service_levels['ups.UPSSaver'] = "UPS - UPSSaver";
+		$easypost_service_levels['ups.Express'] = "UPS - Express";
+		$easypost_service_levels['ups.ExpressPlus'] = "UPS - ExpressPlus";
+		$easypost_service_levels['ups.Expedited'] = "UPS - Expedited";
+		$easypost_service_levels['ups.NextDayAir'] = "UPS - NextDayAir";
+		$easypost_service_levels['ups.NextDayAirSaver'] = "UPS - NextDayAirSaver";
+		$easypost_service_levels['ups.2ndDayAir'] = "UPS - 2ndDayAir";
+		$easypost_service_levels['ups.3DaySelect'] = "UPS - 3DaySelect";
+		$easypost_service_levels['fedex.FEDEX_GROUND'] = "FedEx - FEDEX_GROUND";
+		$easypost_service_levels['fedex.FEDEX_2_DAY'] = "FedEx - FEDEX_2_DAY";
+		$easypost_service_levels['fedex.FEDEX_EXPRESS_SAVER'] = "FedEx - FEDEX_EXPRESS_SAVER";
+		$easypost_service_levels['fedex.STANDARD_OVERNIGHT'] = "FedEx - STANDARD_OVERNIGHT";
+		$easypost_service_levels['fedex.GROUND_HOME_DELIVERY'] = "FedEx - GROUND_HOME_DELIVERY";
+		$easypost_service_levels['canadapost.RegularParcel'] = "CanadaPost - RegularParcel";
+		$easypost_service_levels['canadapost.ExpeditedParcel'] = "CanadaPost - ExpeditedParcel";
+		$easypost_service_levels['canadapost.Xpresspost'] = "CanadaPost - Xpresspost";
+		$easypost_service_levels['canadapost.XpresspostCertified'] = "CanadaPost - XpresspostCertified";
+		$easypost_service_levels['canadapost.Priority'] = "CanadaPost - Priority";
+		$easypost_service_levels['canadapost.Priority'] = "CanadaPost - Priority";
+		
+		$activation_date = get_option( '_wcpti_settings_activation_date' );
+		
+		
+		$settings = array(
+			array(
+				'name'     => __( 'Gyta BuyBack Settings', 'wcpti-settings-tab' ),
+				'type'     => 'title',
+				'desc'     => 'Please carefully utilize all of the settings below',
+				'id'       => 'wcpti_settings_tab_section_title_ptis'
+			),
+			
+			
+			array(
+				 'type' => 'sectionend',
+				 'id' => 'wcpti_settings_tab_section_header_end'
+			),
+			array(
+				'name'     => __( 'Mailing Address', 'wcpti-settings-tab' ),
+				'type'     => 'title',
+				'desc'     => 'Where do you want the products you\'re buying to be mailed to?',
+				'id'       => 'wcpti_settings_tab_section_title_mailing_address'
+			),
+			array(
+				'name' => __( 'Company Name', 'wcpti-settings-tab' ),
+				'type' => 'text', // textarea
+				//'desc' => __( 'Used for addressing packages to your location', 'wcpti-settings-tab' ),
+				'id'   => 'wcpti_settings_company_name'
+			),
+			array(
+				'name' => __( 'Name', 'wcpti-settings-tab' ),
+				'type' => 'text', // textarea
+				'desc' => __( 'Optional', 'wcpti-settings-tab' ),
+				'id'   => 'wcpti_settings_shipping_name'
+			),
+			array(
+				'name' => __( 'Address Line 1', 'wcpti-settings-tab' ),
+				'type' => 'text',
+				//'desc' => __( 'This is a paragraph describing the setting. Lorem ipsum yadda yadda yadda. Lorem ipsum yadda yadda yadda. Lorem ipsum yadda yadda yadda. Lorem ipsum yadda yadda yadda.', 'wcpti-settings-tab' ),
+				'id'   => 'wcpti_settings_address_1',
+			),
+			array(
+				'name' => __( 'Address Line 2', 'wcpti-settings-tab' ),
+				'type' => 'text',
+				'desc' => __( 'Optional', 'wcpti-settings-tab' ),
+				'id'   => 'wcpti_settings_address_2',
+			),
+			array(
+				'name' => __( 'City', 'wcpti-settings-tab' ),
+				'type' => 'text',
+				//'desc' => __( 'Optional', 'wcpti-settings-tab' ),
+				'id'   => 'wcpti_settings_city',
+			),
+			array(
+				'name' => __( 'State or Province Abbreviation', 'wcpti-settings-tab' ),
+				'type' => 'text',
+				//'desc' => __( 'Optional', 'wcpti-settings-tab' ),
+				'id'   => 'wcpti_settings_state',
+			),
+			array(
+				'name' => __( 'Postal Code', 'wcpti-settings-tab' ),
+				'type' => 'text',
+				//'desc' => __( 'Optional', 'wcpti-settings-tab' ),
+				'id'   => 'wcpti_settings_postal_code',
+			),
+			array(
+				'name' => __( 'Country', 'wcpti-settings-tab' ),
+				'type' => 'select',
+				'options' => array('US'=>"United States", "CA"=>"Canada"),
+				//'desc' => __( 'Optional', 'wcpti-settings-tab' ),
+				'id'   => 'wcpti_settings_country',
+			),
+			array(
+				'name' => __( 'Name', 'wcpti-settings-tab' ),
+				'type' => 'text', // textarea
+				//'desc' => __( 'Optional', 'wcpti-settings-tab' ),
+				'id'   => 'wcpti_settings_shipping_phone_number'
+			),
+			array(
+				 'type' => 'sectionend',
+				 'id' => 'wcpti_settings_tab_section_1_end'
+			),
+			array(
+				'name'     => __( 'Checkout Options', 'wcpti-settings-tab' ),
+				'type'     => 'title',
+				'desc'     => 'Clean up and modify the WooCommerce default checkout options to make it more buyback friendly',
+				'id'       => 'wcpti_settings_tab_section_title_checkout_options'
+			),
+			array(
+				'name' => __( 'Billing details replacement', 'wcpti-settings-tab' ),
+				'type' => 'checkbox',
+				//'options' => array('US'=>"United States", "CA"=>"Canada"),
+				'desc' => __( 'Change "Billing details" and "Billing & Shipping" to "Contact Information"', 'wcpti-settings-tab' ),
+				'desc_tip'  => __( 'WooCommerce assumes you are selling a product instead of buying one.  This fixes a visual issue in the checkout process.', 'wcpti-settings-tab' ),
+				'id'   => 'wcpti_settings_billing_details_display_change',
+			),
+			array(
+				'name' => __( 'Remove Company Name', 'wcpti-settings-tab' ),
+				'type' => 'checkbox',
+				//'options' => array('US'=>"United States", "CA"=>"Canada"),
+				'desc' => __( 'Remove the "Company Name" input from Contact Information when checking out', 'wcpti-settings-tab' ),
+				'desc_tip'  => __( 'One less field helps smooth out the checkout process.', 'wcpti-settings-tab' ),
+				'id'   => 'wcpti_settings_billing_details_remove_company_name',
+			),
+			/*
+			array(
+				'name' => __( 'Cart Shipping To Address', 'wcpti-settings-tab' ),
+				'type' => 'checkbox',
+				//'options' => array('US'=>"United States", "CA"=>"Canada"),
+				'desc' => __( 'Remove the "Shipping to" and address display from the cart summary when checking out', 'wcpti-settings-tab' ),
+				'desc_tip'  => __( 'Cleans up the display since showing the customer their own address is not relevant to buybacks.', 'wcpti-settings-tab' ),
+				'id'   => 'wcpti_settings_remove_shipping_to_and_address',
+			),
+			*/
+			/*
+			array(
+				'name' => __( 'Remove Ship To', 'wcpti-settings-tab' ),
+				'type' => 'checkbox',
+				//'options' => array('US'=>"United States", "CA"=>"Canada"),
+				'desc' => __( 'Remove the "Ship to a different address?" input when checking out', 'wcpti-settings-tab' ),
+				'desc_tip'  => __( 'No need for a shipping address from the customer since you are not shipping items to them.', 'wcpti-settings-tab' ),
+				'id'   => 'wcpti_settings_remove_ship_to',
+			),
+			*/
+			array(
+				 'type' => 'sectionend',
+				 'id' => 'wcpti_settings_tab_section_2_end'
+			),
+			array(
+				'name'     => __( 'EasyPost', 'wcpti-settings-tab' ),
+				'type'     => 'title',
+				'desc'     => 'Use EasyPost to handle shipping label generation',
+				'id'       => 'wcpti_settings_tab_section_title_easypost_options'
+			),
+			// mode is determined by the API key, shouldn't be based on selection here (EasyPost API doesn't line up with how they're distributing API keys)
+			/*
+			array(
+				'name' => __( 'Mode', 'wcpti-settings-tab' ),
+				'type' => 'select',
+				'options' => array('production'=>"Production", "test"=>"Test"),
+				'desc' => __( 'Test mode will not charge shipping or generate valid shipping labels, but will allow for testing of the process.', 'wcpti-settings-tab' ),
+				'id'   => 'wcpti_settings_easypost_mode',
+			),
+			*/
+			array(
+				'name' => __( 'API Key', 'wcpti-settings-tab' ),
+				'type' => 'text',
+				'desc' => __( 'In your EasyPost account, click on your account name in the left navigation and go to "API Keys"', 'wcpti-settings-tab' ),
+				'id'   => 'wcpti_settings_easypost_api_key',
+			),
+			array(
+				// full list of service levels: https://www.easypost.com/service-levels-and-parcels
+				'name' => __( 'Preferred Shipping Service', 'wcpti-settings-tab' ),
+				'type' => 'select',
+				'options' => $easypost_service_levels,
+				'desc' => __( 'Selected your preferred shipping service.  If it is unavailable, the system will choose the least expensive available rate for you.', 'wcpti-settings-tab' ),
+				'id'   => 'wcpti_settings_easypost_compound_carrier_service',
+			),
+			array(
+				 'type' => 'sectionend',
+				 'id' => 'wcpti_settings_tab_section_easypost_end'
+			),
+			array(
+				'name'     => __( 'Email Content', 'wcpti-settings-tab' ),
+				'type'     => 'title',
+				'desc'     => 'Additional customization to emails.',
+				'id'       => 'wcpti_settings_tab_section_title_email_options'
+			),
+			array(
+				'name' => __( 'Order Completed', 'wcpti-settings-tab' ),
+				'type' => 'textarea',
+				'desc' => __( 'Email sent when status is changed to "Completed".  Default is "We have finished processing your order and your payment has been sent."', 'wcpti-settings-tab' ),
+				'id'   => 'wcpti_settings_order_complete_email_content',
+			),
+			
+			array(
+				 'type' => 'sectionend',
+				 'id' => 'wcpti_settings_tab_section_title_email_options'
+			),
+		);
+
+		return apply_filters( 'wcpti_settings_tab_settings', $settings );
+	}
+
+}
+
+WCPTI_Settings_Tab::init();
+
+/**
+ * End: Settings tab
+ **/
