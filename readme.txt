@@ -3,7 +3,7 @@ Tags: woocommerce, buyback, trade-in
 Requires at least: 5.0
 Tested up to: 5.6
 Requires PHP: 5.6
-Stable tag: 1.0.11
+Stable tag: 1.0.12
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Gyta BuyBack changes how WooCommerce works. It adds new payment methods that are
 = Standard Features =
 * Multiple WooCommerce-compatible buyback-based payment methods
 * EasyPost integration to automatically generate labels for customers
-* Full documentation and setup guide <a href="https://gytabuyback.com/documentation-overview/">online</a>
+* Full documentation and setup guide <a href="https://gytabuyback.com/documentation-overview/" target="_blank">online</a>
 
 = Premium Features =
 * View shipping label & tracking information from administration order-view page
@@ -45,4 +45,4 @@ View settings in WooCommerce -> Settings -> Gyta BuyBack
 == Changelog ==
 
 View the complete version history here:
-<a href="https://gytabuyback..com/version-history/">https://gytabuyback.com/version-history/</a>
+<a href="https://gytabuyback.com/version-history/" target="_blank">https://gytabuyback.com/version-history/</a>
