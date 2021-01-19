@@ -65,10 +65,11 @@ class WCPTI_Settings_Tab {
 	public static function get_settings() {
 		
 		$easypost_service_levels = array();
-		
+		// https://www.easypost.com/service-levels-and-parcels
 		$easypost_service_levels['usps.ParcelSelect'] = "USPS - ParcelSelect";
 		$easypost_service_levels['usps.Priority'] = "USPS - Priority";
 		$easypost_service_levels['usps.Express'] = "USPS - Express";
+
 		$easypost_service_levels['ups.Ground'] = "UPS - Ground";
 		$easypost_service_levels['ups.UPSStandard'] = "UPS - UPSStandard";
 		$easypost_service_levels['ups.UPSSaver'] = "UPS - UPSSaver";
@@ -79,18 +80,39 @@ class WCPTI_Settings_Tab {
 		$easypost_service_levels['ups.NextDayAirSaver'] = "UPS - NextDayAirSaver";
 		$easypost_service_levels['ups.2ndDayAir'] = "UPS - 2ndDayAir";
 		$easypost_service_levels['ups.3DaySelect'] = "UPS - 3DaySelect";
+
 		$easypost_service_levels['fedex.FEDEX_GROUND'] = "FedEx - FEDEX_GROUND";
 		$easypost_service_levels['fedex.FEDEX_2_DAY'] = "FedEx - FEDEX_2_DAY";
 		$easypost_service_levels['fedex.FEDEX_EXPRESS_SAVER'] = "FedEx - FEDEX_EXPRESS_SAVER";
 		$easypost_service_levels['fedex.STANDARD_OVERNIGHT'] = "FedEx - STANDARD_OVERNIGHT";
 		$easypost_service_levels['fedex.GROUND_HOME_DELIVERY'] = "FedEx - GROUND_HOME_DELIVERY";
+
 		$easypost_service_levels['canadapost.RegularParcel'] = "CanadaPost - RegularParcel";
 		$easypost_service_levels['canadapost.ExpeditedParcel'] = "CanadaPost - ExpeditedParcel";
 		$easypost_service_levels['canadapost.Xpresspost'] = "CanadaPost - Xpresspost";
 		$easypost_service_levels['canadapost.XpresspostCertified'] = "CanadaPost - XpresspostCertified";
 		$easypost_service_levels['canadapost.Priority'] = "CanadaPost - Priority";
 		$easypost_service_levels['canadapost.Priority'] = "CanadaPost - Priority";
-		
+
+		$easypost_service_levels['royalmail.1stClass'] = "RoyalMail - 1stClass";
+		$easypost_service_levels['royalmail.1stClassSignedFor'] = "RoyalMail - 1stClassSignedFor";
+		$easypost_service_levels['royalmail.2ndClass'] = "RoyalMail - 2ndClass";
+		$easypost_service_levels['royalmail.2ndClassSignedFor'] = "RoyalMail - 2ndClassSignedFor";
+		$easypost_service_levels['royalmail.RoyalMail24'] = "RoyalMail - RoyalMail24";
+		$easypost_service_levels['royalmail.RoyalMail24SignedFor'] = "RoyalMail - RoyalMail24SignedFor";
+		$easypost_service_levels['royalmail.RoyalMail48'] = "RoyalMail - RoyalMail48";
+		$easypost_service_levels['royalmail.RoyalMail48SignedFor'] = "RoyalMail - RoyalMail48SignedFor";
+		$easypost_service_levels['royalmail.SpecialDeliveryGuaranteed1pm'] = "RoyalMail - SpecialDeliveryGuaranteed1pm";
+		$easypost_service_levels['royalmail.SpecialDeliveryGuaranteed9am'] = "RoyalMail - SpecialDeliveryGuaranteed9am";
+		$easypost_service_levels['royalmail.StandardLetter1stClass'] = "RoyalMail - StandardLetter1stClass";
+		$easypost_service_levels['royalmail.StandardLetter1stClassSignedFor'] = "RoyalMail - StandardLetter1stClassSignedFor";
+		$easypost_service_levels['royalmail.StandardLetter2ndClass'] = "RoyalMail - StandardLetter2ndClass";
+		$easypost_service_levels['royalmail.StandardLetter2ndClassSignedFor'] = "RoyalMail - StandardLetter2ndClassSignedFor";
+		$easypost_service_levels['royalmail.Tracked24'] = "RoyalMail - Tracked24";
+		$easypost_service_levels['royalmail.Tracked24Signature'] = "RoyalMail - Tracked24Signature";
+		$easypost_service_levels['royalmail.Tracked48'] = "RoyalMail - Tracked48";
+		$easypost_service_levels['royalmail.Tracked48Signature'] = "RoyalMail - Tracked48Signature";
+
 		$activation_date = get_option( '_wcpti_settings_activation_date' );
 		
 		
@@ -158,7 +180,7 @@ class WCPTI_Settings_Tab {
 			array(
 				'name' => __( 'Country', 'wcpti-settings-tab' ),
 				'type' => 'select',
-				'options' => array('US'=>"United States", "CA"=>"Canada"),
+				'options' => array('US'=>"United States", "CA"=>"Canada", "GB"=>"United Kingdom of Great Britain and Northern Ireland"),
 				//'desc' => __( 'Optional', 'wcpti-settings-tab' ),
 				'id'   => 'wcpti_settings_country',
 			),
