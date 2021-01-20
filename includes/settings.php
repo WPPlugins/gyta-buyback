@@ -160,13 +160,13 @@ class WCPTI_Settings_Tab {
 				'id'   => 'wcpti_settings_address_2',
 			),
 			array(
-				'name' => __( 'City', 'wcpti-settings-tab' ),
+				'name' => __( 'Town/City', 'wcpti-settings-tab' ),
 				'type' => 'text',
 				//'desc' => __( 'Optional', 'wcpti-settings-tab' ),
 				'id'   => 'wcpti_settings_city',
 			),
 			array(
-				'name' => __( 'State or Province Abbreviation', 'wcpti-settings-tab' ),
+				'name' => __( 'State or Province Abbreviation, or County if in the UK', 'wcpti-settings-tab' ),
 				'type' => 'text',
 				//'desc' => __( 'Optional', 'wcpti-settings-tab' ),
 				'id'   => 'wcpti_settings_state',
@@ -185,7 +185,7 @@ class WCPTI_Settings_Tab {
 				'id'   => 'wcpti_settings_country',
 			),
 			array(
-				'name' => __( 'Name', 'wcpti-settings-tab' ),
+				'name' => __( 'Phone Number', 'wcpti-settings-tab' ),
 				'type' => 'text', // textarea
 				//'desc' => __( 'Optional', 'wcpti-settings-tab' ),
 				'id'   => 'wcpti_settings_shipping_phone_number'
