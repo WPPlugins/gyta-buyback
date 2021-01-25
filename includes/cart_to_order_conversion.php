@@ -23,6 +23,8 @@ function wcpti_content_thankyou( $order_id ) {
 			<button class='wcpti_shipping_label_print' type='button' onclick="window.open('<?php echo $wcpti_easypost_postage_label_png_url; ?>')">Print Shipping Label</button>
 		<?php
 	}
+	//echo '<br>wcpti_settings_easypost_pre_checkout_address_validation = '.get_option( 'wcpti_settings_easypost_pre_checkout_address_validation' );
+	
 	
 }
 
@@ -86,7 +88,7 @@ function wcpti_validate_address_pre_checkout() {
 		}
 		
 		// wc_add_notice( $address_validation_result['response'], 'error' );
-		wc_add_notice( 'Shipping Validation Error: '.$message, 'error' );
+		wc_add_notice( 'Shipping Validation Error: '.$message, 'error' ); // apparently, by adding a 'notice', that stops the checkout process
 	}
 	/*
 	if ( empty( $_POST['contactmethod'] ) ) {

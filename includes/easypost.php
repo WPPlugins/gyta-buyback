@@ -66,6 +66,7 @@ class WCPTI_EasyPost {
 												),
 											) );
 		$body = $response['body'];
+		update_post_meta( $order_id, '_wcpti_easypost_address_validation_response_body', $body );
 		$jresponse = json_decode($body,true);
 		if(is_array($jresponse) && isset($jresponse['verifications']['delivery'])) {
 			$delivery = $jresponse['verifications']['delivery'];
@@ -186,11 +187,12 @@ class WCPTI_EasyPost {
 		*/
 		$body = $response['body'];
 		$jresponse = json_decode($body,true);
-		/*
-		echo "<pre>";
-			var_dump($jresponse);
-		echo "</pre>";
-		*/
+		update_post_meta( $order_id, '_wcpti_easypost_response_body', $body );
+		if(false) {
+			echo "<pre>";
+				var_dump($jresponse);
+			echo "</pre>";
+		}
 		if(isset($jresponse['error'])) {
 			$error_display = $jresponse['error']['code'].': '.$jresponse['error']['message'];
 			//echo 'error to display: '.$error_display.'<br>';

@@ -53,7 +53,7 @@ if ( ! defined( 'ABSPATH' ) ) die("No cheating!");
 						<div class='inside'>
 							<a href="https://gytabuyback.com/documentation-overview/" target="_blank">Gyta BuyBack Documentation</a>
 							<br><br>
-							<a href="https://forum.gytabuyback.com/" target="_blank">Gyta BuyBack Forum</a>
+							<a href="https://gytabuyback.com/forum" target="_blank">Gyta BuyBack Forum</a>
 							<br><br>
 							<a href="https://www.easypost.com" target="_blank">EasyPost</a>
 							
@@ -83,6 +83,8 @@ if ( ! defined( 'ABSPATH' ) ) die("No cheating!");
 								* Tracking Number in admin order-view
 								<br>
 								* Link to Shipping Label in admin order-view
+								<br>
+								* Hide unneeded product variation fields to make editing prices easier
 								<br>
 								<br>
 								<a href="admin.php?page=wcpti-menu-pricing">Upgrade now</a>!
