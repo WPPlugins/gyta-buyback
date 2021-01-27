@@ -5,7 +5,7 @@ Plugin Name: Gyta BuyBack
 Plugin URI: https://gytabuyback.com/
 Description: Complete Product Trade-In and BuyBack System.  Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
 Author: Michael Berding
-Version: 1.0.15
+Version: 1.0.16
 Requires PHP: 7.0
 Author URI: https://berdingconsulting.com
 WC requires at least: 4.8
@@ -120,6 +120,28 @@ if ( function_exists( 'wcpti_fs' ) ) {
         require_once __DIR__ . '/includes/admin_order_modifications.php';
         require_once __DIR__ . '/includes/easypost.php';
         require_once __DIR__ . '/includes/cart_to_order_conversion.php';
+        // https://stackoverflow.com/questions/46102428/get-orders-shipping-items-details-in-woocommerce-3
+        function isLocalPickup( $orderObj )
+        {
+            foreach ( $orderObj->get_items( 'shipping' ) as $item_id => $item ) {
+                if ( $item->get_method_id() == 'local_pickup' ) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        
+        function getShippingMethodLabel( $orderObj )
+        {
+            foreach ( $orderObj->get_items( 'shipping' ) as $item_id => $item ) {
+                if ( $item->get_method_id() == 'local_pickup' ) {
+                    // return 'name: '.$item->get_name().', type: '.$item->get_type().', get_method_title: '.$item->get_method_title();
+                    return $item->get_name();
+                }
+            }
+            return false;
+        }
+        
         /**
          * Start: Override Templates as needed
          **/

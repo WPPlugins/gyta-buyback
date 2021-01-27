@@ -279,6 +279,12 @@ class WCPTI_Settings_Tab
             'id'   => 'wcpti_settings_tab_section_title_email_options',
         );
         $settings[] = array(
+            'name' => __( 'Local Drop Off Instructions', 'wcpti-settings-tab' ),
+            'type' => 'textarea',
+            'desc' => __( 'Custom information for local drop-off customers. Default is "Thanks for your order.  Please drop off your item(s) during our normal business hours."', 'wcpti-settings-tab' ),
+            'id'   => 'wcpti_settings_order_placed_local_drop_off',
+        );
+        $settings[] = array(
             'name' => __( 'Order Completed', 'wcpti-settings-tab' ),
             'type' => 'textarea',
             'desc' => __( 'Email sent when status is changed to "Completed".  Default is "We have finished processing your order and your payment has been sent."', 'wcpti-settings-tab' ),

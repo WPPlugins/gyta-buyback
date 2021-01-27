@@ -5,6 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 
+
 /**
  * Start: Modify WooCommerce's checkout system to better fit what we need
  **/

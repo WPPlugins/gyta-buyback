@@ -13,9 +13,8 @@ function wcpti_content_thankyou( $order_id ) {
 		// WCPTI_EasyPost::createLabel(array('orderObj'=>$orderObj, 'order_id'=>$order_id));
 		$wcpti_easypost_error = get_post_meta( $order_id, '_wcpti_easypost_error', true );
 		if($wcpti_easypost_error!='') {
-			echo "<p>Error obtaining shipping label: ".$wcpti_easypost_error.'</p>';
+			echo "<p class='wcpti-shippingLabelErrorDisplay'>Error obtaining shipping label: ".$wcpti_easypost_error.'</p>';
 		}
-		
 	}
 	
 	if($wcpti_easypost_postage_label_png_url!='') {
@@ -25,7 +24,15 @@ function wcpti_content_thankyou( $order_id ) {
 	}
 	//echo '<br>wcpti_settings_easypost_pre_checkout_address_validation = '.get_option( 'wcpti_settings_easypost_pre_checkout_address_validation' );
 	
-	
+	//! show $text_to_display = get_option( 'wcpti_settings_order_placed_local_drop_off' ); here if it's local
+	$orderObj = new WC_Order( $order_id );
+	if(isLocalPickup($orderObj)) {
+		$text_to_display = get_option( 'wcpti_settings_order_placed_local_drop_off' );
+		if($text_to_display!='') {
+			echo '<h3 class="wcpti-localDropOffInstructionsHeader">'.esc_html(getShippingMethodLabel($orderObj)).' instructions</h3>';
+			echo '<p class="wcpti-localDropOffInstructionsContent">'.esc_html($text_to_display).'</p>';
+		}
+	}
 }
 
 
@@ -58,8 +65,19 @@ function wcpti_validate_address_pre_checkout() {
  	$easypost_api_key = get_option( 'wcpti_settings_easypost_api_key' );
  	if($easypost_api_key=='') {
  		// If no key is on file, skip this check because it won't work anyways
+ 		
+ 		
  		return;
  	}
+ 	
+ 	// https://stackoverflow.com/questions/49535670/make-order-notes-required-if-shipping-method-is-local-pickup-in-woocommerce
+ 	$chosen_shipping = WC()->session->get( 'chosen_shipping_methods' )[0];
+ 	$chosen_shipping = explode(':', $chosen_shipping);
+    if ( $chosen_shipping[0] == 'local_pickup' ) {
+    	//wc_add_notice( "Say what, you're gonna drop it off?", 'error' ); // apparently, by adding a 'notice', that stops the checkout process
+    	return; // no need to validate the address, they're going to drop it off
+    }
+ 	
  	
 	// you can add any custom validations here
 	

@@ -47,35 +47,45 @@ if ( is_admin() ) {
     {
         echo  "<div class='address'>" ;
         //echo '<p><strong>Order Weight:</strong> ' . get_post_meta( $order->get_id(), '_cart_weight', true ) . get_option( 'woocommerce_weight_unit' ) . '</p>';
-        $tracking_data = get_post_meta( $order->get_id(), '_wcpti_easypost_tracking' );
         
-        if ( $tracking_data ) {
-            $tracking_data = $tracking_data[0];
-            
-            if ( is_array( $tracking_data ) && count( $tracking_data ) > 0 ) {
-                echo  '<p>' ;
-                // https://freemius.com/help/documentation/wordpress-sdk/software-licensing/
-                echo  '<strong>Shipping Label:</strong>' ;
-                if ( wcpti_fs()->is_free_plan() ) {
-                    wcpti_show_upgrade_now_notice();
-                }
-                echo  '</p>' ;
-                echo  '<p>' ;
-                echo  '<strong>Tracking Number:</strong>' ;
-                if ( wcpti_fs()->is_free_plan() ) {
-                    wcpti_show_upgrade_now_notice();
-                }
-                echo  '</p>' ;
-            }
-        
+        if ( isLocalPickup( $order ) ) {
+            echo  '<p>' ;
+            echo  '<strong>Shipping Label:</strong>' ;
+            echo  "No Label Needed: " . getShippingMethodLabel( $order ) ;
+            echo  '</p>' ;
         } else {
-            $wcpti_easypost_error = get_post_meta( $order->get_id(), '_wcpti_easypost_error', true );
+            $tracking_data = get_post_meta( $order->get_id(), '_wcpti_easypost_tracking' );
             
-            if ( $wcpti_easypost_error != '' ) {
-                echo  '<p>' ;
-                echo  '<strong>Shipping Label Error</strong>' ;
-                echo  esc_html( $wcpti_easypost_error ) ;
-                echo  '</p>' ;
+            if ( $tracking_data ) {
+                $tracking_data = $tracking_data[0];
+                
+                if ( is_array( $tracking_data ) && count( $tracking_data ) > 0 ) {
+                    echo  '<p>' ;
+                    // https://freemius.com/help/documentation/wordpress-sdk/software-licensing/
+                    echo  '<strong>Shipping Label:</strong>' ;
+                    if ( wcpti_fs()->is_free_plan() ) {
+                        wcpti_show_upgrade_now_notice();
+                    }
+                    isLocalPickup( $order );
+                    echo  '</p>' ;
+                    echo  '<p>' ;
+                    echo  '<strong>Tracking Number:</strong>' ;
+                    if ( wcpti_fs()->is_free_plan() ) {
+                        wcpti_show_upgrade_now_notice();
+                    }
+                    echo  '</p>' ;
+                }
+            
+            } else {
+                $wcpti_easypost_error = get_post_meta( $order->get_id(), '_wcpti_easypost_error', true );
+                
+                if ( $wcpti_easypost_error != '' ) {
+                    echo  '<p>' ;
+                    echo  '<strong>Shipping Label Error</strong>' ;
+                    echo  esc_html( $wcpti_easypost_error ) ;
+                    echo  '</p>' ;
+                }
+            
             }
         
         }
