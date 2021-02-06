@@ -205,6 +205,14 @@ class WCPTI_Settings_Tab
             'id'       => 'wcpti_settings_billing_details_remove_company_name',
             'default'  => 'yes',
         );
+        $settings[] = array(
+            'name'     => __( 'Customer Order Approval', 'wcpti-settings-tab' ),
+            'type'     => 'checkbox',
+            'desc'     => __( 'Require customers to approve received order changes before payment is processed', 'wcpti-settings-tab' ),
+            'desc_tip' => __( 'Best for businesses doing bulk or PO-based buybacks where changes to the order after receiving are common.', 'wcpti-settings-tab' ),
+            'id'       => 'wcpti_customer_order_approval_required',
+            'default'  => 'no',
+        );
         /*
         array(
         	'name' => __( 'Cart Shipping To Address', 'wcpti-settings-tab' ),

@@ -35,7 +35,7 @@ function wcpti_init_gateway_class()
                     'order_id' => $order_id,
                 ) );
             }
-            $order->update_status( 'on-hold', __( '"Order Created" email sent. Gyta Automatic Status handling:', 'woothemes' ) );
+            $order->update_status( 'on-hold', __( '"Order Created" email sent. Gyta Automatic Status Handling:', 'woothemes' ) );
             //$order->update_status('on-hold'); // the line above seems to make a memo in the order that we don't need or want.
             $woocommerce->cart->empty_cart();
             // Return thankyou redirect

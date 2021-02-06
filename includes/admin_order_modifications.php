@@ -112,12 +112,20 @@ if ( is_admin() ) {
         // aka, "Order Processing"
         $actions['resend_order_completed_email'] = '* Send "Order Completed" Email';
         // aka, "Order Processing"
+        $customer_order_approval_required = get_option( 'wcpti_customer_order_approval_required' );
+        
+        if ( $customer_order_approval_required == 'yes' ) {
+            $actions['resend_order_pending_review_approval_email'] = '* Send "Payment Pending Customer Approval" Email';
+            // aka, "Order Note"
+        }
+        
         return $actions;
     }
     
     add_action( 'woocommerce_order_action_resend_order_processing_email', 'wcpti_woo_resend_order_processing_email' );
     add_action( 'woocommerce_order_action_resend_order_created_email', 'wcpti_woo_resend_order_created_email' );
     add_action( 'woocommerce_order_action_resend_order_completed_email', 'wcpti_woo_resend_order_completed_email' );
+    add_action( 'woocommerce_order_action_resend_order_pending_review_approval_email', 'wcpti_woo_resend_order_pending_review_approval_email' );
     function wcpti_woo_resend_order_processing_email( $order )
     {
         $order_id = $order->get_id();
@@ -143,6 +151,18 @@ if ( is_admin() ) {
         $email = $allmails['WC_Email_Customer_Completed_Order'];
         $email->trigger( $order_id );
         $order->add_order_note( '"Order Created" Email Sent' );
+    }
+    
+    function wcpti_woo_resend_order_pending_review_approval_email( $order )
+    {
+        $order_id = $order->get_id();
+        $allmails = WC()->mailer()->emails;
+        $email = $allmails['WC_Email_Customer_Note'];
+        $order->add_order_note( 'Your order is ready for review.  Please click the order number below.', true );
+        // note for the customer
+        $order->update_status( 'wc-wait-cust-app', 'Gyta Automatic Status Handling:' );
+        $email->trigger( $order_id );
+        $order->add_order_note( '"Order Pending Review Approval" Email Sent' );
     }
 
 }

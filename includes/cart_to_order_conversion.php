@@ -33,6 +33,47 @@ function wcpti_content_thankyou( $order_id ) {
 			echo '<p class="wcpti-localDropOffInstructionsContent">'.esc_html($text_to_display).'</p>';
 		}
 	}
+	
+	$customer_order_approval_required = get_option( 'wcpti_customer_order_approval_required' );
+	if($customer_order_approval_required=='yes') {
+		// echo 'current status: '.$orderObj->get_status();
+		//echo '<br>';
+		
+		$display_status = '';
+		if($orderObj->get_status()=='cust-approved') {
+			$display_status = 'Customer Approved';
+		}
+		if($orderObj->get_status()=='cust-disapproved') {
+			$display_status = 'Customer Disapproved';
+		}
+		
+		
+		if($display_status!='') {
+			echo '<div id="wcpti_order_notices" class=" notice ">'; // error is-dismissible
+				echo '<p>'.wp_kses_post('Your Current Status is: '.$display_status).'</p>';
+			echo '</div>';
+		}
+		
+		if($orderObj->get_status()=='wait-cust-app') {
+			?>
+				<form method='post' id='wcpti-wait-cust-app-form' style="display:inline;">
+					<input type='hidden' name='command' value='customer order approval'>
+					<input type='hidden' name='approval' value='true'>
+					<input type='hidden' name='key' value="<?php echo $_REQUEST['key']; ?>">
+					<input type='submit' value="I approve this order for $<?php echo $orderObj->get_total(); ?>">
+				</form>
+				
+				<form method='post' id='wcpti-wait-cust-app-form' style="display:inline;">
+					<input type='hidden' name='command' value='customer order approval'>
+					<input type='hidden' name='approval' value='false'>
+					<input type='hidden' name='key' value="<?php echo $_REQUEST['key']; ?>">
+					<input type='submit' value="I DO NOT approve this order">
+				</form>
+				
+			<?php
+			
+		}
+	}
 }
 
 

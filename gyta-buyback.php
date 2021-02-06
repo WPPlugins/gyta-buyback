@@ -5,14 +5,11 @@ Plugin Name: Gyta BuyBack
 Plugin URI: https://gytabuyback.com/
 Description: Complete Product Trade-In and BuyBack System.  Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
 Author: Michael Berding
-Version: 1.0.16
+Version: 1.1.0
 Requires PHP: 7.0
 Author URI: https://berdingconsulting.com
 WC requires at least: 4.8
 WC tested up to: 4.9
-*/
-/*
-Update code to be compliant with WordPress.org
 */
 
 if ( !defined( 'ABSPATH' ) ) {
@@ -100,6 +97,42 @@ if ( function_exists( 'wcpti_fs' ) ) {
     }
     
     /* End: Top-Level menu */
+    $customer_order_approval_required = get_option( 'wcpti_customer_order_approval_required' );
+    // https://jilt.com/blog/woocommerce-custom-order-status-2/
+    
+    if ( $customer_order_approval_required == 'yes' ) {
+        // Register new status
+        function wcpti_register_customer_approval_statuses()
+        {
+            register_post_status( 'wc-wait-cust-app', array(
+                'label'                     => 'Waiting for customer approval',
+                'public'                    => true,
+                'exclude_from_search'       => false,
+                'show_in_admin_all_list'    => true,
+                'show_in_admin_status_list' => true,
+                'label_count'               => _n_noop( 'Waiting for customer approval (%s)', 'Waiting for customer approval (%s)' ),
+            ) );
+            register_post_status( 'wc-cust-approved', array(
+                'label'                     => 'Customer Approved',
+                'public'                    => true,
+                'exclude_from_search'       => false,
+                'show_in_admin_all_list'    => true,
+                'show_in_admin_status_list' => true,
+                'label_count'               => _n_noop( 'Customer approved (%s)', 'Customer approved (%s)' ),
+            ) );
+            register_post_status( 'wc-cust-disapproved', array(
+                'label'                     => 'Customer disapproved',
+                'public'                    => true,
+                'exclude_from_search'       => false,
+                'show_in_admin_all_list'    => true,
+                'show_in_admin_status_list' => true,
+                'label_count'               => _n_noop( 'Customer disapproved (%s)', 'Customer disapproved (%s)' ),
+            ) );
+        }
+        
+        add_action( 'init', 'wcpti_register_customer_approval_statuses' );
+    }
+    
     function wcpti_show_upgrade_now_notice( $params = array() )
     {
         //echo '<section><h1>' . __('Awesome Premium Features', 'woocommerce-product-trade-in') . '</h1>';
@@ -120,6 +153,69 @@ if ( function_exists( 'wcpti_fs' ) ) {
         require_once __DIR__ . '/includes/admin_order_modifications.php';
         require_once __DIR__ . '/includes/easypost.php';
         require_once __DIR__ . '/includes/cart_to_order_conversion.php';
+        // https://jilt.com/blog/woocommerce-custom-order-status-2/
+        // Add to list of WC Order statuses
+        
+        if ( $customer_order_approval_required == 'yes' ) {
+            add_action( 'wp', 'wcpti_customer_approval_controller' );
+            function wcpti_customer_approval_controller()
+            {
+                $command = @$_REQUEST['command'];
+                
+                if ( $command == 'customer order approval' ) {
+                    $key = @$_REQUEST['key'];
+                    
+                    if ( $key != '' ) {
+                        $order_id = wc_get_order_id_by_order_key( $key );
+                        
+                        if ( $order_id > 0 ) {
+                            $orderObj = new WC_Order( $order_id );
+                            //$allmails = WC()->mailer()->emails;
+                            $admin_email = get_option( 'admin_email' );
+                            
+                            if ( $_REQUEST['approval'] == 'true' ) {
+                                $orderObj->update_status( 'wc-cust-approved' );
+                                wp_mail( $admin_email, "Order " . $order_id . ' Approved by Customer', "Congrats!  Order " . $order_id . " has been APPROVED and should now be paid and closed out.\n\nOrder link: " . $orderObj->get_edit_order_url() . '\\n\\n--\\nGyta BuyBack Plugin' );
+                            } else {
+                                
+                                if ( $_REQUEST['approval'] == 'false' ) {
+                                    $orderObj->update_status( 'wc-cust-disapproved' );
+                                    // wc_email_failed_order
+                                    //$email = $allmails['WC_Email_Failed_Order'];
+                                    //$email->trigger( $order_id );
+                                    wp_mail( $admin_email, "Order " . $order_id . ' Disapproved by Customer', "Sorry!  Order " . $order_id . " has been DISAPPROVED and should now be sent back to the customer.\n\nOrder link: " . $orderObj->get_edit_order_url() . '\\n\\n--\\nGyta BuyBack Plugin' );
+                                }
+                            
+                            }
+                        
+                        }
+                    
+                    }
+                
+                }
+            
+            }
+            
+            function wcpti_add_customer_approval_statuses( $order_statuses )
+            {
+                $new_order_statuses = array();
+                // add new order status after processing
+                foreach ( $order_statuses as $key => $status ) {
+                    $new_order_statuses[$key] = $status;
+                    
+                    if ( 'wc-processing' === $key ) {
+                        $new_order_statuses['wc-wait-cust-app'] = 'Waiting for customer approval';
+                        $new_order_statuses['wc-cust-approved'] = 'Customer approved';
+                        $new_order_statuses['wc-cust-disapproved'] = 'Customer disapproved';
+                    }
+                
+                }
+                return $new_order_statuses;
+            }
+            
+            add_filter( 'wc_order_statuses', 'wcpti_add_customer_approval_statuses' );
+        }
+        
         // https://stackoverflow.com/questions/46102428/get-orders-shipping-items-details-in-woocommerce-3
         function isLocalPickup( $orderObj )
         {
@@ -154,6 +250,9 @@ if ( function_exists( 'wcpti_fs' ) ) {
             }
             if ( $basename == 'customer-completed-order.php' ) {
                 $template = dirname( __FILE__ ) . '/templates/emails/' . 'customer-completed-order.php';
+            }
+            if ( $basename == 'email-order-details.php' ) {
+                $template = dirname( __FILE__ ) . '/templates/emails/' . 'email-order-details.php';
             }
             return $template;
         }
