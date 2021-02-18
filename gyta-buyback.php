@@ -5,7 +5,7 @@ Plugin Name: Gyta BuyBack
 Plugin URI: https://gytabuyback.com/
 Description: Complete Product Trade-In and BuyBack System.  Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
 Author: Michael Berding
-Version: 1.1.1
+Version: 1.1.2
 Requires PHP: 7.0
 Author URI: https://berdingconsulting.com
 WC requires at least: 4.8
@@ -179,7 +179,10 @@ if ( function_exists( 'wcpti_fs' ) ) {
             add_action( 'wp', 'wcpti_customer_approval_controller' );
             function wcpti_customer_approval_controller()
             {
-                $command = @$_REQUEST['command'];
+                $command = '';
+                if ( isset( $_REQUEST['command'] ) ) {
+                    $command = @$_REQUEST['command'];
+                }
                 
                 if ( $command == 'customer order approval' ) {
                     $key = @$_REQUEST['key'];
