@@ -5,7 +5,7 @@ Plugin Name: Gyta BuyBack
 Plugin URI: https://gytabuyback.com/
 Description: Complete Product Trade-In and BuyBack System.  Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
 Author: Michael Berding
-Version: 1.1.0
+Version: 1.1.1
 Requires PHP: 7.0
 Author URI: https://berdingconsulting.com
 WC requires at least: 4.8
@@ -133,6 +133,25 @@ if ( function_exists( 'wcpti_fs' ) ) {
         add_action( 'init', 'wcpti_register_customer_approval_statuses' );
     }
     
+    function wcpti_isWooCommerceActivated()
+    {
+        
+        if ( is_multisite() ) {
+            // this plugin is network activated - Woo must be network activated
+            
+            if ( is_plugin_active_for_network( plugin_basename( __FILE__ ) ) ) {
+                return is_plugin_active_for_network( 'woocommerce/woocommerce.php' );
+            } else {
+                // this plugin is locally activated - Woo can be network or locally activated
+                return is_plugin_active( 'woocommerce/woocommerce.php' );
+            }
+        
+        } else {
+            return is_plugin_active( 'woocommerce/woocommerce.php' );
+        }
+    
+    }
+    
     function wcpti_show_upgrade_now_notice( $params = array() )
     {
         //echo '<section><h1>' . __('Awesome Premium Features', 'woocommerce-product-trade-in') . '</h1>';
@@ -144,9 +163,9 @@ if ( function_exists( 'wcpti_fs' ) ) {
     /**
      * Check if WooCommerce is active
      **/
+    // if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
     
-    if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
-        // Put your plugin code here
+    if ( wcpti_isWooCommerceActivated() ) {
         require_once __DIR__ . '/includes/payment_methods.php';
         require_once __DIR__ . '/includes/label_changes.php';
         require_once __DIR__ . '/includes/settings.php';

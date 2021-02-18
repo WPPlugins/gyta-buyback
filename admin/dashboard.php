@@ -11,16 +11,27 @@ if ( ! defined( 'ABSPATH' ) ) die("No cheating!");
 		width: 300px;
 		height: 300px;
 	}
+	.gytah1label {
+		padding-left: 45px;
+        background: url(<?php echo plugin_dir_url( __FILE__ ); ?>../images/Gyta-Buyback-Logo-2.png);
+        background-size: contain;
+        background-repeat: no-repeat;
+    }
 </style>
 
 <div class='wrap'>
-	<h1>Gyta BuyBack</h1>
+	<div class='gytah1label'>
+		<h1 class=''>
+			Gyta BuyBack
+		</h1>
+	</div>
 	<div id='dashboard-widgets-wrap'>
 		<div id='dashboard-widgets' class='metabox-holder'>
-			
+			<!-- 
 			<div class='logoBackground'>
 				<img src="<?php echo plugin_dir_url( __FILE__ ); ?>../images/300px.png">
 			</div>
+			-->
 			
 			<div class='postbox-container'>
 				<div class='meta-box-sortables ui-sortable'>
@@ -29,7 +40,7 @@ if ( ! defined( 'ABSPATH' ) ) die("No cheating!");
 							<h2 class="hndle ui-sortable-handle">Internal Links</h2>
 						</div>
 						<div class='inside '>
-							<?php if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) { ?>
+							<?php if (wcpti_isWooCommerceActivated()) { ?>
 								<a href="admin.php?page=wc-settings&tab=wcpti_settings_tab" >Settings</a>
 								<br><br>
 								<a href="edit.php?post_type=product">Products</a>
