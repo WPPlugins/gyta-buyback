@@ -211,7 +211,7 @@ class WCPTI_EasyPost {
 				list($carrier,$service) = explode('.',$carrier_service);
 			}
 			foreach($jresponse['rates'] AS $rate) {
-				if(strtolower($rate['carrier'])==$carrier && strtolower($rate['service'])==strtolower($service)) {
+				if(strtolower($rate['carrier'])==strtolower($carrier) && strtolower($rate['service'])==strtolower($service)) {
 					$rate_id = $rate['id'];
 					$chosen_rate_object = $rate;
 					break;

@@ -85,12 +85,19 @@ class WCPTI_Settings_Tab
         $easypost_service_levels['fedex.FEDEX_EXPRESS_SAVER'] = "FedEx - FEDEX_EXPRESS_SAVER";
         $easypost_service_levels['fedex.STANDARD_OVERNIGHT'] = "FedEx - STANDARD_OVERNIGHT";
         $easypost_service_levels['fedex.GROUND_HOME_DELIVERY'] = "FedEx - GROUND_HOME_DELIVERY";
+        $easypost_service_levels['AustraliaPost.ExpressPost'] = "AustraliaPost - ExpressPost";
+        $easypost_service_levels['AustraliaPost.ParcelPost'] = "AustraliaPost - ParcelPost";
+        $easypost_service_levels['AustraliaPost.ParcelPostExtra'] = "AustraliaPost - ParcelPostExtra";
         $easypost_service_levels['canadapost.RegularParcel'] = "CanadaPost - RegularParcel";
         $easypost_service_levels['canadapost.ExpeditedParcel'] = "CanadaPost - ExpeditedParcel";
         $easypost_service_levels['canadapost.Xpresspost'] = "CanadaPost - Xpresspost";
         $easypost_service_levels['canadapost.XpresspostCertified'] = "CanadaPost - XpresspostCertified";
         $easypost_service_levels['canadapost.Priority'] = "CanadaPost - Priority";
         $easypost_service_levels['canadapost.Priority'] = "CanadaPost - Priority";
+        $easypost_service_levels['DeutschePost.PacketPlus'] = "DeutschePost - PacketPlus";
+        $easypost_service_levels['Estafeta.NextDay'] = "Estafeta - NextDay";
+        $easypost_service_levels['Estafeta.Ground'] = "Estafeta - Ground";
+        $easypost_service_levels['Estafeta.TwoDay'] = "Estafeta - TwoDay";
         $easypost_service_levels['royalmail.1stClass'] = "RoyalMail - 1stClass";
         $easypost_service_levels['royalmail.1stClassSignedFor'] = "RoyalMail - 1stClassSignedFor";
         $easypost_service_levels['royalmail.2ndClass'] = "RoyalMail - 2ndClass";
@@ -169,8 +176,12 @@ class WCPTI_Settings_Tab
             'type'    => 'select',
             'options' => array(
             'US' => "United States",
+            'AT' => 'Australia',
             "CA" => "Canada",
-            "GB" => "United Kingdom of Great Britain and Northern Ireland",
+            "DE" => 'Germany',
+            'ES' => 'Spain',
+            'MX' => 'Mexico',
+            "GB" => 'United Kingdom',
         ),
             'id'      => 'wcpti_settings_country',
         );
