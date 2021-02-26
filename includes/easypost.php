@@ -160,6 +160,7 @@ class WCPTI_EasyPost {
 						'options'=>array('print_custom_1'=>'Order # '.$orderObj->get_id()),
 						//'mode'=>get_option( 'wcpti_settings_easypost_mode' ), //! I don't think mode is required…
 						);
+		update_post_meta( $order_id, '_wcpti_easypost_submit_body', $jdata );
 		/*
 		echo "<pre>";
 			var_dump($jdata);
@@ -272,6 +273,20 @@ class WCPTI_EasyPost {
 				update_post_meta( $order_id, '_wcpti_easypost_error_debug', $jresponse );
 			}
 			
+		} else if(isset($jresponse['messages'])) {
+			$messages = array();
+			foreach($jresponse['messages'] AS $tmsg) {
+				if(isset($tmsg['message'])) {
+					$messages[] = $tmsg['message'];
+				}
+			}
+			if(count($messages)>0) {
+				update_post_meta( $order_id, '_wcpti_easypost_error', implode('. ',$messages));
+				update_post_meta( $order_id, '_wcpti_easypost_error_debug', $jresponse );
+			} else {
+				update_post_meta( $order_id, '_wcpti_easypost_error', "No rates available & no messages presented. Error Code 215." );
+				update_post_meta( $order_id, '_wcpti_easypost_error_debug', $jresponse );
+			}
 		} else {
 			update_post_meta( $order_id, '_wcpti_easypost_error', "No rates available. Error Code 213." );
 			update_post_meta( $order_id, '_wcpti_easypost_error_debug', $jresponse );
