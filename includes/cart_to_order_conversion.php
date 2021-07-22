@@ -7,6 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'woocommerce_thankyou', 'wcpti_content_thankyou', 10, 1 );
 add_action( 'woocommerce_view_order', 'wcpti_content_thankyou', 10, 1 );
+
 function wcpti_content_thankyou( $order_id ) {
 	$wcpti_easypost_postage_label_png_url = get_post_meta( $order_id, '_wcpti_easypost_postage_label_png_url', true );
 	if($wcpti_easypost_postage_label_png_url=='') {
