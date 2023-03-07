@@ -38,8 +38,11 @@ class WCPTI_EasyPost {
 		if($from_address['city']=='') {
 			return array('success'=>false, 'message'=>'Required field missing: City');
 		}
-		if($from_address['state']=='') {
-			return array('success'=>false, 'message'=>'Required field missing: State or Province');
+		if($from_address['country']=='GB') { // UK / Great Britain, same thing according to Woo
+		} else {
+			if($from_address['state']=='') {
+				return array('success'=>false, 'message'=>'Required field missing: State, Province');
+			}
 		}
 		if($from_address['zip']=='') {
 			return array('success'=>false, 'message'=>'Required field missing: Postal Code');
@@ -122,7 +125,9 @@ class WCPTI_EasyPost {
 			$from_address['street2'] = $street2;
 		}
 		$from_address['city'] = sanitize_text_field($orderObj->get_shipping_city());
-		$from_address['state'] = sanitize_text_field($orderObj->get_shipping_state());
+		if($orderObj->get_shipping_state()) {
+			$from_address['state'] = sanitize_text_field($orderObj->get_shipping_state());
+		}
 		$from_address['zip'] = sanitize_text_field($orderObj->get_shipping_postcode());
 		$from_address['country'] = sanitize_text_field($orderObj->get_shipping_country());
 		$shipping_from_array = $orderObj->get_address();
