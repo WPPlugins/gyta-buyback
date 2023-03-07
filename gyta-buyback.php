@@ -1,11 +1,11 @@
 <?php
 
 /*
-Plugin Name: Gyta BuyBack (Premium)
+Plugin Name: Gyta BuyBack
 Plugin URI: https://gytabuyback.com/
 Description: Complete Product Trade-In and BuyBack System.  Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
 Author: Michael Berding
-Version: 1.1.7
+Version: 1.1.8
 Requires PHP: 7.0
 Author URI: https://berdingconsulting.com
 WC requires at least: 4.8
@@ -33,22 +33,24 @@ if ( function_exists( 'wcpti_fs' ) ) {
                 // Include Freemius SDK.
                 require_once dirname( __FILE__ ) . '/freemius/start.php';
                 $wcpti_fs = fs_dynamic_init( array(
-                    'id'             => '7554',
-                    'slug'           => 'gyta-buyback',
-                    'type'           => 'plugin',
-                    'public_key'     => 'pk_726b5555664b95276a1364d94fad4',
-                    'is_premium'     => false,
-                    'has_addons'     => false,
-                    'has_paid_plans' => true,
-                    'trial'          => array(
+                    'id'              => '7554',
+                    'slug'            => 'gyta-buyback',
+                    'type'            => 'plugin',
+                    'public_key'      => 'pk_726b5555664b95276a1364d94fad4',
+                    'is_premium'      => false,
+                    'has_addons'      => false,
+                    'has_paid_plans'  => true,
+                    'trial'           => array(
                     'days'               => 30,
                     'is_require_payment' => true,
                 ),
-                    'menu'           => array(
-                    'slug'    => 'wcpti-menu',
-                    'support' => false,
+                    'has_affiliation' => 'selected',
+                    'menu'            => array(
+                    'slug'        => 'wcpti-menu',
+                    'support'     => false,
+                    'affiliation' => false,
                 ),
-                    'is_live'        => true,
+                    'is_live'         => true,
                 ) );
             }
             

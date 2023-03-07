@@ -3,7 +3,7 @@ Tags: woocommerce, buyback, trade-in
 Requires at least: 5.0
 Tested up to: 5.9
 Requires PHP: 7.0
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ Gyta BuyBack is a plugin that extends WooCommerce’s functionality. WooCommerce
 Gyta BuyBack changes how WooCommerce works. It adds new payment methods that are reversed so you’re paying the customer instead of the customer paying you. It also automatically creates shipping labels so your customers can send their products to you.
 
 = Standard Features =
-* Multiple WooCommerce-compatible buyback-based payment methods
+* Multiple WooCommerce-compatible buyback-based payment methods (Check, PayPal, Amazon Gift card)
 * EasyPost integration to automatically generate labels for customers
 * Full documentation and setup guide <a href="https://gytabuyback.com/documentation-overview/" target="_blank">online</a>
 

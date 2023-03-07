@@ -196,12 +196,91 @@ function wcpti_init_gateway_class()
         }
     
     }
+    class WCPTI_AmazonGiftCard extends WCPTI_generic_gateway
+    {
+        function __construct()
+        {
+            $this->id = 'wcpti_amazon_gift_card';
+            $this->icon = apply_filters( 'woocommerce_cheque_icon', '' );
+            // woocommerce_bacs_icon
+            $this->has_fields = false;
+            $this->method_title = _x( 'Amazon Gift Card TradeIn Payment', 'Amazon Gift Card payment method', 'woocommerce' );
+            $this->method_description = __( 'Send payment via Amazon Gift Card after the order is received.', 'woocommerce' );
+            $this->generalSetup();
+            // run method in the parent class
+            // Actions.
+            add_action( 'woocommerce_update_options_payment_gateways_' . $this->id, array( $this, 'process_admin_options' ) );
+            // add_action( 'woocommerce_thankyou_cheque', array( $this, 'thankyou_page' ) );
+            // Customer Emails.
+            // add_action( 'woocommerce_email_before_order_table', array( $this, 'email_instructions' ), 10, 3 );
+        }
+        
+        public function init_form_fields()
+        {
+            $this->form_fields = array(
+                'enabled'     => array(
+                'title'       => 'Enable/Disable',
+                'label'       => 'Enable ' . $this->method_title,
+                'type'        => 'checkbox',
+                'description' => '',
+                'default'     => 'no',
+            ),
+                'title'       => array(
+                'title'       => 'Title',
+                'type'        => 'text',
+                'description' => 'This controls the title which the user sees during checkout.',
+                'default'     => 'Amazon Gift Card',
+                'desc_tip'    => true,
+            ),
+                'description' => array(
+                'title'       => 'Description',
+                'type'        => 'textarea',
+                'description' => 'This controls the description which the user sees during checkout.',
+                'default'     => 'Get Paid via an Amazon Gift Card after we receive your package.',
+            ),
+            );
+        }
+        
+        public function payment_fields()
+        {
+            $fields = array();
+            $default_fields = array(
+                'amazon-gift-card-address' => '<p class="form-row form-row-first">
+					<label for="' . esc_attr( $this->id ) . '-amazon-gift-card-address">' . esc_html__( 'Amazon Gift Card email address', 'woocommerce' ) . '&nbsp;<span class="required">*</span></label>
+					<input id="' . esc_attr( $this->id ) . '-amazon-gift-card-address" class="input-text wcpti-form-amazon-gift-card-address" type="text" autocomplete="off"  name="' . esc_attr( $this->id ) . '-amazon-gift-card-address" />
+				</p>',
+            );
+            $fields = wp_parse_args( $fields, apply_filters( 'woocommerce_wcpti_amazon_gift_card_form_fields', $default_fields, $this->id ) );
+            $this->outputPaymentInputFields( array(
+                'fields' => $fields,
+            ) );
+        }
+        
+        public function process_payment( $order_id )
+        {
+            update_post_meta( $order_id, '_wcpti_amazon-gift-card-address', sanitize_text_field( $_POST[$this->id . '-amazon-gift-card-address'] ) );
+            return parent::process_payment( $order_id );
+        }
+        
+        public function validate_fields()
+        {
+            
+            if ( empty(sanitize_text_field( $_POST[$this->id . '-amazon-gift-card-address'] )) ) {
+                wc_add_notice( '<b>Email address</b> is required to be paid via Amazon Gift Card', 'error' );
+                return false;
+            }
+            
+            return true;
+        }
+    
+    }
 }
 
 function wcpti_add_gateways( $methods )
 {
     $methods[] = 'WCPTI_Check';
     $methods[] = 'WCPTI_PayPal';
+    $methods[] = 'WCPTI_AmazonGiftCard';
     return $methods;
 }
 

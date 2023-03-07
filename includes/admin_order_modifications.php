@@ -40,6 +40,9 @@ if ( is_admin() ) {
         if ( $payment_method == 'wcpti_paypal' ) {
             echo  '<p><strong>PayPal Address:</strong> ' . esc_html( get_post_meta( $order->get_id(), '_wcpti_paypal_address', true ) ) . '</p>' ;
         }
+        if ( $payment_method == 'wcpti_amazon_gift_card' ) {
+            echo  '<p><strong>Amazon Gift Card Address:</strong> ' . esc_html( get_post_meta( $order->get_id(), '_wcpti_amazon-gift-card-address', true ) ) . '</p>' ;
+        }
         echo  "</div>" ;
     }
     
