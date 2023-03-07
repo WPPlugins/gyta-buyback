@@ -129,6 +129,11 @@ class WCPTI_Settings_Tab
         $easypost_service_levels['DhlEcs.DHLPacketInternational'] = "DHL eCommerce Solutions - DHLPacketInternational";
         $easypost_service_levels['DhlEcs.DHLParcelInternationalDirectPriority'] = "DHL eCommerce Solutions - DHLParcelInternationalDirectPriority";
         $easypost_service_levels['DhlEcs.DHLParcelInternationalDirectStandard'] = "DHL eCommerce Solutions - DHLParcelInternationalDirectStandard";
+        $easypost_service_levels['DPD.DPDCLASSIC'] = "DPD - DPDCLASSIC";
+        $easypost_service_levels['DPD.DPDEXPRESS'] = "DPD - DPDEXPRESS";
+        $easypost_service_levels['DPD.DPDPARCELLETTER'] = "DPD - DPDPARCELLETTER";
+        $easypost_service_levels['DPD.DPDPARCELLETTERPLUS'] = "DPD - DPDPARCELLETTERPLUS";
+        $easypost_service_levels['DPD.DPDINTERNATIONALMAIL'] = "DPD - DPDINTERNATIONALMAIL";
         $easypost_service_levels['Estafeta.NextDay'] = "Estafeta - NextDay";
         $easypost_service_levels['Estafeta.Ground'] = "Estafeta - Ground";
         $easypost_service_levels['Estafeta.TwoDay'] = "Estafeta - TwoDay";
