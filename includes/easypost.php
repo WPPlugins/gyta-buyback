@@ -50,9 +50,6 @@ class WCPTI_EasyPost {
 		if($from_address['country']=='') {
 			return array('success'=>false, 'message'=>'Required field missing: Country');
 		}
-		if($from_address['country']=='') {
-			return array('success'=>false, 'message'=>'Required field missing: Country');
-		}
 		/*
 		$jdata = array(	'address'=>$from_address,
 						'mode'=>get_option( 'wcpti_settings_easypost_mode' ),
