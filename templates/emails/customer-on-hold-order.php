@@ -43,7 +43,8 @@ if($text_to_display=='') {
 		} else if(isLocalPickup($order)) {
 			esc_html_e( $text_to_display, 'woocommerce' );
 
-		} else {
+		} else if(get_option( 'wcpti_settings_vpfi_use_easypost' )!='no') {
+			
 			$wcpti_easypost_error = get_post_meta( $order->get_id(), '_wcpti_easypost_error', true );
 			$html = 'Thanks for your order.  Something went wrong with your shipping label.';
 			if($wcpti_easypost_error!='') {
@@ -51,6 +52,8 @@ if($text_to_display=='') {
 			}
 			$html .= ' Please contact us to get a copy of your shipping label.';
 			esc_html_e( $html, 'woocommerce' );
+		} else {
+			// No label, no local pickup, no shipping being used here at all.
 		}
 	?>
 </p>
