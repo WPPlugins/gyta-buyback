@@ -61,7 +61,7 @@ function wcpti_content_thankyou( $order_id ) {
 					<input type='hidden' name='command' value='customer order approval'>
 					<input type='hidden' name='approval' value='true'>
 					<input type='hidden' name='key' value="<?php echo $_REQUEST['key']; ?>">
-					<input type='submit' value="I approve this order for $<?php echo $orderObj->get_total(); ?>">
+					<input type='submit' value="I approve this order for <?php echo get_woocommerce_currency_symbol().($orderObj->get_total()); ?>">
 				</form>
 				
 				<form method='post' id='wcpti-wait-cust-app-form' style="display:inline;">
