@@ -153,7 +153,7 @@ if ( is_admin() ) {
         $allmails = WC()->mailer()->emails;
         $email = $allmails['WC_Email_Customer_Completed_Order'];
         $email->trigger( $order_id );
-        $order->add_order_note( '"Order Created" Email Sent' );
+        $order->add_order_note( '"Order Completed" Email Sent' );
     }
     
     function wcpti_woo_resend_order_pending_review_approval_email( $order )
