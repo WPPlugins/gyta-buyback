@@ -327,6 +327,14 @@ class WCPTI_Settings_Tab
             'id'      => 'wcpti_settings_easypost_compound_carrier_service',
         );
         $settings[] = array(
+            'name'     => __( 'Skip Easypost Address Validation', 'wcpti-settings-tab' ),
+            'type'     => 'checkbox',
+            'desc'     => __( 'Disable Easypost Address Validation before creating shipping labels', 'wcpti-settings-tab' ),
+            'desc_tip' => __( 'Enable this option only if you are having repeated problems with EasyPost failing address verification. Using unvalidated addresses may cause shipping label errors.', 'wcpti-settings-tab' ),
+            'id'       => 'wcpti_settings_easypost_skip_address_validation',
+            'default'  => 'no',
+        );
+        $settings[] = array(
             'type' => 'sectionend',
             'id'   => 'wcpti_settings_tab_section_easypost_end',
         );

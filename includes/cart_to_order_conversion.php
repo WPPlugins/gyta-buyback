@@ -132,10 +132,11 @@ function wcpti_validate_address_pre_checkout() {
 	$params['billing_phone'] = sanitize_text_field($_POST['billing_phone']);
 	$params['billing_country'] = sanitize_text_field($_POST['billing_country']);
 
+	$address_validation_result = array('success'=>true);
 	if(get_option( 'wcpti_settings_vpfi_use_easypost' )!='no') {
-		$address_validation_result = WCPTI_EasyPost::validateAddress($params);
-	} else {
-		$address_validation_result = array('success'=>true);
+		if(get_option( 'wcpti_settings_easypost_skip_address_validation' )!='yes') {
+			$address_validation_result = WCPTI_EasyPost::validateAddress($params);
+		}
 	}
 	/*
 	echo "<pre>";
