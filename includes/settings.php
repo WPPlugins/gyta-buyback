@@ -65,8 +65,8 @@ class WCPTI_Settings_Tab
      */
     public static function get_settings()
     {
-        $easypost_service_levels = array();
         // https://www.easypost.com/service-levels-and-parcels
+        $easypost_service_levels = array();
         $easypost_service_levels['usps.ParcelSelect'] = "USPS - ParcelSelect";
         $easypost_service_levels['usps.Priority'] = "USPS - Priority";
         $easypost_service_levels['usps.Express'] = "USPS - Express";
@@ -155,6 +155,46 @@ class WCPTI_Settings_Tab
         $easypost_service_levels['royalmail.Tracked24Signature'] = "RoyalMail - Tracked24Signature";
         $easypost_service_levels['royalmail.Tracked48'] = "RoyalMail - Tracked48";
         $easypost_service_levels['royalmail.Tracked48Signature'] = "RoyalMail - Tracked48Signature";
+        $parcelforce_services = array(
+            'Express9',
+            'Express9Secure',
+            'Express9CourierPack',
+            'Express10',
+            'Express10Secure',
+            'Express10Exchange',
+            'Express10SecureExchange',
+            'Express10CourierPack',
+            'ExpressAM',
+            'ExpressAMSecure',
+            'ExpressAMExchange',
+            'ExpressAMSecureExchange',
+            'ExpressAMCourierPack',
+            'ExpressPM',
+            'ExpressPMSecure',
+            'Express24',
+            'Express24Large',
+            'Express24Secure',
+            'Express24Exchange',
+            'Express24SecureExchange',
+            'Express24CourierPack',
+            'Express48',
+            'Express48Large',
+            'ParcelRiderPlus',
+            'GlobalBulkDirect',
+            'GlobalExpress',
+            'GlobalExpressEnvelopeDelivery',
+            'GlobalExpressPackDelivery',
+            'GlobalValue',
+            'GlobalPriority',
+            'GlobalPriorityReturns',
+            'EuroPriorityHome',
+            'EuroPriorityBusiness',
+            'IrelandExpress'
+        );
+        foreach ( $parcelforce_services as $service_level ) {
+            $key = 'parcelforce.' . $service_level;
+            $easypost_service_levels[$key] = "Parcelforce - " . $service_level;
+        }
         $activation_date = get_option( '_wcpti_settings_activation_date' );
         $settings = array();
         $settings[] = array(
