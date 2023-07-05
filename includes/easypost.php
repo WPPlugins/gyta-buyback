@@ -154,6 +154,17 @@ class WCPTI_EasyPost {
 		$parcel = array();
 		$parcel['weight'] = $weight_ounces;
 		
+		// https://www.easypost.com/service-levels-and-parcels
+		//$parcel['predefined_package'] = 'MEDIUMPARCEL';
+		/*
+			for Royal Mail, the options are:
+			LARGELETTER
+			SMALLPARCEL
+			MEDIUMPARCEL
+			LETTER
+			PRINTEDPAPER
+		*/
+		
 		$jdata = array(	'to_address'=>$to_address,
 						'from_address'=>$from_address,
 						'return_address' => $from_address,
@@ -183,11 +194,12 @@ class WCPTI_EasyPost {
 												//'data_format' => 'body',
 												
 											) );
-		/*
-		echo "<pre>";
-			//var_dump($response);
-		echo "</pre>";
-		*/
+		
+		if(false) {
+			echo "<pre>";
+				var_dump($response);
+			echo "</pre>";
+		}
 		$body = $response['body'];
 		$jresponse = json_decode($body,true);
 		update_post_meta( $order_id, '_wcpti_easypost_response_body', $body );
@@ -195,6 +207,7 @@ class WCPTI_EasyPost {
 			echo "<pre>";
 				var_dump($jresponse);
 			echo "</pre>";
+			exit;
 		}
 		if(isset($jresponse['error'])) {
 			$error_display = $jresponse['error']['code'].': '.$jresponse['error']['message'];
@@ -213,6 +226,22 @@ class WCPTI_EasyPost {
 			if($carrier_service!='') {
 				list($carrier,$service) = explode('.',$carrier_service);
 			}
+			/*
+			echo "<pre>";
+				var_dump($jresponse['rates']);
+			echo "</pre>";
+			exit;
+			*/
+			/*
+					// UPS Digital Access uses "UPSDAP" instead of "UPS".  Nobody's complained yet, but it's an issue.
+					(
+						strtolower($rate['carrier'])==strtolower($carrier) 
+						||
+						(strtolower($rate['carrier'])=='upsdap' && strtolower($carrier)=='ups')
+					)
+					&& strtolower($rate['service'])==strtolower($service)
+					
+			*/
 			foreach($jresponse['rates'] AS $rate) {
 				if(strtolower($rate['carrier'])==strtolower($carrier) && strtolower($rate['service'])==strtolower($service)) {
 					$rate_id = $rate['id'];
