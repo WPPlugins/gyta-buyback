@@ -153,7 +153,16 @@ class WCPTI_EasyPost {
 		
 		$parcel = array();
 		$parcel['weight'] = $weight_ounces;
-		
+		$carrier_service = get_option('wcpti_settings_easypost_compound_carrier_service');
+		$carrier = false;
+		$service = false;
+		$rate_id = false;
+		if($carrier_service!='') {
+			list($carrier,$service) = explode('.',$carrier_service);
+		}
+		if(strtolower($carrier)=='royalmail' && get_option('wcpti_settings_easypost_royal_mail_predefined_package_size')!='') {
+			$parcel['predefined_package'] = get_option('wcpti_settings_easypost_royal_mail_predefined_package_size');
+		}
 		// https://www.easypost.com/service-levels-and-parcels
 		//$parcel['predefined_package'] = 'MEDIUMPARCEL';
 		/*

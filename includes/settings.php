@@ -375,6 +375,20 @@ class WCPTI_Settings_Tab
             'default'  => 'no',
         );
         $settings[] = array(
+            'name'    => __( 'Royal Mail Predefined Package', 'wcpti-settings-tab' ),
+            'type'    => 'select',
+            'options' => [
+            ''             => 'Please Select',
+            'LARGELETTER'  => 'LARGELETTER',
+            'SMALLPARCEL'  => 'SMALLPARCEL',
+            'MEDIUMPARCEL' => 'MEDIUMPARCEL',
+            'LETTER'       => 'LETTER',
+            'PRINTEDPAPER' => 'PRINTEDPAPER',
+        ],
+            'desc'    => __( 'For Royal Mail ONLY - Select a default package size for shipping label generation', 'wcpti-settings-tab' ),
+            'id'      => 'wcpti_settings_easypost_royal_mail_predefined_package_size',
+        );
+        $settings[] = array(
             'type' => 'sectionend',
             'id'   => 'wcpti_settings_tab_section_easypost_end',
         );
