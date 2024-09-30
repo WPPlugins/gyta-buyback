@@ -13,6 +13,9 @@ function wcpti_init_gateway_class()
 {
     class WCPTI_generic_gateway extends WC_Payment_Gateway
     {
+        public  $title ;
+        public  $description ;
+        public  $instructions ;
         function generalSetup()
         {
             // Load the settings.

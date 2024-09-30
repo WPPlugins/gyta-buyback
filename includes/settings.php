@@ -195,6 +195,58 @@ class WCPTI_Settings_Tab
             $key = 'parcelforce.' . $service_level;
             $easypost_service_levels[$key] = "Parcelforce - " . $service_level;
         }
+        // interlinkexpress
+        $interlinkexpress_levels = array(
+            'InterlinkAirClassicInternationalAir',
+            'InterlinkAirExpressInternationalAir',
+            'InterlinkExpresspak1By10:30',
+            'InterlinkExpresspak1By12',
+            'InterlinkExpresspak1NextDay',
+            'InterlinkExpresspak1Saturday',
+            'InterlinkExpresspak1SaturdayBy10:30',
+            'InterlinkExpresspak1SaturdayBy12',
+            'InterlinkExpresspak1Sunday',
+            'InterlinkExpresspak1SundayBy12',
+            'InterlinkExpresspak5By10',
+            'InterlinkExpresspak5By10:30',
+            'InterlinkExpresspak5By12',
+            'InterlinkExpresspak5NextDay',
+            'InterlinkExpresspak5Saturday',
+            'InterlinkExpresspak5SaturdayBy10',
+            'InterlinkExpresspak5SaturdayBy10:30',
+            'InterlinkExpresspak5SaturdayBy12',
+            'InterlinkExpresspak5Sunday',
+            'InterlinkExpresspak5SundayBy12',
+            'InterlinkFreightBy10',
+            'InterlinkFreightBy12',
+            'InterlinkFreightNextDay',
+            'InterlinkFreightSaturday',
+            'InterlinkFreightSaturdayBy10',
+            'InterlinkFreightSaturdayBy12',
+            'InterlinkFreightSunday',
+            'InterlinkFreightSundayBy12',
+            'InterlinkParcelBy10',
+            'InterlinkParcelBy10:30',
+            'InterlinkParcelBy12',
+            'InterlinkParcelDpdEuropeByRoad',
+            'InterlinkParcelNextDay',
+            'InterlinkParcelReturn',
+            'InterlinkParcelReturnToShop',
+            'InterlinkParcelSaturday',
+            'InterlinkParcelSaturdayBy10',
+            'InterlinkParcelSaturdayBy10:30',
+            'InterlinkParcelSaturdayBy12',
+            'InterlinkParcelShipToShop',
+            'InterlinkParcelSunday',
+            'InterlinkParcelSundayBy12',
+            'InterlinkParcelTwoDay',
+            'InterlinkPickupParcelDpdEuropeByRoad'
+        );
+        foreach ( $interlinkexpress_levels as $service_level ) {
+            $key = 'interlinkexpress.' . $service_level;
+            $easypost_service_levels[$key] = "Interlink Express - " . $service_level;
+        }
+        asort( $easypost_service_levels );
         $activation_date = get_option( '_wcpti_settings_activation_date' );
         $settings = array();
         $settings[] = array(
