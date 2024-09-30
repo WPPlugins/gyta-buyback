@@ -73,6 +73,7 @@ if ( ! defined( 'ABSPATH' ) ) die("No cheating!");
 					</div>
 				</div>
 			</div>
+			<!--
 			<div class='postbox-container'>
 				<div class='meta-box-sortables ui-sortable'>
 					<div class='postbox'>
@@ -90,6 +91,7 @@ if ( ! defined( 'ABSPATH' ) ) die("No cheating!");
 					</div>
 				</div>
 			</div>
+			-->
 			<?php if (wcpti_fs()->is_free_plan() ) { ?>
 				<div class='postbox-container'>
 					<div class='meta-box-sortables ui-sortable'>

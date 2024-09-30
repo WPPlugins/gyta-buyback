@@ -173,25 +173,36 @@ class WCPTI_EasyPost {
 			LETTER
 			PRINTEDPAPER
 		*/
+		$options = array('print_custom_1'=>'Order # '.$orderObj->get_id());
 		
 		$jdata = array(	'to_address'=>$to_address,
 						'from_address'=>$from_address,
 						'return_address' => $from_address,
 						'parcel'=>$parcel,
 						//'is_return' => true,
-						'options'=>array('print_custom_1'=>'Order # '.$orderObj->get_id()),
+						'options'=>$options,
 						//'mode'=>get_option( 'wcpti_settings_easypost_mode' ), //! I don't think mode is required…
 						);
-		update_post_meta( $order_id, '_wcpti_easypost_submit_body', $jdata );
+
+		if(str_starts_with(strtolower($carrier),'interlink')) {
+			//$postage_label = ['label_size'=>'8.5x11'];
+			//$jdata['postage_label'] = $postage_label;
+			$jdata['options']['label_format'] = 'PDF';
+			$jdata['options']['label_size'] = '8.5x11';
+		}
+		
+
 		/*
 		echo "<pre>";
 			var_dump($jdata);
 		echo "</pre>";
 		*/
 		$url = 'https://api.easypost.com/v2/shipments';
+		$body_array = ['shipment'=>$jdata];
+		update_post_meta( $order_id, '_wcpti_easypost_submit_body', json_encode($body_array) );
 		$response = wp_remote_post( $url, array(
 												'method'	=> 'POST',
-												'body'		=> json_encode(['shipment'=>$jdata]),
+												'body'		=> json_encode($body_array),
 												'headers'	=> array(
 													'Authorization' => 'Basic ' . base64_encode( $easypost_api_key ),
 													'Content-Type'  => 'application/json',

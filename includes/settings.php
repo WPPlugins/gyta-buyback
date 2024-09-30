@@ -4,67 +4,60 @@ if ( !defined( 'ABSPATH' ) ) {
     exit;
     // Exit if accessed directly
 }
-
 /**
  * Start: Settings tab
  **/
 // from: https://www.speakinginbytes.com/2014/07/woocommerce-settings-tab/
-class WCPTI_Settings_Tab
-{
+class WCPTI_Settings_Tab {
     /**
      * Bootstraps the class and hooks required actions & filters.
      *
      */
-    public static function init()
-    {
+    public static function init() {
         add_filter( 'woocommerce_settings_tabs_array', __CLASS__ . '::add_settings_tab', 50 );
         add_action( 'woocommerce_settings_tabs_wcpti_settings_tab', __CLASS__ . '::settings_tab' );
         // the first parameter is a concatenated field…
         add_action( 'woocommerce_update_options_wcpti_settings_tab', __CLASS__ . '::update_settings' );
         // the first parameter is a concatenated field…
     }
-    
+
     /**
      * Add a new settings tab to the WooCommerce settings tabs array.
      *
      * @param array $settings_tabs Array of WooCommerce setting tabs & their labels, excluding the Subscription tab.
      * @return array $settings_tabs Array of WooCommerce setting tabs & their labels, including the Subscription tab.
      */
-    public static function add_settings_tab( $settings_tabs )
-    {
+    public static function add_settings_tab( $settings_tabs ) {
         $settings_tabs['wcpti_settings_tab'] = __( 'Gyta BuyBack', 'wcpti-settings-tab' );
         return $settings_tabs;
     }
-    
+
     /**
      * Uses the WooCommerce admin fields API to output settings via the @see woocommerce_admin_fields() function.
      *
      * @uses woocommerce_admin_fields()
      * @uses self::get_settings()
      */
-    public static function settings_tab()
-    {
+    public static function settings_tab() {
         woocommerce_admin_fields( self::get_settings() );
     }
-    
+
     /**
      * Uses the WooCommerce options API to save settings via the @see woocommerce_update_options() function.
      *
      * @uses woocommerce_update_options()
      * @uses self::get_settings()
      */
-    public static function update_settings()
-    {
+    public static function update_settings() {
         woocommerce_update_options( self::get_settings() );
     }
-    
+
     /**
      * Get all the settings for this plugin for @see woocommerce_admin_fields() function.
      *
      * @return array Array of settings for @see woocommerce_admin_fields() function.
      */
-    public static function get_settings()
-    {
+    public static function get_settings() {
         // https://www.easypost.com/service-levels-and-parcels
         $easypost_service_levels = array();
         $easypost_service_levels['usps.ParcelSelect'] = "USPS - ParcelSelect";
@@ -306,14 +299,14 @@ class WCPTI_Settings_Tab
             'name'    => __( 'Country', 'wcpti-settings-tab' ),
             'type'    => 'select',
             'options' => array(
-            'US' => "United States",
-            'AT' => 'Australia',
-            "CA" => "Canada",
-            "DE" => 'Germany',
-            'ES' => 'Spain',
-            'MX' => 'Mexico',
-            "GB" => 'United Kingdom',
-        ),
+                'US' => "United States",
+                'AT' => 'Australia',
+                "CA" => "Canada",
+                "DE" => 'Germany',
+                'ES' => 'Spain',
+                'MX' => 'Mexico',
+                "GB" => 'United Kingdom',
+            ),
             'id'      => 'wcpti_settings_country',
         );
         $settings[] = array(
@@ -430,13 +423,13 @@ class WCPTI_Settings_Tab
             'name'    => __( 'Royal Mail Predefined Package', 'wcpti-settings-tab' ),
             'type'    => 'select',
             'options' => [
-            ''             => 'Please Select',
-            'LARGELETTER'  => 'LARGELETTER',
-            'SMALLPARCEL'  => 'SMALLPARCEL',
-            'MEDIUMPARCEL' => 'MEDIUMPARCEL',
-            'LETTER'       => 'LETTER',
-            'PRINTEDPAPER' => 'PRINTEDPAPER',
-        ],
+                ''             => 'Please Select',
+                'LARGELETTER'  => 'LARGELETTER',
+                'SMALLPARCEL'  => 'SMALLPARCEL',
+                'MEDIUMPARCEL' => 'MEDIUMPARCEL',
+                'LETTER'       => 'LETTER',
+                'PRINTEDPAPER' => 'PRINTEDPAPER',
+            ],
             'desc'    => __( 'For Royal Mail ONLY - Select a default package size for shipping label generation', 'wcpti-settings-tab' ),
             'id'      => 'wcpti_settings_easypost_royal_mail_predefined_package_size',
         );
@@ -470,6 +463,7 @@ class WCPTI_Settings_Tab
     }
 
 }
+
 WCPTI_Settings_Tab::init();
 /**
  * End: Settings tab

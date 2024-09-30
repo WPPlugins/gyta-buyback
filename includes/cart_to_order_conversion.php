@@ -4,7 +4,6 @@ if ( !defined( 'ABSPATH' ) ) {
     exit;
     // Exit if accessed directly
 }
-
 add_action(
     'woocommerce_thankyou',
     'wcpti_content_thankyou',
@@ -17,43 +16,33 @@ add_action(
     10,
     1
 );
-function wcpti_content_thankyou( $order_id )
-{
+function wcpti_content_thankyou(  $order_id  ) {
     $wcpti_easypost_postage_label_png_url = get_post_meta( $order_id, '_wcpti_easypost_postage_label_png_url', true );
-    
     if ( $wcpti_easypost_postage_label_png_url == '' ) {
         // WCPTI_EasyPost::createLabel(array('orderObj'=>$orderObj, 'order_id'=>$order_id));
         $wcpti_easypost_error = get_post_meta( $order_id, '_wcpti_easypost_error', true );
         if ( $wcpti_easypost_error != '' ) {
-            echo  "<p class='wcpti-shippingLabelErrorDisplay'>Error obtaining shipping label: " . $wcpti_easypost_error . '</p>' ;
+            echo "<p class='wcpti-shippingLabelErrorDisplay'>Error obtaining shipping label: " . $wcpti_easypost_error . '</p>';
         }
     }
-    
-    
     if ( $wcpti_easypost_postage_label_png_url != '' ) {
         ?>
 			<button class='wcpti_shipping_label_print' type='button' onclick="window.open('<?php 
-        echo  $wcpti_easypost_postage_label_png_url ;
+        echo $wcpti_easypost_postage_label_png_url;
         ?>')">Print Shipping Label</button>
 		<?php 
     }
-    
     //echo '<br>wcpti_settings_easypost_pre_checkout_address_validation = '.get_option( 'wcpti_settings_easypost_pre_checkout_address_validation' );
     //! show $text_to_display = get_option( 'wcpti_settings_order_placed_local_drop_off' ); here if it's local
-    $orderObj = new WC_Order( $order_id );
-    
+    $orderObj = new WC_Order($order_id);
     if ( isLocalPickup( $orderObj ) ) {
         $text_to_display = get_option( 'wcpti_settings_order_placed_local_drop_off' );
-        
         if ( $text_to_display != '' ) {
-            echo  '<h3 class="wcpti-localDropOffInstructionsHeader">' . esc_html( getShippingMethodLabel( $orderObj ) ) . ' instructions</h3>' ;
-            echo  '<p class="wcpti-localDropOffInstructionsContent">' . esc_html( $text_to_display ) . '</p>' ;
+            echo '<h3 class="wcpti-localDropOffInstructionsHeader">' . esc_html( getShippingMethodLabel( $orderObj ) ) . ' instructions</h3>';
+            echo '<p class="wcpti-localDropOffInstructionsContent">' . esc_html( $text_to_display ) . '</p>';
         }
-    
     }
-    
     $customer_order_approval_required = get_option( 'wcpti_customer_order_approval_required' );
-    
     if ( $customer_order_approval_required == 'yes' ) {
         // echo 'current status: '.$orderObj->get_status();
         //echo '<br>';
@@ -64,25 +53,22 @@ function wcpti_content_thankyou( $order_id )
         if ( $orderObj->get_status() == 'cust-disapproved' ) {
             $display_status = 'Customer Disapproved';
         }
-        
         if ( $display_status != '' ) {
-            echo  '<div id="wcpti_order_notices" class=" notice ">' ;
+            echo '<div id="wcpti_order_notices" class=" notice ">';
             // error is-dismissible
-            echo  '<p>' . wp_kses_post( 'Your Current Status is: ' . $display_status ) . '</p>' ;
-            echo  '</div>' ;
+            echo '<p>' . wp_kses_post( 'Your Current Status is: ' . $display_status ) . '</p>';
+            echo '</div>';
         }
-        
-        
         if ( $orderObj->get_status() == 'wait-cust-app' ) {
             ?>
 				<form method='post' id='wcpti-wait-cust-app-form' style="display:inline;">
 					<input type='hidden' name='command' value='customer order approval'>
 					<input type='hidden' name='approval' value='true'>
 					<input type='hidden' name='key' value="<?php 
-            echo  $_REQUEST['key'] ;
+            echo $_REQUEST['key'];
             ?>">
 					<input type='submit' value="I approve this order for <?php 
-            echo  get_woocommerce_currency_symbol() . $orderObj->get_total() ;
+            echo get_woocommerce_currency_symbol() . $orderObj->get_total();
             ?>">
 				</form>
 				
@@ -90,16 +76,14 @@ function wcpti_content_thankyou( $order_id )
 					<input type='hidden' name='command' value='customer order approval'>
 					<input type='hidden' name='approval' value='false'>
 					<input type='hidden' name='key' value="<?php 
-            echo  $_REQUEST['key'] ;
+            echo $_REQUEST['key'];
             ?>">
 					<input type='submit' value="I DO NOT approve this order">
 				</form>
 				
 			<?php 
         }
-    
     }
-
 }
 
 /**
@@ -107,8 +91,7 @@ function wcpti_content_thankyou( $order_id )
  **/
 // From: https://www.businessbloomer.com/woocommerce-save-display-order-total-weight/
 add_action( 'woocommerce_checkout_update_order_meta', 'wcpti_save_weight_order' );
-function wcpti_save_weight_order( $order_id )
-{
+function wcpti_save_weight_order(  $order_id  ) {
     $weight = WC()->cart->get_cart_contents_weight();
     update_post_meta( $order_id, '_cart_weight', sanitize_text_field( $weight ) );
 }
@@ -120,8 +103,7 @@ function wcpti_save_weight_order( $order_id )
  * Start: Validate the address before checking out
  **/
 add_action( 'woocommerce_checkout_process', 'wcpti_validate_address_pre_checkout' );
-function wcpti_validate_address_pre_checkout()
-{
+function wcpti_validate_address_pre_checkout() {
     $easypost_api_key = get_option( 'wcpti_settings_easypost_api_key' );
     if ( $easypost_api_key == '' ) {
         // If no key is on file, skip this check because it won't work anyways
@@ -130,13 +112,11 @@ function wcpti_validate_address_pre_checkout()
     // https://stackoverflow.com/questions/49535670/make-order-notes-required-if-shipping-method-is-local-pickup-in-woocommerce
     $chosen_shipping = WC()->session->get( 'chosen_shipping_methods' )[0];
     $chosen_shipping = explode( ':', $chosen_shipping );
-    
     if ( $chosen_shipping[0] == 'local_pickup' ) {
         //wc_add_notice( "Say what, you're gonna drop it off?", 'error' ); // apparently, by adding a 'notice', that stops the checkout process
         return;
         // no need to validate the address, they're going to drop it off
     }
-    
     // you can add any custom validations here
     $params = array();
     $params['billing_address_1'] = sanitize_text_field( $_POST['billing_address_1'] );
@@ -159,7 +139,6 @@ function wcpti_validate_address_pre_checkout()
     	print_r($_POST,true);
     echo "</pre>";
     */
-    
     if ( $address_validation_result['success'] === true ) {
         // do nothing
     } else {
@@ -171,7 +150,6 @@ function wcpti_validate_address_pre_checkout()
         wc_add_notice( 'Shipping Validation Error: ' . $message, 'error' );
         // apparently, by adding a 'notice', that stops the checkout process
     }
-    
     /*
     if ( empty( $_POST['contactmethod'] ) ) {
     	wc_add_notice( 'Please select your preferred contact method.', 'error' );
