@@ -5,7 +5,7 @@ Plugin Name: Gyta BuyBack (Premium)
 Plugin URI: https://gytabuyback.com/
 Description: Complete Product Trade-In and BuyBack System.  Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
 Author: Michael Berding
-Version: 1.3.7
+Version: 1.3.8
 Requires PHP: 8.0
 Author URI: https://berdingconsulting.com
 WC requires at least: 4.8
@@ -261,5 +261,54 @@ if ( function_exists( 'wcpti_fs' ) ) {
             10,
             3
         );
+        /**
+         * End: Override Templates as needed
+         **/
+        /**
+         * Start: Hide product variation fields as needed
+         **/
+        // https://stackoverflow.com/questions/37224441/how-to-remove-fields-from-woocommerce-product-admin-form
+        if ( true ) {
+            //  wcpti_fs()->can_use_premium_code__premium_only()
+            if ( is_admin() ) {
+                add_action( 'admin_head', 'wcpti_wc_product_variation_styles' );
+                function wcpti_wc_product_variation_styles() {
+                    echo "<style>";
+                    if ( get_option( 'wcpti_settings_vpfi_image' ) == 'yes' ) {
+                        echo ".woocommerce_variable_attributes div.data p.upload_image {\n\t\t\t\t\t\t\t\tdisplay:none;\n\t\t\t\t\t\t\t\t}";
+                    }
+                    if ( get_option( 'wcpti_settings_vpfi_sku' ) == 'yes' ) {
+                        for ($i = 0; $i < 15; $i++) {
+                            echo ".woocommerce_variable_attributes div.data p.variable_sku" . $i . "_field {\n\t\t\t\t\t\t\t\t\tdisplay:none;\n\t\t\t\t\t\t\t\t\t}";
+                        }
+                    }
+                    if ( get_option( 'wcpti_settings_vpfi_stock_status' ) == 'yes' ) {
+                        echo ".woocommerce_variable_attributes div.data p.variable_stock_status {\n\t\t\t\t\t\t\t\tdisplay:none;\n\t\t\t\t\t\t\t\t}";
+                    }
+                    if ( get_option( 'wcpti_settings_vpfi_description' ) == 'yes' ) {
+                        for ($i = 0; $i < 15; $i++) {
+                            echo ".woocommerce_variable_attributes div.data p.variable_description" . $i . "_field {\n\t\t\t\t\t\t\t\t\tdisplay:none;\n\t\t\t\t\t\t\t\t\t}";
+                        }
+                    }
+                    /*
+                    // blocked by style at the local level
+                    if(get_option( 'wcpti_settings_vpfi_weight' )=='yes') {
+                    	for($i=0;$i<15;$i++) {
+                    		echo ".woocommerce_variable_attributes div.data p.variable_weight".$i."_field {
+                    			display:none;
+                    			}";
+                    	}
+                    }
+                    if(get_option( 'wcpti_settings_vpfi_dimensions' )=='yes') {
+                    	echo ".woocommerce_variable_attributes div.data div p.dimensions_field {
+                    		display:none;
+                    		}";
+                    }
+                    */
+                    echo "</style>";
+                }
+
+            }
+        }
     }
 }
