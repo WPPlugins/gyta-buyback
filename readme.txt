@@ -1,13 +1,13 @@
 === Gyta BuyBack | WooCommerce Product Trade-In and Buy Back System ===
 Contributors: gauchoplugins, brandonfire, freemius
-Author URI: https://gytabuyback.com/
+Author URI: https://gauchoplugins.com/
 Plugin URI: https://gytabuyback.com/
 Donate link: https://gytabuyback.com/
 Tags: woocommerce, buyback, trade-in, tradein, 
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 8.0
-Stable tag: 1.3.9
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,7 @@ Gyta BuyBack changes how WooCommerce works. It adds new payment methods that are
 * Zelle Payment Option
 * Venmo Payment Option
 * Interac eTransfer Payment Option
+[Upgrade on our website >](https://gytabuyback.com/)
 
 == Screenshots ==
 
@@ -48,6 +49,9 @@ View settings in WooCommerce -> Settings -> Gyta BuyBack
 
 == Changelog ==
 
+= 1.4.0 =
+* Added WooCommerce HPOS compatibility. 
+* Updated Freemius SDK. 
+
 View the complete version history here:
 <a href="https://gytabuyback.com/version-history/" target="_blank">https://gytabuyback.com/version-history/</a>
-

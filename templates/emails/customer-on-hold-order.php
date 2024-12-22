@@ -33,7 +33,7 @@ if($text_to_display=='') {
 <p><?php printf( esc_html__( 'Hi %s,', 'woocommerce' ), esc_html( $order->get_billing_first_name() ) ); ?></p>
 <p>
 	<?php
-		$wcpti_easypost_postage_label_png_url = get_post_meta( $order->get_id(), '_wcpti_easypost_postage_label_png_url', true );
+		$wcpti_easypost_postage_label_png_url = $order->get_meta('_wcpti_easypost_postage_label_png_url');
 		if($wcpti_easypost_postage_label_png_url!='') {
 			//esc_html_e( 'Thanks for your order. It’s on-hold until we confirm that payment has been received. In the meantime, here’s a reminder of what you ordered:', 'woocommerce' );
 			//esc_html_e( 'Thanks for your order.  Please <a href="'.$wcpti_easypost_postage_label_png_url.'">print your shipping label</a> and package your item(s) below carefully!', 'woocommerce' );
@@ -45,7 +45,7 @@ if($text_to_display=='') {
 
 		} else if(get_option( 'wcpti_settings_vpfi_use_easypost' )!='no') {
 			
-			$wcpti_easypost_error = get_post_meta( $order->get_id(), '_wcpti_easypost_error', true );
+			$wcpti_easypost_error = $order->get_meta('_wcpti_easypost_error');
 			$html = 'Thanks for your order.  Something went wrong with your shipping label.';
 			if($wcpti_easypost_error!='') {
 				$html .= ' The error was: '.$wcpti_easypost_error;

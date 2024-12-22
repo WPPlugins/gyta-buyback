@@ -17,10 +17,11 @@ add_action(
     1
 );
 function wcpti_content_thankyou(  $order_id  ) {
-    $wcpti_easypost_postage_label_png_url = get_post_meta( $order_id, '_wcpti_easypost_postage_label_png_url', true );
+    $order = wc_get_order( $order_id );
+    $wcpti_easypost_postage_label_png_url = $order->get_meta( '_wcpti_easypost_postage_label_png_url' );
     if ( $wcpti_easypost_postage_label_png_url == '' ) {
         // WCPTI_EasyPost::createLabel(array('orderObj'=>$orderObj, 'order_id'=>$order_id));
-        $wcpti_easypost_error = get_post_meta( $order_id, '_wcpti_easypost_error', true );
+        $wcpti_easypost_error = $order->get_meta( '_wcpti_easypost_error' );
         if ( $wcpti_easypost_error != '' ) {
             echo "<p class='wcpti-shippingLabelErrorDisplay'>Error obtaining shipping label: " . $wcpti_easypost_error . '</p>';
         }
@@ -93,7 +94,9 @@ function wcpti_content_thankyou(  $order_id  ) {
 add_action( 'woocommerce_checkout_update_order_meta', 'wcpti_save_weight_order' );
 function wcpti_save_weight_order(  $order_id  ) {
     $weight = WC()->cart->get_cart_contents_weight();
-    update_post_meta( $order_id, '_cart_weight', sanitize_text_field( $weight ) );
+    $order = wc_get_order( $order_id );
+    $order->update_meta_data( '_cart_weight', sanitize_text_field( $weight ) );
+    $order->save();
 }
 
 /**

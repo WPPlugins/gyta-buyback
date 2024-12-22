@@ -1,16 +1,17 @@
 <?php
 
-/*
-Plugin Name: Gyta BuyBack (Premium)
-Plugin URI: https://gytabuyback.com/
-Description: Complete Product Trade-In and BuyBack System.  Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
-Author: Gaucho Plugins
-Version: 1.3.9
-Requires PHP: 8.0
-Author URI: https://gauchoplugins.com
-WC requires at least: 4.8
-WC tested up to: 8.9.3
-*/
+/**
+ * Plugin Name: Gyta BuyBack (Premium)
+ * Plugin URI: https://gytabuyback.com/
+ * Description: Complete Product Trade-In and BuyBack System. Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
+ * Author: Gaucho Plugins
+ * Version: 1.4.0
+ * Requires PHP: 8.0
+ * Author URI: https://gauchoplugins.com
+ * WC requires at least: 4.8
+ * WC tested up to: 9.4.3
+ * WC-HPOS: true
+ */
 if ( !defined( 'ABSPATH' ) ) {
     exit;
     // Exit if accessed directly
@@ -55,6 +56,11 @@ if ( function_exists( 'wcpti_fs' ) ) {
         // Signal that SDK was initiated.
         do_action( 'wcpti_fs_loaded' );
     }
+    add_action( 'before_woocommerce_init', function () {
+        if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+            \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+        }
+    } );
     require_once __DIR__ . '/includes/privacy.php';
     add_action( 'admin_init', 'wcpti_plugin_add_privacy_policy_content' );
     /* Start: Top-Level menu */

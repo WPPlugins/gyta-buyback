@@ -133,7 +133,9 @@ function wcpti_init_gateway_class() {
         }
 
         public function process_payment( $order_id ) {
-            update_post_meta( $order_id, '_wcpti_paypal_address', sanitize_text_field( $_POST[$this->id . '-paypal-email-address'] ) );
+            $order = wc_get_order( $order_id );
+            $order->update_meta_data( '_wcpti_paypal_address', sanitize_text_field( $_POST[$this->id . '-paypal-email-address'] ) );
+            $order->save();
             return parent::process_payment( $order_id );
         }
 
@@ -247,7 +249,9 @@ function wcpti_init_gateway_class() {
         }
 
         public function process_payment( $order_id ) {
-            update_post_meta( $order_id, '_wcpti_amazon-gift-card-address', sanitize_text_field( $_POST[$this->id . '-amazon-gift-card-address'] ) );
+            $order = wc_get_order( $order_id );
+            $order->update_meta_data( '_wcpti_amazon-gift-card-address', sanitize_text_field( $_POST[$this->id . '-amazon-gift-card-address'] ) );
+            $order->save();
             return parent::process_payment( $order_id );
         }
 

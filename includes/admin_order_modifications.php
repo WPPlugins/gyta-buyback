@@ -32,26 +32,26 @@ if ( is_admin() ) {
 
     function wcpti_admin_order_data_after_billing_address(  $order  ) {
         echo "<div class='address'>";
-        $payment_method = get_post_meta( $order->get_id(), '_payment_method', true );
+        $payment_method = $order->get_payment_method();
         if ( $payment_method == 'wcpti_paypal' ) {
-            echo '<p><strong>PayPal Address:</strong> ' . esc_html( get_post_meta( $order->get_id(), '_wcpti_paypal_address', true ) ) . '</p>';
+            echo '<p><strong>PayPal Address:</strong> ' . esc_html( $order->get_meta( '_wcpti_paypal_address' ) ) . '</p>';
         }
         if ( $payment_method == 'wcpti_amazon_gift_card' ) {
-            echo '<p><strong>Amazon Gift Card Address:</strong> ' . esc_html( get_post_meta( $order->get_id(), '_wcpti_amazon-gift-card-address', true ) ) . '</p>';
+            echo '<p><strong>Amazon Gift Card Address:</strong> ' . esc_html( $order->get_meta( '_wcpti_amazon-gift-card-address' ) ) . '</p>';
         }
         echo "</div>";
     }
 
     function wcpti_admin_order_data_after_shipping_address(  $order  ) {
         echo "<div class='address'>";
-        //echo '<p><strong>Order Weight:</strong> ' . get_post_meta( $order->get_id(), '_cart_weight', true ) . get_option( 'woocommerce_weight_unit' ) . '</p>';
         if ( isLocalPickup( $order ) ) {
             echo '<p>';
             echo '<strong>Shipping Label:</strong>';
             echo "No Label Needed: " . getShippingMethodLabel( $order );
             echo '</p>';
         } else {
-            $tracking_data = get_post_meta( $order->get_id(), '_wcpti_easypost_tracking' );
+            $tracking_data = $order->get_meta( '_wcpti_easypost_tracking', false );
+            // passing false as second parameter to get all values if multiple exist
             if ( $tracking_data ) {
                 $tracking_data = $tracking_data[0];
                 if ( is_array( $tracking_data ) && count( $tracking_data ) > 0 ) {
@@ -71,7 +71,7 @@ if ( is_admin() ) {
                     echo '</p>';
                 }
             } else {
-                $wcpti_easypost_error = get_post_meta( $order->get_id(), '_wcpti_easypost_error', true );
+                $wcpti_easypost_error = $order->get_meta( '_wcpti_easypost_error' );
                 if ( $wcpti_easypost_error != '' ) {
                     echo '<p>';
                     echo '<strong>Shipping Label Error</strong>';
@@ -80,7 +80,7 @@ if ( is_admin() ) {
                 }
             }
         }
-        echo '<p><strong>Order Weight:</strong> ' . esc_html( get_post_meta( $order->get_id(), '_cart_weight', true ) ) . ' ' . esc_html( get_option( 'woocommerce_weight_unit' ) ) . '</p>';
+        echo '<p><strong>Order Weight:</strong> ' . esc_html( $order->get_meta( '_cart_weight' ) ) . ' ' . esc_html( get_option( 'woocommerce_weight_unit' ) ) . '</p>';
         echo "</div>";
     }
 

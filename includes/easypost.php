@@ -66,8 +66,22 @@ class WCPTI_EasyPost {
 												),
 											) );
 		$body = $response['body'];
-		update_post_meta( $order_id, '_wcpti_easypost_address_validation_response_body', $body );
-		$jresponse = json_decode($body,true);
+		$order_id = $params['order_id']; // Ensure 'order_id' is passed in $params
+		$order = wc_get_order( $order_id );
+		
+		if ( $order ) {
+			$order->update_meta_data( '_wcpti_easypost_address_validation_response_body', $body );
+			$order->save();
+		} else {
+			// Handle the case where the order is not found
+			return array(
+				'success' => false,
+				'message' => 'Order not found.',
+				'response' => $body
+			);
+		}
+		
+		$jresponse = json_decode( $body, true );
 		if(is_array($jresponse) && isset($jresponse['verifications']['delivery'])) {
 			$delivery = $jresponse['verifications']['delivery'];
 			if($delivery['success']===true) {
@@ -90,12 +104,15 @@ class WCPTI_EasyPost {
 	static function createLabel($params=array()) {
 		$orderObj = $params['orderObj'];
 		$order_id = $params['order_id'];
-		update_post_meta( $order_id, '_wcpti_easypost_error', null );
-		update_post_meta( $order_id, '_wcpti_easypost_error_debug', null);
+		$order = wc_get_order($order_id);
+		$order->update_meta_data('_wcpti_easypost_error', null );
+		$order->update_meta_data('_wcpti_easypost_error_debug', null);
+		$order->save();
 		// do stuff
 		$easypost_api_key = get_option( 'wcpti_settings_easypost_api_key' );
 		if($easypost_api_key=='') {
-			update_post_meta( $order_id, '_wcpti_easypost_error', "Configuration Error Code 212" );
+			$order->update_meta_data('_wcpti_easypost_error', "Configuration Error Code 212" );
+			$order->save();
 			return;
 		}
 		
@@ -130,7 +147,8 @@ class WCPTI_EasyPost {
 		$shipping_from_array = $orderObj->get_address();
 		$from_address['phone'] = sanitize_text_field($shipping_from_array['phone']);
 		
-		$weight = get_post_meta( $order_id, '_cart_weight', true );
+		$order = wc_get_order($order_id);
+		$weight = $order->get_meta('_cart_weight');
 		$weight_ounces = false;
 		if($weight=='' || $weight=='0') {
 			$item_count = $orderObj->get_item_count();
@@ -199,7 +217,8 @@ class WCPTI_EasyPost {
 		*/
 		$url = 'https://api.easypost.com/v2/shipments';
 		$body_array = ['shipment'=>$jdata];
-		update_post_meta( $order_id, '_wcpti_easypost_submit_body', json_encode($body_array) );
+		$order->update_meta_data('_wcpti_easypost_submit_body', json_encode($body_array));
+		$order->save();
 		$response = wp_remote_post( $url, array(
 												'method'	=> 'POST',
 												'body'		=> json_encode($body_array),
@@ -222,7 +241,8 @@ class WCPTI_EasyPost {
 		}
 		$body = $response['body'];
 		$jresponse = json_decode($body,true);
-		update_post_meta( $order_id, '_wcpti_easypost_response_body', $body );
+		$order->update_meta_data('_wcpti_easypost_response_body', $body);
+		$order->save();
 		if(false) {
 			echo "<pre>";
 				var_dump($jresponse);
@@ -232,8 +252,9 @@ class WCPTI_EasyPost {
 		if(isset($jresponse['error'])) {
 			$error_display = $jresponse['error']['code'].': '.$jresponse['error']['message'];
 			//echo 'error to display: '.$error_display.'<br>';
-			update_post_meta( $order_id, '_wcpti_easypost_error', $error_display );
-			update_post_meta( $order_id, '_wcpti_easypost_error_debug', $jresponse['error'] );
+			$order->update_meta_data('_wcpti_easypost_error', $error_display );
+			$order->update_meta_data('_wcpti_easypost_error_debug', $jresponse['error'] );
+			$order->save();
 		}
 		if(isset($jresponse['rates']) && is_array($jresponse['rates']) && count($jresponse['rates'])>0) {
 			$shipment_id = $jresponse['id'];
@@ -280,7 +301,8 @@ class WCPTI_EasyPost {
 				$jdata = array();
 				$jdata['rate']['id'] = $rate_id;
 				//$jdata['insurance'] = "500.23";
-				update_post_meta( $order_id, '_wcpti_easypost_shipment_id', $shipment_id);
+				$order->update_meta_data('_wcpti_easypost_shipment_id', $shipment_id);
+				$order->save();
 				$url = 'https://api.easypost.com/v2/shipments/'.$shipment_id.'/buy';
 				$response = wp_remote_post( $url, array(
 														'method'	=> 'POST',
@@ -300,28 +322,30 @@ class WCPTI_EasyPost {
 				if(isset($jresponse['error'])) {
 					$error_display = $jresponse['error']['code'].': '.$jresponse['error']['message'];
 					//echo 'error to display: '.$error_display.'<br>';
-					update_post_meta( $order_id, '_wcpti_easypost_error', $error_display );
-					update_post_meta( $order_id, '_wcpti_easypost_error_debug', $jresponse['error'] );
+					$order->update_meta_data('_wcpti_easypost_error', $error_display );
+					$order->update_meta_data('_wcpti_easypost_error_debug', $jresponse['error'] );
+					$order->save();
 				}
 				else {
-					update_post_meta( $order_id, 'wcpti_easypost_selected_rate', $jresponse['selected_rate']);
-					update_post_meta( $order_id, 'wcpti_easypost_postage_label', $jresponse['postage_label']);
+					$order->update_meta_data('wcpti_easypost_selected_rate', $jresponse['selected_rate']);
+					$order->update_meta_data('wcpti_easypost_postage_label', $jresponse['postage_label']);
 					
-					update_post_meta( $order_id, '_wcpti_easypost_postage_label_png_url', $jresponse['postage_label']['label_url']);
+					$order->update_meta_data('_wcpti_easypost_postage_label_png_url', $jresponse['postage_label']['label_url']);
 					
 					if(isset($jresponse['tracker']) && is_array($jresponse['tracker']) && count($jresponse['tracker'])>0) {
 						$tracking_code = $jresponse['tracker']['tracking_code'];
 						$public_tracking_url = $jresponse['tracker']['public_url'];
-						update_post_meta( $order_id, '_wcpti_easypost_tracking', $jresponse['tracker']);
-						update_post_meta( $order_id, '_wcpti_easypost_tracking_code', $tracking_code);
-						
+						$order->update_meta_data('_wcpti_easypost_tracking', $jresponse['tracker']);
+						$order->update_meta_data('_wcpti_easypost_tracking_code', $tracking_code);
 					}
+					$order->save();
 					return true;
 				}
 				
 			} else {
-				update_post_meta( $order_id, '_wcpti_easypost_error', "Error selecting rate. Error Code 214." );
-				update_post_meta( $order_id, '_wcpti_easypost_error_debug', $jresponse );
+				$order->update_meta_data('_wcpti_easypost_error', "Error selecting rate. Error Code 214." );
+				$order->update_meta_data('_wcpti_easypost_error_debug', $jresponse );
+				$order->save();
 			}
 			
 		} else if(isset($jresponse['messages'])) {
@@ -332,15 +356,17 @@ class WCPTI_EasyPost {
 				}
 			}
 			if(count($messages)>0) {
-				update_post_meta( $order_id, '_wcpti_easypost_error', implode('. ',$messages));
-				update_post_meta( $order_id, '_wcpti_easypost_error_debug', $jresponse );
+				$order->update_meta_data('_wcpti_easypost_error', implode('. ',$messages));
+				$order->update_meta_data('_wcpti_easypost_error_debug', $jresponse );
 			} else {
-				update_post_meta( $order_id, '_wcpti_easypost_error', "No rates available & no messages presented. Error Code 215." );
-				update_post_meta( $order_id, '_wcpti_easypost_error_debug', $jresponse );
+				$order->update_meta_data('_wcpti_easypost_error', "No rates available & no messages presented. Error Code 215." );
+				$order->update_meta_data('_wcpti_easypost_error_debug', $jresponse );
 			}
+			$order->save();
 		} else {
-			update_post_meta( $order_id, '_wcpti_easypost_error', "No rates available. Error Code 213." );
-			update_post_meta( $order_id, '_wcpti_easypost_error_debug', $jresponse );
+			$order->update_meta_data('_wcpti_easypost_error', "No rates available. Error Code 213." );
+			$order->update_meta_data('_wcpti_easypost_error_debug', $jresponse );
+			$order->save();
 		}
 		
 	}
@@ -349,4 +375,3 @@ class WCPTI_EasyPost {
 /**
  * End: EasyPost/Shipping Label Button Display
  **/
- 
