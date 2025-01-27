@@ -7,7 +7,7 @@ Tags: woocommerce, buyback, trade-in, tradein,
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 8.0
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,15 +42,13 @@ Gyta BuyBack changes how WooCommerce works. It adds new payment methods that are
 
 == Installation ==
 
-Standard wordpress install.  Requires WooCommerce.
+Standard wordpress install. Requires WooCommerce.
 
 View settings in WooCommerce -> Settings -> Gyta BuyBack
 
-
 == Changelog ==
 
-= 1.4.0 =
-* Added WooCommerce HPOS compatibility. 
+= 1.4.1 =
 * Updated Freemius SDK. 
 
 View the complete version history here:
