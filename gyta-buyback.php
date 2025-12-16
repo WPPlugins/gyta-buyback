@@ -5,11 +5,11 @@
  * Plugin URI: https://gytabuyback.com/
  * Description: Complete Product Trade-In and BuyBack System. Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
  * Author: Gaucho Plugins
- * Version: 1.4.1
+ * Version: 1.4.2
  * Requires PHP: 8.0
  * Author URI: https://gauchoplugins.com
  * WC requires at least: 4.8
- * WC tested up to: 9.4.3
+ * WC tested up to: 9.8
  * WC-HPOS: true
  */
 if ( !defined( 'ABSPATH' ) ) {

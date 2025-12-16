@@ -1,3 +1,6 @@
+= 1.4.1 =
+* Updated Freemius SDK. 
+
 = 1.4.0 =
 * Added WooCommerce HPOS compatibility. 
 * Updated Freemius SDK. 

@@ -68,17 +68,18 @@ class WCPTI_EasyPost {
 		$body = $response['body'];
 		$order_id = $params['order_id']; // Ensure 'order_id' is passed in $params
 		$order = wc_get_order( $order_id );
-		
-		if ( $order ) {
-			$order->update_meta_data( '_wcpti_easypost_address_validation_response_body', $body );
-			$order->save();
-		} else {
-			// Handle the case where the order is not found
-			return array(
-				'success' => false,
-				'message' => 'Order not found.',
-				'response' => $body
-			);
+		if($order_id){
+			if ( $order ) {
+				$order->update_meta_data( '_wcpti_easypost_address_validation_response_body', $body );
+				$order->save();
+			} else {
+				// Handle the case where the order is not found
+				return array(
+					'success' => false,
+					'message' => 'Order not found.',
+					'response' => $body
+				);
+			}
 		}
 		
 		$jresponse = json_decode( $body, true );
