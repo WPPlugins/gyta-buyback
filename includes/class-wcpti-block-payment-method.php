@@ -1,0 +1,111 @@
+<?php
+/**
+ * Generic WooCommerce Block Payment Method Type
+ *
+ * A reusable class that bridges any WCPTI_generic_gateway subclass into the
+ * block-based checkout.  One instance is registered per gateway ID.
+ *
+ * @package GytaBuyBack
+ * @since   1.5.0
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+use Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType;
+
+class WCPTI_Block_Payment_Method extends AbstractPaymentMethodType {
+
+    /**
+     * Gateway instance (classic WC_Payment_Gateway).
+     *
+     * @var WC_Payment_Gateway|null
+     */
+    private $gateway = null;
+
+    /**
+     * @param string $gateway_id  The WC gateway ID, e.g. 'wcpti_check'.
+     */
+    public function __construct( $gateway_id ) {
+        $this->name = $gateway_id;
+    }
+
+    /**
+     * Resolve the classic gateway instance from WooCommerce's registry.
+     */
+    private function get_gateway() {
+        if ( null === $this->gateway ) {
+            $gateways      = WC()->payment_gateways()->payment_gateways();
+            $this->gateway = isset( $gateways[ $this->name ] ) ? $gateways[ $this->name ] : false;
+        }
+        return $this->gateway;
+    }
+
+    /**
+     * Initialize settings from the classic gateway.
+     */
+    public function initialize() {
+        $gateway = $this->get_gateway();
+        if ( $gateway ) {
+            $this->settings = $gateway->settings;
+        }
+    }
+
+    /**
+     * Whether this gateway is active.
+     *
+     * @return bool
+     */
+    public function is_active() {
+        $gateway = $this->get_gateway();
+        return $gateway ? ( $gateway->enabled === 'yes' ) : false;
+    }
+
+    /**
+     * Register & return the script handles needed on the front-end.
+     *
+     * @return string[]
+     */
+    public function get_payment_method_script_handles() {
+        $handle = 'wcpti-blocks-payment-' . $this->name;
+
+        wp_register_script(
+            $handle,
+            WCPTI_PLUGIN_URL . 'assets/js/block-payment-methods.js',
+            array( 'wc-blocks-registry', 'wp-element', 'wp-html-entities', 'wp-i18n' ),
+            WCPTI_VERSION,
+            true
+        );
+
+        return array( $handle );
+    }
+
+    /**
+     * Data passed to the JS payment method via `getSetting( '{name}_data' )`.
+     *
+     * @return array
+     */
+    public function get_payment_method_data() {
+        $gateway = $this->get_gateway();
+        if ( ! $gateway ) {
+            return array();
+        }
+
+        // Build the list of custom fields for checkout rendering.
+        $fields = array();
+        if ( property_exists( $gateway, 'payment_fields_config' ) ) {
+            // payment_fields_config is protected; use reflection to get it.
+            $reflection = new ReflectionProperty( get_class( $gateway ), 'payment_fields_config' );
+            $reflection->setAccessible( true );
+            $fields = $reflection->getValue( $gateway );
+        }
+
+        return array(
+            'title'       => $gateway->get_title(),
+            'description' => $gateway->get_description(),
+            'supports'    => $gateway->supports,
+            'fields'      => $fields,
+        );
+    }
+}

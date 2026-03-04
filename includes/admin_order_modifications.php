@@ -50,25 +50,40 @@ if ( is_admin() ) {
             echo "No Label Needed: " . getShippingMethodLabel( $order );
             echo '</p>';
         } else {
-            $tracking_data = $order->get_meta( '_wcpti_easypost_tracking', false );
-            // passing false as second parameter to get all values if multiple exist
-            if ( $tracking_data ) {
-                $tracking_data = $tracking_data[0];
-                if ( is_array( $tracking_data ) && count( $tracking_data ) > 0 ) {
-                    echo '<p>';
-                    // https://freemius.com/help/documentation/wordpress-sdk/software-licensing/
-                    echo '<strong>Shipping Label:</strong>';
-                    if ( wcpti_fs()->is_free_plan() ) {
-                        wcpti_show_upgrade_now_notice();
+            $tracking_data = $order->get_meta( '_wcpti_easypost_tracking' );
+            if ( is_array( $tracking_data ) && !empty( $tracking_data ) ) {
+                $label_url = $order->get_meta( '_wcpti_easypost_postage_label_png_url' );
+                $tracking_code = ( isset( $tracking_data['tracking_code'] ) ? $tracking_data['tracking_code'] : $order->get_meta( '_wcpti_easypost_tracking_code' ) );
+                $public_url = ( isset( $tracking_data['public_url'] ) ? $tracking_data['public_url'] : '' );
+                $shipment_id = $order->get_meta( '_wcpti_easypost_shipment_id' );
+                echo '<p>';
+                echo '<strong>Shipping Label:</strong> ';
+                if ( wcpti_fs()->can_use_premium_code__premium_only() && $label_url ) {
+                    echo '<a href="' . esc_url( $label_url ) . '" target="_blank">View / Download</a>';
+                }
+                if ( wcpti_fs()->is_free_plan() ) {
+                    wcpti_show_upgrade_now_notice( array(
+                        'message' => 'View and download shipping labels with Pro.',
+                    ) );
+                }
+                echo '</p>';
+                echo '<p>';
+                echo '<strong>Tracking Number:</strong> ';
+                if ( wcpti_fs()->can_use_premium_code__premium_only() && $tracking_code ) {
+                    if ( $public_url ) {
+                        echo '<a href="' . esc_url( $public_url ) . '" target="_blank">' . esc_html( $tracking_code ) . '</a>';
+                    } else {
+                        echo esc_html( $tracking_code );
                     }
-                    isLocalPickup( $order );
-                    echo '</p>';
-                    echo '<p>';
-                    echo '<strong>Tracking Number:</strong>';
-                    if ( wcpti_fs()->is_free_plan() ) {
-                        wcpti_show_upgrade_now_notice();
-                    }
-                    echo '</p>';
+                }
+                if ( wcpti_fs()->is_free_plan() ) {
+                    wcpti_show_upgrade_now_notice( array(
+                        'message' => 'See tracking numbers and links with Pro.',
+                    ) );
+                }
+                echo '</p>';
+                if ( $shipment_id ) {
+                    echo '<p><strong>Shipment ID:</strong> <code>' . esc_html( $shipment_id ) . '</code></p>';
                 }
             } else {
                 $wcpti_easypost_error = $order->get_meta( '_wcpti_easypost_error' );
@@ -104,6 +119,7 @@ if ( is_admin() ) {
             $actions['resend_order_pending_review_approval_email'] = '* Send "Payment Pending Customer Approval" Email';
             // aka, "Order Note"
         }
+        $actions['wcpti_refund_shipping_label'] = '* Refund Shipping Label (EasyPost)';
         return $actions;
     }
 
@@ -144,6 +160,24 @@ if ( is_admin() ) {
         $order->update_status( 'wc-wait-cust-app', 'Gyta Automatic Status Handling:' );
         $email->trigger( $order_id );
         $order->add_order_note( '"Order Pending Review Approval" Email Sent' );
+    }
+
+    add_action( 'woocommerce_order_action_wcpti_refund_shipping_label', 'wcpti_woo_refund_shipping_label' );
+    function wcpti_woo_refund_shipping_label(  $order  ) {
+        $shipment_id = $order->get_meta( '_wcpti_easypost_shipment_id' );
+        if ( empty( $shipment_id ) ) {
+            $order->add_order_note( 'Shipping label refund failed: No shipment ID found.' );
+            return;
+        }
+        $client = new WCPTI_EasyPost_Client();
+        $result = $client->refund_shipment( $shipment_id );
+        if ( $result['success'] ) {
+            $order->update_meta_data( '_wcpti_easypost_refund_status', $result['status'] );
+            $order->save();
+            $order->add_order_note( 'Shipping label refund requested. Status: ' . $result['status'] . ' (Shipment: ' . $shipment_id . ')' );
+        } else {
+            $order->add_order_note( 'Shipping label refund failed: ' . $result['error'] );
+        }
     }
 
 }

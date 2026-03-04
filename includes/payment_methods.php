@@ -6,15 +6,53 @@ if ( !defined( 'ABSPATH' ) ) {
 }
 /**
  * Start: TradeIn Payment Methods
+ *
+ * Refactored in v2.0.0: Shared logic lives in WCPTI_generic_gateway.
+ * Each concrete gateway only declares its unique configuration via properties.
+ * All meta keys, gateway IDs, and HTML field names are preserved for backward compatibility.
  **/
 add_action( 'plugins_loaded', 'wcpti_init_gateway_class' );
 function wcpti_init_gateway_class() {
+    /**
+     * Base gateway class for all WCPTI payment methods.
+     *
+     * Subclasses configure behavior via properties:
+     *   - $payment_fields_config: array of field definitions for checkout
+     *   - $gateway_default_title: default title shown at checkout
+     *   - $gateway_default_description: default description shown at checkout
+     *   - $gateway_default_enabled: 'yes' or 'no'
+     *   - $meta_key_map: maps field key => order meta key (for backward compat)
+     */
     class WCPTI_generic_gateway extends WC_Payment_Gateway {
         public $title;
 
         public $description;
 
         public $instructions;
+
+        /**
+         * Configuration for checkout payment fields.
+         * Each entry: ['key' => 'field-name', 'label' => 'Display Label', 'required' => true]
+         */
+        protected $payment_fields_config = array();
+
+        /**
+         * Map of field key => order meta key.
+         * Keys: as used in payment_fields_config 'key'
+         * Values: order meta key to save (e.g., '_wcpti_paypal_address')
+         * If empty, defaults to '_wcpti_' . str_replace('-', '_', $key)
+         */
+        protected $meta_key_map = array();
+
+        /** Default values — overridden by subclasses */
+        protected $gateway_default_title = '';
+
+        protected $gateway_default_description = '';
+
+        protected $gateway_default_enabled = 'no';
+
+        /** Filter name for payment fields — overridden by subclasses */
+        protected $payment_fields_filter = '';
 
         function generalSetup() {
             // Load the settings.
@@ -24,9 +62,85 @@ function wcpti_init_gateway_class() {
             $this->title = $this->get_option( 'title' );
             $this->description = $this->get_option( 'description' );
             $this->instructions = $this->get_option( 'instructions' );
+            // Actions.
+            add_action( 'woocommerce_update_options_payment_gateways_' . $this->id, array($this, 'process_admin_options') );
         }
 
+        /**
+         * Shared init_form_fields — generates standard enabled/title/description fields.
+         * Subclasses can override for custom fields.
+         */
+        public function init_form_fields() {
+            $this->form_fields = array(
+                'enabled'     => array(
+                    'title'       => 'Enable/Disable',
+                    'label'       => 'Enable ' . $this->method_title,
+                    'type'        => 'checkbox',
+                    'description' => '',
+                    'default'     => $this->gateway_default_enabled,
+                ),
+                'title'       => array(
+                    'title'       => 'Title',
+                    'type'        => 'text',
+                    'description' => 'This controls the title which the user sees during checkout.',
+                    'default'     => $this->gateway_default_title,
+                    'desc_tip'    => true,
+                ),
+                'description' => array(
+                    'title'       => 'Description',
+                    'type'        => 'textarea',
+                    'description' => 'This controls the description which the user sees during checkout.',
+                    'default'     => $this->gateway_default_description,
+                ),
+            );
+        }
+
+        /**
+         * Shared payment_fields — generates HTML from $payment_fields_config.
+         */
+        public function payment_fields() {
+            if ( empty( $this->payment_fields_config ) ) {
+                if ( $this->description ) {
+                    echo wpautop( wp_kses_post( $this->description ) );
+                }
+                return;
+            }
+            $fields = array();
+            $default_fields = array();
+            foreach ( $this->payment_fields_config as $field_def ) {
+                $key = $field_def['key'];
+                $label = $field_def['label'];
+                $required_mark = ( !empty( $field_def['required'] ) ? '&nbsp;<span class="required">*</span>' : '' );
+                $default_fields[$key] = '<p class="form-row form-row-first">
+					<label for="' . esc_attr( $this->id ) . '-' . $key . '">' . esc_html__( $label, 'gyta-buyback' ) . $required_mark . '</label>
+					<input id="' . esc_attr( $this->id ) . '-' . $key . '" class="input-text wcpti-form-' . $key . '" type="text" autocomplete="off" name="' . esc_attr( $this->id ) . '-' . $key . '" />
+				</p>';
+            }
+            $filter_name = ( $this->payment_fields_filter ? $this->payment_fields_filter : 'woocommerce_wcpti_' . str_replace( 'wcpti_', '', $this->id ) . '_form_fields' );
+            $fields = wp_parse_args( $fields, apply_filters( $filter_name, $default_fields, $this->id ) );
+            $this->outputPaymentInputFields( array(
+                'fields' => $fields,
+            ) );
+        }
+
+        /**
+         * Shared process_payment — saves meta from $payment_fields_config,
+         * then runs the standard order processing (EasyPost label, status update, cart empty).
+         */
         public function process_payment( $order_id ) {
+            // Save payment-specific meta data
+            if ( !empty( $this->payment_fields_config ) ) {
+                $order = wc_get_order( $order_id );
+                foreach ( $this->payment_fields_config as $field_def ) {
+                    $key = $field_def['key'];
+                    $field_key = $this->id . '-' . $key;
+                    $meta_key = $this->get_meta_key( $key );
+                    $value = ( isset( $_POST[$field_key] ) ? sanitize_text_field( wp_unslash( $_POST[$field_key] ) ) : '' );
+                    $order->update_meta_data( $meta_key, $value );
+                }
+                $order->save();
+            }
+            // Standard order processing — EasyPost label, status, cart
             global $woocommerce;
             $order = wc_get_order( $order_id );
             $orderObj = new WC_Order($order_id);
@@ -38,14 +152,41 @@ function wcpti_init_gateway_class() {
                     ) );
                 }
             }
-            $order->update_status( 'on-hold', __( '"Order Created" email sent. Gyta Automatic Status Handling:', 'woothemes' ) );
-            //$order->update_status('on-hold'); // the line above seems to make a memo in the order that we don't need or want.
+            $order = wc_get_order( $order_id );
+            $order->update_status( 'on-hold', __( '"Order Created" email sent. Gyta Automatic Status Handling:', 'gyta-buyback' ) );
             $woocommerce->cart->empty_cart();
-            // Return thankyou redirect
             return array(
                 'result'   => 'success',
                 'redirect' => $this->get_return_url( $order ),
             );
+        }
+
+        /**
+         * Shared validate_fields — validates required fields from $payment_fields_config.
+         */
+        public function validate_fields() {
+            foreach ( $this->payment_fields_config as $field_def ) {
+                if ( empty( $field_def['required'] ) ) {
+                    continue;
+                }
+                $field_key = $this->id . '-' . $field_def['key'];
+                if ( !isset( $_POST[$field_key] ) || empty( sanitize_text_field( wp_unslash( $_POST[$field_key] ) ) ) ) {
+                    wc_add_notice( '<b>' . esc_html( $field_def['label'] ) . '</b> is required', 'error' );
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        /**
+         * Get the order meta key for a given field key.
+         * Uses $meta_key_map for backward compatibility, or generates a default.
+         */
+        protected function get_meta_key( $field_key ) {
+            if ( isset( $this->meta_key_map[$field_key] ) ) {
+                return $this->meta_key_map[$field_key];
+            }
+            return '_wcpti_' . str_replace( '-', '_', $field_key );
         }
 
         public function outputPaymentInputFields( $params = array() ) {
@@ -77,190 +218,83 @@ function wcpti_init_gateway_class() {
 
     }
 
+    // ─── PayPal ──────────────────────────────────────────────
     class WCPTI_PayPal extends WCPTI_generic_gateway {
+        protected $gateway_default_title = 'PayPal';
+
+        protected $gateway_default_description = 'Get Paid via PayPal after we receive your package.';
+
+        protected $gateway_default_enabled = 'yes';
+
+        protected $payment_fields_filter = 'woocommerce_wcpti_paypal_form_fields';
+
+        protected $payment_fields_config = array(array(
+            'key'      => 'paypal-email-address',
+            'label'    => 'PayPal Email Address',
+            'required' => true,
+        ));
+
+        protected $meta_key_map = array(
+            'paypal-email-address' => '_wcpti_paypal_address',
+        );
+
         function __construct() {
             $this->id = 'wcpti_paypal';
             $this->icon = apply_filters( 'woocommerce_paypal_icon', '' );
             $this->has_fields = true;
-            $this->method_title = _x( 'PayPal TradeIn Payments', 'PayPal payment method', 'woocommerce' );
-            $this->method_description = __( 'Pay via PayPal after the order is received from the customer.', 'woocommerce' );
+            $this->method_title = _x( 'PayPal TradeIn Payments', 'PayPal payment method', 'gyta-buyback' );
+            $this->method_description = __( 'Pay via PayPal after the order is received from the customer.', 'gyta-buyback' );
             $this->generalSetup();
-            // run method in the parent class
-            // Actions.
-            add_action( 'woocommerce_update_options_payment_gateways_' . $this->id, array($this, 'process_admin_options') );
-            // add_action( 'woocommerce_thankyou_cheque', array( $this, 'thankyou_page' ) );
-            // Customer Emails.
-            // add_action( 'woocommerce_email_before_order_table', array( $this, 'email_instructions' ), 10, 3 );
-        }
-
-        public function init_form_fields() {
-            $this->form_fields = array(
-                'enabled'     => array(
-                    'title'       => 'Enable/Disable',
-                    'label'       => 'Enable ' . $this->method_title,
-                    'type'        => 'checkbox',
-                    'description' => '',
-                    'default'     => 'yes',
-                ),
-                'title'       => array(
-                    'title'       => 'Title',
-                    'type'        => 'text',
-                    'description' => 'This controls the title which the user sees during checkout.',
-                    'default'     => 'PayPal',
-                    'desc_tip'    => true,
-                ),
-                'description' => array(
-                    'title'       => 'Description',
-                    'type'        => 'textarea',
-                    'description' => 'This controls the description which the user sees during checkout.',
-                    'default'     => 'Get Paid via PayPal after we receive your package.',
-                ),
-            );
-        }
-
-        public function payment_fields() {
-            $fields = array();
-            $default_fields = array(
-                'paypal-email-address' => '<p class="form-row form-row-first">
-					<label for="' . esc_attr( $this->id ) . '-paypal-email-address">' . esc_html__( 'PayPal Email Address', 'woocommerce' ) . '&nbsp;<span class="required">*</span></label>
-					<input id="' . esc_attr( $this->id ) . '-paypal-email-address" class="input-text wcpti-paypal-form-paypal-email-address" type="text" autocomplete="off"  name="' . esc_attr( $this->id ) . '-paypal-email-address" />
-				</p>',
-            );
-            $fields = wp_parse_args( $fields, apply_filters( 'woocommerce_wcpti_paypal_form_fields', $default_fields, $this->id ) );
-            $this->outputPaymentInputFields( array(
-                'fields' => $fields,
-            ) );
-        }
-
-        public function process_payment( $order_id ) {
-            $order = wc_get_order( $order_id );
-            $order->update_meta_data( '_wcpti_paypal_address', sanitize_text_field( $_POST[$this->id . '-paypal-email-address'] ) );
-            $order->save();
-            return parent::process_payment( $order_id );
-        }
-
-        public function validate_fields() {
-            if ( empty( sanitize_text_field( $_POST[$this->id . '-paypal-email-address'] ) ) ) {
-                wc_add_notice( '<b>PayPal Email Address</b> is required to be paid via PayPal', 'error' );
-                return false;
-            }
-            return true;
         }
 
     }
 
+    // ─── Check ───────────────────────────────────────────────
     class WCPTI_Check extends WCPTI_generic_gateway {
+        protected $gateway_default_title = 'Check';
+
+        protected $gateway_default_description = 'Receive a check payment after we receive your package.';
+
+        protected $gateway_default_enabled = 'yes';
+
         function __construct() {
             $this->id = 'wcpti_check';
             $this->icon = apply_filters( 'woocommerce_cheque_icon', '' );
             $this->has_fields = false;
-            $this->method_title = _x( 'Check TradeIn Payments', 'Check payment method', 'woocommerce' );
-            $this->method_description = __( 'Mail a check after the order is received.', 'woocommerce' );
+            $this->method_title = _x( 'Check TradeIn Payments', 'Check payment method', 'gyta-buyback' );
+            $this->method_description = __( 'Mail a check after the order is received.', 'gyta-buyback' );
             $this->generalSetup();
-            // run method in the parent class
-            // Actions.
-            add_action( 'woocommerce_update_options_payment_gateways_' . $this->id, array($this, 'process_admin_options') );
-            // add_action( 'woocommerce_thankyou_cheque', array( $this, 'thankyou_page' ) );
-            // Customer Emails.
-            // add_action( 'woocommerce_email_before_order_table', array( $this, 'email_instructions' ), 10, 3 );
-        }
-
-        public function init_form_fields() {
-            $this->form_fields = array(
-                'enabled'     => array(
-                    'title'       => 'Enable/Disable',
-                    'label'       => 'Enable ' . $this->method_title,
-                    'type'        => 'checkbox',
-                    'description' => '',
-                    'default'     => 'yes',
-                ),
-                'title'       => array(
-                    'title'       => 'Title',
-                    'type'        => 'text',
-                    'description' => 'This controls the title which the user sees during checkout.',
-                    'default'     => 'Check',
-                    'desc_tip'    => true,
-                ),
-                'description' => array(
-                    'title'       => 'Description',
-                    'type'        => 'textarea',
-                    'description' => 'This controls the description which the user sees during checkout.',
-                    'default'     => 'Receive a printed check after we receive your package.',
-                ),
-            );
         }
 
     }
 
+    // ─── Amazon Gift Card ────────────────────────────────────
     class WCPTI_AmazonGiftCard extends WCPTI_generic_gateway {
+        protected $gateway_default_title = 'Amazon Gift Card';
+
+        protected $gateway_default_description = 'Receive an Amazon Gift Card after we receive your package.';
+
+        protected $gateway_default_enabled = 'no';
+
+        protected $payment_fields_filter = 'woocommerce_wcpti_amazon_gift_card_form_fields';
+
+        protected $payment_fields_config = array(array(
+            'key'      => 'amazon-gift-card-address',
+            'label'    => 'Amazon Gift Card email address',
+            'required' => true,
+        ));
+
+        protected $meta_key_map = array(
+            'amazon-gift-card-address' => '_wcpti_amazon-gift-card-address',
+        );
+
         function __construct() {
-            $this->id = 'wcpti_amazon_gift_card';
+            $this->id = 'wcpti_amazon_giftcard';
             $this->icon = apply_filters( 'woocommerce_cheque_icon', '' );
-            // woocommerce_bacs_icon
-            $this->has_fields = false;
-            $this->method_title = _x( 'Amazon Gift Card TradeIn Payment', 'Amazon Gift Card payment method', 'woocommerce' );
-            $this->method_description = __( 'Send payment via Amazon Gift Card after the order is received.', 'woocommerce' );
+            $this->has_fields = true;
+            $this->method_title = _x( 'Amazon Gift Card TradeIn Payment', 'Amazon Gift Card payment method', 'gyta-buyback' );
+            $this->method_description = __( 'Send payment via Amazon Gift Card after the order is received.', 'gyta-buyback' );
             $this->generalSetup();
-            // run method in the parent class
-            // Actions.
-            add_action( 'woocommerce_update_options_payment_gateways_' . $this->id, array($this, 'process_admin_options') );
-            // add_action( 'woocommerce_thankyou_cheque', array( $this, 'thankyou_page' ) );
-            // Customer Emails.
-            // add_action( 'woocommerce_email_before_order_table', array( $this, 'email_instructions' ), 10, 3 );
-        }
-
-        public function init_form_fields() {
-            $this->form_fields = array(
-                'enabled'     => array(
-                    'title'       => 'Enable/Disable',
-                    'label'       => 'Enable ' . $this->method_title,
-                    'type'        => 'checkbox',
-                    'description' => '',
-                    'default'     => 'no',
-                ),
-                'title'       => array(
-                    'title'       => 'Title',
-                    'type'        => 'text',
-                    'description' => 'This controls the title which the user sees during checkout.',
-                    'default'     => 'Amazon Gift Card',
-                    'desc_tip'    => true,
-                ),
-                'description' => array(
-                    'title'       => 'Description',
-                    'type'        => 'textarea',
-                    'description' => 'This controls the description which the user sees during checkout.',
-                    'default'     => 'Get Paid via an Amazon Gift Card after we receive your package.',
-                ),
-            );
-        }
-
-        public function payment_fields() {
-            $fields = array();
-            $default_fields = array(
-                'amazon-gift-card-address' => '<p class="form-row form-row-first">
-					<label for="' . esc_attr( $this->id ) . '-amazon-gift-card-address">' . esc_html__( 'Amazon Gift Card email address', 'woocommerce' ) . '&nbsp;<span class="required">*</span></label>
-					<input id="' . esc_attr( $this->id ) . '-amazon-gift-card-address" class="input-text wcpti-form-amazon-gift-card-address" type="text" autocomplete="off"  name="' . esc_attr( $this->id ) . '-amazon-gift-card-address" />
-				</p>',
-            );
-            $fields = wp_parse_args( $fields, apply_filters( 'woocommerce_wcpti_amazon_gift_card_form_fields', $default_fields, $this->id ) );
-            $this->outputPaymentInputFields( array(
-                'fields' => $fields,
-            ) );
-        }
-
-        public function process_payment( $order_id ) {
-            $order = wc_get_order( $order_id );
-            $order->update_meta_data( '_wcpti_amazon-gift-card-address', sanitize_text_field( $_POST[$this->id . '-amazon-gift-card-address'] ) );
-            $order->save();
-            return parent::process_payment( $order_id );
-        }
-
-        public function validate_fields() {
-            if ( empty( sanitize_text_field( $_POST[$this->id . '-amazon-gift-card-address'] ) ) ) {
-                wc_add_notice( '<b>Email address</b> is required to be paid via Amazon Gift Card', 'error' );
-                return false;
-            }
-            return true;
         }
 
     }

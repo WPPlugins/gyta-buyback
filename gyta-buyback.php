@@ -5,7 +5,7 @@
  * Plugin URI: https://gytabuyback.com/
  * Description: Complete Product Trade-In and BuyBack System. Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
  * Author: Gaucho Plugins
- * Version: 1.4.2
+ * Version: 1.5.0
  * Requires PHP: 8.0
  * Author URI: https://gauchoplugins.com
  * WC requires at least: 4.8
@@ -16,6 +16,118 @@ if ( !defined( 'ABSPATH' ) ) {
     exit;
     // Exit if accessed directly
 }
+// Plugin constants
+define( 'WCPTI_VERSION', '1.5.0' );
+define( 'WCPTI_PLUGIN_FILE', __FILE__ );
+define( 'WCPTI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+define( 'WCPTI_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+define( 'WCPTI_MINIMUM_WC_VERSION', '7.0' );
+define( 'WCPTI_MINIMUM_PHP_VERSION', '8.0' );
+// Load infrastructure classes
+require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-logger.php';
+require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-activator.php';
+require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-deactivator.php';
+require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-migrator.php';
+require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-admin-notices.php';
+// Load Composer autoloader (for EasyPost SDK + dependencies)
+$wcpti_autoloader = WCPTI_PLUGIN_DIR . 'vendor/autoload.php';
+if ( file_exists( $wcpti_autoloader ) ) {
+    require_once $wcpti_autoloader;
+}
+// Load EasyPost SDK wrapper (works with or without the SDK)
+require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-easypost-client.php';
+// Load email shipping info hook (adds label + tracking to customer emails)
+require_once WCPTI_PLUGIN_DIR . 'includes/email-shipping-info.php';
+// Load webhook handler (REST endpoint for EasyPost tracking events)
+require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-easypost-webhooks.php';
+// Load WooCommerce Block checkout support (payment gateway integration)
+require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-blocks-support.php';
+WCPTI_EasyPost_Webhooks::init();
+// Load batch shipping (admin page + bulk action for multi-order label creation)
+require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-batch-shipping.php';
+WCPTI_Batch_Shipping::init();
+// Admin-post handler for batch label creation
+add_action( 'admin_post_wcpti_batch_create_labels', 'wcpti_handle_batch_create_labels' );
+function wcpti_handle_batch_create_labels() {
+    if ( !current_user_can( 'manage_options' ) || !check_admin_referer( 'wcpti_batch_create', 'wcpti_batch_nonce' ) ) {
+        wp_die( 'Unauthorized', 403 );
+    }
+    $order_ids = ( isset( $_POST['order_ids'] ) ? array_map( 'intval', (array) $_POST['order_ids'] ) : array() );
+    $results = WCPTI_Batch_Shipping::create_batch_labels( $order_ids );
+    wp_safe_redirect( add_query_arg( array(
+        'wcpti_batch_success' => $results['success'],
+        'wcpti_batch_failed'  => $results['failed'],
+        'wcpti_batch_skipped' => $results['skipped'],
+    ), admin_url( 'admin.php?page=wcpti-batch-labels' ) ) );
+    exit;
+}
+
+// Load WP-CLI commands (only when running in CLI)
+if ( defined( 'WP_CLI' ) && WP_CLI ) {
+    require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-cli.php';
+}
+/**
+ * Uninstall cleanup — runs after Freemius reports the uninstall event.
+ * Moved from uninstall.php so Freemius can capture user feedback first.
+ * Only removes plugin settings and dismissal flags. Never removes order meta.
+ */
+function wcpti_fs_uninstall_cleanup() {
+    $wcpti_settings = array(
+        'wcpti_settings_company_name',
+        'wcpti_settings_shipping_name',
+        'wcpti_settings_address_1',
+        'wcpti_settings_address_2',
+        'wcpti_settings_city',
+        'wcpti_settings_state',
+        'wcpti_settings_postal_code',
+        'wcpti_settings_country',
+        'wcpti_settings_shipping_phone_number',
+        'wcpti_settings_checkout_product_title',
+        'wcpti_settings_checkout_product_title_tag',
+        'wcpti_settings_show_categories_on_checkout_page',
+        'wcpti_customer_order_approval_required',
+        'wcpti_settings_vpfi_use_easypost',
+        'wcpti_settings_vpfi_field_title',
+        'wcpti_settings_vpfi_field_description',
+        'wcpti_settings_vpfi_field_type',
+        'wcpti_settings_easypost_api_key',
+        'wcpti_settings_easypost_compound_carrier_service',
+        'wcpti_settings_easypost_royal_mail_predefined_package_size',
+        'wcpti_settings_order_placed_local_drop_off',
+        'wcpti_settings_order_complete_email_content',
+        'wcpti_settings_easypost_enable_insurance',
+        'wcpti_settings_easypost_insurance_amount',
+        'wcpti_settings_easypost_label_format',
+        'wcpti_settings_easypost_webhook_secret',
+        'wcpti_settings_easypost_auto_complete_on_delivery',
+        'wcpti_db_version',
+        '_wcpti_settings_activation_date',
+        'wcpti_dismissed_wcpti_no_api_key',
+        'wcpti_dismissed_wcpti_test_mode'
+    );
+    foreach ( $wcpti_settings as $option ) {
+        delete_option( $option );
+    }
+}
+
+// Register activation/deactivation hooks
+register_activation_hook( __FILE__, array('WCPTI_Activator', 'activate') );
+register_deactivation_hook( __FILE__, array('WCPTI_Deactivator', 'deactivate') );
+// Run migrations on plugins_loaded (for users who update without deactivating)
+add_action( 'plugins_loaded', array('WCPTI_Migrator', 'run'), 5 );
+// Init admin notices
+WCPTI_Admin_Notices::init();
+// Enqueue admin styles
+add_action( 'admin_enqueue_scripts', 'wcpti_enqueue_admin_assets' );
+function wcpti_enqueue_admin_assets() {
+    wp_enqueue_style(
+        'wcpti-admin',
+        WCPTI_PLUGIN_URL . 'assets/css/admin.css',
+        array(),
+        WCPTI_VERSION
+    );
+}
+
 if ( function_exists( 'wcpti_fs' ) ) {
     wcpti_fs()->set_basename( false, __FILE__ );
 } else {
@@ -28,24 +140,25 @@ if ( function_exists( 'wcpti_fs' ) ) {
                 // Include Freemius SDK.
                 require_once dirname( __FILE__ ) . '/freemius/start.php';
                 $wcpti_fs = fs_dynamic_init( array(
-                    'id'              => '7554',
-                    'slug'            => 'gyta-buyback',
-                    'type'            => 'plugin',
-                    'public_key'      => 'pk_726b5555664b95276a1364d94fad4',
-                    'is_premium'      => false,
-                    'has_addons'      => false,
-                    'has_paid_plans'  => true,
-                    'trial'           => array(
+                    'id'               => '7554',
+                    'slug'             => 'gyta-buyback',
+                    'type'             => 'plugin',
+                    'public_key'       => 'pk_726b5555664b95276a1364d94fad4',
+                    'is_premium'       => false,
+                    'has_addons'       => false,
+                    'has_paid_plans'   => true,
+                    'trial'            => array(
                         'days'               => 30,
                         'is_require_payment' => true,
                     ),
-                    'has_affiliation' => 'selected',
-                    'menu'            => array(
+                    'has_affiliation'  => 'selected',
+                    'menu'             => array(
                         'slug'        => 'wcpti-menu',
                         'support'     => false,
                         'affiliation' => false,
                     ),
-                    'is_live'         => true,
+                    'is_live'          => true,
+                    'is_org_compliant' => true,
                 ) );
             }
             return $wcpti_fs;
@@ -59,6 +172,7 @@ if ( function_exists( 'wcpti_fs' ) ) {
     add_action( 'before_woocommerce_init', function () {
         if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
             \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+            \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
         }
     } );
     require_once __DIR__ . '/includes/privacy.php';
@@ -67,31 +181,34 @@ if ( function_exists( 'wcpti_fs' ) ) {
     add_action( 'admin_menu', 'wcpti_admin_menu_setup' );
     function wcpti_admin_menu_setup() {
         add_menu_page(
-            'Gyta BuyBack',
+            'Gyta Buyback',
             // page_title
-            'Gyta',
+            'Gyta Buyback',
             // menu_title
             'manage_options',
             // capability
             'wcpti-menu',
             // menu_slug
+            'wcpti_menu_render',
+            // function
+            'dashicons-store',
+            // icon_url
+            56
+        );
+        // Rename the auto-generated first submenu from "Gyta BuyBack" to "Dashboard & Settings"
+        add_submenu_page(
+            'wcpti-menu',
+            'Settings',
+            'Settings',
+            'manage_options',
+            'wcpti-menu',
+            // same slug as parent = replaces auto-generated item
             'wcpti_menu_render'
         );
     }
 
-    // submenu page that defines 'Dashboard' as the proper first sub-menu item of the parent menu
-    /*
-    add_submenu_page('wcpti-menu',
-    				'WCPTI Dashboard',
-    				'Dashboard',
-    				'manage_options',
-    				'wcpti-menu',
-    				'wcpti_menu_render' );
-    */
     function wcpti_menu_render() {
-        if ( stripos( get_admin_page_title(), 'Gyta BuyBack' ) !== false ) {
-            require plugin_dir_path( __FILE__ ) . 'admin/dashboard.php';
-        }
+        require plugin_dir_path( __FILE__ ) . 'admin/dashboard.php';
     }
 
     /* End: Top-Level menu */
@@ -143,9 +260,15 @@ if ( function_exists( 'wcpti_fs' ) ) {
     }
 
     function wcpti_show_upgrade_now_notice(  $params = array()  ) {
-        //echo '<section><h1>' . __('Awesome Premium Features', 'woocommerce-product-trade-in') . '</h1>';
-        echo '<a href="' . wcpti_fs()->get_upgrade_url() . '">' . __( 'Upgrade Now!', 'gyta' ) . '</a>';
-        // echo '</section>';
+        $message = ( isset( $params['message'] ) ? $params['message'] : '' );
+        $upgrade_url = admin_url( 'admin.php?page=wcpti-menu-pricing' );
+        echo '<span class="wcpti-upgrade-inline" style="display:inline-flex;align-items:center;gap:6px;color:#646970;font-style:italic;">';
+        echo '<span class="dashicons dashicons-lock" style="font-size:14px;width:14px;height:14px;color:#a7aaad;"></span>';
+        if ( $message ) {
+            echo esc_html( $message ) . ' ';
+        }
+        echo '<a href="' . esc_url( $upgrade_url ) . '" style="font-style:normal;">' . esc_html__( 'Upgrade to Pro →', 'gyta-buyback' ) . '</a>';
+        echo '</span>';
     }
 
     // https://docs.woocommerce.com/document/create-a-plugin/
@@ -178,29 +301,27 @@ if ( function_exists( 'wcpti_fs' ) ) {
         if ( $customer_order_approval_required == 'yes' ) {
             add_action( 'wp', 'wcpti_customer_approval_controller' );
             function wcpti_customer_approval_controller() {
-                $command = '';
-                if ( isset( $_REQUEST['command'] ) ) {
-                    $command = @$_REQUEST['command'];
-                }
-                if ( $command == 'customer order approval' ) {
-                    $key = @$_REQUEST['key'];
-                    if ( $key != '' ) {
+                $command = ( isset( $_REQUEST['command'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['command'] ) ) : '' );
+                if ( $command === 'customer order approval' ) {
+                    $key = ( isset( $_REQUEST['key'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['key'] ) ) : '' );
+                    if ( $key !== '' ) {
                         $order_id = wc_get_order_id_by_order_key( $key );
                         if ( $order_id > 0 ) {
+                            // Verify nonce for CSRF protection
+                            $nonce = ( isset( $_REQUEST['wcpti_approval_nonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['wcpti_approval_nonce'] ) ) : '' );
+                            if ( !wp_verify_nonce( $nonce, 'wcpti_customer_approval_' . $order_id ) ) {
+                                return;
+                                // Invalid nonce, silently reject
+                            }
                             $orderObj = new WC_Order($order_id);
-                            //$allmails = WC()->mailer()->emails;
                             $admin_email = get_option( 'admin_email' );
-                            if ( $_REQUEST['approval'] == 'true' ) {
+                            $approval = ( isset( $_REQUEST['approval'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['approval'] ) ) : '' );
+                            if ( $approval === 'true' ) {
                                 $orderObj->update_status( 'wc-cust-approved' );
-                                wp_mail( $admin_email, "Order " . $order_id . ' Approved by Customer', "Congrats!  Order " . $order_id . " has been APPROVED and should now be paid and closed out.\n\nOrder link: " . $orderObj->get_edit_order_url() . '\\n\\n--\\nGyta BuyBack Plugin' );
-                            } else {
-                                if ( $_REQUEST['approval'] == 'false' ) {
-                                    $orderObj->update_status( 'wc-cust-disapproved' );
-                                    // wc_email_failed_order
-                                    //$email = $allmails['WC_Email_Failed_Order'];
-                                    //$email->trigger( $order_id );
-                                    wp_mail( $admin_email, "Order " . $order_id . ' Disapproved by Customer', "Sorry!  Order " . $order_id . " has been DISAPPROVED and should now be sent back to the customer.\n\nOrder link: " . $orderObj->get_edit_order_url() . '\\n\\n--\\nGyta BuyBack Plugin' );
-                                }
+                                wp_mail( $admin_email, "Order " . $order_id . ' Approved by Customer', "Congrats!  Order " . $order_id . " has been APPROVED and should now be paid and closed out.\n\nOrder link: " . $orderObj->get_edit_order_url() . "\n\n--\nGyta BuyBack Plugin" );
+                            } elseif ( $approval === 'false' ) {
+                                $orderObj->update_status( 'wc-cust-disapproved' );
+                                wp_mail( $admin_email, "Order " . $order_id . ' Disapproved by Customer', "Sorry!  Order " . $order_id . " has been DISAPPROVED and should now be sent back to the customer.\n\nOrder link: " . $orderObj->get_edit_order_url() . "\n\n--\nGyta BuyBack Plugin" );
                             }
                         }
                     }
@@ -269,3 +390,4 @@ if ( function_exists( 'wcpti_fs' ) ) {
         );
     }
 }
+wcpti_fs()->add_action( 'after_uninstall', 'wcpti_fs_uninstall_cleanup' );

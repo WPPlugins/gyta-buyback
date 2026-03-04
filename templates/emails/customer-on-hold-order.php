@@ -38,7 +38,7 @@ if($text_to_display=='') {
 			//esc_html_e( 'Thanks for your order. It’s on-hold until we confirm that payment has been received. In the meantime, here’s a reminder of what you ordered:', 'woocommerce' );
 			//esc_html_e( 'Thanks for your order.  Please <a href="'.$wcpti_easypost_postage_label_png_url.'">print your shipping label</a> and package your item(s) below carefully!', 'woocommerce' );
 			?>
-				Thanks for your order.  Please <a href="<?php echo $wcpti_easypost_postage_label_png_url ?>">print your shipping label</a> and package your item(s) below carefully!
+				Thanks for your order.  Please <a href="<?php echo esc_url( $wcpti_easypost_postage_label_png_url ); ?>">print your shipping label</a> and package your item(s) below carefully!
 			<?php
 		} else if(isLocalPickup($order)) {
 			esc_html_e( $text_to_display, 'woocommerce' );

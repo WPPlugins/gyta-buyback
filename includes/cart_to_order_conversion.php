@@ -23,7 +23,7 @@ function wcpti_content_thankyou(  $order_id  ) {
         // WCPTI_EasyPost::createLabel(array('orderObj'=>$orderObj, 'order_id'=>$order_id));
         $wcpti_easypost_error = $order->get_meta( '_wcpti_easypost_error' );
         if ( $wcpti_easypost_error != '' ) {
-            echo "<p class='wcpti-shippingLabelErrorDisplay'>Error obtaining shipping label: " . $wcpti_easypost_error . '</p>';
+            echo "<p class='wcpti-shippingLabelErrorDisplay'>Error obtaining shipping label: " . esc_html( $wcpti_easypost_error ) . '</p>';
         }
     }
     if ( $wcpti_easypost_postage_label_png_url != '' ) {
@@ -31,6 +31,21 @@ function wcpti_content_thankyou(  $order_id  ) {
 			<button class='wcpti_shipping_label_print' type='button' onclick="window.open('<?php 
         echo $wcpti_easypost_postage_label_png_url;
         ?>')">Print Shipping Label</button>
+		<?php 
+    }
+    if ( wcpti_fs()->is_free_plan() ) {
+        ?>
+		<p style="color:#646970;font-style:italic;">
+			<span class="dashicons dashicons-lock" style="font-size:14px;width:14px;height:14px;color:#a7aaad;vertical-align:text-bottom;"></span>
+			<?php 
+        esc_html_e( 'Track your shipment in real-time with Pro.', 'gyta-buyback' );
+        ?>
+			<a href="<?php 
+        echo esc_url( admin_url( 'admin.php?page=wcpti-menu-pricing' ) );
+        ?>"><?php 
+        esc_html_e( 'Upgrade to Pro →', 'gyta-buyback' );
+        ?></a>
+		</p>
 		<?php 
     }
     //echo '<br>wcpti_settings_easypost_pre_checkout_address_validation = '.get_option( 'wcpti_settings_easypost_pre_checkout_address_validation' );
@@ -62,22 +77,31 @@ function wcpti_content_thankyou(  $order_id  ) {
         }
         if ( $orderObj->get_status() == 'wait-cust-app' ) {
             ?>
-				<form method='post' id='wcpti-wait-cust-app-form' style="display:inline;">
+				<?php 
+            $order_key = ( isset( $_REQUEST['key'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['key'] ) ) : '' );
+            ?>
+				<form method='post' id='wcpti-wait-cust-app-form-approve' style="display:inline;">
+					<?php 
+            wp_nonce_field( 'wcpti_customer_approval_' . $order_id, 'wcpti_approval_nonce' );
+            ?>
 					<input type='hidden' name='command' value='customer order approval'>
 					<input type='hidden' name='approval' value='true'>
 					<input type='hidden' name='key' value="<?php 
-            echo $_REQUEST['key'];
+            echo esc_attr( $order_key );
             ?>">
 					<input type='submit' value="I approve this order for <?php 
-            echo get_woocommerce_currency_symbol() . $orderObj->get_total();
+            echo esc_attr( get_woocommerce_currency_symbol() . $orderObj->get_total() );
             ?>">
 				</form>
 				
-				<form method='post' id='wcpti-wait-cust-app-form' style="display:inline;">
+				<form method='post' id='wcpti-wait-cust-app-form-disapprove' style="display:inline;">
+					<?php 
+            wp_nonce_field( 'wcpti_customer_approval_' . $order_id, 'wcpti_approval_nonce' );
+            ?>
 					<input type='hidden' name='command' value='customer order approval'>
 					<input type='hidden' name='approval' value='false'>
 					<input type='hidden' name='key' value="<?php 
-            echo $_REQUEST['key'];
+            echo esc_attr( $order_key );
             ?>">
 					<input type='submit' value="I DO NOT approve this order">
 				</form>
