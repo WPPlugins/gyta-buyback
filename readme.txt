@@ -5,13 +5,13 @@ Plugin URI: https://gytabuyback.com/
 Donate link: https://gytabuyback.com/
 Tags: woocommerce, buyback, trade-in, tradein, easypost
 Requires at least: 5.0
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Transform WooCommerce into a full-featured trade-in and buyback platform. Reverse payments, auto-generate shipping labels, and manage your entire recommerce operation from WordPress.
+WooCommerce trade-in and buyback with reversed payments, prepaid EasyPost shipping labels, and automated recommerce workflows.
 
 == Description ==
 
@@ -124,16 +124,27 @@ For developers and power users, Gyta BuyBack includes a full set of WP-CLI comma
 
 ---
 
-= 🤝 From Gaucho Plugins =
+🆘 **Support:** [WordPress.org support forum](https://wordpress.org/support/plugin/gyta-buyback/) (free) | [gytabuyback.com](https://gytabuyback.com/) (premium)
 
-Gyta BuyBack is built and maintained by [Gaucho Plugins](https://gauchoplugins.com/), makers of quality WordPress and WooCommerce extensions:
+---
 
-* **[Payment Page](https://wordpress.org/plugins/payment-page/)** — Beautiful payment forms in under 60 seconds.
-* **[Split Pay Plugin](https://wordpress.org/plugins/bsd-woo-stripe-connect-split-pay/)** — Split WooCommerce payments across multiple Stripe accounts.
-* **[Login for Stripe Customer Portal](https://wordpress.org/plugins/login-stripe-customer-portal/)** — Customer account login for Stripe.
-* **[Version Info](https://wordpress.org/plugins/version-info/)** — Show WP, PHP, MySQL & Web Server versions in your dashboard.
-* **[China Payments Plugin](https://wordpress.org/plugins/wp-stripe-global-payments/)** — Accept WeChat Pay and Alipay payments.
-* **[Blocked in China](https://wordpress.org/plugins/blocked-in-china/)** — Check if your site is accessible in China.
+## GAUCHO PLUGINS PORTFOLIO
+
+**[Payment Page](https://wordpress.org/plugins/payment-page/)**: Start accepting payments in a beautiful payment form in less than 60 seconds
+
+**[Split Pay Plugin](https://wordpress.org/plugins/bsd-woo-stripe-connect-split-pay/)**: Split WooCommerce payments across multiple connected Stripe accounts. 
+
+**[Login for Stripe Customer Portal](https://wordpress.org/plugins/login-stripe-customer-portal/)**: Create an Account login area for your Stripe customers. 
+
+**[Gyta Buyback](https://wordpress.org/plugins/gyta-buyback/)**: Create a trade-in / buyback business using WooCommerce. 
+
+**[Version Info](https://wordpress.org/plugins/version-info/)**: Show WP, PHP, MySQL & Web Server Versions in the WP-Admin Dashboard.
+
+**[China Payments Plugin](https://wordpress.org/plugins/wp-stripe-global-payments/)**: Accept WeChat Pay and Alipay payments from Chinese customers.   
+
+**[Blocked in China](https://wordpress.org/plugins/blocked-in-china/)**: Check if your website is available in the Chinese mainland.  
+
+**[Speed in China](https://wordpress.org/plugins/speed-in-china/)**: Check your website’s speed in the Chinese mainland.
 
 == Screenshots ==
 
@@ -216,10 +227,29 @@ Free users can post in the [WordPress.org support forum](https://wordpress.org/s
 
 Absolutely! Reach out via the [support forum](https://wordpress.org/support/plugin/gyta-buyback/) or contact us through [gytabuyback.com](https://gytabuyback.com/).
 
+== External Services ==
+
+This plugin connects to the following external services when you enable the related features.
+
+= EasyPost (api.easypost.com) =
+When you configure an EasyPost API key, this plugin connects to EasyPost to generate prepaid shipping labels, verify addresses, and receive tracking webhook events for buyback orders. Order and address data required for label creation is sent to EasyPost.
+
+* [EasyPost Terms of Service](https://www.easypost.com/legal/terms)
+* [EasyPost Privacy Policy](https://www.easypost.com/legal/privacy)
+
+= Freemius (api.freemius.com, freemius.com) =
+This plugin includes the Freemius SDK for premium licensing and updates. Data is sent to Freemius when you opt in through the Freemius connect screen.
+
+* [Freemius Terms of Service](https://freemius.com/terms/)
+* [Freemius Privacy Policy](https://freemius.com/privacy/)
+
 == Changelog ==
 
-= 1.5.0 =
-* Major improvements.
+= 1.5.1 =
+* Added Download Shipping Label button on checkout.
+* Compat: WP 7.0 readiness (Tested up to 7.0).
+* Fix: Customer approval links (approve/decline buttons in trade-in offer emails) no longer silently expire after 24 hours. The approval nonce now lives 30 days, matching realistic customer-response windows. If a customer clicks a link past its expiry, they see a clear error message and can retry directly from the page instead of getting no feedback.
+* Freemius updated.
 
 View the complete version history here:
 <a href="https://gytabuyback.com/version-history/" target="_blank">https://gytabuyback.com/version-history/</a>

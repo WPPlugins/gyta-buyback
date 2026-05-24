@@ -28,9 +28,18 @@ function wcpti_content_thankyou(  $order_id  ) {
     }
     if ( $wcpti_easypost_postage_label_png_url != '' ) {
         ?>
-			<button class='wcpti_shipping_label_print' type='button' onclick="window.open('<?php 
+		<button class='wcpti_shipping_label_print' type='button' 
+		onclick="window.open('<?php 
         echo $wcpti_easypost_postage_label_png_url;
         ?>')">Print Shipping Label</button>
+	
+		<a href="<?php 
+        echo esc_url( $wcpti_easypost_postage_label_png_url );
+        ?>" 
+		   download="shipping_label.png" 
+		   class="wcpti_shipping_label_download">
+		   <button type="button">Download Shipping Label</button>
+		</a>
 		<?php 
     }
     if ( wcpti_fs()->is_free_plan() ) {
@@ -79,6 +88,11 @@ function wcpti_content_thankyou(  $order_id  ) {
             ?>
 				<?php 
             $order_key = ( isset( $_REQUEST['key'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['key'] ) ) : '' );
+            // Long-lived approval nonce — must survive customer email-open delays.
+            // Default WP nonce TTL is 24h; we extend to 30 days for these specific
+            // fields only, then immediately restore the default. See
+            // wcpti_extend_approval_nonce_life() in gyta-buyback.php (file scope).
+            add_filter( 'nonce_life', 'wcpti_extend_approval_nonce_life' );
             ?>
 				<form method='post' id='wcpti-wait-cust-app-form-approve' style="display:inline;">
 					<?php 
@@ -93,7 +107,7 @@ function wcpti_content_thankyou(  $order_id  ) {
             echo esc_attr( get_woocommerce_currency_symbol() . $orderObj->get_total() );
             ?>">
 				</form>
-				
+
 				<form method='post' id='wcpti-wait-cust-app-form-disapprove' style="display:inline;">
 					<?php 
             wp_nonce_field( 'wcpti_customer_approval_' . $order_id, 'wcpti_approval_nonce' );
@@ -105,7 +119,9 @@ function wcpti_content_thankyou(  $order_id  ) {
             ?>">
 					<input type='submit' value="I DO NOT approve this order">
 				</form>
-				
+				<?php 
+            remove_filter( 'nonce_life', 'wcpti_extend_approval_nonce_life' );
+            ?>
 			<?php 
         }
     }

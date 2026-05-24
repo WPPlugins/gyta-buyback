@@ -5,7 +5,7 @@
  * Plugin URI: https://gytabuyback.com/
  * Description: Complete Product Trade-In and BuyBack System. Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
  * Author: Gaucho Plugins
- * Version: 1.5.0
+ * Version: 1.5.1
  * Requires PHP: 8.0
  * Author URI: https://gauchoplugins.com
  * WC requires at least: 4.8
@@ -17,12 +17,23 @@ if ( !defined( 'ABSPATH' ) ) {
     // Exit if accessed directly
 }
 // Plugin constants
-define( 'WCPTI_VERSION', '1.5.0' );
+define( 'WCPTI_VERSION', '1.5.1' );
 define( 'WCPTI_PLUGIN_FILE', __FILE__ );
 define( 'WCPTI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WCPTI_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'WCPTI_MINIMUM_WC_VERSION', '7.0' );
 define( 'WCPTI_MINIMUM_PHP_VERSION', '8.0' );
+/**
+ * Return 30-day nonce TTL for customer trade-in approval forms (thank-you page).
+ * Defined at file scope so nonce generation always matches verify logic, regardless
+ * of whether admin option checks have run when the form is rendered.
+ */
+if ( !function_exists( 'wcpti_extend_approval_nonce_life' ) ) {
+    function wcpti_extend_approval_nonce_life(  $life  ) {
+        return 30 * DAY_IN_SECONDS;
+    }
+
+}
 // Load infrastructure classes
 require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-logger.php';
 require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-activator.php';
@@ -299,6 +310,8 @@ if ( function_exists( 'wcpti_fs' ) ) {
         }
         */
         if ( $customer_order_approval_required == 'yes' ) {
+            // Customer approval: 30-day nonce TTL is applied only around the specific
+            // generate / verify calls (see wcpti_extend_approval_nonce_life at file scope).
             add_action( 'wp', 'wcpti_customer_approval_controller' );
             function wcpti_customer_approval_controller() {
                 $command = ( isset( $_REQUEST['command'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['command'] ) ) : '' );
@@ -307,11 +320,19 @@ if ( function_exists( 'wcpti_fs' ) ) {
                     if ( $key !== '' ) {
                         $order_id = wc_get_order_id_by_order_key( $key );
                         if ( $order_id > 0 ) {
-                            // Verify nonce for CSRF protection
+                            // Verify nonce for CSRF protection (scoped 30-day TTL).
                             $nonce = ( isset( $_REQUEST['wcpti_approval_nonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['wcpti_approval_nonce'] ) ) : '' );
-                            if ( !wp_verify_nonce( $nonce, 'wcpti_customer_approval_' . $order_id ) ) {
+                            add_filter( 'nonce_life', 'wcpti_extend_approval_nonce_life' );
+                            $nonce_valid = wp_verify_nonce( $nonce, 'wcpti_customer_approval_' . $order_id );
+                            remove_filter( 'nonce_life', 'wcpti_extend_approval_nonce_life' );
+                            if ( !$nonce_valid ) {
+                                // Surface a clear error instead of failing silently.
+                                // The page that submitted this request renders the approval
+                                // forms again with a fresh nonce, so the customer can retry.
+                                if ( function_exists( 'wc_add_notice' ) ) {
+                                    wc_add_notice( __( 'This approval link has expired. Please use the buttons below to approve or decline your order.', 'gyta-buyback' ), 'error' );
+                                }
                                 return;
-                                // Invalid nonce, silently reject
                             }
                             $orderObj = new WC_Order($order_id);
                             $admin_email = get_option( 'admin_email' );

@@ -1,3 +1,12 @@
+= 1.5.1 =
+* Added Download Shipping Label button on checkout.
+* Compat: WP 7.0 readiness (Tested up to 7.0).
+* Fix: Customer approval links (approve/decline buttons in trade-in offer emails) no longer silently expire after 24 hours. The approval nonce now lives 30 days, matching realistic customer-response windows. If a customer clicks a link past its expiry, they see a clear error message and can retry directly from the page instead of getting no feedback.
+* Freemius updated.
+
+= 1.5.0 =
+* Major improvements.
+
 = 1.4.2 =
 * Updated Freemius SDK. 
 
