@@ -1,3 +1,6 @@
+= 1.5.2 =
+* Fix: Customer Approve/Decline buttons now work. The approval form was submitting an empty order reference, so customer clicks were silently ignored.
+
 = 1.5.1 =
 * Added Download Shipping Label button on checkout.
 * Compat: WP 7.0 readiness (Tested up to 7.0).

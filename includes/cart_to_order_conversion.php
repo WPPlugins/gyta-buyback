@@ -87,7 +87,15 @@ function wcpti_content_thankyou(  $order_id  ) {
         if ( $orderObj->get_status() == 'wait-cust-app' ) {
             ?>
 				<?php 
-            $order_key = ( isset( $_REQUEST['key'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['key'] ) ) : '' );
+            // The order key MUST come from the order object, not $_REQUEST['key'].
+            // On the My-Account "View Order" page (where customers land when they
+            // click the order link in the approval-request email) the URL has no
+            // ?key=, so reading the request left this empty — and the approval
+            // handler bailed on the empty key before it ever reached the nonce
+            // check. That was the real cause of approve/decline doing nothing; the
+            // 1.5.1 nonce-TTL change never touched it. get_order_key() is correct
+            // on every page: thank-you, View Order, and email-driven visits.
+            $order_key = $order->get_order_key();
             // Long-lived approval nonce — must survive customer email-open delays.
             // Default WP nonce TTL is 24h; we extend to 30 days for these specific
             // fields only, then immediately restore the default. See

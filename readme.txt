@@ -7,7 +7,7 @@ Tags: woocommerce, buyback, trade-in, tradein, easypost
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -245,6 +245,9 @@ This plugin includes the Freemius SDK for premium licensing and updates. Data is
 
 == Changelog ==
 
+= 1.5.2 =
+* Fix: Customer Approve/Decline buttons now work. The approval form was submitting an empty order reference, so customer clicks were silently ignored.
+
 = 1.5.1 =
 * Added Download Shipping Label button on checkout.
 * Compat: WP 7.0 readiness (Tested up to 7.0).
@@ -253,4 +256,3 @@ This plugin includes the Freemius SDK for premium licensing and updates. Data is
 
 View the complete version history here:
 <a href="https://gytabuyback.com/version-history/" target="_blank">https://gytabuyback.com/version-history/</a>
-
