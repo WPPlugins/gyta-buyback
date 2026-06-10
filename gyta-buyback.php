@@ -5,24 +5,62 @@
  * Plugin URI: https://gytabuyback.com/
  * Description: Complete Product Trade-In and BuyBack System. Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
  * Author: Gaucho Plugins
- * Version: 1.5.2
+ * Version: 1.5.3
  * Requires PHP: 8.0
  * Author URI: https://gauchoplugins.com
  * WC requires at least: 4.8
  * WC tested up to: 9.8
  * WC-HPOS: true
+ * Text Domain: gyta-buyback
+ * Domain Path: /languages
  */
 if ( !defined( 'ABSPATH' ) ) {
     exit;
     // Exit if accessed directly
 }
 // Plugin constants
-define( 'WCPTI_VERSION', '1.5.2' );
+define( 'WCPTI_VERSION', '1.5.3' );
 define( 'WCPTI_PLUGIN_FILE', __FILE__ );
 define( 'WCPTI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WCPTI_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'WCPTI_MINIMUM_WC_VERSION', '7.0' );
 define( 'WCPTI_MINIMUM_PHP_VERSION', '8.0' );
+/**
+ * Load the plugin text domain.
+ *
+ * Hooked on `init` (not earlier) on purpose: since WordPress 6.7 a
+ * `_doing_it_wrong` notice is emitted if a text domain is loaded — or any
+ * __()/_e() runs — before the `init` action. The free WordPress.org build can
+ * rely on translate.wordpress.org language packs, but the Pro/Freemius build
+ * ships bundled .mo/.json files in /languages, so the explicit loader is
+ * required there for translations to work out of the box. One call serves both.
+ */
+add_action( 'init', 'wcpti_load_textdomain' );
+function wcpti_load_textdomain() {
+    load_plugin_textdomain( 'gyta-buyback', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+}
+
+/**
+ * Prefer the plugin's own bundled translation over a translate.wordpress.org
+ * language pack for our domain. This guarantees the hand-curated de_DE / de_AT
+ * (and any other bundled locale) is used even if a community pack later appears
+ * on .org. Only the language-pack path (inside WP_LANG_DIR) is redirected; the
+ * plugin's own /languages load path is left untouched.
+ */
+add_filter(
+    'load_textdomain_mofile',
+    'wcpti_prefer_bundled_mofile',
+    10,
+    2
+);
+function wcpti_prefer_bundled_mofile(  $mofile, $domain  ) {
+    if ( 'gyta-buyback' !== $domain || false === strpos( $mofile, WP_LANG_DIR ) ) {
+        return $mofile;
+    }
+    $bundled = WCPTI_PLUGIN_DIR . 'languages/gyta-buyback-' . determine_locale() . '.mo';
+    return ( file_exists( $bundled ) ? $bundled : $mofile );
+}
+
 /**
  * Return 30-day nonce TTL for customer trade-in approval forms (thank-you page).
  * Defined at file scope so nonce generation always matches verify logic, regardless
@@ -61,7 +99,7 @@ WCPTI_Batch_Shipping::init();
 add_action( 'admin_post_wcpti_batch_create_labels', 'wcpti_handle_batch_create_labels' );
 function wcpti_handle_batch_create_labels() {
     if ( !current_user_can( 'manage_options' ) || !check_admin_referer( 'wcpti_batch_create', 'wcpti_batch_nonce' ) ) {
-        wp_die( 'Unauthorized', 403 );
+        wp_die( esc_html__( 'Unauthorized', 'gyta-buyback' ), 403 );
     }
     $order_ids = ( isset( $_POST['order_ids'] ) ? array_map( 'intval', (array) $_POST['order_ids'] ) : array() );
     $results = WCPTI_Batch_Shipping::create_batch_labels( $order_ids );
@@ -229,28 +267,28 @@ if ( function_exists( 'wcpti_fs' ) ) {
         // Register new status
         function wcpti_register_customer_approval_statuses() {
             register_post_status( 'wc-wait-cust-app', array(
-                'label'                     => 'Waiting for customer approval',
+                'label'                     => __( 'Waiting for customer approval', 'gyta-buyback' ),
                 'public'                    => true,
                 'exclude_from_search'       => false,
                 'show_in_admin_all_list'    => true,
                 'show_in_admin_status_list' => true,
-                'label_count'               => _n_noop( 'Waiting for customer approval (%s)', 'Waiting for customer approval (%s)' ),
+                'label_count'               => _n_noop( 'Waiting for customer approval (%s)', 'Waiting for customer approval (%s)', 'gyta-buyback' ),
             ) );
             register_post_status( 'wc-cust-approved', array(
-                'label'                     => 'Customer Approved',
+                'label'                     => __( 'Customer Approved', 'gyta-buyback' ),
                 'public'                    => true,
                 'exclude_from_search'       => false,
                 'show_in_admin_all_list'    => true,
                 'show_in_admin_status_list' => true,
-                'label_count'               => _n_noop( 'Customer approved (%s)', 'Customer approved (%s)' ),
+                'label_count'               => _n_noop( 'Customer approved (%s)', 'Customer approved (%s)', 'gyta-buyback' ),
             ) );
             register_post_status( 'wc-cust-disapproved', array(
-                'label'                     => 'Customer disapproved',
+                'label'                     => __( 'Customer disapproved', 'gyta-buyback' ),
                 'public'                    => true,
                 'exclude_from_search'       => false,
                 'show_in_admin_all_list'    => true,
                 'show_in_admin_status_list' => true,
-                'label_count'               => _n_noop( 'Customer disapproved (%s)', 'Customer disapproved (%s)' ),
+                'label_count'               => _n_noop( 'Customer disapproved (%s)', 'Customer disapproved (%s)', 'gyta-buyback' ),
             ) );
         }
 
@@ -339,10 +377,28 @@ if ( function_exists( 'wcpti_fs' ) ) {
                             $approval = ( isset( $_REQUEST['approval'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['approval'] ) ) : '' );
                             if ( $approval === 'true' ) {
                                 $orderObj->update_status( 'wc-cust-approved' );
-                                wp_mail( $admin_email, "Order " . $order_id . ' Approved by Customer', "Congrats!  Order " . $order_id . " has been APPROVED and should now be paid and closed out.\n\nOrder link: " . $orderObj->get_edit_order_url() . "\n\n--\nGyta BuyBack Plugin" );
+                                wp_mail( $admin_email, sprintf( 
+                                    /* translators: %d: order ID */
+                                    __( 'Order %d Approved by Customer', 'gyta-buyback' ),
+                                    $order_id
+                                 ), sprintf( 
+                                    /* translators: 1: order ID, 2: order edit URL */
+                                    __( "Congrats!  Order %1\$d has been APPROVED and should now be paid and closed out.\n\nOrder link: %2\$s\n\n--\nGyta BuyBack Plugin", 'gyta-buyback' ),
+                                    $order_id,
+                                    $orderObj->get_edit_order_url()
+                                 ) );
                             } elseif ( $approval === 'false' ) {
                                 $orderObj->update_status( 'wc-cust-disapproved' );
-                                wp_mail( $admin_email, "Order " . $order_id . ' Disapproved by Customer', "Sorry!  Order " . $order_id . " has been DISAPPROVED and should now be sent back to the customer.\n\nOrder link: " . $orderObj->get_edit_order_url() . "\n\n--\nGyta BuyBack Plugin" );
+                                wp_mail( $admin_email, sprintf( 
+                                    /* translators: %d: order ID */
+                                    __( 'Order %d Disapproved by Customer', 'gyta-buyback' ),
+                                    $order_id
+                                 ), sprintf( 
+                                    /* translators: 1: order ID, 2: order edit URL */
+                                    __( "Sorry!  Order %1\$d has been DISAPPROVED and should now be sent back to the customer.\n\nOrder link: %2\$s\n\n--\nGyta BuyBack Plugin", 'gyta-buyback' ),
+                                    $order_id,
+                                    $orderObj->get_edit_order_url()
+                                 ) );
                             }
                         }
                     }
@@ -355,9 +411,9 @@ if ( function_exists( 'wcpti_fs' ) ) {
                 foreach ( $order_statuses as $key => $status ) {
                     $new_order_statuses[$key] = $status;
                     if ( 'wc-processing' === $key ) {
-                        $new_order_statuses['wc-wait-cust-app'] = 'Waiting for customer approval';
-                        $new_order_statuses['wc-cust-approved'] = 'Customer approved';
-                        $new_order_statuses['wc-cust-disapproved'] = 'Customer disapproved';
+                        $new_order_statuses['wc-wait-cust-app'] = __( 'Waiting for customer approval', 'gyta-buyback' );
+                        $new_order_statuses['wc-cust-approved'] = __( 'Customer approved', 'gyta-buyback' );
+                        $new_order_statuses['wc-cust-disapproved'] = __( 'Customer disapproved', 'gyta-buyback' );
                     }
                 }
                 return $new_order_statuses;

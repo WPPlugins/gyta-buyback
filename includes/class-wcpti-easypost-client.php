@@ -322,16 +322,19 @@ class WCPTI_EasyPost_Client {
 
             // Add order note with label link and tracking
             $note_parts = array();
-            $note_parts[] = 'Shipping label created via EasyPost SDK.';
+            $note_parts[] = __( 'Shipping label created via EasyPost SDK.', 'gyta-buyback' );
             if ( $bought_shipment->postage_label->label_url ) {
                 $label_url = esc_url( $bought_shipment->postage_label->label_url );
-                $note_parts[] = 'Label: <a href="' . $label_url . '" target="_blank">Download / Print Label</a>';
+                /* translators: 1: opening link tag, 2: closing link tag */
+                $note_parts[] = sprintf( __( 'Label: %1$sDownload / Print Label%2$s', 'gyta-buyback' ), '<a href="' . $label_url . '" target="_blank">', '</a>' );
             }
             if ( ! empty( $bought_shipment->tracker ) ) {
-                $note_parts[] = 'Tracking: ' . $bought_shipment->tracker->tracking_code;
+                /* translators: %s: tracking code */
+                $note_parts[] = sprintf( __( 'Tracking: %s', 'gyta-buyback' ), $bought_shipment->tracker->tracking_code );
             }
             if ( isset( $selected_rate_array['rate'] ) ) {
-                $note_parts[] = 'Rate: $' . $selected_rate_array['rate'] . ' (' . $selected_rate_array['carrier'] . ' ' . $selected_rate_array['service'] . ')';
+                /* translators: 1: rate amount, 2: carrier name, 3: service level */
+                $note_parts[] = sprintf( __( 'Rate: $%1$s (%2$s %3$s)', 'gyta-buyback' ), $selected_rate_array['rate'], $selected_rate_array['carrier'], $selected_rate_array['service'] );
             }
             $order->add_order_note( implode( "\n", $note_parts ) );
 

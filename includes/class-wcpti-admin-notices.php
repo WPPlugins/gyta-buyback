@@ -36,7 +36,7 @@ class WCPTI_Admin_Notices {
             self::render_notice(
                 'wcpti_wc_missing',
                 'error',
-                '<strong>Gyta BuyBack</strong> requires WooCommerce to be installed and activated.',
+                __( '<strong>Gyta BuyBack</strong> requires WooCommerce to be installed and activated.', 'gyta-buyback' ),
                 false // Not dismissible
             );
             return;
@@ -48,7 +48,8 @@ class WCPTI_Admin_Notices {
                 'wcpti_wc_version',
                 'warning',
                 sprintf(
-                    '<strong>Gyta BuyBack</strong> requires WooCommerce %s or later. You are running %s.',
+                    /* translators: 1: required WooCommerce version, 2: current WooCommerce version */
+                    __( '<strong>Gyta BuyBack</strong> requires WooCommerce %1$s or later. You are running %2$s.', 'gyta-buyback' ),
                     WCPTI_MINIMUM_WC_VERSION,
                     WC_VERSION
                 ),
@@ -63,7 +64,8 @@ class WCPTI_Admin_Notices {
                 'wcpti_no_api_key',
                 'info',
                 sprintf(
-                    '<strong>Gyta BuyBack</strong> — No EasyPost API key configured. <a href="%s">Add your API key</a> to enable shipping labels.',
+                    /* translators: %s: Gyta BuyBack settings page URL */
+                    __( '<strong>Gyta BuyBack</strong> — No EasyPost API key configured. <a href="%s">Add your API key</a> to enable shipping labels.', 'gyta-buyback' ),
                     admin_url( 'admin.php?page=wcpti-menu' )
                 ),
                 true
@@ -121,11 +123,11 @@ class WCPTI_Admin_Notices {
         $nonce  = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 
         if ( ! wp_verify_nonce( $nonce, 'wcpti_dismiss_' . $notice ) ) {
-            wp_die( 'Invalid nonce', 403 );
+            wp_die( esc_html__( 'Invalid nonce', 'gyta-buyback' ), 403 );
         }
 
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( 'Unauthorized', 403 );
+            wp_die( esc_html__( 'Unauthorized', 'gyta-buyback' ), 403 );
         }
 
         update_option( 'wcpti_dismissed_' . $notice, true );

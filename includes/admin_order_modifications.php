@@ -34,10 +34,10 @@ if ( is_admin() ) {
         echo "<div class='address'>";
         $payment_method = $order->get_payment_method();
         if ( $payment_method == 'wcpti_paypal' ) {
-            echo '<p><strong>PayPal Address:</strong> ' . esc_html( $order->get_meta( '_wcpti_paypal_address' ) ) . '</p>';
+            echo '<p><strong>' . esc_html__( 'PayPal Address:', 'gyta-buyback' ) . '</strong> ' . esc_html( $order->get_meta( '_wcpti_paypal_address' ) ) . '</p>';
         }
         if ( $payment_method == 'wcpti_amazon_gift_card' ) {
-            echo '<p><strong>Amazon Gift Card Address:</strong> ' . esc_html( $order->get_meta( '_wcpti_amazon-gift-card-address' ) ) . '</p>';
+            echo '<p><strong>' . esc_html__( 'Amazon Gift Card Address:', 'gyta-buyback' ) . '</strong> ' . esc_html( $order->get_meta( '_wcpti_amazon-gift-card-address' ) ) . '</p>';
         }
         echo "</div>";
     }
@@ -46,8 +46,8 @@ if ( is_admin() ) {
         echo "<div class='address'>";
         if ( isLocalPickup( $order ) ) {
             echo '<p>';
-            echo '<strong>Shipping Label:</strong>';
-            echo "No Label Needed: " . getShippingMethodLabel( $order );
+            echo '<strong>' . esc_html__( 'Shipping Label:', 'gyta-buyback' ) . '</strong>';
+            echo esc_html__( 'No Label Needed:', 'gyta-buyback' ) . ' ' . esc_html( getShippingMethodLabel( $order ) );
             echo '</p>';
         } else {
             $tracking_data = $order->get_meta( '_wcpti_easypost_tracking' );
@@ -57,18 +57,18 @@ if ( is_admin() ) {
                 $public_url = ( isset( $tracking_data['public_url'] ) ? $tracking_data['public_url'] : '' );
                 $shipment_id = $order->get_meta( '_wcpti_easypost_shipment_id' );
                 echo '<p>';
-                echo '<strong>Shipping Label:</strong> ';
+                echo '<strong>' . esc_html__( 'Shipping Label:', 'gyta-buyback' ) . '</strong> ';
                 if ( wcpti_fs()->can_use_premium_code__premium_only() && $label_url ) {
-                    echo '<a href="' . esc_url( $label_url ) . '" target="_blank">View / Download</a>';
+                    echo '<a href="' . esc_url( $label_url ) . '" target="_blank">' . esc_html__( 'View / Download', 'gyta-buyback' ) . '</a>';
                 }
                 if ( wcpti_fs()->is_free_plan() ) {
                     wcpti_show_upgrade_now_notice( array(
-                        'message' => 'View and download shipping labels with Pro.',
+                        'message' => __( 'View and download shipping labels with Pro.', 'gyta-buyback' ),
                     ) );
                 }
                 echo '</p>';
                 echo '<p>';
-                echo '<strong>Tracking Number:</strong> ';
+                echo '<strong>' . esc_html__( 'Tracking Number:', 'gyta-buyback' ) . '</strong> ';
                 if ( wcpti_fs()->can_use_premium_code__premium_only() && $tracking_code ) {
                     if ( $public_url ) {
                         echo '<a href="' . esc_url( $public_url ) . '" target="_blank">' . esc_html( $tracking_code ) . '</a>';
@@ -78,24 +78,24 @@ if ( is_admin() ) {
                 }
                 if ( wcpti_fs()->is_free_plan() ) {
                     wcpti_show_upgrade_now_notice( array(
-                        'message' => 'See tracking numbers and links with Pro.',
+                        'message' => __( 'See tracking numbers and links with Pro.', 'gyta-buyback' ),
                     ) );
                 }
                 echo '</p>';
                 if ( $shipment_id ) {
-                    echo '<p><strong>Shipment ID:</strong> <code>' . esc_html( $shipment_id ) . '</code></p>';
+                    echo '<p><strong>' . esc_html__( 'Shipment ID:', 'gyta-buyback' ) . '</strong> <code>' . esc_html( $shipment_id ) . '</code></p>';
                 }
             } else {
                 $wcpti_easypost_error = $order->get_meta( '_wcpti_easypost_error' );
                 if ( $wcpti_easypost_error != '' ) {
                     echo '<p>';
-                    echo '<strong>Shipping Label Error</strong>';
+                    echo '<strong>' . esc_html__( 'Shipping Label Error', 'gyta-buyback' ) . '</strong>';
                     echo esc_html( $wcpti_easypost_error );
                     echo '</p>';
                 }
             }
         }
-        echo '<p><strong>Order Weight:</strong> ' . esc_html( $order->get_meta( '_cart_weight' ) ) . ' ' . esc_html( get_option( 'woocommerce_weight_unit' ) ) . '</p>';
+        echo '<p><strong>' . esc_html__( 'Order Weight:', 'gyta-buyback' ) . '</strong> ' . esc_html( $order->get_meta( '_cart_weight' ) ) . ' ' . esc_html( get_option( 'woocommerce_weight_unit' ) ) . '</p>';
         echo "</div>";
     }
 
@@ -109,17 +109,17 @@ if ( is_admin() ) {
 if ( is_admin() ) {
     add_action( 'woocommerce_order_actions', 'wcpti_woo_order_actions' );
     function wcpti_woo_order_actions(  $actions  ) {
-        $actions['resend_order_created_email'] = '* Send "Order Created" Email';
-        $actions['resend_order_processing_email'] = '* Send "Order Received" Email';
+        $actions['resend_order_created_email'] = __( '* Send "Order Created" Email', 'gyta-buyback' );
+        $actions['resend_order_processing_email'] = __( '* Send "Order Received" Email', 'gyta-buyback' );
         // aka, "Order Processing"
-        $actions['resend_order_completed_email'] = '* Send "Order Completed" Email';
+        $actions['resend_order_completed_email'] = __( '* Send "Order Completed" Email', 'gyta-buyback' );
         // aka, "Order Processing"
         $customer_order_approval_required = get_option( 'wcpti_customer_order_approval_required' );
         if ( $customer_order_approval_required == 'yes' ) {
-            $actions['resend_order_pending_review_approval_email'] = '* Send "Payment Pending Customer Approval" Email';
+            $actions['resend_order_pending_review_approval_email'] = __( '* Send "Payment Pending Customer Approval" Email', 'gyta-buyback' );
             // aka, "Order Note"
         }
-        $actions['wcpti_refund_shipping_label'] = '* Refund Shipping Label (EasyPost)';
+        $actions['wcpti_refund_shipping_label'] = __( '* Refund Shipping Label (EasyPost)', 'gyta-buyback' );
         return $actions;
     }
 
@@ -132,7 +132,7 @@ if ( is_admin() ) {
         $allmails = WC()->mailer()->emails;
         $email = $allmails['WC_Email_Customer_Processing_Order'];
         $email->trigger( $order_id );
-        $order->add_order_note( '"Order Processing" Email Sent' );
+        $order->add_order_note( __( '"Order Processing" Email Sent', 'gyta-buyback' ) );
     }
 
     function wcpti_woo_resend_order_created_email(  $order  ) {
@@ -140,7 +140,7 @@ if ( is_admin() ) {
         $allmails = WC()->mailer()->emails;
         $email = $allmails['WC_Email_Customer_On_Hold_Order'];
         $email->trigger( $order_id );
-        $order->add_order_note( '"Order Created" Email Resent' );
+        $order->add_order_note( __( '"Order Created" Email Resent', 'gyta-buyback' ) );
     }
 
     function wcpti_woo_resend_order_completed_email(  $order  ) {
@@ -148,25 +148,25 @@ if ( is_admin() ) {
         $allmails = WC()->mailer()->emails;
         $email = $allmails['WC_Email_Customer_Completed_Order'];
         $email->trigger( $order_id );
-        $order->add_order_note( '"Order Completed" Email Sent' );
+        $order->add_order_note( __( '"Order Completed" Email Sent', 'gyta-buyback' ) );
     }
 
     function wcpti_woo_resend_order_pending_review_approval_email(  $order  ) {
         $order_id = $order->get_id();
         $allmails = WC()->mailer()->emails;
         $email = $allmails['WC_Email_Customer_Note'];
-        $order->add_order_note( 'Your order is ready for review.  Please click the order number below.', true );
+        $order->add_order_note( __( 'Your order is ready for review.  Please click the order number below.', 'gyta-buyback' ), true );
         // note for the customer
         $order->update_status( 'wc-wait-cust-app', 'Gyta Automatic Status Handling:' );
         $email->trigger( $order_id );
-        $order->add_order_note( '"Order Pending Review Approval" Email Sent' );
+        $order->add_order_note( __( '"Order Pending Review Approval" Email Sent', 'gyta-buyback' ) );
     }
 
     add_action( 'woocommerce_order_action_wcpti_refund_shipping_label', 'wcpti_woo_refund_shipping_label' );
     function wcpti_woo_refund_shipping_label(  $order  ) {
         $shipment_id = $order->get_meta( '_wcpti_easypost_shipment_id' );
         if ( empty( $shipment_id ) ) {
-            $order->add_order_note( 'Shipping label refund failed: No shipment ID found.' );
+            $order->add_order_note( __( 'Shipping label refund failed: No shipment ID found.', 'gyta-buyback' ) );
             return;
         }
         $client = new WCPTI_EasyPost_Client();
@@ -174,9 +174,11 @@ if ( is_admin() ) {
         if ( $result['success'] ) {
             $order->update_meta_data( '_wcpti_easypost_refund_status', $result['status'] );
             $order->save();
-            $order->add_order_note( 'Shipping label refund requested. Status: ' . $result['status'] . ' (Shipment: ' . $shipment_id . ')' );
+            /* translators: 1: refund status, 2: EasyPost shipment ID */
+            $order->add_order_note( sprintf( __( 'Shipping label refund requested. Status: %1$s (Shipment: %2$s)', 'gyta-buyback' ), $result['status'], $shipment_id ) );
         } else {
-            $order->add_order_note( 'Shipping label refund failed: ' . $result['error'] );
+            /* translators: %s: refund error detail */
+            $order->add_order_note( sprintf( __( 'Shipping label refund failed: %s', 'gyta-buyback' ), $result['error'] ) );
         }
     }
 

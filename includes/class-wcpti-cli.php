@@ -265,7 +265,8 @@ class WCPTI_CLI_Command extends WP_CLI_Command {
         if ( $result['success'] ) {
             $order->update_meta_data( '_wcpti_easypost_refund_status', $result['status'] );
             $order->save();
-            $order->add_order_note( 'Label refund via WP-CLI. Status: ' . $result['status'] );
+            /* translators: %s: refund status */
+            $order->add_order_note( sprintf( __( 'Label refund via WP-CLI. Status: %s', 'gyta-buyback' ), $result['status'] ) );
             WP_CLI::success( 'Refund status: ' . $result['status'] );
         } else {
             WP_CLI::error( 'Refund failed: ' . $result['error'] );

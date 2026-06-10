@@ -10,18 +10,27 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Start: Modify WooCommerce's checkout system to better fit what we need
  **/
 
-//Change the 'Billing details' checkout label to 'Contact Information'
-//! Needs to check the setting first
+/**
+ * Relabel the WooCommerce "Billing details" / "Billing & Shipping" headings to
+ * "Contact Information".
+ *
+ * IMPORTANT: match on the UNTRANSLATED source string ($text), not the
+ * already-translated text. On a non-English site (e.g. German) the translated
+ * text is no longer "Billing details", so matching the translation silently
+ * failed. We also return the replacement through our own text domain so it is
+ * itself translatable (e.g. "Kontaktinformationen").
+ */
 function wcpti_billing_field_strings( $translated_text, $text, $domain ) {
-	switch ( $translated_text ) {
-		case 'Billing details' :
-			$translated_text = __( 'Contact Information', 'wcpti' );
-			break;
-		case 'Billing &amp; Shipping' :
-			$translated_text = __( 'Contact Information', 'wcpti' );
+	if ( 'woocommerce' !== $domain ) {
+		return $translated_text;
+	}
+	switch ( $text ) {
+		case 'Billing details':
+		case 'Billing &amp; Shipping':
+			$translated_text = __( 'Contact Information', 'gyta-buyback' );
 			break;
 	}
-	
+
 	return $translated_text;
 }
 if(get_option( 'wcpti_settings_billing_details_display_change' )=='yes') {
@@ -36,7 +45,7 @@ function wcpti_custom_override_checkout_fields( $fields ) {
 	/*
 	unset($fields['billing']['billing_first_name']);
 	unset($fields['billing']['billing_last_name']);
-	
+
 	unset($fields['billing']['billing_address_1']);
 	unset($fields['billing']['billing_address_2']);
 	unset($fields['billing']['billing_city']);
@@ -59,7 +68,7 @@ add_filter( 'woocommerce_checkout_fields' , 'wcpti_custom_override_checkout_fiel
 /**
  * End: Modify WooCommerce's checkout system to better fit what we need
  **/
- 
+
 
 /**
  * Start: Change language handling as needed
@@ -71,7 +80,8 @@ function wcpti_translate_woocommerce_strings( $translated, $untranslated, $domai
 
    if ( ! is_admin() && 'woocommerce' === $domain ) {
 
-	  switch ( $translated ) {
+	  // Match on the UNTRANSLATED source so these fire in every locale.
+	  switch ( $untranslated ) {
 
 		 case 'Shipping to %s.':
 
@@ -80,12 +90,12 @@ function wcpti_translate_woocommerce_strings( $translated, $untranslated, $domai
 
 		 case 'Billing address':
 
-			$translated = 'Contact Information';
+			$translated = __( 'Contact Information', 'gyta-buyback' );
 			break;
-		
+
 	  }
 
-   }   
+   }
 
    return $translated;
 

@@ -30,17 +30,17 @@ $sdk_on   = $client->is_sdk_active();
 
     <?php if ( $key_mode === 'test' ) : ?>
         <div class="notice notice-warning"><p>
-            <strong>⚠️ EasyPost Test Mode</strong> — You are using a test API key. Labels and tracking will use test endpoints.
+            <strong>⚠️ <?php esc_html_e( 'EasyPost Test Mode', 'gyta-buyback' ); ?></strong> — <?php esc_html_e( 'You are using a test API key. Labels and tracking will use test endpoints.', 'gyta-buyback' ); ?>
         </p></div>
     <?php elseif ( $key_mode === 'production' ) : ?>
         <div class="notice notice-info"><p>
-            <strong>✅ EasyPost Production Mode</strong> — API calls will create real shipments and charges.
+            <strong>✅ <?php esc_html_e( 'EasyPost Production Mode', 'gyta-buyback' ); ?></strong> — <?php esc_html_e( 'API calls will create real shipments and charges.', 'gyta-buyback' ); ?>
         </p></div>
     <?php endif; ?>
 
     <?php if ( $sdk_on ) : ?>
         <div class="notice notice-info"><p>
-            <strong>🚀 EasyPost SDK Active</strong> — Using the official EasyPost PHP SDK v<?php echo esc_html( \EasyPost\EasyPostClient::VERSION ?? '7.x' ); ?> for enhanced reliability.
+            <strong>🚀 <?php esc_html_e( 'EasyPost SDK Active', 'gyta-buyback' ); ?></strong> — <?php printf( /* translators: %s: EasyPost SDK version */ esc_html__( 'Using the official EasyPost PHP SDK v%s for enhanced reliability.', 'gyta-buyback' ), esc_html( \EasyPost\EasyPostClient::VERSION ?? '7.x' ) ); ?>
         </p></div>
     <?php endif; ?>
 

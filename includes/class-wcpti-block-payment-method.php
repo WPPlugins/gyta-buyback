@@ -78,6 +78,14 @@ class WCPTI_Block_Payment_Method extends AbstractPaymentMethodType {
             true
         );
 
+        // Enable JS translations for this handle. Gateway titles/descriptions/
+        // field labels are localized server-side (see get_payment_method_data()),
+        // but this wires up @wordpress/i18n so any literal JS strings — and the
+        // bundled /languages JSON files — load for the block checkout.
+        if ( function_exists( 'wp_set_script_translations' ) ) {
+            wp_set_script_translations( $handle, 'gyta-buyback', WCPTI_PLUGIN_DIR . 'languages' );
+        }
+
         return array( $handle );
     }
 

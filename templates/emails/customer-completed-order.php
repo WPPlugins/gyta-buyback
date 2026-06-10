@@ -28,11 +28,11 @@ do_action( 'woocommerce_email_header', $email_heading, $email ); ?>
 <?php
 $text_to_display = get_option( 'wcpti_settings_order_complete_email_content' );
 if($text_to_display=='') {
-	$text_to_display = 'We have finished processing your order and your payment has been sent.';
+	$text_to_display = __( 'We have finished processing your order and your payment has been sent.', 'gyta-buyback' );
 }
 ?>
 <p><?php printf( esc_html__( 'Hi %s,', 'woocommerce' ), esc_html( $order->get_billing_first_name() ) ); ?></p>
-<p><?php esc_html_e( $text_to_display, 'woocommerce' ); ?></p>
+<p><?php echo esc_html( $text_to_display ); ?></p>
 <?php
 
 /*

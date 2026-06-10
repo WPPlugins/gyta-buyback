@@ -23,22 +23,26 @@ function wcpti_content_thankyou(  $order_id  ) {
         // WCPTI_EasyPost::createLabel(array('orderObj'=>$orderObj, 'order_id'=>$order_id));
         $wcpti_easypost_error = $order->get_meta( '_wcpti_easypost_error' );
         if ( $wcpti_easypost_error != '' ) {
-            echo "<p class='wcpti-shippingLabelErrorDisplay'>Error obtaining shipping label: " . esc_html( $wcpti_easypost_error ) . '</p>';
+            echo "<p class='wcpti-shippingLabelErrorDisplay'>" . esc_html__( 'Error obtaining shipping label:', 'gyta-buyback' ) . ' ' . esc_html( $wcpti_easypost_error ) . '</p>';
         }
     }
     if ( $wcpti_easypost_postage_label_png_url != '' ) {
         ?>
 		<button class='wcpti_shipping_label_print' type='button' 
 		onclick="window.open('<?php 
-        echo $wcpti_easypost_postage_label_png_url;
-        ?>')">Print Shipping Label</button>
+        echo esc_url( $wcpti_easypost_postage_label_png_url );
+        ?>')"><?php 
+        esc_html_e( 'Print Shipping Label', 'gyta-buyback' );
+        ?></button>
 	
 		<a href="<?php 
         echo esc_url( $wcpti_easypost_postage_label_png_url );
         ?>" 
 		   download="shipping_label.png" 
 		   class="wcpti_shipping_label_download">
-		   <button type="button">Download Shipping Label</button>
+		   <button type="button"><?php 
+        esc_html_e( 'Download Shipping Label', 'gyta-buyback' );
+        ?></button>
 		</a>
 		<?php 
     }
@@ -63,7 +67,11 @@ function wcpti_content_thankyou(  $order_id  ) {
     if ( isLocalPickup( $orderObj ) ) {
         $text_to_display = get_option( 'wcpti_settings_order_placed_local_drop_off' );
         if ( $text_to_display != '' ) {
-            echo '<h3 class="wcpti-localDropOffInstructionsHeader">' . esc_html( getShippingMethodLabel( $orderObj ) ) . ' instructions</h3>';
+            echo '<h3 class="wcpti-localDropOffInstructionsHeader">' . esc_html( sprintf( 
+                /* translators: %s: shipping method name (e.g. Local pickup) */
+                __( '%s instructions', 'gyta-buyback' ),
+                getShippingMethodLabel( $orderObj )
+             ) ) . '</h3>';
             echo '<p class="wcpti-localDropOffInstructionsContent">' . esc_html( $text_to_display ) . '</p>';
         }
     }
@@ -73,15 +81,19 @@ function wcpti_content_thankyou(  $order_id  ) {
         //echo '<br>';
         $display_status = '';
         if ( $orderObj->get_status() == 'cust-approved' ) {
-            $display_status = 'Customer Approved';
+            $display_status = __( 'Customer Approved', 'gyta-buyback' );
         }
         if ( $orderObj->get_status() == 'cust-disapproved' ) {
-            $display_status = 'Customer Disapproved';
+            $display_status = __( 'Customer Disapproved', 'gyta-buyback' );
         }
         if ( $display_status != '' ) {
             echo '<div id="wcpti_order_notices" class=" notice ">';
             // error is-dismissible
-            echo '<p>' . wp_kses_post( 'Your Current Status is: ' . $display_status ) . '</p>';
+            echo '<p>' . wp_kses_post( sprintf( 
+                /* translators: %s: current order status */
+                __( 'Your Current Status is: %s', 'gyta-buyback' ),
+                $display_status
+             ) ) . '</p>';
             echo '</div>';
         }
         if ( $orderObj->get_status() == 'wait-cust-app' ) {
@@ -111,8 +123,12 @@ function wcpti_content_thankyou(  $order_id  ) {
 					<input type='hidden' name='key' value="<?php 
             echo esc_attr( $order_key );
             ?>">
-					<input type='submit' value="I approve this order for <?php 
-            echo esc_attr( get_woocommerce_currency_symbol() . $orderObj->get_total() );
+					<input type='submit' value="<?php 
+            echo esc_attr( sprintf( 
+                /* translators: %s: order total with currency symbol */
+                __( 'I approve this order for %s', 'gyta-buyback' ),
+                get_woocommerce_currency_symbol() . $orderObj->get_total()
+             ) );
             ?>">
 				</form>
 
@@ -125,7 +141,9 @@ function wcpti_content_thankyou(  $order_id  ) {
 					<input type='hidden' name='key' value="<?php 
             echo esc_attr( $order_key );
             ?>">
-					<input type='submit' value="I DO NOT approve this order">
+					<input type='submit' value="<?php 
+            esc_attr_e( 'I DO NOT approve this order', 'gyta-buyback' );
+            ?>">
 				</form>
 				<?php 
             remove_filter( 'nonce_life', 'wcpti_extend_approval_nonce_life' );
@@ -198,7 +216,11 @@ function wcpti_validate_address_pre_checkout() {
             $message = implode( ', ', $message );
         }
         // wc_add_notice( $address_validation_result['response'], 'error' );
-        wc_add_notice( 'Shipping Validation Error: ' . $message, 'error' );
+        wc_add_notice( sprintf( 
+            /* translators: %s: address validation error detail */
+            __( 'Shipping Validation Error: %s', 'gyta-buyback' ),
+            $message
+         ), 'error' );
         // apparently, by adding a 'notice', that stops the checkout process
     }
     /*

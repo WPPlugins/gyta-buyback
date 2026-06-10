@@ -12,11 +12,11 @@ if ( isset( $_POST['wcpti_save_settings'] ) && check_admin_referer( 'wcpti_setti
 $current_tab = ( isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'general' );
 // Tab definitions — each lists the setting section IDs it contains
 $tabs = array(
-    'general'  => 'General',
-    'checkout' => 'Checkout',
-    'shipping' => 'EasyPost',
-    'email'    => 'Email',
-    'batch'    => 'Batch Labels',
+    'general'  => __( 'General', 'gyta-buyback' ),
+    'checkout' => __( 'Checkout', 'gyta-buyback' ),
+    'shipping' => __( 'EasyPost', 'gyta-buyback' ),
+    'email'    => __( 'Email', 'gyta-buyback' ),
+    'batch'    => __( 'Batch Labels', 'gyta-buyback' ),
 );
 // Map setting section title IDs to tabs
 $tab_sections = array(
@@ -46,11 +46,19 @@ echo esc_url( plugin_dir_url( __FILE__ ) . '../images/Gyta-Buyback-Logo-2.png' )
 	<?php 
 if ( $key_mode === 'test' ) {
     ?>
-		<div class="notice notice-warning"><p><strong>⚠️ EasyPost Test Mode</strong> — Test API key active. Labels use test endpoints.</p></div>
+		<div class="notice notice-warning"><p><strong>⚠️ <?php 
+    esc_html_e( 'EasyPost Test Mode', 'gyta-buyback' );
+    ?></strong> — <?php 
+    esc_html_e( 'Test API key active. Labels use test endpoints.', 'gyta-buyback' );
+    ?></p></div>
 	<?php 
 } elseif ( $key_mode === 'production' ) {
     ?>
-		<div class="notice notice-info"><p><strong>✅ EasyPost Production Mode</strong> — Live shipments and charges.</p></div>
+		<div class="notice notice-info"><p><strong>✅ <?php 
+    esc_html_e( 'EasyPost Production Mode', 'gyta-buyback' );
+    ?></strong> — <?php 
+    esc_html_e( 'Live shipments and charges.', 'gyta-buyback' );
+    ?></p></div>
 	<?php 
 }
 ?>
@@ -77,7 +85,11 @@ foreach ( $tabs as $tab_id => $tab_label ) {
 	<?php 
 if ( !wcpti_isWooCommerceActivated() ) {
     ?>
-		<div class="notice notice-error"><p><strong>WooCommerce must be installed and activated</strong> to configure Gyta BuyBack settings.</p></div>
+		<div class="notice notice-error"><p><strong><?php 
+    esc_html_e( 'WooCommerce must be installed and activated', 'gyta-buyback' );
+    ?></strong> <?php 
+    esc_html_e( 'to configure Gyta BuyBack settings.', 'gyta-buyback' );
+    ?></p></div>
 	<?php 
 } elseif ( $current_tab === 'batch' ) {
     ?>
@@ -217,20 +229,42 @@ if ( !wcpti_isWooCommerceActivated() ) {
 if ( wcpti_fs()->is_free_plan() ) {
     ?>
 		<div class='postbox' style="margin-top: 20px;">
-			<div class="postbox-header"><h2 class="hndle">Upgrade</h2></div>
+			<div class="postbox-header"><h2 class="hndle"><?php 
+    esc_html_e( 'Upgrade', 'gyta-buyback' );
+    ?></h2></div>
 			<div class='inside'>
-				<p>Features you're missing out on:</p>
+				<p><?php 
+    esc_html_e( "Features you're missing out on:", 'gyta-buyback' );
+    ?></p>
 				<ul style="list-style: disc; margin-left: 20px;">
-					<li>Premium Support</li>
-					<li>Venmo Payment Method</li>
-					<li>Zelle Payment Method</li>
-					<li>Interac eTransfer Payment Method</li>
-					<li>Tracking Number in admin order-view</li>
-					<li>Link to Shipping Label in admin order-view</li>
-					<li>Batch Labels &amp; Scan Forms</li>
-					<li>Hide unneeded product variation fields</li>
+					<li><?php 
+    esc_html_e( 'Premium Support', 'gyta-buyback' );
+    ?></li>
+					<li><?php 
+    esc_html_e( 'Venmo Payment Method', 'gyta-buyback' );
+    ?></li>
+					<li><?php 
+    esc_html_e( 'Zelle Payment Method', 'gyta-buyback' );
+    ?></li>
+					<li><?php 
+    esc_html_e( 'Interac eTransfer Payment Method', 'gyta-buyback' );
+    ?></li>
+					<li><?php 
+    esc_html_e( 'Tracking Number in admin order-view', 'gyta-buyback' );
+    ?></li>
+					<li><?php 
+    esc_html_e( 'Link to Shipping Label in admin order-view', 'gyta-buyback' );
+    ?></li>
+					<li><?php 
+    esc_html_e( 'Batch Labels &amp; Scan Forms', 'gyta-buyback' );
+    ?></li>
+					<li><?php 
+    esc_html_e( 'Hide unneeded product variation fields', 'gyta-buyback' );
+    ?></li>
 				</ul>
-				<p><a href="admin.php?page=wcpti-menu-pricing" class="button">Upgrade now</a></p>
+				<p><a href="admin.php?page=wcpti-menu-pricing" class="button"><?php 
+    esc_html_e( 'Upgrade now', 'gyta-buyback' );
+    ?></a></p>
 			</div>
 		</div>
 	<?php 

@@ -139,14 +139,14 @@ class WCPTI_Batch_Shipping {
         if ( empty( $shipment_ids ) ) {
             return array(
                 'success' => false,
-                'error'   => 'No shipment IDs provided',
+                'error'   => __( 'No shipment IDs provided', 'gyta-buyback' ),
             );
         }
         $client = new WCPTI_EasyPost_Client();
         if ( !$client->is_sdk_active() ) {
             return array(
                 'success' => false,
-                'error'   => 'EasyPost SDK not available',
+                'error'   => __( 'EasyPost SDK not available', 'gyta-buyback' ),
             );
         }
         try {
@@ -218,7 +218,9 @@ class WCPTI_Batch_Shipping {
         }
         ?>
         <div class="wrap">
-            <h1>Batch Labels</h1>
+            <h1><?php 
+        esc_html_e( 'Batch Labels', 'gyta-buyback' );
+        ?></h1>
 
             <?php 
         if ( $scan_form_result ) {
@@ -227,15 +229,22 @@ class WCPTI_Batch_Shipping {
             if ( $scan_form_result['success'] ) {
                 ?>
                     <div class="notice notice-success"><p>
-                        Scan form created! <a href="<?php 
-                echo esc_url( $scan_form_result['scan_form_url'] );
-                ?>" target="_blank">Download Scan Form (PDF)</a>
+                        <?php 
+                printf( 
+                    /* translators: 1: opening link tag, 2: closing link tag */
+                    esc_html__( 'Scan form created! %1$sDownload Scan Form (PDF)%2$s', 'gyta-buyback' ),
+                    '<a href="' . esc_url( $scan_form_result['scan_form_url'] ) . '" target="_blank">',
+                    '</a>'
+                 );
+                ?>
                     </p></div>
                 <?php 
             } else {
                 ?>
                     <div class="notice notice-error"><p>
-                        Scan form error: <?php 
+                        <?php 
+                esc_html_e( 'Scan form error:', 'gyta-buyback' );
+                ?> <?php 
                 echo esc_html( $scan_form_result['error'] );
                 ?>
                     </p></div>
@@ -250,27 +259,33 @@ class WCPTI_Batch_Shipping {
         if ( isset( $_GET['wcpti_batch_success'] ) ) {
             ?>
                 <div class="notice notice-success is-dismissible"><p>
-                    Batch complete: <?php 
-            echo intval( $_GET['wcpti_batch_success'] );
-            ?> labels created,
                     <?php 
-            echo intval( $_GET['wcpti_batch_failed'] ?? 0 );
-            ?> failed,
-                    <?php 
-            echo intval( $_GET['wcpti_batch_skipped'] ?? 0 );
-            ?> skipped.
+            printf(
+                /* translators: 1: created count, 2: failed count, 3: skipped count */
+                esc_html__( 'Batch complete: %1$d labels created, %2$d failed, %3$d skipped.', 'gyta-buyback' ),
+                intval( $_GET['wcpti_batch_success'] ),
+                intval( $_GET['wcpti_batch_failed'] ?? 0 ),
+                intval( $_GET['wcpti_batch_skipped'] ?? 0 )
+            );
+            ?>
                 </p></div>
             <?php 
         }
         ?>
 
-            <h2>Orders Needing Labels (<?php 
-        echo count( $candidates );
-        ?>)</h2>
+            <h2><?php 
+        printf( 
+            /* translators: %d: number of orders */
+            esc_html__( 'Orders Needing Labels (%d)', 'gyta-buyback' ),
+            count( $candidates )
+         );
+        ?></h2>
             <?php 
         if ( empty( $candidates ) ) {
             ?>
-                <p>No pending orders need shipping labels.</p>
+                <p><?php 
+            esc_html_e( 'No pending orders need shipping labels.', 'gyta-buyback' );
+            ?></p>
             <?php 
         } else {
             ?>
@@ -285,11 +300,21 @@ class WCPTI_Batch_Shipping {
                         <thead>
                             <tr>
                                 <th><input type="checkbox" id="wcpti-select-all"></th>
-                                <th>Order</th>
-                                <th>Date</th>
-                                <th>Customer</th>
-                                <th>Status</th>
-                                <th>Total</th>
+                                <th><?php 
+            esc_html_e( 'Order', 'gyta-buyback' );
+            ?></th>
+                                <th><?php 
+            esc_html_e( 'Date', 'gyta-buyback' );
+            ?></th>
+                                <th><?php 
+            esc_html_e( 'Customer', 'gyta-buyback' );
+            ?></th>
+                                <th><?php 
+            esc_html_e( 'Status', 'gyta-buyback' );
+            ?></th>
+                                <th><?php 
+            esc_html_e( 'Total', 'gyta-buyback' );
+            ?></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -324,7 +349,9 @@ class WCPTI_Batch_Shipping {
                         </tbody>
                     </table>
                     <p class="submit">
-                        <button type="submit" class="button-primary">Create Labels for Selected Orders</button>
+                        <button type="submit" class="button-primary"><?php 
+            esc_html_e( 'Create Labels for Selected Orders', 'gyta-buyback' );
+            ?></button>
                     </p>
                 </form>
                 <script>
@@ -337,11 +364,15 @@ class WCPTI_Batch_Shipping {
         ?>
 
             <hr>
-            <h2>Recent Orders with Labels</h2>
+            <h2><?php 
+        esc_html_e( 'Recent Orders with Labels', 'gyta-buyback' );
+        ?></h2>
             <?php 
         if ( empty( $orders_with_labels ) ) {
             ?>
-                <p>No orders with shipping labels yet.</p>
+                <p><?php 
+            esc_html_e( 'No orders with shipping labels yet.', 'gyta-buyback' );
+            ?></p>
             <?php 
         } else {
             ?>
@@ -353,11 +384,21 @@ class WCPTI_Batch_Shipping {
                         <thead>
                             <tr>
                                 <th><input type="checkbox" id="wcpti-scan-select-all"></th>
-                                <th>Order</th>
-                                <th>Date</th>
-                                <th>Tracking</th>
-                                <th>Carrier</th>
-                                <th>Label</th>
+                                <th><?php 
+            esc_html_e( 'Order', 'gyta-buyback' );
+            ?></th>
+                                <th><?php 
+            esc_html_e( 'Date', 'gyta-buyback' );
+            ?></th>
+                                <th><?php 
+            esc_html_e( 'Tracking', 'gyta-buyback' );
+            ?></th>
+                                <th><?php 
+            esc_html_e( 'Carrier', 'gyta-buyback' );
+            ?></th>
+                                <th><?php 
+            esc_html_e( 'Label', 'gyta-buyback' );
+            ?></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -392,7 +433,9 @@ class WCPTI_Batch_Shipping {
                 if ( $label ) {
                     ?><a href="<?php 
                     echo esc_url( $label );
-                    ?>" target="_blank">View</a><?php 
+                    ?>" target="_blank"><?php 
+                    esc_html_e( 'View', 'gyta-buyback' );
+                    ?></a><?php 
                 } else {
                     ?>—<?php 
                 }
@@ -404,7 +447,9 @@ class WCPTI_Batch_Shipping {
                         </tbody>
                     </table>
                     <p class="submit">
-                        <button type="submit" name="wcpti_create_scan_form" value="1" class="button-secondary">Generate Scan Form for Selected</button>
+                        <button type="submit" name="wcpti_create_scan_form" value="1" class="button-secondary"><?php 
+            esc_html_e( 'Generate Scan Form for Selected', 'gyta-buyback' );
+            ?></button>
                     </p>
                 </form>
                 <script>

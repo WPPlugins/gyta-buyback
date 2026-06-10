@@ -25,7 +25,7 @@ do_action( 'woocommerce_email_header', $email_heading, $email ); ?>
 <?php
 $text_to_display = get_option( 'wcpti_settings_order_placed_local_drop_off' );
 if($text_to_display=='') {
-	$text_to_display = 'Thanks for your order.  Please drop off your item(s) during our normal business hours.';
+	$text_to_display = __( 'Thanks for your order. Please drop off your item(s) during our normal business hours.', 'gyta-buyback' );
 }
 ?>
 
@@ -38,20 +38,28 @@ if($text_to_display=='') {
 			//esc_html_e( 'Thanks for your order. It’s on-hold until we confirm that payment has been received. In the meantime, here’s a reminder of what you ordered:', 'woocommerce' );
 			//esc_html_e( 'Thanks for your order.  Please <a href="'.$wcpti_easypost_postage_label_png_url.'">print your shipping label</a> and package your item(s) below carefully!', 'woocommerce' );
 			?>
-				Thanks for your order.  Please <a href="<?php echo esc_url( $wcpti_easypost_postage_label_png_url ); ?>">print your shipping label</a> and package your item(s) below carefully!
+				<?php
+				printf(
+					/* translators: %1$s: opening <a> tag linking to the shipping label, %2$s: closing </a> tag */
+					esc_html__( 'Thanks for your order. Please %1$sprint your shipping label%2$s and package your item(s) below carefully!', 'gyta-buyback' ),
+					'<a href="' . esc_url( $wcpti_easypost_postage_label_png_url ) . '">',
+					'</a>'
+				);
+				?>
 			<?php
 		} else if(isLocalPickup($order)) {
-			esc_html_e( $text_to_display, 'woocommerce' );
+			echo esc_html( $text_to_display );
 
 		} else if(get_option( 'wcpti_settings_vpfi_use_easypost' )!='no') {
 			
 			$wcpti_easypost_error = $order->get_meta('_wcpti_easypost_error');
-			$html = 'Thanks for your order.  Something went wrong with your shipping label.';
+			$html = __( 'Thanks for your order. Something went wrong with your shipping label.', 'gyta-buyback' );
 			if($wcpti_easypost_error!='') {
-				$html .= ' The error was: '.$wcpti_easypost_error;
+				/* translators: %s: error message from the shipping provider */
+				$html .= ' ' . sprintf( __( 'The error was: %s', 'gyta-buyback' ), $wcpti_easypost_error );
 			}
-			$html .= ' Please contact us to get a copy of your shipping label.';
-			esc_html_e( $html, 'woocommerce' );
+			$html .= ' ' . __( 'Please contact us to get a copy of your shipping label.', 'gyta-buyback' );
+			echo esc_html( $html );
 		} else {
 			// No label, no local pickup, no shipping being used here at all.
 		}

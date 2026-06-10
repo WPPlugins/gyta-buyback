@@ -5,6 +5,47 @@ if ( !defined( 'ABSPATH' ) ) {
     // Exit if accessed directly
 }
 /**
+ * Translation string registry — NEVER executed.
+ *
+ * Each gateway declares its checkout title, description and field labels as
+ * class property literals, which `wp i18n make-pot` cannot extract. Listing
+ * those literals here as plain __() calls lets the extractor add them to the
+ * POT. Runtime translation still happens via __()/esc_html__() on the property
+ * values where they are displayed (init_form_fields(), payment_fields(),
+ * validate_fields(), and admin_order_modifications.php). Keep in sync when a
+ * gateway or field is added or renamed.
+ */
+function wcpti_register_gateway_i18n_strings() {
+    // Gateway checkout titles.
+    __( 'PayPal', 'gyta-buyback' );
+    __( 'Check', 'gyta-buyback' );
+    __( 'Amazon Gift Card', 'gyta-buyback' );
+    __( 'Zelle', 'gyta-buyback' );
+    __( 'Venmo', 'gyta-buyback' );
+    __( 'Interac e-Transfer', 'gyta-buyback' );
+    __( 'Bank Transfer', 'gyta-buyback' );
+    __( 'ACH Transfer', 'gyta-buyback' );
+    // Gateway checkout descriptions.
+    __( 'Get Paid via PayPal after we receive your package.', 'gyta-buyback' );
+    __( 'Receive a check payment after we receive your package.', 'gyta-buyback' );
+    __( 'Receive an Amazon Gift Card after we receive your package.', 'gyta-buyback' );
+    __( 'Receive a payment via Zelle after we receive your package.', 'gyta-buyback' );
+    __( 'Receive a payment via Venmo after we receive your package.', 'gyta-buyback' );
+    __( 'Receive a payment via Interac e-Transfer after we receive your package.', 'gyta-buyback' );
+    __( 'Receive a payment via bank transfer after we receive your package.', 'gyta-buyback' );
+    __( 'ACH Transfer for established customers', 'gyta-buyback' );
+    // Checkout field labels.
+    __( 'PayPal Email Address', 'gyta-buyback' );
+    __( 'Amazon Gift Card email address', 'gyta-buyback' );
+    __( 'Zelle Address [email or phone]', 'gyta-buyback' );
+    __( 'Venmo Address [email or phone]', 'gyta-buyback' );
+    __( 'Interac e-Transfer email address', 'gyta-buyback' );
+    __( 'Full Name', 'gyta-buyback' );
+    __( 'Account Number', 'gyta-buyback' );
+    __( 'Sort Code', 'gyta-buyback' );
+}
+
+/**
  * Start: TradeIn Payment Methods
  *
  * Refactored in v2.0.0: Shared logic lives in WCPTI_generic_gateway.
@@ -73,24 +114,24 @@ function wcpti_init_gateway_class() {
         public function init_form_fields() {
             $this->form_fields = array(
                 'enabled'     => array(
-                    'title'       => 'Enable/Disable',
-                    'label'       => 'Enable ' . $this->method_title,
+                    'title'       => __( 'Enable/Disable', 'gyta-buyback' ),
+                    'label'       => sprintf( __( 'Enable %s', 'gyta-buyback' ), $this->method_title ),
                     'type'        => 'checkbox',
                     'description' => '',
                     'default'     => $this->gateway_default_enabled,
                 ),
                 'title'       => array(
-                    'title'       => 'Title',
+                    'title'       => __( 'Title', 'gyta-buyback' ),
                     'type'        => 'text',
-                    'description' => 'This controls the title which the user sees during checkout.',
-                    'default'     => $this->gateway_default_title,
+                    'description' => __( 'This controls the title which the user sees during checkout.', 'gyta-buyback' ),
+                    'default'     => ( '' !== $this->gateway_default_title ? __( $this->gateway_default_title, 'gyta-buyback' ) : '' ),
                     'desc_tip'    => true,
                 ),
                 'description' => array(
-                    'title'       => 'Description',
+                    'title'       => __( 'Description', 'gyta-buyback' ),
                     'type'        => 'textarea',
-                    'description' => 'This controls the description which the user sees during checkout.',
-                    'default'     => $this->gateway_default_description,
+                    'description' => __( 'This controls the description which the user sees during checkout.', 'gyta-buyback' ),
+                    'default'     => ( '' !== $this->gateway_default_description ? __( $this->gateway_default_description, 'gyta-buyback' ) : '' ),
                 ),
             );
         }
@@ -171,7 +212,8 @@ function wcpti_init_gateway_class() {
                 }
                 $field_key = $this->id . '-' . $field_def['key'];
                 if ( !isset( $_POST[$field_key] ) || empty( sanitize_text_field( wp_unslash( $_POST[$field_key] ) ) ) ) {
-                    wc_add_notice( '<b>' . esc_html( $field_def['label'] ) . '</b> is required', 'error' );
+                    /* translators: %s: the required checkout field's label */
+                    wc_add_notice( sprintf( __( '%s is required', 'gyta-buyback' ), '<b>' . esc_html( __( $field_def['label'], 'gyta-buyback' ) ) . '</b>' ), 'error' );
                     return false;
                 }
             }

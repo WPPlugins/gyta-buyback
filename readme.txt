@@ -7,7 +7,7 @@ Tags: woocommerce, buyback, trade-in, tradein, easypost
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.5.2
+Stable tag: 1.5.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -245,6 +245,14 @@ This plugin includes the Freemius SDK for premium licensing and updates. Data is
 
 == Changelog ==
 
+= 1.5.3 =
+* New: Full internationalization — every user-facing string is now translatable, with the text domain loaded on `init` for WordPress 6.7+ compatibility.
+* New: Bundled translations for 10 languages that load automatically by site language — German (de_DE + Austrian de_AT), Spanish, French, Italian, Brazilian Portuguese, Dutch, Russian, Japanese, Simplified Chinese, and Polish.
+* New: Checkout, the customer approve/decline flow, shipping-label buttons, order emails, payment methods, the admin dashboard, and the Batch Labels page are all localized.
+* Fix: The checkout relabel ("Billing details" → "Contact Information") now applies on non-English sites; it previously only matched the English source text.
+* Fix: Corrected admin and email strings that used the wrong text domain or passed variables to translation functions and therefore never translated.
+* Dev: Added the `gyta-buyback.pot` template and enabled `wp_set_script_translations()` for the Blocks checkout. Wording can be customized with Loco Translate.
+
 = 1.5.2 =
 * Fix: Customer Approve/Decline buttons now work. The approval form was submitting an empty order reference, so customer clicks were silently ignored.
 
@@ -256,3 +264,8 @@ This plugin includes the Freemius SDK for premium licensing and updates. Data is
 
 View the complete version history here:
 <a href="https://gytabuyback.com/version-history/" target="_blank">https://gytabuyback.com/version-history/</a>
+
+== Upgrade Notice ==
+
+= 1.5.3 =
+Gyta BuyBack is now fully translatable and ships with 10 bundled languages (including German and Austrian German) that load automatically based on your site language.

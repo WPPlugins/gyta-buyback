@@ -43,7 +43,7 @@ class WCPTI_Settings_Tab {
         $settings[] = array(
             'name' => __( 'Gyta BuyBack Settings', 'gyta-buyback' ),
             'type' => 'title',
-            'desc' => 'Please carefully utilize all of the settings below',
+            'desc' => __( 'Please carefully utilize all of the settings below', 'gyta-buyback' ),
             'id'   => 'wcpti_settings_tab_section_title_ptis',
         );
         $settings[] = array(
@@ -53,7 +53,7 @@ class WCPTI_Settings_Tab {
         $settings[] = array(
             'name' => __( 'Mailing Address', 'gyta-buyback' ),
             'type' => 'title',
-            'desc' => 'Where do you want the products you\'re buying to be mailed to?',
+            'desc' => __( 'Where do you want the products you\'re buying to be mailed to?', 'gyta-buyback' ),
             'id'   => 'wcpti_settings_tab_section_title_mailing_address',
         );
         $settings[] = array(
@@ -97,14 +97,14 @@ class WCPTI_Settings_Tab {
             'name'    => __( 'Country', 'gyta-buyback' ),
             'type'    => 'select',
             'options' => array(
-                'US' => "United States",
-                'AU' => 'Australia',
-                'AT' => 'Austria',
-                "CA" => "Canada",
-                "DE" => 'Germany',
-                'ES' => 'Spain',
-                'MX' => 'Mexico',
-                "GB" => 'United Kingdom',
+                'US' => __( 'United States', 'gyta-buyback' ),
+                'AU' => __( 'Australia', 'gyta-buyback' ),
+                'AT' => __( 'Austria', 'gyta-buyback' ),
+                "CA" => __( 'Canada', 'gyta-buyback' ),
+                "DE" => __( 'Germany', 'gyta-buyback' ),
+                'ES' => __( 'Spain', 'gyta-buyback' ),
+                'MX' => __( 'Mexico', 'gyta-buyback' ),
+                "GB" => __( 'United Kingdom', 'gyta-buyback' ),
             ),
             'id'      => 'wcpti_settings_country',
         );
@@ -120,7 +120,7 @@ class WCPTI_Settings_Tab {
         $settings[] = array(
             'name' => __( 'Checkout Options', 'gyta-buyback' ),
             'type' => 'title',
-            'desc' => 'Clean up and modify the WooCommerce default checkout options to make it more buyback friendly',
+            'desc' => __( 'Clean up and modify the WooCommerce default checkout options to make it more buyback friendly', 'gyta-buyback' ),
             'id'   => 'wcpti_settings_tab_section_title_checkout_options',
         );
         $settings[] = array(
@@ -174,7 +174,7 @@ class WCPTI_Settings_Tab {
         $settings[] = array(
             'name' => __( 'Variable Product Fields', 'gyta-buyback' ),
             'type' => 'title',
-            'desc' => 'Hide various fields in the product-variations administration screen to make it easier to set up and change prices.',
+            'desc' => __( 'Hide various fields in the product-variations administration screen to make it easier to set up and change prices.', 'gyta-buyback' ),
             'id'   => 'wcpti_settings_tab_variable_product_options',
         );
         // Free plan: show grayed-out disabled fields with upgrade prompt
@@ -186,18 +186,38 @@ class WCPTI_Settings_Tab {
             esc_html__( 'Upgrade to Pro →', 'gyta-buyback' )
         );
         $disabled_fields = array(
-            'Image'        => 'Hide Image display',
-            'SKU'          => 'Hide SKU display',
-            'Stock Status' => 'Hide Stock Status display',
-            'Description'  => 'Hide Description display',
-            'Use EasyPost' => 'Use EasyPost to generate shipping labels',
+            array(
+                'key'  => 'Image',
+                'name' => __( 'Image', 'gyta-buyback' ),
+                'desc' => __( 'Hide Image display', 'gyta-buyback' ),
+            ),
+            array(
+                'key'  => 'SKU',
+                'name' => __( 'SKU', 'gyta-buyback' ),
+                'desc' => __( 'Hide SKU display', 'gyta-buyback' ),
+            ),
+            array(
+                'key'  => 'Stock Status',
+                'name' => __( 'Stock Status', 'gyta-buyback' ),
+                'desc' => __( 'Hide Stock Status display', 'gyta-buyback' ),
+            ),
+            array(
+                'key'  => 'Description',
+                'name' => __( 'Description', 'gyta-buyback' ),
+                'desc' => __( 'Hide Description display', 'gyta-buyback' ),
+            ),
+            array(
+                'key'  => 'Use EasyPost',
+                'name' => __( 'Use EasyPost', 'gyta-buyback' ),
+                'desc' => __( 'Use EasyPost to generate shipping labels', 'gyta-buyback' ),
+            )
         );
-        foreach ( $disabled_fields as $name => $desc ) {
+        foreach ( $disabled_fields as $field ) {
             $settings[] = array(
-                'name'              => __( $name, 'gyta-buyback' ),
+                'name'              => $field['name'],
                 'type'              => 'checkbox',
-                'desc'              => '<span style="color:#a7aaad;">' . esc_html__( $desc, 'gyta-buyback' ) . '</span>',
-                'id'                => 'wcpti_settings_vpfi_disabled_' . sanitize_key( $name ),
+                'desc'              => '<span style="color:#a7aaad;">' . esc_html( $field['desc'] ) . '</span>',
+                'id'                => 'wcpti_settings_vpfi_disabled_' . sanitize_key( $field['key'] ),
                 'default'           => 'no',
                 'custom_attributes' => array(
                     'disabled' => 'disabled',
@@ -216,7 +236,7 @@ class WCPTI_Settings_Tab {
         $settings[] = array(
             'name' => __( 'EasyPost', 'gyta-buyback' ),
             'type' => 'title',
-            'desc' => 'Use EasyPost to handle shipping label generation',
+            'desc' => __( 'Use EasyPost to handle shipping label generation', 'gyta-buyback' ),
             'id'   => 'wcpti_settings_tab_section_title_easypost_options',
         );
         // mode is determined by the API key, shouldn't be based on selection here (EasyPost API doesn't line up with how they're distributing API keys)
@@ -242,7 +262,7 @@ class WCPTI_Settings_Tab {
         $settings[] = array(
             'name' => __( 'Webhooks', 'gyta-buyback' ),
             'type' => 'title',
-            'desc' => sprintf( 'Receive real-time tracking updates from EasyPost. Add this URL as a webhook in your <a href="https://www.easypost.com/account/webhooks" target="_blank">EasyPost Dashboard</a>: <code>%s</code>', esc_url( rest_url( 'wcpti/v1/easypost-webhook' ) ) ),
+            'desc' => sprintf( __( 'Receive real-time tracking updates from EasyPost. Add this URL as a webhook in your <a href="https://www.easypost.com/account/webhooks" target="_blank">EasyPost Dashboard</a>: <code>%s</code>', 'gyta-buyback' ), esc_url( rest_url( 'wcpti/v1/easypost-webhook' ) ) ),
             'id'   => 'wcpti_settings_tab_section_title_webhooks',
         );
         $settings[] = array(
@@ -265,7 +285,7 @@ class WCPTI_Settings_Tab {
         $settings[] = array(
             'name' => __( 'EasyPost Advanced', 'gyta-buyback' ),
             'type' => 'title',
-            'desc' => 'Shipping service, label format, insurance, and carrier-specific options.',
+            'desc' => __( 'Shipping service, label format, insurance, and carrier-specific options.', 'gyta-buyback' ),
             'id'   => 'wcpti_settings_tab_section_title_easypost_advanced',
         );
         $settings[] = array(
@@ -287,7 +307,7 @@ class WCPTI_Settings_Tab {
             'name'    => __( 'Royal Mail Predefined Package', 'gyta-buyback' ),
             'type'    => 'select',
             'options' => [
-                ''             => 'Please Select',
+                ''             => __( 'Please Select', 'gyta-buyback' ),
                 'LARGELETTER'  => 'LARGELETTER',
                 'SMALLPARCEL'  => 'SMALLPARCEL',
                 'MEDIUMPARCEL' => 'MEDIUMPARCEL',
@@ -301,11 +321,11 @@ class WCPTI_Settings_Tab {
             'name'    => __( 'Label Format', 'gyta-buyback' ),
             'type'    => 'select',
             'options' => array(
-                ''     => 'Default (carrier default)',
-                'PNG'  => 'PNG (Image)',
-                'PDF'  => 'PDF (Document)',
-                'ZPL'  => 'ZPL (Thermal Printer)',
-                'EPL2' => 'EPL2 (Thermal Printer)',
+                ''     => __( 'Default (carrier default)', 'gyta-buyback' ),
+                'PNG'  => __( 'PNG (Image)', 'gyta-buyback' ),
+                'PDF'  => __( 'PDF (Document)', 'gyta-buyback' ),
+                'ZPL'  => __( 'ZPL (Thermal Printer)', 'gyta-buyback' ),
+                'EPL2' => __( 'EPL2 (Thermal Printer)', 'gyta-buyback' ),
             ),
             'desc'    => __( 'Preferred format for shipping labels. Leave at default to use the carrier\'s standard format.', 'gyta-buyback' ),
             'id'      => 'wcpti_settings_easypost_label_format',
@@ -322,8 +342,8 @@ class WCPTI_Settings_Tab {
             'name'    => __( 'Insurance Amount', 'gyta-buyback' ),
             'type'    => 'select',
             'options' => array(
-                'order_total' => 'Use Order Total',
-                'custom'      => 'Custom Amount (enter below)',
+                'order_total' => __( 'Use Order Total', 'gyta-buyback' ),
+                'custom'      => __( 'Custom Amount (enter below)', 'gyta-buyback' ),
             ),
             'desc'    => __( 'How to calculate the insurance value.', 'gyta-buyback' ),
             'id'      => 'wcpti_settings_easypost_insurance_amount',
@@ -347,7 +367,7 @@ class WCPTI_Settings_Tab {
         $settings[] = array(
             'name' => __( 'Email Content', 'gyta-buyback' ),
             'type' => 'title',
-            'desc' => 'Additional customization to emails.',
+            'desc' => __( 'Additional customization to emails.', 'gyta-buyback' ),
             'id'   => 'wcpti_settings_tab_section_title_email_options',
         );
         $settings[] = array(

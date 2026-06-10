@@ -1,0 +1,1308 @@
+# NOTE: AI-assisted translation — pending native review.
+# Copyright (C) 2026 Gaucho Plugins
+# This file is distributed under the same license as the Gyta BuyBack (Premium) plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Gyta BuyBack (Premium) 1.5.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gyta-buyback\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-06-09T21:40:41+00:00\n"
+"PO-Revision-Date: 2026-06-09T21:40:41+00:00\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: gyta-buyback\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. Plugin Name of the plugin
+#: gyta-buyback.php
+msgid "Gyta BuyBack (Premium)"
+msgstr "Gyta BuyBack (Premium)"
+
+#. Plugin URI of the plugin
+#: gyta-buyback.php
+msgid "https://gytabuyback.com/"
+msgstr "https://gytabuyback.com/"
+
+#. Description of the plugin
+#: gyta-buyback.php
+msgid ""
+"Complete Product Trade-In and BuyBack System. Upgrades WooCommerce into a "
+"trade-in system so you can run a buyback site purchasing phones, "
+"electronics, or anything else."
+msgstr ""
+"Sistema completo de troca e recompra de produtos. Transforma o WooCommerce "
+"em um sistema de troca para que você possa administrar um site de recompra "
+"adquirindo celulares, eletrônicos ou qualquer outro item."
+
+#. Author of the plugin
+#: gyta-buyback.php
+msgid "Gaucho Plugins"
+msgstr "Gaucho Plugins"
+
+#. Author URI of the plugin
+#: gyta-buyback.php
+msgid "https://gauchoplugins.com"
+msgstr "https://gauchoplugins.com"
+
+#: admin/dashboard.php:8 admin/settings-page.php:19
+msgid "Settings saved."
+msgstr "Configurações salvas."
+
+#: admin/dashboard.php:16
+msgid "General"
+msgstr "Geral"
+
+#: admin/dashboard.php:17
+msgid "Checkout"
+msgstr "Finalização de compra"
+
+#: admin/dashboard.php:18 includes/settings.php:334
+msgid "EasyPost"
+msgstr "EasyPost"
+
+#: admin/dashboard.php:19
+msgid "Email"
+msgstr "E-mail"
+
+#: admin/dashboard.php:20 includes/class-wcpti-batch-shipping.php:221
+msgid "Batch Labels"
+msgstr "Etiquetas em lote"
+
+#: admin/dashboard.php:59 admin/settings-page.php:33
+msgid "EasyPost Test Mode"
+msgstr "Modo de teste do EasyPost"
+
+#: admin/dashboard.php:59
+msgid "Test API key active. Labels use test endpoints."
+msgstr "Chave de API de teste ativa. As etiquetas usam endpoints de teste."
+
+#: admin/dashboard.php:61 admin/settings-page.php:37
+msgid "EasyPost Production Mode"
+msgstr "Modo de produção do EasyPost"
+
+#: admin/dashboard.php:61
+msgid "Live shipments and charges."
+msgstr "Envios e cobranças reais."
+
+#: admin/dashboard.php:74
+msgid "WooCommerce must be installed and activated"
+msgstr "O WooCommerce precisa estar instalado e ativado"
+
+#: admin/dashboard.php:74
+msgid "to configure Gyta BuyBack settings."
+msgstr "para configurar as opções do Gyta BuyBack."
+
+#: admin/dashboard.php:85
+msgid "Batch Labels is a Premium Feature"
+msgstr "Etiquetas em lote é um recurso Premium"
+
+#: admin/dashboard.php:86
+msgid ""
+"Create shipping labels in bulk, generate scan forms for carrier pickup, and "
+"manage high-volume orders with ease."
+msgstr ""
+"Crie etiquetas de envio em massa, gere formulários de digitalização para "
+"coleta pela transportadora e gerencie pedidos de alto volume com facilidade."
+
+#: admin/dashboard.php:88 gyta-buyback.php:320
+#: includes/cart_to_order_conversion.php:50 includes/settings.php:302
+msgid "Upgrade to Pro →"
+msgstr "Atualize para o Pro →"
+
+#: admin/dashboard.php:94
+msgid "Orders Without Shipping Labels"
+msgstr "Pedidos sem etiquetas de envio"
+
+#: admin/dashboard.php:98 admin/dashboard.php:113
+#: includes/class-wcpti-batch-shipping.php:252
+#: includes/class-wcpti-batch-shipping.php:294
+msgid "Order"
+msgstr "Pedido"
+
+#: admin/dashboard.php:99 admin/dashboard.php:114
+#: includes/class-wcpti-batch-shipping.php:253
+#: includes/class-wcpti-batch-shipping.php:295
+msgid "Date"
+msgstr "Data"
+
+#: admin/dashboard.php:100 includes/class-wcpti-batch-shipping.php:255
+msgid "Status"
+msgstr "Status"
+
+#: admin/dashboard.php:101 includes/class-wcpti-batch-shipping.php:254
+msgid "Customer"
+msgstr "Cliente"
+
+#: admin/dashboard.php:102 includes/class-wcpti-batch-shipping.php:256
+msgid "Total"
+msgstr "Total"
+
+#: admin/dashboard.php:105
+msgid "Upgrade to view and manage orders here"
+msgstr "Atualize para visualizar e gerenciar pedidos aqui"
+
+#: admin/dashboard.php:109 includes/class-wcpti-batch-shipping.php:284
+msgid "Recent Orders with Labels"
+msgstr "Pedidos recentes com etiquetas"
+
+#: admin/dashboard.php:115 includes/class-wcpti-batch-shipping.php:298
+msgid "Label"
+msgstr "Etiqueta"
+
+#: admin/dashboard.php:116 includes/class-wcpti-batch-shipping.php:296
+msgid "Tracking"
+msgstr "Rastreamento"
+
+#: admin/dashboard.php:117 includes/class-wcpti-batch-shipping.php:297
+msgid "Carrier"
+msgstr "Transportadora"
+
+#: admin/dashboard.php:120
+msgid "Upgrade to view label history here"
+msgstr "Atualize para visualizar o histórico de etiquetas aqui"
+
+#: admin/dashboard.php:160 admin/settings-page.php:54
+msgid "Save changes"
+msgstr "Salvar alterações"
+
+#: admin/dashboard.php:168
+msgid "Upgrade"
+msgstr "Atualizar"
+
+#: admin/dashboard.php:170
+msgid "Features you're missing out on:"
+msgstr "Recursos que você está perdendo:"
+
+#: admin/dashboard.php:172
+msgid "Premium Support"
+msgstr "Suporte Premium"
+
+#: admin/dashboard.php:173
+msgid "Venmo Payment Method"
+msgstr "Método de pagamento Venmo"
+
+#: admin/dashboard.php:174
+msgid "Zelle Payment Method"
+msgstr "Método de pagamento Zelle"
+
+#: admin/dashboard.php:175
+msgid "Interac eTransfer Payment Method"
+msgstr "Método de pagamento Interac eTransfer"
+
+#: admin/dashboard.php:176
+msgid "Tracking Number in admin order-view"
+msgstr "Número de rastreamento na visualização do pedido no admin"
+
+#: admin/dashboard.php:177
+msgid "Link to Shipping Label in admin order-view"
+msgstr "Link para a etiqueta de envio na visualização do pedido no admin"
+
+#: admin/dashboard.php:178
+msgid "Batch Labels &amp; Scan Forms"
+msgstr "Etiquetas em lote &amp; formulários de digitalização"
+
+#: admin/dashboard.php:179
+msgid "Hide unneeded product variation fields"
+msgstr "Ocultar campos desnecessários de variação de produto"
+
+#: admin/dashboard.php:181
+msgid "Upgrade now"
+msgstr "Atualizar agora"
+
+#: admin/settings-page.php:29 includes/settings.php:56
+msgid "Gyta BuyBack Settings"
+msgstr "Configurações do Gyta BuyBack"
+
+#: admin/settings-page.php:33
+msgid ""
+"You are using a test API key. Labels and tracking will use test endpoints."
+msgstr ""
+"Você está usando uma chave de API de teste. As etiquetas e o rastreamento "
+"usarão endpoints de teste."
+
+#: admin/settings-page.php:37
+msgid "API calls will create real shipments and charges."
+msgstr "As chamadas de API criarão envios e cobranças reais."
+
+#: admin/settings-page.php:43
+msgid "EasyPost SDK Active"
+msgstr "SDK do EasyPost ativo"
+
+#. translators: %s: EasyPost SDK version
+#: admin/settings-page.php:43
+#, php-format
+msgid "Using the official EasyPost PHP SDK v%s for enhanced reliability."
+msgstr "Usando o SDK oficial do EasyPost para PHP v%s para maior confiabilidade."
+
+#: gyta-buyback.php:108 includes/class-wcpti-admin-notices.php:130
+msgid "Unauthorized"
+msgstr "Não autorizado"
+
+#: gyta-buyback.php:271 gyta-buyback.php:402
+msgid "Waiting for customer approval"
+msgstr "Aguardando aprovação do cliente"
+
+#: gyta-buyback.php:276
+#, php-format
+msgid "Waiting for customer approval (%s)"
+msgid_plural "Waiting for customer approval (%s)"
+msgstr[0] "Aguardando aprovação do cliente (%s)"
+msgstr[1] "Aguardando aprovação do cliente (%s)"
+
+#: gyta-buyback.php:279 includes/cart_to_order_conversion.php:73
+msgid "Customer Approved"
+msgstr "Aprovado pelo cliente"
+
+#: gyta-buyback.php:284
+#, php-format
+msgid "Customer approved (%s)"
+msgid_plural "Customer approved (%s)"
+msgstr[0] "Cliente aprovou (%s)"
+msgstr[1] "Cliente aprovou (%s)"
+
+#: gyta-buyback.php:287 gyta-buyback.php:404
+msgid "Customer disapproved"
+msgstr "Cliente reprovou"
+
+#: gyta-buyback.php:292
+#, php-format
+msgid "Customer disapproved (%s)"
+msgid_plural "Customer disapproved (%s)"
+msgstr[0] "Cliente reprovou (%s)"
+msgstr[1] "Cliente reprovou (%s)"
+
+#: gyta-buyback.php:373
+msgid ""
+"This approval link has expired. Please use the buttons below to approve or "
+"decline your order."
+msgstr ""
+"Este link de aprovação expirou. Use os botões abaixo para aprovar ou recusar "
+"o seu pedido."
+
+#. translators: %d: order ID
+#: gyta-buyback.php:386
+#, php-format
+msgid "Order %d Approved by Customer"
+msgstr "Pedido %d aprovado pelo cliente"
+
+#. translators: 1: order ID, 2: order edit URL
+#: gyta-buyback.php:386
+#, php-format
+msgid ""
+"Congrats!  Order %1$d has been APPROVED and should now be paid and closed "
+"out.\n"
+"\n"
+"Order link: %2$s\n"
+"\n"
+"--\n"
+"Gyta BuyBack Plugin"
+msgstr ""
+"Parabéns!  O pedido %1$d foi APROVADO e agora deve ser pago e finalizado.\n"
+"\n"
+"Link do pedido: %2$s\n"
+"\n"
+"--\n"
+"Gyta BuyBack Plugin"
+
+#. translators: %d: order ID
+#: gyta-buyback.php:389
+#, php-format
+msgid "Order %d Disapproved by Customer"
+msgstr "Pedido %d reprovado pelo cliente"
+
+#. translators: 1: order ID, 2: order edit URL
+#: gyta-buyback.php:389
+#, php-format
+msgid ""
+"Sorry!  Order %1$d has been DISAPPROVED and should now be sent back to the "
+"customer.\n"
+"\n"
+"Order link: %2$s\n"
+"\n"
+"--\n"
+"Gyta BuyBack Plugin"
+msgstr ""
+"Desculpe!  O pedido %1$d foi REPROVADO e agora deve ser devolvido ao "
+"cliente.\n"
+"\n"
+"Link do pedido: %2$s\n"
+"\n"
+"--\n"
+"Gyta BuyBack Plugin"
+
+#: gyta-buyback.php:403
+msgid "Customer approved"
+msgstr "Cliente aprovou"
+
+#: includes/admin_order_modifications.php:32
+msgid "Zelle Address:"
+msgstr "Endereço Zelle:"
+
+#: includes/admin_order_modifications.php:37
+msgid "Venmo Address:"
+msgstr "Endereço Venmo:"
+
+#: includes/admin_order_modifications.php:40
+msgid "Interac e-Transfer:"
+msgstr "Interac e-Transfer:"
+
+#: includes/admin_order_modifications.php:43
+msgid "Bank Transfer:"
+msgstr "Transferência bancária:"
+
+#: includes/admin_order_modifications.php:53
+msgid "PayPal Address:"
+msgstr "Endereço PayPal:"
+
+#: includes/admin_order_modifications.php:56
+msgid "Amazon Gift Card Address:"
+msgstr "Endereço do Amazon Gift Card:"
+
+#: includes/admin_order_modifications.php:65
+#: includes/admin_order_modifications.php:77
+#: includes/email-shipping-info.php:53 includes/email-shipping-info.php:73
+msgid "Shipping Label:"
+msgstr "Etiqueta de envio:"
+
+#: includes/admin_order_modifications.php:66
+msgid "No Label Needed:"
+msgstr "Não é necessária etiqueta:"
+
+#: includes/admin_order_modifications.php:79
+msgid "View / Download"
+msgstr "Visualizar / Baixar"
+
+#: includes/admin_order_modifications.php:82
+msgid "View and download shipping labels with Pro."
+msgstr "Visualize e baixe etiquetas de envio com o Pro."
+
+#: includes/admin_order_modifications.php:86
+#: includes/email-shipping-info.php:56 includes/email-shipping-info.php:81
+msgid "Tracking Number:"
+msgstr "Número de rastreamento:"
+
+#: includes/admin_order_modifications.php:95
+msgid "See tracking numbers and links with Pro."
+msgstr "Veja números de rastreamento e links com o Pro."
+
+#: includes/admin_order_modifications.php:99
+msgid "Shipment ID:"
+msgstr "ID do envio:"
+
+#: includes/admin_order_modifications.php:105
+msgid "Shipping Label Error"
+msgstr "Erro na etiqueta de envio"
+
+#: includes/admin_order_modifications.php:111
+msgid "Order Weight:"
+msgstr "Peso do pedido:"
+
+#: includes/admin_order_modifications.php:129
+msgid "* Send \"Order Created\" Email"
+msgstr "* Enviar e-mail de \"Pedido criado\""
+
+#: includes/admin_order_modifications.php:130
+msgid "* Send \"Order Received\" Email"
+msgstr "* Enviar e-mail de \"Pedido recebido\""
+
+#: includes/admin_order_modifications.php:131
+msgid "* Send \"Order Completed\" Email"
+msgstr "* Enviar e-mail de \"Pedido concluído\""
+
+#: includes/admin_order_modifications.php:134
+msgid "* Send \"Payment Pending Customer Approval\" Email"
+msgstr "* Enviar e-mail de \"Pagamento pendente de aprovação do cliente\""
+
+#: includes/admin_order_modifications.php:136
+msgid "* Refund Shipping Label (EasyPost)"
+msgstr "* Reembolsar etiqueta de envio (EasyPost)"
+
+#: includes/admin_order_modifications.php:152
+msgid "\"Order Processing\" Email Sent"
+msgstr "E-mail de \"Pedido em processamento\" enviado"
+
+#: includes/admin_order_modifications.php:160
+msgid "\"Order Created\" Email Resent"
+msgstr "E-mail de \"Pedido criado\" reenviado"
+
+#: includes/admin_order_modifications.php:168
+msgid "\"Order Completed\" Email Sent"
+msgstr "E-mail de \"Pedido concluído\" enviado"
+
+#: includes/admin_order_modifications.php:175
+msgid "Your order is ready for review.  Please click the order number below."
+msgstr ""
+"Seu pedido está pronto para revisão.  Clique no número do pedido abaixo."
+
+#: includes/admin_order_modifications.php:178
+msgid "\"Order Pending Review Approval\" Email Sent"
+msgstr "E-mail de \"Pedido aguardando aprovação da revisão\" enviado"
+
+#: includes/admin_order_modifications.php:186
+msgid "Shipping label refund failed: No shipment ID found."
+msgstr ""
+"Falha no reembolso da etiqueta de envio: nenhum ID de envio encontrado."
+
+#. translators: 1: refund status, 2: EasyPost shipment ID
+#: includes/admin_order_modifications.php:195
+#, php-format
+msgid "Shipping label refund requested. Status: %1$s (Shipment: %2$s)"
+msgstr ""
+"Reembolso da etiqueta de envio solicitado. Status: %1$s (Envio: %2$s)"
+
+#. translators: %s: refund error detail
+#: includes/admin_order_modifications.php:198
+#, php-format
+msgid "Shipping label refund failed: %s"
+msgstr "Falha no reembolso da etiqueta de envio: %s"
+
+#: includes/cart_to_order_conversion.php:18
+msgid "Error obtaining shipping label:"
+msgstr "Erro ao obter a etiqueta de envio:"
+
+#: includes/cart_to_order_conversion.php:25
+msgid "Print Shipping Label"
+msgstr "Imprimir etiqueta de envio"
+
+#: includes/cart_to_order_conversion.php:30
+msgid "Download Shipping Label"
+msgstr "Baixar etiqueta de envio"
+
+#: includes/cart_to_order_conversion.php:41
+msgid "Track Shipment"
+msgstr "Rastrear envio"
+
+#: includes/cart_to_order_conversion.php:49
+msgid "Track your shipment in real-time with Pro."
+msgstr "Rastreie seu envio em tempo real com o Pro."
+
+#. translators: %s: shipping method name (e.g. Local pickup)
+#: includes/cart_to_order_conversion.php:61
+#, php-format
+msgid "%s instructions"
+msgstr "Instruções de %s"
+
+#: includes/cart_to_order_conversion.php:76
+msgid "Customer Disapproved"
+msgstr "Reprovado pelo cliente"
+
+#. translators: %s: current order status
+#: includes/cart_to_order_conversion.php:82
+#, php-format
+msgid "Your Current Status is: %s"
+msgstr "Seu status atual é: %s"
+
+#. translators: %s: order total with currency symbol
+#: includes/cart_to_order_conversion.php:109
+#, php-format
+msgid "I approve this order for %s"
+msgstr "Eu aprovo este pedido por %s"
+
+#: includes/cart_to_order_conversion.php:117
+msgid "I DO NOT approve this order"
+msgstr "Eu NÃO aprovo este pedido"
+
+#. translators: %s: address validation error detail
+#: includes/cart_to_order_conversion.php:206
+#, php-format
+msgid "Shipping Validation Error: %s"
+msgstr "Erro de validação de envio: %s"
+
+#: includes/class-wcpti-admin-notices.php:39
+msgid ""
+"<strong>Gyta BuyBack</strong> requires WooCommerce to be installed and "
+"activated."
+msgstr ""
+"O <strong>Gyta BuyBack</strong> requer que o WooCommerce esteja instalado e "
+"ativado."
+
+#. translators: 1: required WooCommerce version, 2: current WooCommerce version
+#: includes/class-wcpti-admin-notices.php:52
+#, php-format
+msgid ""
+"<strong>Gyta BuyBack</strong> requires WooCommerce %1$s or later. You are "
+"running %2$s."
+msgstr ""
+"O <strong>Gyta BuyBack</strong> requer o WooCommerce %1$s ou posterior. Você "
+"está utilizando a versão %2$s."
+
+#. translators: %s: Gyta BuyBack settings page URL
+#: includes/class-wcpti-admin-notices.php:68
+#, php-format
+msgid ""
+"<strong>Gyta BuyBack</strong> — No EasyPost API key configured. <a "
+"href=\"%s\">Add your API key</a> to enable shipping labels."
+msgstr ""
+"<strong>Gyta BuyBack</strong> — Nenhuma chave de API do EasyPost "
+"configurada. <a href=\"%s\">Adicione sua chave de API</a> para habilitar as "
+"etiquetas de envio."
+
+#: includes/class-wcpti-admin-notices.php:126
+msgid "Invalid nonce"
+msgstr "Nonce inválido"
+
+#: includes/class-wcpti-batch-shipping.php:145
+msgid "No shipment IDs provided"
+msgstr "Nenhum ID de envio fornecido"
+
+#: includes/class-wcpti-batch-shipping.php:150
+msgid "EasyPost SDK not available"
+msgstr "SDK do EasyPost não disponível"
+
+#. translators: 1: opening link tag, 2: closing link tag
+#: includes/class-wcpti-batch-shipping.php:226
+#, php-format
+msgid "Scan form created! %1$sDownload Scan Form (PDF)%2$s"
+msgstr "Formulário de digitalização criado! %1$sBaixar formulário de digitalização (PDF)%2$s"
+
+#: includes/class-wcpti-batch-shipping.php:230
+msgid "Scan form error:"
+msgstr "Erro no formulário de digitalização:"
+
+#. translators: 1: created count, 2: failed count, 3: skipped count
+#: includes/class-wcpti-batch-shipping.php:237
+#, php-format
+msgid "Batch complete: %1$d labels created, %2$d failed, %3$d skipped."
+msgstr ""
+"Lote concluído: %1$d etiquetas criadas, %2$d com falha, %3$d ignoradas."
+
+#. translators: %d: number of orders
+#: includes/class-wcpti-batch-shipping.php:241
+#, php-format
+msgid "Orders Needing Labels (%d)"
+msgstr "Pedidos que precisam de etiquetas (%d)"
+
+#: includes/class-wcpti-batch-shipping.php:243
+msgid "No pending orders need shipping labels."
+msgstr "Nenhum pedido pendente precisa de etiquetas de envio."
+
+#: includes/class-wcpti-batch-shipping.php:273
+msgid "Create Labels for Selected Orders"
+msgstr "Criar etiquetas para os pedidos selecionados"
+
+#: includes/class-wcpti-batch-shipping.php:286
+msgid "No orders with shipping labels yet."
+msgstr "Ainda não há pedidos com etiquetas de envio."
+
+#: includes/class-wcpti-batch-shipping.php:315
+msgid "View"
+msgstr "Visualizar"
+
+#: includes/class-wcpti-batch-shipping.php:321
+msgid "Generate Scan Form for Selected"
+msgstr "Gerar formulário de digitalização para os selecionados"
+
+#. translators: %s: refund status
+#: includes/class-wcpti-cli.php:269
+#, php-format
+msgid "Label refund via WP-CLI. Status: %s"
+msgstr "Reembolso de etiqueta via WP-CLI. Status: %s"
+
+#: includes/class-wcpti-easypost-client.php:325
+msgid "Shipping label created via EasyPost SDK."
+msgstr "Etiqueta de envio criada via SDK do EasyPost."
+
+#. translators: 1: opening link tag, 2: closing link tag
+#: includes/class-wcpti-easypost-client.php:329
+#, php-format
+msgid "Label: %1$sDownload / Print Label%2$s"
+msgstr "Etiqueta: %1$sBaixar / Imprimir etiqueta%2$s"
+
+#. translators: %s: tracking code
+#: includes/class-wcpti-easypost-client.php:333
+#, php-format
+msgid "Tracking: %s"
+msgstr "Rastreamento: %s"
+
+#. translators: 1: rate amount, 2: carrier name, 3: service level
+#: includes/class-wcpti-easypost-client.php:337
+#, php-format
+msgid "Rate: $%1$s (%2$s %3$s)"
+msgstr "Tarifa: $%1$s (%2$s %3$s)"
+
+#: includes/email-shipping-info.php:50 includes/email-shipping-info.php:69
+msgid "Shipping Information"
+msgstr "Informações de envio"
+
+#: includes/email-shipping-info.php:58
+msgid "Track Package:"
+msgstr "Rastrear pacote:"
+
+#: includes/email-shipping-info.php:75
+msgid "Download / Print Label"
+msgstr "Baixar / Imprimir etiqueta"
+
+#: includes/label_changes.php:30 includes/label_changes.php:93
+msgid "Contact Information"
+msgstr "Informações de contato"
+
+#: includes/payment_methods.php:20
+msgid "PayPal"
+msgstr "PayPal"
+
+#: includes/payment_methods.php:21
+msgid "Check"
+msgstr "Cheque"
+
+#: includes/payment_methods.php:22
+msgid "Amazon Gift Card"
+msgstr "Amazon Gift Card"
+
+#: includes/payment_methods.php:23
+msgid "Zelle"
+msgstr "Zelle"
+
+#: includes/payment_methods.php:24
+msgid "Venmo"
+msgstr "Venmo"
+
+#: includes/payment_methods.php:25
+msgid "Interac e-Transfer"
+msgstr "Interac e-Transfer"
+
+#: includes/payment_methods.php:26
+msgid "Bank Transfer"
+msgstr "Transferência bancária"
+
+#: includes/payment_methods.php:27
+msgid "ACH Transfer"
+msgstr "Transferência ACH"
+
+#: includes/payment_methods.php:30
+msgid "Get Paid via PayPal after we receive your package."
+msgstr "Receba o pagamento via PayPal após recebermos o seu pacote."
+
+#: includes/payment_methods.php:31
+msgid "Receive a check payment after we receive your package."
+msgstr "Receba o pagamento em cheque após recebermos o seu pacote."
+
+#: includes/payment_methods.php:32
+msgid "Receive an Amazon Gift Card after we receive your package."
+msgstr "Receba um Amazon Gift Card após recebermos o seu pacote."
+
+#: includes/payment_methods.php:33
+msgid "Receive a payment via Zelle after we receive your package."
+msgstr "Receba o pagamento via Zelle após recebermos o seu pacote."
+
+#: includes/payment_methods.php:34
+msgid "Receive a payment via Venmo after we receive your package."
+msgstr "Receba o pagamento via Venmo após recebermos o seu pacote."
+
+#: includes/payment_methods.php:35
+msgid "Receive a payment via Interac e-Transfer after we receive your package."
+msgstr ""
+"Receba o pagamento via Interac e-Transfer após recebermos o seu pacote."
+
+#: includes/payment_methods.php:36
+msgid "Receive a payment via bank transfer after we receive your package."
+msgstr ""
+"Receba o pagamento via transferência bancária após recebermos o seu pacote."
+
+#: includes/payment_methods.php:37
+msgid "ACH Transfer for established customers"
+msgstr "Transferência ACH para clientes estabelecidos"
+
+#: includes/payment_methods.php:40
+msgid "PayPal Email Address"
+msgstr "Endereço de e-mail do PayPal"
+
+#: includes/payment_methods.php:41
+msgid "Amazon Gift Card email address"
+msgstr "Endereço de e-mail do Amazon Gift Card"
+
+#: includes/payment_methods.php:42
+msgid "Zelle Address [email or phone]"
+msgstr "Endereço Zelle [e-mail ou telefone]"
+
+#: includes/payment_methods.php:43
+msgid "Venmo Address [email or phone]"
+msgstr "Endereço Venmo [e-mail ou telefone]"
+
+#: includes/payment_methods.php:44
+msgid "Interac e-Transfer email address"
+msgstr "Endereço de e-mail do Interac e-Transfer"
+
+#: includes/payment_methods.php:45
+msgid "Full Name"
+msgstr "Nome completo"
+
+#: includes/payment_methods.php:46
+msgid "Account Number"
+msgstr "Número da conta"
+
+#: includes/payment_methods.php:47
+msgid "Sort Code"
+msgstr "Código de agência (Sort Code)"
+
+#: includes/payment_methods.php:121
+msgid "Enable/Disable"
+msgstr "Ativar/Desativar"
+
+#. translators: %s: payment method title
+#: includes/payment_methods.php:123
+#, php-format
+msgid "Enable %s"
+msgstr "Ativar %s"
+
+#: includes/payment_methods.php:129
+msgid "Title"
+msgstr "Título"
+
+#: includes/payment_methods.php:131
+msgid "This controls the title which the user sees during checkout."
+msgstr ""
+"Isto controla o título que o usuário vê durante a finalização da compra."
+
+#: includes/payment_methods.php:136 includes/settings.php:275
+#: includes/settings.php:308
+msgid "Description"
+msgstr "Descrição"
+
+#: includes/payment_methods.php:138
+msgid "This controls the description which the user sees during checkout."
+msgstr ""
+"Isto controla a descrição que o usuário vê durante a finalização da compra."
+
+#: includes/payment_methods.php:203
+msgid "\"Order Created\" email sent. Gyta Automatic Status Handling:"
+msgstr "E-mail de \"Pedido criado\" enviado. Tratamento automático de status do Gyta:"
+
+#. translators: %s: the required checkout field's label
+#: includes/payment_methods.php:222
+#, php-format
+msgid "%s is required"
+msgstr "%s é obrigatório"
+
+#: includes/payment_methods.php:282
+msgctxt "PayPal payment method"
+msgid "PayPal TradeIn Payments"
+msgstr "Pagamentos de troca via PayPal"
+
+#: includes/payment_methods.php:283
+msgid "Pay via PayPal after the order is received from the customer."
+msgstr "Pague via PayPal após o pedido ser recebido do cliente."
+
+#: includes/payment_methods.php:298
+msgctxt "Check payment method"
+msgid "Check TradeIn Payments"
+msgstr "Pagamentos de troca via cheque"
+
+#: includes/payment_methods.php:299
+msgid "Mail a check after the order is received."
+msgstr "Envie um cheque pelo correio após o pedido ser recebido."
+
+#: includes/payment_methods.php:323
+msgctxt "Amazon Gift Card payment method"
+msgid "Amazon Gift Card TradeIn Payment"
+msgstr "Pagamento de troca via Amazon Gift Card"
+
+#: includes/payment_methods.php:324
+msgid "Send payment via Amazon Gift Card after the order is received."
+msgstr "Envie o pagamento via Amazon Gift Card após o pedido ser recebido."
+
+#: includes/payment_methods.php:351
+msgctxt "Zelle payment method"
+msgid "Zelle TradeIn Payments"
+msgstr "Pagamentos de troca via Zelle"
+
+#: includes/payment_methods.php:352
+msgid "Send payment via Zelle after the order is received."
+msgstr "Envie o pagamento via Zelle após o pedido ser recebido."
+
+#: includes/payment_methods.php:378
+msgctxt "Venmo payment method"
+msgid "Venmo TradeIn Payments"
+msgstr "Pagamentos de troca via Venmo"
+
+#: includes/payment_methods.php:379
+msgid "Send payment via Venmo after the order is received."
+msgstr "Envie o pagamento via Venmo após o pedido ser recebido."
+
+#: includes/payment_methods.php:405
+msgctxt "Interac e-Transfer payment method"
+msgid "Interac e-Transfer TradeIn Payments"
+msgstr "Pagamentos de troca via Interac e-Transfer"
+
+#: includes/payment_methods.php:406
+msgid "Send payment via Interac e-Transfer after the order is received."
+msgstr "Envie o pagamento via Interac e-Transfer após o pedido ser recebido."
+
+#: includes/payment_methods.php:434
+msgctxt "UK Bank Transfer payment method"
+msgid "UK Bank Transfer TradeIn Payments"
+msgstr "Pagamentos de troca via transferência bancária do Reino Unido"
+
+#: includes/payment_methods.php:435
+msgid "Send payment via UK Bank Transfer after the order is received."
+msgstr ""
+"Envie o pagamento via transferência bancária do Reino Unido após o pedido "
+"ser recebido."
+
+#: includes/payment_methods.php:463
+msgctxt "ACH for established customers"
+msgid "ACH TradeIn Payments"
+msgstr "Pagamentos de troca via ACH"
+
+#: includes/payment_methods.php:464
+msgid "ACH transfers for established customers with account numbers on file."
+msgstr ""
+"Transferências ACH para clientes estabelecidos com números de conta "
+"registrados."
+
+#: includes/settings.php:58
+msgid "Please carefully utilize all of the settings below"
+msgstr "Utilize com atenção todas as configurações abaixo"
+
+#: includes/settings.php:69
+msgid "Mailing Address"
+msgstr "Endereço de correspondência"
+
+#: includes/settings.php:71
+msgid "Where do you want the products you're buying to be mailed to?"
+msgstr "Para onde você deseja que os produtos que está comprando sejam enviados?"
+
+#: includes/settings.php:76
+msgid "Company Name"
+msgstr "Nome da empresa"
+
+#: includes/settings.php:83
+msgid "Name"
+msgstr "Nome"
+
+#: includes/settings.php:85 includes/settings.php:99
+msgid "Optional"
+msgstr "Opcional"
+
+#: includes/settings.php:90
+msgid "Address Line 1"
+msgstr "Endereço linha 1"
+
+#: includes/settings.php:97
+msgid "Address Line 2"
+msgstr "Endereço linha 2"
+
+#: includes/settings.php:104
+msgid "Town/City"
+msgstr "Cidade"
+
+#: includes/settings.php:111
+msgid "State or Province Abbreviation, or County if in the UK"
+msgstr "Abreviação do estado ou província, ou condado no caso do Reino Unido"
+
+#: includes/settings.php:118
+msgid "Postal Code"
+msgstr "CEP"
+
+#: includes/settings.php:125
+msgid "Country"
+msgstr "País"
+
+#: includes/settings.php:127
+msgid "United States"
+msgstr "Estados Unidos"
+
+#: includes/settings.php:128
+msgid "Australia"
+msgstr "Austrália"
+
+#: includes/settings.php:129
+msgid "Austria"
+msgstr "Áustria"
+
+#: includes/settings.php:130
+msgid "Canada"
+msgstr "Canadá"
+
+#: includes/settings.php:131
+msgid "Germany"
+msgstr "Alemanha"
+
+#: includes/settings.php:132
+msgid "Spain"
+msgstr "Espanha"
+
+#: includes/settings.php:133
+msgid "Mexico"
+msgstr "México"
+
+#: includes/settings.php:134
+msgid "United Kingdom"
+msgstr "Reino Unido"
+
+#: includes/settings.php:141
+msgid "Phone Number"
+msgstr "Número de telefone"
+
+#: includes/settings.php:153
+msgid "Checkout Options"
+msgstr "Opções de finalização de compra"
+
+#: includes/settings.php:155
+msgid ""
+"Clean up and modify the WooCommerce default checkout options to make it more "
+"buyback friendly"
+msgstr ""
+"Limpe e modifique as opções padrão de finalização de compra do WooCommerce "
+"para torná-las mais adequadas à recompra"
+
+#: includes/settings.php:160
+msgid "Billing details replacement"
+msgstr "Substituição dos dados de cobrança"
+
+#: includes/settings.php:163
+msgid ""
+"Change \"Billing details\" and \"Billing & Shipping\" to \"Contact "
+"Information\""
+msgstr ""
+"Alterar \"Dados de cobrança\" e \"Cobrança e envio\" para \"Informações de "
+"contato\""
+
+#: includes/settings.php:164
+msgid ""
+"WooCommerce assumes you are selling a product instead of buying one.  This "
+"fixes a visual issue in the checkout process."
+msgstr ""
+"O WooCommerce presume que você está vendendo um produto em vez de comprá-lo. "
+" Isto corrige um problema visual no processo de finalização da compra."
+
+#: includes/settings.php:170
+msgid "Remove Company Name"
+msgstr "Remover nome da empresa"
+
+#: includes/settings.php:173
+msgid ""
+"Remove the \"Company Name\" input from Contact Information when checking out"
+msgstr ""
+"Remover o campo \"Nome da empresa\" das Informações de contato durante a "
+"finalização da compra"
+
+#: includes/settings.php:174
+msgid "One less field helps smooth out the checkout process."
+msgstr "Um campo a menos ajuda a agilizar o processo de finalização da compra."
+
+#: includes/settings.php:180
+msgid "Customer Order Approval"
+msgstr "Aprovação do pedido pelo cliente"
+
+#: includes/settings.php:183
+msgid ""
+"Require customers to approve received order changes before payment is "
+"processed"
+msgstr ""
+"Exigir que os clientes aprovem as alterações do pedido recebido antes do "
+"processamento do pagamento"
+
+#: includes/settings.php:184
+msgid ""
+"Best for businesses doing bulk or PO-based buybacks where changes to the "
+"order after receiving are common."
+msgstr ""
+"Ideal para empresas que realizam recompras em massa ou baseadas em ordens de "
+"compra, onde alterações no pedido após o recebimento são comuns."
+
+#: includes/settings.php:215
+msgid "Variable Product Fields"
+msgstr "Campos de produto variável"
+
+#: includes/settings.php:217
+msgid ""
+"Hide various fields in the product-variations administration screen to make "
+"it easier to set up and change prices."
+msgstr ""
+"Oculte vários campos na tela de administração de variações de produto para "
+"facilitar a configuração e a alteração de preços."
+
+#: includes/settings.php:224 includes/settings.php:305
+msgid "Image"
+msgstr "Imagem"
+
+#: includes/settings.php:227 includes/settings.php:305
+msgid "Hide Image display"
+msgstr "Ocultar exibição da imagem"
+
+#: includes/settings.php:234 includes/settings.php:306
+msgid "SKU"
+msgstr "SKU"
+
+#: includes/settings.php:237 includes/settings.php:306
+msgid "Hide SKU display"
+msgstr "Ocultar exibição do SKU"
+
+#: includes/settings.php:244 includes/settings.php:307
+msgid "Stock Status"
+msgstr "Status do estoque"
+
+#: includes/settings.php:247 includes/settings.php:307
+msgid "Hide Stock Status display"
+msgstr "Ocultar exibição do status do estoque"
+
+#: includes/settings.php:278 includes/settings.php:308
+msgid "Hide Description display"
+msgstr "Ocultar exibição da descrição"
+
+#: includes/settings.php:286 includes/settings.php:309
+msgid "Use EasyPost"
+msgstr "Usar EasyPost"
+
+#: includes/settings.php:289 includes/settings.php:309
+msgid "Use EasyPost to generate shipping labels"
+msgstr "Usar o EasyPost para gerar etiquetas de envio"
+
+#: includes/settings.php:300
+msgid "Simplify your product editing workflow."
+msgstr "Simplifique seu fluxo de trabalho de edição de produtos."
+
+#: includes/settings.php:336
+msgid "Use EasyPost to handle shipping label generation"
+msgstr "Usar o EasyPost para gerenciar a geração de etiquetas de envio"
+
+#: includes/settings.php:352
+msgid "API Key"
+msgstr "Chave de API"
+
+#: includes/settings.php:354
+msgid ""
+"In your EasyPost account, click on your account name in the left navigation "
+"and go to \"API Keys\""
+msgstr ""
+"Na sua conta EasyPost, clique no nome da sua conta na navegação à esquerda e "
+"acesse \"API Keys\""
+
+#: includes/settings.php:364
+msgid "Webhooks"
+msgstr "Webhooks"
+
+#: includes/settings.php:368
+#, php-format
+msgid ""
+"Receive real-time tracking updates from EasyPost. Add this URL as a webhook "
+"in your <a href=\"https://www.easypost.com/account/webhooks\" "
+"target=\"_blank\">EasyPost Dashboard</a>: <code>%s</code>"
+msgstr ""
+"Receba atualizações de rastreamento em tempo real do EasyPost. Adicione esta "
+"URL como um webhook no seu <a "
+"href=\"https://www.easypost.com/account/webhooks\" "
+"target=\"_blank\">Painel do EasyPost</a>: <code>%s</code>"
+
+#: includes/settings.php:374
+msgid "Webhook Secret"
+msgstr "Segredo do webhook"
+
+#: includes/settings.php:376
+msgid ""
+"HMAC secret from your EasyPost webhook configuration. Leave blank to skip "
+"signature validation (not recommended for production)."
+msgstr ""
+"Segredo HMAC da configuração do seu webhook do EasyPost. Deixe em branco "
+"para ignorar a validação de assinatura (não recomendado para produção)."
+
+#: includes/settings.php:380
+msgid "Auto-Complete on Delivery"
+msgstr "Concluir automaticamente na entrega"
+
+#: includes/settings.php:382
+msgid ""
+"Automatically mark orders as \"Completed\" when EasyPost reports the package "
+"as delivered."
+msgstr ""
+"Marcar automaticamente os pedidos como \"Concluído\" quando o EasyPost "
+"informar que o pacote foi entregue."
+
+#: includes/settings.php:393
+msgid "EasyPost Advanced"
+msgstr "EasyPost avançado"
+
+#: includes/settings.php:395
+msgid ""
+"Shipping service, label format, insurance, and carrier-specific options."
+msgstr ""
+"Serviço de envio, formato da etiqueta, seguro e opções específicas da "
+"transportadora."
+
+#: includes/settings.php:401
+msgid "Preferred Shipping Service"
+msgstr "Serviço de envio preferencial"
+
+#: includes/settings.php:404
+msgid ""
+"Selected your preferred shipping service.  If it is unavailable, the system "
+"will choose the least expensive available rate for you."
+msgstr ""
+"Selecione seu serviço de envio preferencial.  Caso ele esteja indisponível, "
+"o sistema escolherá para você a tarifa disponível mais econômica."
+
+#: includes/settings.php:408
+msgid "Skip Easypost Address Validation"
+msgstr "Ignorar a validação de endereço do EasyPost"
+
+#: includes/settings.php:410
+msgid "Disable Easypost Address Validation before creating shipping labels"
+msgstr ""
+"Desativar a validação de endereço do EasyPost antes de criar etiquetas de "
+"envio"
+
+#: includes/settings.php:411
+msgid ""
+"Enable this option only if you are having repeated problems with EasyPost "
+"failing address verification. Using unvalidated addresses may cause shipping "
+"label errors."
+msgstr ""
+"Ative esta opção apenas se você estiver tendo problemas recorrentes com a "
+"falha de verificação de endereço do EasyPost. O uso de endereços não "
+"validados pode causar erros nas etiquetas de envio."
+
+#: includes/settings.php:417
+msgid "Royal Mail Predefined Package"
+msgstr "Pacote predefinido da Royal Mail"
+
+#: includes/settings.php:419
+msgid "Please Select"
+msgstr "Selecione"
+
+#: includes/settings.php:426
+msgid ""
+"For Royal Mail ONLY - Select a default package size for shipping label "
+"generation"
+msgstr ""
+"APENAS para a Royal Mail - Selecione um tamanho de pacote padrão para a "
+"geração de etiquetas de envio"
+
+#: includes/settings.php:430
+msgid "Label Format"
+msgstr "Formato da etiqueta"
+
+#: includes/settings.php:433
+msgid "Default (carrier default)"
+msgstr "Padrão (padrão da transportadora)"
+
+#: includes/settings.php:434
+msgid "PNG (Image)"
+msgstr "PNG (Imagem)"
+
+#: includes/settings.php:435
+msgid "PDF (Document)"
+msgstr "PDF (Documento)"
+
+#: includes/settings.php:436
+msgid "ZPL (Thermal Printer)"
+msgstr "ZPL (Impressora térmica)"
+
+#: includes/settings.php:437
+msgid "EPL2 (Thermal Printer)"
+msgstr "EPL2 (Impressora térmica)"
+
+#: includes/settings.php:439
+msgid ""
+"Preferred format for shipping labels. Leave at default to use the carrier's "
+"standard format."
+msgstr ""
+"Formato preferencial para as etiquetas de envio. Mantenha no padrão para "
+"usar o formato padrão da transportadora."
+
+#: includes/settings.php:444
+msgid "Enable Shipping Insurance"
+msgstr "Ativar seguro de envio"
+
+#: includes/settings.php:446
+msgid "Automatically add shipping insurance to labels."
+msgstr "Adicionar automaticamente o seguro de envio às etiquetas."
+
+#: includes/settings.php:451
+msgid "Insurance Amount"
+msgstr "Valor do seguro"
+
+#: includes/settings.php:454
+msgid "Use Order Total"
+msgstr "Usar o total do pedido"
+
+#: includes/settings.php:455
+msgid "Custom Amount (enter below)"
+msgstr "Valor personalizado (informe abaixo)"
+
+#: includes/settings.php:457
+msgid "How to calculate the insurance value."
+msgstr "Como calcular o valor do seguro."
+
+#: includes/settings.php:462
+msgid "Custom Insurance Amount ($)"
+msgstr "Valor personalizado do seguro ($)"
+
+#: includes/settings.php:464
+msgid "Fixed insurance amount when \"Custom Amount\" is selected above."
+msgstr ""
+"Valor fixo do seguro quando \"Valor personalizado\" estiver selecionado "
+"acima."
+
+#: includes/settings.php:476
+msgid "Email Content"
+msgstr "Conteúdo do e-mail"
+
+#: includes/settings.php:478
+msgid "Additional customization to emails."
+msgstr "Personalização adicional dos e-mails."
+
+#: includes/settings.php:483
+msgid "Local Drop Off Instructions"
+msgstr "Instruções de entrega local"
+
+#: includes/settings.php:485
+msgid ""
+"Custom information for local drop-off customers. Default is \"Thanks for "
+"your order.  Please drop off your item(s) during our normal business hours.\""
+msgstr ""
+"Informações personalizadas para clientes que fazem entrega local. O padrão é "
+"\"Obrigado pelo seu pedido.  Entregue o(s) seu(s) item(ns) durante o nosso "
+"horário comercial habitual.\""
+
+#: includes/settings.php:490
+msgid "Order Completed"
+msgstr "Pedido concluído"
+
+#: includes/settings.php:492
+msgid ""
+"Email sent when status is changed to \"Completed\".  Default is \"We have "
+"finished processing your order and your payment has been sent.\""
+msgstr ""
+"E-mail enviado quando o status é alterado para \"Concluído\".  O padrão é "
+"\"Concluímos o processamento do seu pedido e o seu pagamento foi enviado.\""
+
+#: templates/emails/customer-completed-order.php:31
+msgid "We have finished processing your order and your payment has been sent."
+msgstr "Concluímos o processamento do seu pedido e o seu pagamento foi enviado."
+
+#: templates/emails/customer-on-hold-order.php:28
+msgid ""
+"Thanks for your order. Please drop off your item(s) during our normal "
+"business hours."
+msgstr ""
+"Obrigado pelo seu pedido. Entregue o(s) seu(s) item(ns) durante o nosso "
+"horário comercial habitual."
+
+#. translators: %1$s: opening <a> tag linking to the shipping label, %2$s: closing </a> tag
+#: templates/emails/customer-on-hold-order.php:44
+#, php-format
+msgid ""
+"Thanks for your order. Please %1$sprint your shipping label%2$s and package "
+"your item(s) below carefully!"
+msgstr ""
+"Obrigado pelo seu pedido. Por favor, %1$simprima a sua etiqueta de "
+"envio%2$s e embale o(s) seu(s) item(ns) abaixo com cuidado!"
+
+#: templates/emails/customer-on-hold-order.php:56
+msgid "Thanks for your order. Something went wrong with your shipping label."
+msgstr ""
+"Obrigado pelo seu pedido. Ocorreu um problema com a sua etiqueta de envio."
+
+#. translators: %s: error message from the shipping provider
+#: templates/emails/customer-on-hold-order.php:59
+#, php-format
+msgid "The error was: %s"
+msgstr "O erro foi: %s"
+
+#: templates/emails/customer-on-hold-order.php:61
+msgid "Please contact us to get a copy of your shipping label."
+msgstr "Entre em contato conosco para obter uma cópia da sua etiqueta de envio."
