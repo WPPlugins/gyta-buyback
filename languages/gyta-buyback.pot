@@ -2,14 +2,14 @@
 # This file is distributed under the same license as the Gyta BuyBack (Premium) plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gyta BuyBack (Premium) 1.5.3\n"
+"Project-Id-Version: Gyta BuyBack (Premium) 1.5.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gyta-buyback\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-06-09T21:40:41+00:00\n"
+"POT-Creation-Date: 2026-06-10T20:23:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gyta-buyback\n"
@@ -342,106 +342,114 @@ msgid "Bank Transfer:"
 msgstr ""
 
 #: includes/admin_order_modifications.php:53
+msgid "Crypto Wallet Address:"
+msgstr ""
+
+#: includes/admin_order_modifications.php:55
+msgid "Crypto Network:"
+msgstr ""
+
+#: includes/admin_order_modifications.php:61
 msgid "PayPal Address:"
 msgstr ""
 
-#: includes/admin_order_modifications.php:56
+#: includes/admin_order_modifications.php:64
 msgid "Amazon Gift Card Address:"
 msgstr ""
 
-#: includes/admin_order_modifications.php:65
-#: includes/admin_order_modifications.php:77
+#: includes/admin_order_modifications.php:73
+#: includes/admin_order_modifications.php:85
 #: includes/email-shipping-info.php:53
 #: includes/email-shipping-info.php:73
 msgid "Shipping Label:"
 msgstr ""
 
-#: includes/admin_order_modifications.php:66
+#: includes/admin_order_modifications.php:74
 msgid "No Label Needed:"
 msgstr ""
 
-#: includes/admin_order_modifications.php:79
+#: includes/admin_order_modifications.php:87
 msgid "View / Download"
 msgstr ""
 
-#: includes/admin_order_modifications.php:82
+#: includes/admin_order_modifications.php:90
 msgid "View and download shipping labels with Pro."
 msgstr ""
 
-#: includes/admin_order_modifications.php:86
+#: includes/admin_order_modifications.php:94
 #: includes/email-shipping-info.php:56
 #: includes/email-shipping-info.php:81
 msgid "Tracking Number:"
 msgstr ""
 
-#: includes/admin_order_modifications.php:95
+#: includes/admin_order_modifications.php:103
 msgid "See tracking numbers and links with Pro."
 msgstr ""
 
-#: includes/admin_order_modifications.php:99
+#: includes/admin_order_modifications.php:107
 msgid "Shipment ID:"
 msgstr ""
 
-#: includes/admin_order_modifications.php:105
+#: includes/admin_order_modifications.php:113
 msgid "Shipping Label Error"
 msgstr ""
 
-#: includes/admin_order_modifications.php:111
+#: includes/admin_order_modifications.php:119
 msgid "Order Weight:"
 msgstr ""
 
-#: includes/admin_order_modifications.php:129
+#: includes/admin_order_modifications.php:137
 msgid "* Send \"Order Created\" Email"
 msgstr ""
 
-#: includes/admin_order_modifications.php:130
+#: includes/admin_order_modifications.php:138
 msgid "* Send \"Order Received\" Email"
 msgstr ""
 
-#: includes/admin_order_modifications.php:131
+#: includes/admin_order_modifications.php:139
 msgid "* Send \"Order Completed\" Email"
 msgstr ""
 
-#: includes/admin_order_modifications.php:134
+#: includes/admin_order_modifications.php:142
 msgid "* Send \"Payment Pending Customer Approval\" Email"
 msgstr ""
 
-#: includes/admin_order_modifications.php:136
+#: includes/admin_order_modifications.php:144
 msgid "* Refund Shipping Label (EasyPost)"
 msgstr ""
 
-#: includes/admin_order_modifications.php:152
+#: includes/admin_order_modifications.php:160
 msgid "\"Order Processing\" Email Sent"
 msgstr ""
 
-#: includes/admin_order_modifications.php:160
+#: includes/admin_order_modifications.php:168
 msgid "\"Order Created\" Email Resent"
 msgstr ""
 
-#: includes/admin_order_modifications.php:168
+#: includes/admin_order_modifications.php:176
 msgid "\"Order Completed\" Email Sent"
 msgstr ""
 
-#: includes/admin_order_modifications.php:175
+#: includes/admin_order_modifications.php:183
 msgid "Your order is ready for review.  Please click the order number below."
 msgstr ""
 
-#: includes/admin_order_modifications.php:178
+#: includes/admin_order_modifications.php:186
 msgid "\"Order Pending Review Approval\" Email Sent"
 msgstr ""
 
-#: includes/admin_order_modifications.php:186
+#: includes/admin_order_modifications.php:194
 msgid "Shipping label refund failed: No shipment ID found."
 msgstr ""
 
 #. translators: 1: refund status, 2: EasyPost shipment ID
-#: includes/admin_order_modifications.php:195
+#: includes/admin_order_modifications.php:203
 #, php-format
 msgid "Shipping label refund requested. Status: %1$s (Shipment: %2$s)"
 msgstr ""
 
 #. translators: %s: refund error detail
-#: includes/admin_order_modifications.php:198
+#: includes/admin_order_modifications.php:206
 #, php-format
 msgid "Shipping label refund failed: %s"
 msgstr ""
@@ -646,178 +654,203 @@ msgstr ""
 msgid "ACH Transfer"
 msgstr ""
 
-#: includes/payment_methods.php:30
-msgid "Get Paid via PayPal after we receive your package."
+#: includes/payment_methods.php:28
+msgid "Crypto / Stablecoin"
 msgstr ""
 
 #: includes/payment_methods.php:31
-msgid "Receive a check payment after we receive your package."
+msgid "Get Paid via PayPal after we receive your package."
 msgstr ""
 
 #: includes/payment_methods.php:32
-msgid "Receive an Amazon Gift Card after we receive your package."
+msgid "Receive a check payment after we receive your package."
 msgstr ""
 
 #: includes/payment_methods.php:33
-msgid "Receive a payment via Zelle after we receive your package."
+msgid "Receive an Amazon Gift Card after we receive your package."
 msgstr ""
 
 #: includes/payment_methods.php:34
-msgid "Receive a payment via Venmo after we receive your package."
+msgid "Receive a payment via Zelle after we receive your package."
 msgstr ""
 
 #: includes/payment_methods.php:35
-msgid "Receive a payment via Interac e-Transfer after we receive your package."
+msgid "Receive a payment via Venmo after we receive your package."
 msgstr ""
 
 #: includes/payment_methods.php:36
-msgid "Receive a payment via bank transfer after we receive your package."
+msgid "Receive a payment via Interac e-Transfer after we receive your package."
 msgstr ""
 
 #: includes/payment_methods.php:37
+msgid "Receive a payment via bank transfer after we receive your package."
+msgstr ""
+
+#: includes/payment_methods.php:38
 msgid "ACH Transfer for established customers"
 msgstr ""
 
-#: includes/payment_methods.php:40
-msgid "PayPal Email Address"
-msgstr ""
-
-#: includes/payment_methods.php:41
-msgid "Amazon Gift Card email address"
+#: includes/payment_methods.php:39
+msgid "Receive a stablecoin payment to your wallet after we receive your package."
 msgstr ""
 
 #: includes/payment_methods.php:42
-msgid "Zelle Address [email or phone]"
+msgid "PayPal Email Address"
 msgstr ""
 
 #: includes/payment_methods.php:43
-msgid "Venmo Address [email or phone]"
+msgid "Amazon Gift Card email address"
 msgstr ""
 
 #: includes/payment_methods.php:44
-msgid "Interac e-Transfer email address"
+msgid "Zelle Address [email or phone]"
 msgstr ""
 
 #: includes/payment_methods.php:45
-msgid "Full Name"
+msgid "Venmo Address [email or phone]"
 msgstr ""
 
 #: includes/payment_methods.php:46
-msgid "Account Number"
+msgid "Interac e-Transfer email address"
 msgstr ""
 
 #: includes/payment_methods.php:47
+msgid "Full Name"
+msgstr ""
+
+#: includes/payment_methods.php:48
+msgid "Account Number"
+msgstr ""
+
+#: includes/payment_methods.php:49
 msgid "Sort Code"
 msgstr ""
 
-#: includes/payment_methods.php:121
+#: includes/payment_methods.php:50
+msgid "Wallet Address"
+msgstr ""
+
+#: includes/payment_methods.php:51
+msgid "Network / Chain [e.g. Ethereum, Polygon, Solana]"
+msgstr ""
+
+#: includes/payment_methods.php:125
 msgid "Enable/Disable"
 msgstr ""
 
 #. translators: %s: payment method title
-#: includes/payment_methods.php:123
+#: includes/payment_methods.php:127
 #, php-format
 msgid "Enable %s"
 msgstr ""
 
-#: includes/payment_methods.php:129
+#: includes/payment_methods.php:133
 msgid "Title"
 msgstr ""
 
-#: includes/payment_methods.php:131
+#: includes/payment_methods.php:135
 msgid "This controls the title which the user sees during checkout."
 msgstr ""
 
-#: includes/payment_methods.php:136
+#: includes/payment_methods.php:140
 #: includes/settings.php:275
 #: includes/settings.php:308
 msgid "Description"
 msgstr ""
 
-#: includes/payment_methods.php:138
+#: includes/payment_methods.php:142
 msgid "This controls the description which the user sees during checkout."
 msgstr ""
 
-#: includes/payment_methods.php:203
+#: includes/payment_methods.php:207
 msgid "\"Order Created\" email sent. Gyta Automatic Status Handling:"
 msgstr ""
 
 #. translators: %s: the required checkout field's label
-#: includes/payment_methods.php:222
+#: includes/payment_methods.php:226
 #, php-format
 msgid "%s is required"
 msgstr ""
 
-#: includes/payment_methods.php:282
+#: includes/payment_methods.php:286
 msgctxt "PayPal payment method"
 msgid "PayPal TradeIn Payments"
 msgstr ""
 
-#: includes/payment_methods.php:283
+#: includes/payment_methods.php:287
 msgid "Pay via PayPal after the order is received from the customer."
 msgstr ""
 
-#: includes/payment_methods.php:298
+#: includes/payment_methods.php:302
 msgctxt "Check payment method"
 msgid "Check TradeIn Payments"
 msgstr ""
 
-#: includes/payment_methods.php:299
+#: includes/payment_methods.php:303
 msgid "Mail a check after the order is received."
 msgstr ""
 
-#: includes/payment_methods.php:323
+#: includes/payment_methods.php:327
 msgctxt "Amazon Gift Card payment method"
 msgid "Amazon Gift Card TradeIn Payment"
 msgstr ""
 
-#: includes/payment_methods.php:324
+#: includes/payment_methods.php:328
 msgid "Send payment via Amazon Gift Card after the order is received."
 msgstr ""
 
-#: includes/payment_methods.php:351
+#: includes/payment_methods.php:355
 msgctxt "Zelle payment method"
 msgid "Zelle TradeIn Payments"
 msgstr ""
 
-#: includes/payment_methods.php:352
+#: includes/payment_methods.php:356
 msgid "Send payment via Zelle after the order is received."
 msgstr ""
 
-#: includes/payment_methods.php:378
+#: includes/payment_methods.php:382
 msgctxt "Venmo payment method"
 msgid "Venmo TradeIn Payments"
 msgstr ""
 
-#: includes/payment_methods.php:379
+#: includes/payment_methods.php:383
 msgid "Send payment via Venmo after the order is received."
 msgstr ""
 
-#: includes/payment_methods.php:405
+#: includes/payment_methods.php:409
 msgctxt "Interac e-Transfer payment method"
 msgid "Interac e-Transfer TradeIn Payments"
 msgstr ""
 
-#: includes/payment_methods.php:406
+#: includes/payment_methods.php:410
 msgid "Send payment via Interac e-Transfer after the order is received."
 msgstr ""
 
-#: includes/payment_methods.php:434
+#: includes/payment_methods.php:438
 msgctxt "UK Bank Transfer payment method"
 msgid "UK Bank Transfer TradeIn Payments"
 msgstr ""
 
-#: includes/payment_methods.php:435
+#: includes/payment_methods.php:439
 msgid "Send payment via UK Bank Transfer after the order is received."
 msgstr ""
 
-#: includes/payment_methods.php:463
+#: includes/payment_methods.php:467
 msgctxt "ACH for established customers"
 msgid "ACH TradeIn Payments"
 msgstr ""
 
-#: includes/payment_methods.php:464
+#: includes/payment_methods.php:468
 msgid "ACH transfers for established customers with account numbers on file."
+msgstr ""
+
+#: includes/payment_methods.php:496
+msgctxt "Crypto payment method"
+msgid "Crypto / Stablecoin TradeIn Payments"
+msgstr ""
+
+#: includes/payment_methods.php:497
+msgid "Send a crypto or stablecoin payment to the customer's wallet after the order is received."
 msgstr ""
 
 #: includes/settings.php:58

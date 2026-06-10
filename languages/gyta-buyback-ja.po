@@ -3,19 +3,19 @@
 # This file is distributed under the same license as the Gyta BuyBack (Premium) plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gyta BuyBack (Premium) 1.5.3\n"
+"Project-Id-Version: Gyta BuyBack (Premium) 1.5.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gyta-buyback\n"
+"POT-Creation-Date: 2026-06-10T20:23:06+00:00\n"
+"PO-Revision-Date: 2026-06-09T21:40:41+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
+"Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-06-09T21:40:41+00:00\n"
-"PO-Revision-Date: 2026-06-09T21:40:41+00:00\n"
-"X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: gyta-buyback\n"
-"Language: ja\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: gyta-buyback\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
 #: gyta-buyback.php
@@ -31,10 +31,11 @@ msgstr "https://gytabuyback.com/"
 #: gyta-buyback.php
 msgid ""
 "Complete Product Trade-In and BuyBack System. Upgrades WooCommerce into a "
-"trade-in system so you can run a buyback site purchasing phones, "
-"electronics, or anything else."
+"trade-in system so you can run a buyback site purchasing phones, electronics,"
+" or anything else."
 msgstr ""
-"完全な製品下取り・買取システムです。WooCommerce を下取りシステムへと拡張し、スマートフォン、電子機器、その他あらゆる商品を買い取る買取サイトを運営できます。"
+"完全な製品下取り・買取システムです。WooCommerce "
+"を下取りシステムへと拡張し、スマートフォン、電子機器、その他あらゆる商品を買い取る買取サイトを運営できます。"
 
 #. Author of the plugin
 #: gyta-buyback.php
@@ -102,8 +103,7 @@ msgstr "一括ラベルはプレミアム機能です"
 msgid ""
 "Create shipping labels in bulk, generate scan forms for carrier pickup, and "
 "manage high-volume orders with ease."
-msgstr ""
-"配送ラベルを一括で作成し、配送業者の集荷用スキャンフォームを生成して、大量の注文を簡単に管理できます。"
+msgstr "配送ラベルを一括で作成し、配送業者の集荷用スキャンフォームを生成して、大量の注文を簡単に管理できます。"
 
 #: admin/dashboard.php:88 gyta-buyback.php:320
 #: includes/cart_to_order_conversion.php:50 includes/settings.php:302
@@ -217,8 +217,7 @@ msgstr "Gyta BuyBack 設定"
 #: admin/settings-page.php:33
 msgid ""
 "You are using a test API key. Labels and tracking will use test endpoints."
-msgstr ""
-"テスト API キーを使用しています。ラベルと追跡はテスト用エンドポイントを使用します。"
+msgstr "テスト API キーを使用しています。ラベルと追跡はテスト用エンドポイントを使用します。"
 
 #: admin/settings-page.php:37
 msgid "API calls will create real shipments and charges."
@@ -272,8 +271,7 @@ msgstr[0] "お客様が承認しませんでした (%s)"
 msgid ""
 "This approval link has expired. Please use the buttons below to approve or "
 "decline your order."
-msgstr ""
-"この承認リンクは有効期限が切れています。下のボタンを使用して注文を承認または辞退してください。"
+msgstr "この承認リンクは有効期限が切れています。下のボタンを使用して注文を承認または辞退してください。"
 
 #. translators: %d: order ID
 #: gyta-buyback.php:386
@@ -285,8 +283,7 @@ msgstr "注文 %d がお客様によって承認されました"
 #: gyta-buyback.php:386
 #, php-format
 msgid ""
-"Congrats!  Order %1$d has been APPROVED and should now be paid and closed "
-"out.\n"
+"Congrats!  Order %1$d has been APPROVED and should now be paid and closed out.\n"
 "\n"
 "Order link: %2$s\n"
 "\n"
@@ -310,8 +307,7 @@ msgstr "注文 %d がお客様によって却下されました"
 #: gyta-buyback.php:389
 #, php-format
 msgid ""
-"Sorry!  Order %1$d has been DISAPPROVED and should now be sent back to the "
-"customer.\n"
+"Sorry!  Order %1$d has been DISAPPROVED and should now be sent back to the customer.\n"
 "\n"
 "Order link: %2$s\n"
 "\n"
@@ -346,104 +342,112 @@ msgid "Bank Transfer:"
 msgstr "銀行振込:"
 
 #: includes/admin_order_modifications.php:53
+msgid "Crypto Wallet Address:"
+msgstr "暗号資産ウォレットアドレス:"
+
+#: includes/admin_order_modifications.php:55
+msgid "Crypto Network:"
+msgstr "暗号資産ネットワーク:"
+
+#: includes/admin_order_modifications.php:61
 msgid "PayPal Address:"
 msgstr "PayPal アドレス:"
 
-#: includes/admin_order_modifications.php:56
+#: includes/admin_order_modifications.php:64
 msgid "Amazon Gift Card Address:"
 msgstr "Amazon Gift Card アドレス:"
 
-#: includes/admin_order_modifications.php:65
-#: includes/admin_order_modifications.php:77
+#: includes/admin_order_modifications.php:73
+#: includes/admin_order_modifications.php:85
 #: includes/email-shipping-info.php:53 includes/email-shipping-info.php:73
 msgid "Shipping Label:"
 msgstr "配送ラベル:"
 
-#: includes/admin_order_modifications.php:66
+#: includes/admin_order_modifications.php:74
 msgid "No Label Needed:"
 msgstr "ラベル不要:"
 
-#: includes/admin_order_modifications.php:79
+#: includes/admin_order_modifications.php:87
 msgid "View / Download"
 msgstr "表示 / ダウンロード"
 
-#: includes/admin_order_modifications.php:82
+#: includes/admin_order_modifications.php:90
 msgid "View and download shipping labels with Pro."
 msgstr "Pro では配送ラベルの表示とダウンロードができます。"
 
-#: includes/admin_order_modifications.php:86
+#: includes/admin_order_modifications.php:94
 #: includes/email-shipping-info.php:56 includes/email-shipping-info.php:81
 msgid "Tracking Number:"
 msgstr "追跡番号:"
 
-#: includes/admin_order_modifications.php:95
+#: includes/admin_order_modifications.php:103
 msgid "See tracking numbers and links with Pro."
 msgstr "Pro では追跡番号とリンクを確認できます。"
 
-#: includes/admin_order_modifications.php:99
+#: includes/admin_order_modifications.php:107
 msgid "Shipment ID:"
 msgstr "発送 ID:"
 
-#: includes/admin_order_modifications.php:105
+#: includes/admin_order_modifications.php:113
 msgid "Shipping Label Error"
 msgstr "配送ラベルエラー"
 
-#: includes/admin_order_modifications.php:111
+#: includes/admin_order_modifications.php:119
 msgid "Order Weight:"
 msgstr "注文の重量:"
 
-#: includes/admin_order_modifications.php:129
+#: includes/admin_order_modifications.php:137
 msgid "* Send \"Order Created\" Email"
 msgstr "* 「注文作成」メールを送信"
 
-#: includes/admin_order_modifications.php:130
+#: includes/admin_order_modifications.php:138
 msgid "* Send \"Order Received\" Email"
 msgstr "* 「注文受領」メールを送信"
 
-#: includes/admin_order_modifications.php:131
+#: includes/admin_order_modifications.php:139
 msgid "* Send \"Order Completed\" Email"
 msgstr "* 「注文完了」メールを送信"
 
-#: includes/admin_order_modifications.php:134
+#: includes/admin_order_modifications.php:142
 msgid "* Send \"Payment Pending Customer Approval\" Email"
 msgstr "* 「お客様の承認待ちの支払い」メールを送信"
 
-#: includes/admin_order_modifications.php:136
+#: includes/admin_order_modifications.php:144
 msgid "* Refund Shipping Label (EasyPost)"
 msgstr "* 配送ラベルを返金 (EasyPost)"
 
-#: includes/admin_order_modifications.php:152
+#: includes/admin_order_modifications.php:160
 msgid "\"Order Processing\" Email Sent"
 msgstr "「注文処理中」メールを送信しました"
 
-#: includes/admin_order_modifications.php:160
+#: includes/admin_order_modifications.php:168
 msgid "\"Order Created\" Email Resent"
 msgstr "「注文作成」メールを再送信しました"
 
-#: includes/admin_order_modifications.php:168
+#: includes/admin_order_modifications.php:176
 msgid "\"Order Completed\" Email Sent"
 msgstr "「注文完了」メールを送信しました"
 
-#: includes/admin_order_modifications.php:175
+#: includes/admin_order_modifications.php:183
 msgid "Your order is ready for review.  Please click the order number below."
 msgstr "ご注文の確認の準備が整いました。 下記の注文番号をクリックしてください。"
 
-#: includes/admin_order_modifications.php:178
+#: includes/admin_order_modifications.php:186
 msgid "\"Order Pending Review Approval\" Email Sent"
 msgstr "「確認・承認待ちの注文」メールを送信しました"
 
-#: includes/admin_order_modifications.php:186
+#: includes/admin_order_modifications.php:194
 msgid "Shipping label refund failed: No shipment ID found."
 msgstr "配送ラベルの返金に失敗しました: 発送 ID が見つかりません。"
 
 #. translators: 1: refund status, 2: EasyPost shipment ID
-#: includes/admin_order_modifications.php:195
+#: includes/admin_order_modifications.php:203
 #, php-format
 msgid "Shipping label refund requested. Status: %1$s (Shipment: %2$s)"
 msgstr "配送ラベルの返金を要求しました。ステータス: %1$s (発送: %2$s)"
 
 #. translators: %s: refund error detail
-#: includes/admin_order_modifications.php:198
+#: includes/admin_order_modifications.php:206
 #, php-format
 msgid "Shipping label refund failed: %s"
 msgstr "配送ラベルの返金に失敗しました: %s"
@@ -504,8 +508,7 @@ msgstr "配送先の検証エラー: %s"
 msgid ""
 "<strong>Gyta BuyBack</strong> requires WooCommerce to be installed and "
 "activated."
-msgstr ""
-"<strong>Gyta BuyBack</strong> を使用するには、WooCommerce のインストールと有効化が必要です。"
+msgstr "<strong>Gyta BuyBack</strong> を使用するには、WooCommerce のインストールと有効化が必要です。"
 
 #. translators: 1: required WooCommerce version, 2: current WooCommerce version
 #: includes/class-wcpti-admin-notices.php:52
@@ -514,7 +517,8 @@ msgid ""
 "<strong>Gyta BuyBack</strong> requires WooCommerce %1$s or later. You are "
 "running %2$s."
 msgstr ""
-"<strong>Gyta BuyBack</strong> を使用するには WooCommerce %1$s 以降が必要です。現在 %2$s を使用しています。"
+"<strong>Gyta BuyBack</strong> を使用するには WooCommerce %1$s 以降が必要です。現在 %2$s "
+"を使用しています。"
 
 #. translators: %s: Gyta BuyBack settings page URL
 #: includes/class-wcpti-admin-notices.php:68
@@ -656,178 +660,206 @@ msgstr "銀行振込"
 msgid "ACH Transfer"
 msgstr "ACH 振込"
 
-#: includes/payment_methods.php:30
+#: includes/payment_methods.php:28
+msgid "Crypto / Stablecoin"
+msgstr "暗号資産 / ステーブルコイン"
+
+#: includes/payment_methods.php:31
 msgid "Get Paid via PayPal after we receive your package."
 msgstr "お荷物の受領後に PayPal でお支払いいたします。"
 
-#: includes/payment_methods.php:31
+#: includes/payment_methods.php:32
 msgid "Receive a check payment after we receive your package."
 msgstr "お荷物の受領後に小切手でのお支払いを受け取れます。"
 
-#: includes/payment_methods.php:32
+#: includes/payment_methods.php:33
 msgid "Receive an Amazon Gift Card after we receive your package."
 msgstr "お荷物の受領後に Amazon Gift Card を受け取れます。"
 
-#: includes/payment_methods.php:33
+#: includes/payment_methods.php:34
 msgid "Receive a payment via Zelle after we receive your package."
 msgstr "お荷物の受領後に Zelle でのお支払いを受け取れます。"
 
-#: includes/payment_methods.php:34
+#: includes/payment_methods.php:35
 msgid "Receive a payment via Venmo after we receive your package."
 msgstr "お荷物の受領後に Venmo でのお支払いを受け取れます。"
 
-#: includes/payment_methods.php:35
+#: includes/payment_methods.php:36
 msgid "Receive a payment via Interac e-Transfer after we receive your package."
 msgstr "お荷物の受領後に Interac e-Transfer でのお支払いを受け取れます。"
 
-#: includes/payment_methods.php:36
+#: includes/payment_methods.php:37
 msgid "Receive a payment via bank transfer after we receive your package."
 msgstr "お荷物の受領後に銀行振込でのお支払いを受け取れます。"
 
-#: includes/payment_methods.php:37
+#: includes/payment_methods.php:38
 msgid "ACH Transfer for established customers"
 msgstr "既存のお客様向けの ACH 振込"
 
-#: includes/payment_methods.php:40
+#: includes/payment_methods.php:39
+msgid ""
+"Receive a stablecoin payment to your wallet after we receive your package."
+msgstr "お荷物の受領後にステーブルコインでのお支払いをウォレットで受け取れます。"
+
+#: includes/payment_methods.php:42
 msgid "PayPal Email Address"
 msgstr "PayPal メールアドレス"
 
-#: includes/payment_methods.php:41
+#: includes/payment_methods.php:43
 msgid "Amazon Gift Card email address"
 msgstr "Amazon Gift Card のメールアドレス"
 
-#: includes/payment_methods.php:42
+#: includes/payment_methods.php:44
 msgid "Zelle Address [email or phone]"
 msgstr "Zelle アドレス [メールまたは電話番号]"
 
-#: includes/payment_methods.php:43
+#: includes/payment_methods.php:45
 msgid "Venmo Address [email or phone]"
 msgstr "Venmo アドレス [メールまたは電話番号]"
 
-#: includes/payment_methods.php:44
+#: includes/payment_methods.php:46
 msgid "Interac e-Transfer email address"
 msgstr "Interac e-Transfer のメールアドレス"
 
-#: includes/payment_methods.php:45
+#: includes/payment_methods.php:47
 msgid "Full Name"
 msgstr "氏名"
 
-#: includes/payment_methods.php:46
+#: includes/payment_methods.php:48
 msgid "Account Number"
 msgstr "口座番号"
 
-#: includes/payment_methods.php:47
+#: includes/payment_methods.php:49
 msgid "Sort Code"
 msgstr "ソートコード"
 
-#: includes/payment_methods.php:121
+#: includes/payment_methods.php:50
+msgid "Wallet Address"
+msgstr "ウォレットアドレス"
+
+#: includes/payment_methods.php:51
+msgid "Network / Chain [e.g. Ethereum, Polygon, Solana]"
+msgstr "ネットワーク / チェーン [例: Ethereum、Polygon、Solana]"
+
+#: includes/payment_methods.php:125
 msgid "Enable/Disable"
 msgstr "有効/無効"
 
 #. translators: %s: payment method title
-#: includes/payment_methods.php:123
+#: includes/payment_methods.php:127
 #, php-format
 msgid "Enable %s"
 msgstr "%s を有効にする"
 
-#: includes/payment_methods.php:129
+#: includes/payment_methods.php:133
 msgid "Title"
 msgstr "タイトル"
 
-#: includes/payment_methods.php:131
+#: includes/payment_methods.php:135
 msgid "This controls the title which the user sees during checkout."
 msgstr "チェックアウト時にユーザーに表示されるタイトルを設定します。"
 
-#: includes/payment_methods.php:136 includes/settings.php:275
+#: includes/payment_methods.php:140 includes/settings.php:275
 #: includes/settings.php:308
 msgid "Description"
 msgstr "説明"
 
-#: includes/payment_methods.php:138
+#: includes/payment_methods.php:142
 msgid "This controls the description which the user sees during checkout."
 msgstr "チェックアウト時にユーザーに表示される説明を設定します。"
 
-#: includes/payment_methods.php:203
+#: includes/payment_methods.php:207
 msgid "\"Order Created\" email sent. Gyta Automatic Status Handling:"
 msgstr "「注文作成」メールを送信しました。Gyta による自動ステータス処理:"
 
 #. translators: %s: the required checkout field's label
-#: includes/payment_methods.php:222
+#: includes/payment_methods.php:226
 #, php-format
 msgid "%s is required"
 msgstr "%s は必須です"
 
-#: includes/payment_methods.php:282
+#: includes/payment_methods.php:286
 msgctxt "PayPal payment method"
 msgid "PayPal TradeIn Payments"
 msgstr "PayPal 下取り支払い"
 
-#: includes/payment_methods.php:283
+#: includes/payment_methods.php:287
 msgid "Pay via PayPal after the order is received from the customer."
 msgstr "お客様から注文を受領した後に PayPal でお支払いします。"
 
-#: includes/payment_methods.php:298
+#: includes/payment_methods.php:302
 msgctxt "Check payment method"
 msgid "Check TradeIn Payments"
 msgstr "小切手 下取り支払い"
 
-#: includes/payment_methods.php:299
+#: includes/payment_methods.php:303
 msgid "Mail a check after the order is received."
 msgstr "注文を受領した後に小切手を郵送します。"
 
-#: includes/payment_methods.php:323
+#: includes/payment_methods.php:327
 msgctxt "Amazon Gift Card payment method"
 msgid "Amazon Gift Card TradeIn Payment"
 msgstr "Amazon Gift Card 下取り支払い"
 
-#: includes/payment_methods.php:324
+#: includes/payment_methods.php:328
 msgid "Send payment via Amazon Gift Card after the order is received."
 msgstr "注文を受領した後に Amazon Gift Card でお支払いします。"
 
-#: includes/payment_methods.php:351
+#: includes/payment_methods.php:355
 msgctxt "Zelle payment method"
 msgid "Zelle TradeIn Payments"
 msgstr "Zelle 下取り支払い"
 
-#: includes/payment_methods.php:352
+#: includes/payment_methods.php:356
 msgid "Send payment via Zelle after the order is received."
 msgstr "注文を受領した後に Zelle でお支払いします。"
 
-#: includes/payment_methods.php:378
+#: includes/payment_methods.php:382
 msgctxt "Venmo payment method"
 msgid "Venmo TradeIn Payments"
 msgstr "Venmo 下取り支払い"
 
-#: includes/payment_methods.php:379
+#: includes/payment_methods.php:383
 msgid "Send payment via Venmo after the order is received."
 msgstr "注文を受領した後に Venmo でお支払いします。"
 
-#: includes/payment_methods.php:405
+#: includes/payment_methods.php:409
 msgctxt "Interac e-Transfer payment method"
 msgid "Interac e-Transfer TradeIn Payments"
 msgstr "Interac e-Transfer 下取り支払い"
 
-#: includes/payment_methods.php:406
+#: includes/payment_methods.php:410
 msgid "Send payment via Interac e-Transfer after the order is received."
 msgstr "注文を受領した後に Interac e-Transfer でお支払いします。"
 
-#: includes/payment_methods.php:434
+#: includes/payment_methods.php:438
 msgctxt "UK Bank Transfer payment method"
 msgid "UK Bank Transfer TradeIn Payments"
 msgstr "英国銀行振込 下取り支払い"
 
-#: includes/payment_methods.php:435
+#: includes/payment_methods.php:439
 msgid "Send payment via UK Bank Transfer after the order is received."
 msgstr "注文を受領した後に英国銀行振込でお支払いします。"
 
-#: includes/payment_methods.php:463
+#: includes/payment_methods.php:467
 msgctxt "ACH for established customers"
 msgid "ACH TradeIn Payments"
 msgstr "ACH 下取り支払い"
 
-#: includes/payment_methods.php:464
+#: includes/payment_methods.php:468
 msgid "ACH transfers for established customers with account numbers on file."
 msgstr "口座番号を登録済みの既存のお客様向けの ACH 振込です。"
+
+#: includes/payment_methods.php:496
+msgctxt "Crypto payment method"
+msgid "Crypto / Stablecoin TradeIn Payments"
+msgstr "暗号資産 / ステーブルコイン下取り支払い"
+
+#: includes/payment_methods.php:497
+msgid ""
+"Send a crypto or stablecoin payment to the customer's wallet after the order "
+"is received."
+msgstr "注文を受領した後に暗号資産またはステーブルコインをお客様のウォレットに送金します。"
 
 #: includes/settings.php:58
 msgid "Please carefully utilize all of the settings below"
@@ -921,26 +953,21 @@ msgstr "チェックアウトオプション"
 msgid ""
 "Clean up and modify the WooCommerce default checkout options to make it more "
 "buyback friendly"
-msgstr ""
-"WooCommerce の標準チェックアウトオプションを整理・変更し、買取により適したものにします"
+msgstr "WooCommerce の標準チェックアウトオプションを整理・変更し、買取により適したものにします"
 
 #: includes/settings.php:160
 msgid "Billing details replacement"
 msgstr "請求先情報の置き換え"
 
 #: includes/settings.php:163
-msgid ""
-"Change \"Billing details\" and \"Billing & Shipping\" to \"Contact "
-"Information\""
-msgstr ""
-"「請求先情報」および「請求先と配送先」を「連絡先情報」に変更します"
+msgid "Change \"Billing details\" and \"Billing & Shipping\" to \"Contact Information\""
+msgstr "「請求先情報」および「請求先と配送先」を「連絡先情報」に変更します"
 
 #: includes/settings.php:164
 msgid ""
 "WooCommerce assumes you are selling a product instead of buying one.  This "
 "fixes a visual issue in the checkout process."
-msgstr ""
-"WooCommerce は商品を買うのではなく売ることを前提としています。 これにより、チェックアウト処理における表示上の問題を修正します。"
+msgstr "WooCommerce は商品を買うのではなく売ることを前提としています。 これにより、チェックアウト処理における表示上の問題を修正します。"
 
 #: includes/settings.php:170
 msgid "Remove Company Name"
@@ -949,8 +976,7 @@ msgstr "会社名を削除"
 #: includes/settings.php:173
 msgid ""
 "Remove the \"Company Name\" input from Contact Information when checking out"
-msgstr ""
-"チェックアウト時に連絡先情報から「会社名」入力欄を削除します"
+msgstr "チェックアウト時に連絡先情報から「会社名」入力欄を削除します"
 
 #: includes/settings.php:174
 msgid "One less field helps smooth out the checkout process."
@@ -964,15 +990,13 @@ msgstr "お客様による注文承認"
 msgid ""
 "Require customers to approve received order changes before payment is "
 "processed"
-msgstr ""
-"支払い処理の前に、受領後の注文変更についてお客様の承認を必須とします"
+msgstr "支払い処理の前に、受領後の注文変更についてお客様の承認を必須とします"
 
 #: includes/settings.php:184
 msgid ""
 "Best for businesses doing bulk or PO-based buybacks where changes to the "
 "order after receiving are common."
-msgstr ""
-"受領後の注文変更が頻繁に発生する、大量買取や発注書 (PO) ベースの買取を行う事業者に最適です。"
+msgstr "受領後の注文変更が頻繁に発生する、大量買取や発注書 (PO) ベースの買取を行う事業者に最適です。"
 
 #: includes/settings.php:215
 msgid "Variable Product Fields"
@@ -982,8 +1006,7 @@ msgstr "バリエーション商品の項目"
 msgid ""
 "Hide various fields in the product-variations administration screen to make "
 "it easier to set up and change prices."
-msgstr ""
-"商品バリエーションの管理画面でさまざまな項目を非表示にし、価格の設定・変更を容易にします。"
+msgstr "商品バリエーションの管理画面でさまざまな項目を非表示にし、価格の設定・変更を容易にします。"
 
 #: includes/settings.php:224 includes/settings.php:305
 msgid "Image"
@@ -1037,8 +1060,7 @@ msgstr "API キー"
 msgid ""
 "In your EasyPost account, click on your account name in the left navigation "
 "and go to \"API Keys\""
-msgstr ""
-"EasyPost アカウントで、左側のナビゲーションにあるアカウント名をクリックし、「API Keys」に移動してください"
+msgstr "EasyPost アカウントで、左側のナビゲーションにあるアカウント名をクリックし、「API Keys」に移動してください"
 
 #: includes/settings.php:364
 msgid "Webhooks"
@@ -1051,8 +1073,9 @@ msgid ""
 "in your <a href=\"https://www.easypost.com/account/webhooks\" "
 "target=\"_blank\">EasyPost Dashboard</a>: <code>%s</code>"
 msgstr ""
-"EasyPost からリアルタイムの追跡更新を受信します。<a href=\"https://www.easypost.com/account/webhooks\" "
-"target=\"_blank\">EasyPost ダッシュボード</a>で、この URL を webhook として追加してください: <code>%s</code>"
+"EasyPost からリアルタイムの追跡更新を受信します。<a "
+"href=\"https://www.easypost.com/account/webhooks\" target=\"_blank\">EasyPost"
+" ダッシュボード</a>で、この URL を webhook として追加してください: <code>%s</code>"
 
 #: includes/settings.php:374
 msgid "Webhook Secret"
@@ -1073,8 +1096,7 @@ msgstr "配達時に自動完了"
 msgid ""
 "Automatically mark orders as \"Completed\" when EasyPost reports the package "
 "as delivered."
-msgstr ""
-"EasyPost が荷物の配達を報告した際に、注文を自動的に「完了」としてマークします。"
+msgstr "EasyPost が荷物の配達を報告した際に、注文を自動的に「完了」としてマークします。"
 
 #: includes/settings.php:393
 msgid "EasyPost Advanced"
@@ -1083,8 +1105,7 @@ msgstr "EasyPost 詳細設定"
 #: includes/settings.php:395
 msgid ""
 "Shipping service, label format, insurance, and carrier-specific options."
-msgstr ""
-"配送サービス、ラベル形式、保険、および配送業者固有のオプション。"
+msgstr "配送サービス、ラベル形式、保険、および配送業者固有のオプション。"
 
 #: includes/settings.php:401
 msgid "Preferred Shipping Service"
@@ -1094,8 +1115,7 @@ msgstr "優先する配送サービス"
 msgid ""
 "Selected your preferred shipping service.  If it is unavailable, the system "
 "will choose the least expensive available rate for you."
-msgstr ""
-"優先する配送サービスを選択してください。 利用できない場合、システムが利用可能な中で最も安い料金を自動的に選択します。"
+msgstr "優先する配送サービスを選択してください。 利用できない場合、システムが利用可能な中で最も安い料金を自動的に選択します。"
 
 #: includes/settings.php:408
 msgid "Skip Easypost Address Validation"
@@ -1111,7 +1131,8 @@ msgid ""
 "failing address verification. Using unvalidated addresses may cause shipping "
 "label errors."
 msgstr ""
-"EasyPost の住所確認が繰り返し失敗する問題が発生している場合にのみ、このオプションを有効にしてください。検証されていない住所を使用すると、配送ラベルのエラーが発生する可能性があります。"
+"EasyPost "
+"の住所確認が繰り返し失敗する問題が発生している場合にのみ、このオプションを有効にしてください。検証されていない住所を使用すると、配送ラベルのエラーが発生する可能性があります。"
 
 #: includes/settings.php:417
 msgid "Royal Mail Predefined Package"
@@ -1125,8 +1146,7 @@ msgstr "選択してください"
 msgid ""
 "For Royal Mail ONLY - Select a default package size for shipping label "
 "generation"
-msgstr ""
-"Royal Mail 専用 - 配送ラベル生成用の既定のパッケージサイズを選択してください"
+msgstr "Royal Mail 専用 - 配送ラベル生成用の既定のパッケージサイズを選択してください"
 
 #: includes/settings.php:430
 msgid "Label Format"
@@ -1156,8 +1176,7 @@ msgstr "EPL2 (サーマルプリンター)"
 msgid ""
 "Preferred format for shipping labels. Leave at default to use the carrier's "
 "standard format."
-msgstr ""
-"配送ラベルの優先形式です。配送業者の標準形式を使用するには既定のままにしてください。"
+msgstr "配送ラベルの優先形式です。配送業者の標準形式を使用するには既定のままにしてください。"
 
 #: includes/settings.php:444
 msgid "Enable Shipping Insurance"
@@ -1205,10 +1224,9 @@ msgstr "店頭持ち込みの案内"
 
 #: includes/settings.php:485
 msgid ""
-"Custom information for local drop-off customers. Default is \"Thanks for "
-"your order.  Please drop off your item(s) during our normal business hours.\""
-msgstr ""
-"店頭持ち込みのお客様向けのカスタム情報です。既定値は「ご注文ありがとうございます。 通常の営業時間内に商品をお持ち込みください。」です。"
+"Custom information for local drop-off customers. Default is \"Thanks for your"
+" order.  Please drop off your item(s) during our normal business hours.\""
+msgstr "店頭持ち込みのお客様向けのカスタム情報です。既定値は「ご注文ありがとうございます。 通常の営業時間内に商品をお持ち込みください。」です。"
 
 #: includes/settings.php:490
 msgid "Order Completed"
@@ -1218,8 +1236,7 @@ msgstr "注文完了"
 msgid ""
 "Email sent when status is changed to \"Completed\".  Default is \"We have "
 "finished processing your order and your payment has been sent.\""
-msgstr ""
-"ステータスが「完了」に変更されたときに送信されるメールです。 既定値は「ご注文の処理が完了し、お支払いを送金いたしました。」です。"
+msgstr "ステータスが「完了」に変更されたときに送信されるメールです。 既定値は「ご注文の処理が完了し、お支払いを送金いたしました。」です。"
 
 #: templates/emails/customer-completed-order.php:31
 msgid "We have finished processing your order and your payment has been sent."
@@ -1229,17 +1246,16 @@ msgstr "ご注文の処理が完了し、お支払いを送金いたしました
 msgid ""
 "Thanks for your order. Please drop off your item(s) during our normal "
 "business hours."
-msgstr ""
-"ご注文ありがとうございます。通常の営業時間内に商品をお持ち込みください。"
+msgstr "ご注文ありがとうございます。通常の営業時間内に商品をお持ち込みください。"
 
-#. translators: %1$s: opening <a> tag linking to the shipping label, %2$s: closing </a> tag
+#. translators: %1$s: opening <a> tag linking to the shipping label, %2$s:
+#. closing </a> tag
 #: templates/emails/customer-on-hold-order.php:44
 #, php-format
 msgid ""
 "Thanks for your order. Please %1$sprint your shipping label%2$s and package "
 "your item(s) below carefully!"
-msgstr ""
-"ご注文ありがとうございます。%1$s配送ラベルを印刷%2$sし、下記の商品を丁寧に梱包してください！"
+msgstr "ご注文ありがとうございます。%1$s配送ラベルを印刷%2$sし、下記の商品を丁寧に梱包してください！"
 
 #: templates/emails/customer-on-hold-order.php:56
 msgid "Thanks for your order. Something went wrong with your shipping label."

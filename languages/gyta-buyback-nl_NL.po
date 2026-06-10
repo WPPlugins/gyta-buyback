@@ -3,19 +3,19 @@
 # This file is distributed under the same license as the Gyta BuyBack (Premium) plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gyta BuyBack (Premium) 1.5.3\n"
+"Project-Id-Version: Gyta BuyBack (Premium) 1.5.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gyta-buyback\n"
+"POT-Creation-Date: 2026-06-10T20:23:06+00:00\n"
+"PO-Revision-Date: 2026-06-09T21:40:41+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
+"Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-06-09T21:40:41+00:00\n"
-"PO-Revision-Date: 2026-06-09T21:40:41+00:00\n"
-"X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: gyta-buyback\n"
-"Language: nl\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: gyta-buyback\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
 #: gyta-buyback.php
@@ -31,8 +31,8 @@ msgstr "https://gytabuyback.com/"
 #: gyta-buyback.php
 msgid ""
 "Complete Product Trade-In and BuyBack System. Upgrades WooCommerce into a "
-"trade-in system so you can run a buyback site purchasing phones, "
-"electronics, or anything else."
+"trade-in system so you can run a buyback site purchasing phones, electronics,"
+" or anything else."
 msgstr ""
 "Compleet systeem voor productinruil en terugkoop. Maakt van WooCommerce een "
 "inruilsysteem zodat u een terugkoopsite kunt beheren waarmee u telefoons, "
@@ -295,16 +295,14 @@ msgstr "Bestelling %d goedgekeurd door klant"
 #: gyta-buyback.php:386
 #, php-format
 msgid ""
-"Congrats!  Order %1$d has been APPROVED and should now be paid and closed "
-"out.\n"
+"Congrats!  Order %1$d has been APPROVED and should now be paid and closed out.\n"
 "\n"
 "Order link: %2$s\n"
 "\n"
 "--\n"
 "Gyta BuyBack Plugin"
 msgstr ""
-"Gefeliciteerd!  Bestelling %1$d is GOEDGEKEURD en moet nu worden betaald en "
-"afgesloten.\n"
+"Gefeliciteerd!  Bestelling %1$d is GOEDGEKEURD en moet nu worden betaald en afgesloten.\n"
 "\n"
 "Link naar bestelling: %2$s\n"
 "\n"
@@ -321,16 +319,14 @@ msgstr "Bestelling %d afgekeurd door klant"
 #: gyta-buyback.php:389
 #, php-format
 msgid ""
-"Sorry!  Order %1$d has been DISAPPROVED and should now be sent back to the "
-"customer.\n"
+"Sorry!  Order %1$d has been DISAPPROVED and should now be sent back to the customer.\n"
 "\n"
 "Order link: %2$s\n"
 "\n"
 "--\n"
 "Gyta BuyBack Plugin"
 msgstr ""
-"Helaas!  Bestelling %1$d is AFGEKEURD en moet nu worden teruggestuurd naar "
-"de klant.\n"
+"Helaas!  Bestelling %1$d is AFGEKEURD en moet nu worden teruggestuurd naar de klant.\n"
 "\n"
 "Link naar bestelling: %2$s\n"
 "\n"
@@ -358,106 +354,115 @@ msgid "Bank Transfer:"
 msgstr "Bankoverschrijving:"
 
 #: includes/admin_order_modifications.php:53
+msgid "Crypto Wallet Address:"
+msgstr "Crypto-walletadres:"
+
+#: includes/admin_order_modifications.php:55
+msgid "Crypto Network:"
+msgstr "Crypto-netwerk:"
+
+#: includes/admin_order_modifications.php:61
 msgid "PayPal Address:"
 msgstr "PayPal-adres:"
 
-#: includes/admin_order_modifications.php:56
+#: includes/admin_order_modifications.php:64
 msgid "Amazon Gift Card Address:"
 msgstr "Amazon Gift Card-adres:"
 
-#: includes/admin_order_modifications.php:65
-#: includes/admin_order_modifications.php:77
+#: includes/admin_order_modifications.php:73
+#: includes/admin_order_modifications.php:85
 #: includes/email-shipping-info.php:53 includes/email-shipping-info.php:73
 msgid "Shipping Label:"
 msgstr "Verzendlabel:"
 
-#: includes/admin_order_modifications.php:66
+#: includes/admin_order_modifications.php:74
 msgid "No Label Needed:"
 msgstr "Geen label nodig:"
 
-#: includes/admin_order_modifications.php:79
+#: includes/admin_order_modifications.php:87
 msgid "View / Download"
 msgstr "Bekijken / Downloaden"
 
-#: includes/admin_order_modifications.php:82
+#: includes/admin_order_modifications.php:90
 msgid "View and download shipping labels with Pro."
 msgstr "Bekijk en download verzendlabels met Pro."
 
-#: includes/admin_order_modifications.php:86
+#: includes/admin_order_modifications.php:94
 #: includes/email-shipping-info.php:56 includes/email-shipping-info.php:81
 msgid "Tracking Number:"
 msgstr "Traceringsnummer:"
 
-#: includes/admin_order_modifications.php:95
+#: includes/admin_order_modifications.php:103
 msgid "See tracking numbers and links with Pro."
 msgstr "Bekijk traceringsnummers en links met Pro."
 
-#: includes/admin_order_modifications.php:99
+#: includes/admin_order_modifications.php:107
 msgid "Shipment ID:"
 msgstr "Zending-ID:"
 
-#: includes/admin_order_modifications.php:105
+#: includes/admin_order_modifications.php:113
 msgid "Shipping Label Error"
 msgstr "Fout bij verzendlabel"
 
-#: includes/admin_order_modifications.php:111
+#: includes/admin_order_modifications.php:119
 msgid "Order Weight:"
 msgstr "Gewicht van bestelling:"
 
-#: includes/admin_order_modifications.php:129
+#: includes/admin_order_modifications.php:137
 msgid "* Send \"Order Created\" Email"
 msgstr "* E-mail \"Bestelling aangemaakt\" verzenden"
 
-#: includes/admin_order_modifications.php:130
+#: includes/admin_order_modifications.php:138
 msgid "* Send \"Order Received\" Email"
 msgstr "* E-mail \"Bestelling ontvangen\" verzenden"
 
-#: includes/admin_order_modifications.php:131
+#: includes/admin_order_modifications.php:139
 msgid "* Send \"Order Completed\" Email"
 msgstr "* E-mail \"Bestelling voltooid\" verzenden"
 
-#: includes/admin_order_modifications.php:134
+#: includes/admin_order_modifications.php:142
 msgid "* Send \"Payment Pending Customer Approval\" Email"
 msgstr "* E-mail \"Betaling in afwachting van goedkeuring door klant\" verzenden"
 
-#: includes/admin_order_modifications.php:136
+#: includes/admin_order_modifications.php:144
 msgid "* Refund Shipping Label (EasyPost)"
 msgstr "* Verzendlabel terugbetalen (EasyPost)"
 
-#: includes/admin_order_modifications.php:152
+#: includes/admin_order_modifications.php:160
 msgid "\"Order Processing\" Email Sent"
 msgstr "E-mail \"Bestelling in behandeling\" verzonden"
 
-#: includes/admin_order_modifications.php:160
+#: includes/admin_order_modifications.php:168
 msgid "\"Order Created\" Email Resent"
 msgstr "E-mail \"Bestelling aangemaakt\" opnieuw verzonden"
 
-#: includes/admin_order_modifications.php:168
+#: includes/admin_order_modifications.php:176
 msgid "\"Order Completed\" Email Sent"
 msgstr "E-mail \"Bestelling voltooid\" verzonden"
 
-#: includes/admin_order_modifications.php:175
+#: includes/admin_order_modifications.php:183
 msgid "Your order is ready for review.  Please click the order number below."
 msgstr ""
 "Uw bestelling is gereed voor beoordeling.  Klik op het onderstaande "
 "bestelnummer."
 
-#: includes/admin_order_modifications.php:178
+#: includes/admin_order_modifications.php:186
 msgid "\"Order Pending Review Approval\" Email Sent"
 msgstr "E-mail \"Bestelling in afwachting van beoordeling\" verzonden"
 
-#: includes/admin_order_modifications.php:186
+#: includes/admin_order_modifications.php:194
 msgid "Shipping label refund failed: No shipment ID found."
 msgstr "Terugbetaling van verzendlabel mislukt: geen zending-ID gevonden."
 
 #. translators: 1: refund status, 2: EasyPost shipment ID
-#: includes/admin_order_modifications.php:195
+#: includes/admin_order_modifications.php:203
 #, php-format
 msgid "Shipping label refund requested. Status: %1$s (Shipment: %2$s)"
-msgstr "Terugbetaling van verzendlabel aangevraagd. Status: %1$s (Zending: %2$s)"
+msgstr ""
+"Terugbetaling van verzendlabel aangevraagd. Status: %1$s (Zending: %2$s)"
 
 #. translators: %s: refund error detail
-#: includes/admin_order_modifications.php:198
+#: includes/admin_order_modifications.php:206
 #, php-format
 msgid "Shipping label refund failed: %s"
 msgstr "Terugbetaling van verzendlabel mislukt: %s"
@@ -673,191 +678,223 @@ msgstr "Bankoverschrijving"
 msgid "ACH Transfer"
 msgstr "ACH-overschrijving"
 
-#: includes/payment_methods.php:30
+#: includes/payment_methods.php:28
+msgid "Crypto / Stablecoin"
+msgstr "Crypto / stablecoin"
+
+#: includes/payment_methods.php:31
 msgid "Get Paid via PayPal after we receive your package."
 msgstr "Ontvang betaling via PayPal nadat wij uw pakket hebben ontvangen."
 
-#: includes/payment_methods.php:31
+#: includes/payment_methods.php:32
 msgid "Receive a check payment after we receive your package."
 msgstr "Ontvang een betaling per cheque nadat wij uw pakket hebben ontvangen."
 
-#: includes/payment_methods.php:32
+#: includes/payment_methods.php:33
 msgid "Receive an Amazon Gift Card after we receive your package."
 msgstr "Ontvang een Amazon Gift Card nadat wij uw pakket hebben ontvangen."
 
-#: includes/payment_methods.php:33
+#: includes/payment_methods.php:34
 msgid "Receive a payment via Zelle after we receive your package."
 msgstr "Ontvang een betaling via Zelle nadat wij uw pakket hebben ontvangen."
 
-#: includes/payment_methods.php:34
+#: includes/payment_methods.php:35
 msgid "Receive a payment via Venmo after we receive your package."
 msgstr "Ontvang een betaling via Venmo nadat wij uw pakket hebben ontvangen."
 
-#: includes/payment_methods.php:35
+#: includes/payment_methods.php:36
 msgid "Receive a payment via Interac e-Transfer after we receive your package."
 msgstr ""
 "Ontvang een betaling via Interac e-Transfer nadat wij uw pakket hebben "
 "ontvangen."
 
-#: includes/payment_methods.php:36
+#: includes/payment_methods.php:37
 msgid "Receive a payment via bank transfer after we receive your package."
 msgstr ""
 "Ontvang een betaling via bankoverschrijving nadat wij uw pakket hebben "
 "ontvangen."
 
-#: includes/payment_methods.php:37
+#: includes/payment_methods.php:38
 msgid "ACH Transfer for established customers"
 msgstr "ACH-overschrijving voor vaste klanten"
 
-#: includes/payment_methods.php:40
+#: includes/payment_methods.php:39
+msgid ""
+"Receive a stablecoin payment to your wallet after we receive your package."
+msgstr ""
+"Ontvang een stablecoin-betaling in uw wallet nadat wij uw pakket hebben "
+"ontvangen."
+
+#: includes/payment_methods.php:42
 msgid "PayPal Email Address"
 msgstr "PayPal-e-mailadres"
 
-#: includes/payment_methods.php:41
+#: includes/payment_methods.php:43
 msgid "Amazon Gift Card email address"
 msgstr "E-mailadres voor Amazon Gift Card"
 
-#: includes/payment_methods.php:42
+#: includes/payment_methods.php:44
 msgid "Zelle Address [email or phone]"
 msgstr "Zelle-adres [e-mail of telefoon]"
 
-#: includes/payment_methods.php:43
+#: includes/payment_methods.php:45
 msgid "Venmo Address [email or phone]"
 msgstr "Venmo-adres [e-mail of telefoon]"
 
-#: includes/payment_methods.php:44
+#: includes/payment_methods.php:46
 msgid "Interac e-Transfer email address"
 msgstr "E-mailadres voor Interac e-Transfer"
 
-#: includes/payment_methods.php:45
+#: includes/payment_methods.php:47
 msgid "Full Name"
 msgstr "Volledige naam"
 
-#: includes/payment_methods.php:46
+#: includes/payment_methods.php:48
 msgid "Account Number"
 msgstr "Rekeningnummer"
 
-#: includes/payment_methods.php:47
+#: includes/payment_methods.php:49
 msgid "Sort Code"
 msgstr "Sorteercode"
 
-#: includes/payment_methods.php:121
+#: includes/payment_methods.php:50
+msgid "Wallet Address"
+msgstr "Walletadres"
+
+#: includes/payment_methods.php:51
+msgid "Network / Chain [e.g. Ethereum, Polygon, Solana]"
+msgstr "Netwerk / chain [bijv. Ethereum, Polygon, Solana]"
+
+#: includes/payment_methods.php:125
 msgid "Enable/Disable"
 msgstr "In-/uitschakelen"
 
 #. translators: %s: payment method title
-#: includes/payment_methods.php:123
+#: includes/payment_methods.php:127
 #, php-format
 msgid "Enable %s"
 msgstr "%s inschakelen"
 
-#: includes/payment_methods.php:129
+#: includes/payment_methods.php:133
 msgid "Title"
 msgstr "Titel"
 
-#: includes/payment_methods.php:131
+#: includes/payment_methods.php:135
 msgid "This controls the title which the user sees during checkout."
 msgstr "Dit bepaalt de titel die de gebruiker tijdens het afrekenen ziet."
 
-#: includes/payment_methods.php:136 includes/settings.php:275
+#: includes/payment_methods.php:140 includes/settings.php:275
 #: includes/settings.php:308
 msgid "Description"
 msgstr "Beschrijving"
 
-#: includes/payment_methods.php:138
+#: includes/payment_methods.php:142
 msgid "This controls the description which the user sees during checkout."
-msgstr "Dit bepaalt de beschrijving die de gebruiker tijdens het afrekenen ziet."
+msgstr ""
+"Dit bepaalt de beschrijving die de gebruiker tijdens het afrekenen ziet."
 
-#: includes/payment_methods.php:203
+#: includes/payment_methods.php:207
 msgid "\"Order Created\" email sent. Gyta Automatic Status Handling:"
 msgstr ""
 "E-mail \"Bestelling aangemaakt\" verzonden. Automatische statusafhandeling "
 "van Gyta:"
 
 #. translators: %s: the required checkout field's label
-#: includes/payment_methods.php:222
+#: includes/payment_methods.php:226
 #, php-format
 msgid "%s is required"
 msgstr "%s is verplicht"
 
-#: includes/payment_methods.php:282
+#: includes/payment_methods.php:286
 msgctxt "PayPal payment method"
 msgid "PayPal TradeIn Payments"
 msgstr "PayPal-inruilbetalingen"
 
-#: includes/payment_methods.php:283
+#: includes/payment_methods.php:287
 msgid "Pay via PayPal after the order is received from the customer."
-msgstr ""
-"Betaal via PayPal nadat de bestelling van de klant is ontvangen."
+msgstr "Betaal via PayPal nadat de bestelling van de klant is ontvangen."
 
-#: includes/payment_methods.php:298
+#: includes/payment_methods.php:302
 msgctxt "Check payment method"
 msgid "Check TradeIn Payments"
 msgstr "Inruilbetalingen per cheque"
 
-#: includes/payment_methods.php:299
+#: includes/payment_methods.php:303
 msgid "Mail a check after the order is received."
 msgstr "Verstuur een cheque per post nadat de bestelling is ontvangen."
 
-#: includes/payment_methods.php:323
+#: includes/payment_methods.php:327
 msgctxt "Amazon Gift Card payment method"
 msgid "Amazon Gift Card TradeIn Payment"
 msgstr "Amazon Gift Card-inruilbetaling"
 
-#: includes/payment_methods.php:324
+#: includes/payment_methods.php:328
 msgid "Send payment via Amazon Gift Card after the order is received."
 msgstr ""
 "Verstuur betaling via Amazon Gift Card nadat de bestelling is ontvangen."
 
-#: includes/payment_methods.php:351
+#: includes/payment_methods.php:355
 msgctxt "Zelle payment method"
 msgid "Zelle TradeIn Payments"
 msgstr "Zelle-inruilbetalingen"
 
-#: includes/payment_methods.php:352
+#: includes/payment_methods.php:356
 msgid "Send payment via Zelle after the order is received."
 msgstr "Verstuur betaling via Zelle nadat de bestelling is ontvangen."
 
-#: includes/payment_methods.php:378
+#: includes/payment_methods.php:382
 msgctxt "Venmo payment method"
 msgid "Venmo TradeIn Payments"
 msgstr "Venmo-inruilbetalingen"
 
-#: includes/payment_methods.php:379
+#: includes/payment_methods.php:383
 msgid "Send payment via Venmo after the order is received."
 msgstr "Verstuur betaling via Venmo nadat de bestelling is ontvangen."
 
-#: includes/payment_methods.php:405
+#: includes/payment_methods.php:409
 msgctxt "Interac e-Transfer payment method"
 msgid "Interac e-Transfer TradeIn Payments"
 msgstr "Interac e-Transfer-inruilbetalingen"
 
-#: includes/payment_methods.php:406
+#: includes/payment_methods.php:410
 msgid "Send payment via Interac e-Transfer after the order is received."
 msgstr ""
 "Verstuur betaling via Interac e-Transfer nadat de bestelling is ontvangen."
 
-#: includes/payment_methods.php:434
+#: includes/payment_methods.php:438
 msgctxt "UK Bank Transfer payment method"
 msgid "UK Bank Transfer TradeIn Payments"
 msgstr "Inruilbetalingen via Britse bankoverschrijving"
 
-#: includes/payment_methods.php:435
+#: includes/payment_methods.php:439
 msgid "Send payment via UK Bank Transfer after the order is received."
 msgstr ""
 "Verstuur betaling via Britse bankoverschrijving nadat de bestelling is "
 "ontvangen."
 
-#: includes/payment_methods.php:463
+#: includes/payment_methods.php:467
 msgctxt "ACH for established customers"
 msgid "ACH TradeIn Payments"
 msgstr "ACH-inruilbetalingen"
 
-#: includes/payment_methods.php:464
+#: includes/payment_methods.php:468
 msgid "ACH transfers for established customers with account numbers on file."
 msgstr ""
 "ACH-overschrijvingen voor vaste klanten van wie het rekeningnummer bij ons "
 "bekend is."
+
+#: includes/payment_methods.php:496
+msgctxt "Crypto payment method"
+msgid "Crypto / Stablecoin TradeIn Payments"
+msgstr "Crypto/stablecoin-inruilbetalingen"
+
+#: includes/payment_methods.php:497
+msgid ""
+"Send a crypto or stablecoin payment to the customer's wallet after the order "
+"is received."
+msgstr ""
+"Verstuur een crypto- of stablecoin-betaling naar de wallet van de klant nadat"
+" de bestelling is ontvangen."
 
 #: includes/settings.php:58
 msgid "Please carefully utilize all of the settings below"
@@ -960,12 +997,8 @@ msgid "Billing details replacement"
 msgstr "Vervanging van factuurgegevens"
 
 #: includes/settings.php:163
-msgid ""
-"Change \"Billing details\" and \"Billing & Shipping\" to \"Contact "
-"Information\""
-msgstr ""
-"Wijzig \"Factuurgegevens\" en \"Facturering & verzending\" in "
-"\"Contactgegevens\""
+msgid "Change \"Billing details\" and \"Billing & Shipping\" to \"Contact Information\""
+msgstr "Wijzig \"Factuurgegevens\" en \"Facturering & verzending\" in \"Contactgegevens\""
 
 #: includes/settings.php:164
 msgid ""
@@ -1020,8 +1053,8 @@ msgid ""
 "Hide various fields in the product-variations administration screen to make "
 "it easier to set up and change prices."
 msgstr ""
-"Verberg verschillende velden in het beheerscherm voor productvariaties om "
-"het instellen en wijzigen van prijzen te vergemakkelijken."
+"Verberg verschillende velden in het beheerscherm voor productvariaties om het"
+" instellen en wijzigen van prijzen te vergemakkelijken."
 
 #: includes/settings.php:224 includes/settings.php:305
 msgid "Image"
@@ -1115,8 +1148,8 @@ msgid ""
 "Automatically mark orders as \"Completed\" when EasyPost reports the package "
 "as delivered."
 msgstr ""
-"Markeer bestellingen automatisch als \"Voltooid\" wanneer EasyPost het "
-"pakket als geleverd meldt."
+"Markeer bestellingen automatisch als \"Voltooid\" wanneer EasyPost het pakket"
+" als geleverd meldt."
 
 #: includes/settings.php:393
 msgid "EasyPost Advanced"
@@ -1137,8 +1170,8 @@ msgid ""
 "Selected your preferred shipping service.  If it is unavailable, the system "
 "will choose the least expensive available rate for you."
 msgstr ""
-"Uw voorkeursverzendservice geselecteerd.  Als deze niet beschikbaar is, "
-"kiest het systeem het goedkoopste beschikbare tarief voor u."
+"Uw voorkeursverzendservice geselecteerd.  Als deze niet beschikbaar is, kiest"
+" het systeem het goedkoopste beschikbare tarief voor u."
 
 #: includes/settings.php:408
 msgid "Skip Easypost Address Validation"
@@ -1255,8 +1288,8 @@ msgstr "Instructies voor lokale inlevering"
 
 #: includes/settings.php:485
 msgid ""
-"Custom information for local drop-off customers. Default is \"Thanks for "
-"your order.  Please drop off your item(s) during our normal business hours.\""
+"Custom information for local drop-off customers. Default is \"Thanks for your"
+" order.  Please drop off your item(s) during our normal business hours.\""
 msgstr ""
 "Aangepaste informatie voor klanten die lokaal inleveren. Standaard is "
 "\"Bedankt voor uw bestelling.  Lever uw artikel(en) in tijdens onze normale "
@@ -1271,9 +1304,9 @@ msgid ""
 "Email sent when status is changed to \"Completed\".  Default is \"We have "
 "finished processing your order and your payment has been sent.\""
 msgstr ""
-"E-mail die wordt verzonden wanneer de status wordt gewijzigd in "
-"\"Voltooid\".  Standaard is \"Wij hebben uw bestelling verwerkt en uw "
-"betaling is verzonden.\""
+"E-mail die wordt verzonden wanneer de status wordt gewijzigd in \"Voltooid\"."
+"  Standaard is \"Wij hebben uw bestelling verwerkt en uw betaling is "
+"verzonden.\""
 
 #: templates/emails/customer-completed-order.php:31
 msgid "We have finished processing your order and your payment has been sent."
@@ -1287,7 +1320,8 @@ msgstr ""
 "Bedankt voor uw bestelling. Lever uw artikel(en) in tijdens onze normale "
 "openingstijden."
 
-#. translators: %1$s: opening <a> tag linking to the shipping label, %2$s: closing </a> tag
+#. translators: %1$s: opening <a> tag linking to the shipping label, %2$s:
+#. closing </a> tag
 #: templates/emails/customer-on-hold-order.php:44
 #, php-format
 msgid ""
@@ -1299,8 +1333,7 @@ msgstr ""
 
 #: templates/emails/customer-on-hold-order.php:56
 msgid "Thanks for your order. Something went wrong with your shipping label."
-msgstr ""
-"Bedankt voor uw bestelling. Er is iets misgegaan met uw verzendlabel."
+msgstr "Bedankt voor uw bestelling. Er is iets misgegaan met uw verzendlabel."
 
 #. translators: %s: error message from the shipping provider
 #: templates/emails/customer-on-hold-order.php:59

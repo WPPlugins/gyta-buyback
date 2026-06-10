@@ -1,3 +1,6 @@
+= 1.5.4 =
+* New (Premium): Crypto / Stablecoin payout method — customers enter their wallet address and network at checkout, and you pay them in USDC or any other crypto from your own wallet.
+
 = 1.5.3 =
 * New: Full internationalization — every user-facing string is now translatable, with the text domain loaded on `init` for WordPress 6.7+ compatibility.
 * New: Bundled translations for 10 languages that load automatically by site language — German (de_DE + Austrian de_AT), Spanish, French, Italian, Brazilian Portuguese, Dutch, Russian, Japanese, Simplified Chinese, and Polish.

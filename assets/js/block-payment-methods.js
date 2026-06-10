@@ -29,6 +29,7 @@
         'wcpti_interac',
         'wcpti_ach_no_input',
         'wcpti_uk_bank_transfer',
+        'wcpti_crypto',
     ];
 
     gateways.forEach(function (gatewayId) {

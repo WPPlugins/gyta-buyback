@@ -43,6 +43,7 @@ function wcpti_register_block_payment_methods() {
                 $registry->register( new WCPTI_Block_Payment_Method( 'wcpti_interac' ) );
                 $registry->register( new WCPTI_Block_Payment_Method( 'wcpti_ach_no_input' ) );
                 $registry->register( new WCPTI_Block_Payment_Method( 'wcpti_uk_bank_transfer' ) );
+                $registry->register( new WCPTI_Block_Payment_Method( 'wcpti_crypto' ) );
             }
         }
     );

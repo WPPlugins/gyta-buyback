@@ -7,7 +7,7 @@ Tags: woocommerce, buyback, trade-in, tradein, easypost
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.5.3
+Stable tag: 1.5.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,7 @@ Upgrade to unlock powerful tools for scaling your buyback business:
 * **Zelle Payment Gateway** — Pay customers directly via Zelle.
 * **Venmo Payment Gateway** — Pay customers directly via Venmo.
 * **Interac eTransfer Gateway** — Pay Canadian customers via Interac eTransfer.
+* **Crypto / Stablecoin Gateway** — Collect the customer's wallet address and network at checkout, then pay them in USDC or any other crypto from your own wallet.
 * **Shipping Label & Tracking in Admin** — View label PDFs, tracking numbers, and delivery status directly from the WooCommerce order edit screen.
 * **Hide Variation Fields** — Declutter WooCommerce product variation panels by hiding fields you don't use (image, SKU, stock status, description).
 * **Priority Support** — Get faster, dedicated support for your buyback operation.
@@ -245,6 +246,9 @@ This plugin includes the Freemius SDK for premium licensing and updates. Data is
 
 == Changelog ==
 
+= 1.5.4 =
+* New (Premium): Crypto / Stablecoin payout method — customers enter their wallet address and network at checkout, and you pay them in USDC or any other crypto from your own wallet.
+
 = 1.5.3 =
 * New: Full internationalization — every user-facing string is now translatable, with the text domain loaded on `init` for WordPress 6.7+ compatibility.
 * New: Bundled translations for 10 languages that load automatically by site language — German (de_DE + Austrian de_AT), Spanish, French, Italian, Brazilian Portuguese, Dutch, Russian, Japanese, Simplified Chinese, and Polish.
@@ -267,5 +271,5 @@ View the complete version history here:
 
 == Upgrade Notice ==
 
-= 1.5.3 =
-Gyta BuyBack is now fully translatable and ships with 10 bundled languages (including German and Austrian German) that load automatically based on your site language.
+= 1.5.4 =
+New premium Crypto / Stablecoin payout method — pay buyback customers to their crypto wallet.

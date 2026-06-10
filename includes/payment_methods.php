@@ -25,6 +25,7 @@ function wcpti_register_gateway_i18n_strings() {
     __( 'Interac e-Transfer', 'gyta-buyback' );
     __( 'Bank Transfer', 'gyta-buyback' );
     __( 'ACH Transfer', 'gyta-buyback' );
+    __( 'Crypto / Stablecoin', 'gyta-buyback' );
     // Gateway checkout descriptions.
     __( 'Get Paid via PayPal after we receive your package.', 'gyta-buyback' );
     __( 'Receive a check payment after we receive your package.', 'gyta-buyback' );
@@ -34,6 +35,7 @@ function wcpti_register_gateway_i18n_strings() {
     __( 'Receive a payment via Interac e-Transfer after we receive your package.', 'gyta-buyback' );
     __( 'Receive a payment via bank transfer after we receive your package.', 'gyta-buyback' );
     __( 'ACH Transfer for established customers', 'gyta-buyback' );
+    __( 'Receive a stablecoin payment to your wallet after we receive your package.', 'gyta-buyback' );
     // Checkout field labels.
     __( 'PayPal Email Address', 'gyta-buyback' );
     __( 'Amazon Gift Card email address', 'gyta-buyback' );
@@ -43,6 +45,8 @@ function wcpti_register_gateway_i18n_strings() {
     __( 'Full Name', 'gyta-buyback' );
     __( 'Account Number', 'gyta-buyback' );
     __( 'Sort Code', 'gyta-buyback' );
+    __( 'Wallet Address', 'gyta-buyback' );
+    __( 'Network / Chain [e.g. Ethereum, Polygon, Solana]', 'gyta-buyback' );
 }
 
 /**

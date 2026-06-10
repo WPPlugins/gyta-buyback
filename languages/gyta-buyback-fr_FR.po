@@ -3,19 +3,19 @@
 # This file is distributed under the same license as the Gyta BuyBack (Premium) plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gyta BuyBack (Premium) 1.5.3\n"
+"Project-Id-Version: Gyta BuyBack (Premium) 1.5.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gyta-buyback\n"
+"POT-Creation-Date: 2026-06-10T20:23:06+00:00\n"
+"PO-Revision-Date: 2026-06-09T21:40:41+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
+"Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-06-09T21:40:41+00:00\n"
-"PO-Revision-Date: 2026-06-09T21:40:41+00:00\n"
-"X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: gyta-buyback\n"
-"Language: fr\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: gyta-buyback\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
 #: gyta-buyback.php
@@ -31,8 +31,8 @@ msgstr "https://gytabuyback.com/"
 #: gyta-buyback.php
 msgid ""
 "Complete Product Trade-In and BuyBack System. Upgrades WooCommerce into a "
-"trade-in system so you can run a buyback site purchasing phones, "
-"electronics, or anything else."
+"trade-in system so you can run a buyback site purchasing phones, electronics,"
+" or anything else."
 msgstr ""
 "Système complet de reprise et de rachat de produits. Transforme WooCommerce "
 "en un système de reprise afin de vous permettre de gérer un site de rachat "
@@ -78,7 +78,9 @@ msgstr "Mode test EasyPost"
 
 #: admin/dashboard.php:59
 msgid "Test API key active. Labels use test endpoints."
-msgstr "Clé API de test active. Les étiquettes utilisent les points de terminaison de test."
+msgstr ""
+"Clé API de test active. Les étiquettes utilisent les points de terminaison de"
+" test."
 
 #: admin/dashboard.php:61 admin/settings-page.php:37
 msgid "EasyPost Production Mode"
@@ -144,7 +146,8 @@ msgstr "Total"
 
 #: admin/dashboard.php:105
 msgid "Upgrade to view and manage orders here"
-msgstr "Passez à la version supérieure pour afficher et gérer les commandes ici"
+msgstr ""
+"Passez à la version supérieure pour afficher et gérer les commandes ici"
 
 #: admin/dashboard.php:109 includes/class-wcpti-batch-shipping.php:284
 msgid "Recent Orders with Labels"
@@ -164,7 +167,8 @@ msgstr "Transporteur"
 
 #: admin/dashboard.php:120
 msgid "Upgrade to view label history here"
-msgstr "Passez à la version supérieure pour afficher l'historique des étiquettes ici"
+msgstr ""
+"Passez à la version supérieure pour afficher l'historique des étiquettes ici"
 
 #: admin/dashboard.php:160 admin/settings-page.php:54
 msgid "Save changes"
@@ -200,7 +204,8 @@ msgstr "Numéro de suivi dans la vue d'administration des commandes"
 
 #: admin/dashboard.php:177
 msgid "Link to Shipping Label in admin order-view"
-msgstr "Lien vers l'étiquette d'expédition dans la vue d'administration des commandes"
+msgstr ""
+"Lien vers l'étiquette d'expédition dans la vue d'administration des commandes"
 
 #: admin/dashboard.php:178
 msgid "Batch Labels &amp; Scan Forms"
@@ -222,8 +227,8 @@ msgstr "Réglages de Gyta BuyBack"
 msgid ""
 "You are using a test API key. Labels and tracking will use test endpoints."
 msgstr ""
-"Vous utilisez une clé API de test. Les étiquettes et le suivi utiliseront les "
-"points de terminaison de test."
+"Vous utilisez une clé API de test. Les étiquettes et le suivi utiliseront les"
+" points de terminaison de test."
 
 #: admin/settings-page.php:37
 msgid "API calls will create real shipments and charges."
@@ -237,7 +242,8 @@ msgstr "SDK EasyPost actif"
 #: admin/settings-page.php:43
 #, php-format
 msgid "Using the official EasyPost PHP SDK v%s for enhanced reliability."
-msgstr "Utilisation du SDK PHP officiel EasyPost v%s pour une fiabilité renforcée."
+msgstr ""
+"Utilisation du SDK PHP officiel EasyPost v%s pour une fiabilité renforcée."
 
 #: gyta-buyback.php:108 includes/class-wcpti-admin-notices.php:130
 msgid "Unauthorized"
@@ -281,8 +287,8 @@ msgid ""
 "This approval link has expired. Please use the buttons below to approve or "
 "decline your order."
 msgstr ""
-"Ce lien d'approbation a expiré. Veuillez utiliser les boutons ci-dessous "
-"pour approuver ou refuser votre commande."
+"Ce lien d'approbation a expiré. Veuillez utiliser les boutons ci-dessous pour"
+" approuver ou refuser votre commande."
 
 #. translators: %d: order ID
 #: gyta-buyback.php:386
@@ -294,16 +300,14 @@ msgstr "Commande %d approuvée par le client"
 #: gyta-buyback.php:386
 #, php-format
 msgid ""
-"Congrats!  Order %1$d has been APPROVED and should now be paid and closed "
-"out.\n"
+"Congrats!  Order %1$d has been APPROVED and should now be paid and closed out.\n"
 "\n"
 "Order link: %2$s\n"
 "\n"
 "--\n"
 "Gyta BuyBack Plugin"
 msgstr ""
-"Félicitations ! La commande %1$d a été APPROUVÉE et doit désormais être "
-"payée et clôturée.\n"
+"Félicitations ! La commande %1$d a été APPROUVÉE et doit désormais être payée et clôturée.\n"
 "\n"
 "Lien de la commande : %2$s\n"
 "\n"
@@ -320,16 +324,14 @@ msgstr "Commande %d refusée par le client"
 #: gyta-buyback.php:389
 #, php-format
 msgid ""
-"Sorry!  Order %1$d has been DISAPPROVED and should now be sent back to the "
-"customer.\n"
+"Sorry!  Order %1$d has been DISAPPROVED and should now be sent back to the customer.\n"
 "\n"
 "Order link: %2$s\n"
 "\n"
 "--\n"
 "Gyta BuyBack Plugin"
 msgstr ""
-"Désolé ! La commande %1$d a été REFUSÉE et doit désormais être renvoyée au "
-"client.\n"
+"Désolé ! La commande %1$d a été REFUSÉE et doit désormais être renvoyée au client.\n"
 "\n"
 "Lien de la commande : %2$s\n"
 "\n"
@@ -357,104 +359,118 @@ msgid "Bank Transfer:"
 msgstr "Virement bancaire :"
 
 #: includes/admin_order_modifications.php:53
+msgid "Crypto Wallet Address:"
+msgstr "Adresse du portefeuille crypto :"
+
+#: includes/admin_order_modifications.php:55
+msgid "Crypto Network:"
+msgstr "Réseau crypto :"
+
+#: includes/admin_order_modifications.php:61
 msgid "PayPal Address:"
 msgstr "Adresse PayPal :"
 
-#: includes/admin_order_modifications.php:56
+#: includes/admin_order_modifications.php:64
 msgid "Amazon Gift Card Address:"
 msgstr "Adresse de la carte cadeau Amazon :"
 
-#: includes/admin_order_modifications.php:65
-#: includes/admin_order_modifications.php:77
+#: includes/admin_order_modifications.php:73
+#: includes/admin_order_modifications.php:85
 #: includes/email-shipping-info.php:53 includes/email-shipping-info.php:73
 msgid "Shipping Label:"
 msgstr "Étiquette d'expédition :"
 
-#: includes/admin_order_modifications.php:66
+#: includes/admin_order_modifications.php:74
 msgid "No Label Needed:"
 msgstr "Aucune étiquette requise :"
 
-#: includes/admin_order_modifications.php:79
+#: includes/admin_order_modifications.php:87
 msgid "View / Download"
 msgstr "Afficher / Télécharger"
 
-#: includes/admin_order_modifications.php:82
+#: includes/admin_order_modifications.php:90
 msgid "View and download shipping labels with Pro."
 msgstr "Affichez et téléchargez les étiquettes d'expédition avec Pro."
 
-#: includes/admin_order_modifications.php:86
+#: includes/admin_order_modifications.php:94
 #: includes/email-shipping-info.php:56 includes/email-shipping-info.php:81
 msgid "Tracking Number:"
 msgstr "Numéro de suivi :"
 
-#: includes/admin_order_modifications.php:95
+#: includes/admin_order_modifications.php:103
 msgid "See tracking numbers and links with Pro."
 msgstr "Consultez les numéros et les liens de suivi avec Pro."
 
-#: includes/admin_order_modifications.php:99
+#: includes/admin_order_modifications.php:107
 msgid "Shipment ID:"
 msgstr "ID d'expédition :"
 
-#: includes/admin_order_modifications.php:105
+#: includes/admin_order_modifications.php:113
 msgid "Shipping Label Error"
 msgstr "Erreur d'étiquette d'expédition"
 
-#: includes/admin_order_modifications.php:111
+#: includes/admin_order_modifications.php:119
 msgid "Order Weight:"
 msgstr "Poids de la commande :"
 
-#: includes/admin_order_modifications.php:129
+#: includes/admin_order_modifications.php:137
 msgid "* Send \"Order Created\" Email"
 msgstr "* Envoyer l'e-mail « Commande créée »"
 
-#: includes/admin_order_modifications.php:130
+#: includes/admin_order_modifications.php:138
 msgid "* Send \"Order Received\" Email"
 msgstr "* Envoyer l'e-mail « Commande reçue »"
 
-#: includes/admin_order_modifications.php:131
+#: includes/admin_order_modifications.php:139
 msgid "* Send \"Order Completed\" Email"
 msgstr "* Envoyer l'e-mail « Commande terminée »"
 
-#: includes/admin_order_modifications.php:134
+#: includes/admin_order_modifications.php:142
 msgid "* Send \"Payment Pending Customer Approval\" Email"
 msgstr "* Envoyer l'e-mail « Paiement en attente d'approbation du client »"
 
-#: includes/admin_order_modifications.php:136
+#: includes/admin_order_modifications.php:144
 msgid "* Refund Shipping Label (EasyPost)"
 msgstr "* Rembourser l'étiquette d'expédition (EasyPost)"
 
-#: includes/admin_order_modifications.php:152
+#: includes/admin_order_modifications.php:160
 msgid "\"Order Processing\" Email Sent"
 msgstr "E-mail « Commande en cours de traitement » envoyé"
 
-#: includes/admin_order_modifications.php:160
+#: includes/admin_order_modifications.php:168
 msgid "\"Order Created\" Email Resent"
 msgstr "E-mail « Commande créée » renvoyé"
 
-#: includes/admin_order_modifications.php:168
+#: includes/admin_order_modifications.php:176
 msgid "\"Order Completed\" Email Sent"
 msgstr "E-mail « Commande terminée » envoyé"
 
-#: includes/admin_order_modifications.php:175
+#: includes/admin_order_modifications.php:183
 msgid "Your order is ready for review.  Please click the order number below."
-msgstr "Votre commande est prête à être examinée. Veuillez cliquer sur le numéro de commande ci-dessous."
+msgstr ""
+"Votre commande est prête à être examinée. Veuillez cliquer sur le numéro de "
+"commande ci-dessous."
 
-#: includes/admin_order_modifications.php:178
+#: includes/admin_order_modifications.php:186
 msgid "\"Order Pending Review Approval\" Email Sent"
 msgstr "E-mail « Commande en attente d'approbation » envoyé"
 
-#: includes/admin_order_modifications.php:186
+#: includes/admin_order_modifications.php:194
 msgid "Shipping label refund failed: No shipment ID found."
-msgstr "Échec du remboursement de l'étiquette d'expédition : aucun ID d'expédition trouvé."
+msgstr ""
+"Échec du remboursement de l'étiquette d'expédition : aucun ID d'expédition "
+"trouvé."
 
 #. translators: 1: refund status, 2: EasyPost shipment ID
-#: includes/admin_order_modifications.php:195
+#: includes/admin_order_modifications.php:203
 #, php-format
 msgid "Shipping label refund requested. Status: %1$s (Shipment: %2$s)"
-msgstr "Remboursement de l'étiquette d'expédition demandé. Statut : %1$s (Expédition : %2$s)"
+msgstr ""
+"Remboursement de l'étiquette d'expédition demandé. Statut : %1$s (Expédition "
+": %2$s)"
 
 #. translators: %s: refund error detail
-#: includes/admin_order_modifications.php:198
+#: includes/admin_order_modifications.php:206
 #, php-format
 msgid "Shipping label refund failed: %s"
 msgstr "Échec du remboursement de l'étiquette d'expédition : %s"
@@ -556,7 +572,8 @@ msgstr "SDK EasyPost non disponible"
 #: includes/class-wcpti-batch-shipping.php:226
 #, php-format
 msgid "Scan form created! %1$sDownload Scan Form (PDF)%2$s"
-msgstr "Formulaire de scan créé ! %1$sTélécharger le formulaire de scan (PDF)%2$s"
+msgstr ""
+"Formulaire de scan créé ! %1$sTélécharger le formulaire de scan (PDF)%2$s"
 
 #: includes/class-wcpti-batch-shipping.php:230
 msgid "Scan form error:"
@@ -670,178 +687,217 @@ msgstr "Virement bancaire"
 msgid "ACH Transfer"
 msgstr "Virement ACH"
 
-#: includes/payment_methods.php:30
+#: includes/payment_methods.php:28
+msgid "Crypto / Stablecoin"
+msgstr "Crypto / Stablecoin"
+
+#: includes/payment_methods.php:31
 msgid "Get Paid via PayPal after we receive your package."
 msgstr "Soyez payé par PayPal une fois votre colis reçu."
 
-#: includes/payment_methods.php:31
+#: includes/payment_methods.php:32
 msgid "Receive a check payment after we receive your package."
 msgstr "Recevez un paiement par chèque une fois votre colis reçu."
 
-#: includes/payment_methods.php:32
+#: includes/payment_methods.php:33
 msgid "Receive an Amazon Gift Card after we receive your package."
 msgstr "Recevez une carte cadeau Amazon une fois votre colis reçu."
 
-#: includes/payment_methods.php:33
+#: includes/payment_methods.php:34
 msgid "Receive a payment via Zelle after we receive your package."
 msgstr "Recevez un paiement via Zelle une fois votre colis reçu."
 
-#: includes/payment_methods.php:34
+#: includes/payment_methods.php:35
 msgid "Receive a payment via Venmo after we receive your package."
 msgstr "Recevez un paiement via Venmo une fois votre colis reçu."
 
-#: includes/payment_methods.php:35
+#: includes/payment_methods.php:36
 msgid "Receive a payment via Interac e-Transfer after we receive your package."
 msgstr "Recevez un paiement via Interac e-Transfer une fois votre colis reçu."
 
-#: includes/payment_methods.php:36
+#: includes/payment_methods.php:37
 msgid "Receive a payment via bank transfer after we receive your package."
 msgstr "Recevez un paiement par virement bancaire une fois votre colis reçu."
 
-#: includes/payment_methods.php:37
+#: includes/payment_methods.php:38
 msgid "ACH Transfer for established customers"
 msgstr "Virement ACH pour les clients établis"
 
-#: includes/payment_methods.php:40
+#: includes/payment_methods.php:39
+msgid ""
+"Receive a stablecoin payment to your wallet after we receive your package."
+msgstr ""
+"Recevez un paiement en stablecoin sur votre portefeuille une fois votre colis"
+" reçu."
+
+#: includes/payment_methods.php:42
 msgid "PayPal Email Address"
 msgstr "Adresse e-mail PayPal"
 
-#: includes/payment_methods.php:41
+#: includes/payment_methods.php:43
 msgid "Amazon Gift Card email address"
 msgstr "Adresse e-mail de la carte cadeau Amazon"
 
-#: includes/payment_methods.php:42
+#: includes/payment_methods.php:44
 msgid "Zelle Address [email or phone]"
 msgstr "Adresse Zelle [e-mail ou téléphone]"
 
-#: includes/payment_methods.php:43
+#: includes/payment_methods.php:45
 msgid "Venmo Address [email or phone]"
 msgstr "Adresse Venmo [e-mail ou téléphone]"
 
-#: includes/payment_methods.php:44
+#: includes/payment_methods.php:46
 msgid "Interac e-Transfer email address"
 msgstr "Adresse e-mail Interac e-Transfer"
 
-#: includes/payment_methods.php:45
+#: includes/payment_methods.php:47
 msgid "Full Name"
 msgstr "Nom complet"
 
-#: includes/payment_methods.php:46
+#: includes/payment_methods.php:48
 msgid "Account Number"
 msgstr "Numéro de compte"
 
-#: includes/payment_methods.php:47
+#: includes/payment_methods.php:49
 msgid "Sort Code"
 msgstr "Code guichet"
 
-#: includes/payment_methods.php:121
+#: includes/payment_methods.php:50
+msgid "Wallet Address"
+msgstr "Adresse du portefeuille"
+
+#: includes/payment_methods.php:51
+msgid "Network / Chain [e.g. Ethereum, Polygon, Solana]"
+msgstr "Réseau / Chaîne [p. ex. Ethereum, Polygon, Solana]"
+
+#: includes/payment_methods.php:125
 msgid "Enable/Disable"
 msgstr "Activer/Désactiver"
 
 #. translators: %s: payment method title
-#: includes/payment_methods.php:123
+#: includes/payment_methods.php:127
 #, php-format
 msgid "Enable %s"
 msgstr "Activer %s"
 
-#: includes/payment_methods.php:129
+#: includes/payment_methods.php:133
 msgid "Title"
 msgstr "Titre"
 
-#: includes/payment_methods.php:131
+#: includes/payment_methods.php:135
 msgid "This controls the title which the user sees during checkout."
 msgstr "Ceci contrôle le titre que l'utilisateur voit lors de la commande."
 
-#: includes/payment_methods.php:136 includes/settings.php:275
+#: includes/payment_methods.php:140 includes/settings.php:275
 #: includes/settings.php:308
 msgid "Description"
 msgstr "Description"
 
-#: includes/payment_methods.php:138
+#: includes/payment_methods.php:142
 msgid "This controls the description which the user sees during checkout."
-msgstr "Ceci contrôle la description que l'utilisateur voit lors de la commande."
+msgstr ""
+"Ceci contrôle la description que l'utilisateur voit lors de la commande."
 
-#: includes/payment_methods.php:203
+#: includes/payment_methods.php:207
 msgid "\"Order Created\" email sent. Gyta Automatic Status Handling:"
-msgstr "E-mail « Commande créée » envoyé. Gestion automatique des statuts Gyta :"
+msgstr ""
+"E-mail « Commande créée » envoyé. Gestion automatique des statuts Gyta :"
 
 #. translators: %s: the required checkout field's label
-#: includes/payment_methods.php:222
+#: includes/payment_methods.php:226
 #, php-format
 msgid "%s is required"
 msgstr "%s est requis"
 
-#: includes/payment_methods.php:282
+#: includes/payment_methods.php:286
 msgctxt "PayPal payment method"
 msgid "PayPal TradeIn Payments"
 msgstr "Paiements de reprise PayPal"
 
-#: includes/payment_methods.php:283
+#: includes/payment_methods.php:287
 msgid "Pay via PayPal after the order is received from the customer."
 msgstr "Payez via PayPal une fois la commande reçue du client."
 
-#: includes/payment_methods.php:298
+#: includes/payment_methods.php:302
 msgctxt "Check payment method"
 msgid "Check TradeIn Payments"
 msgstr "Paiements de reprise par chèque"
 
-#: includes/payment_methods.php:299
+#: includes/payment_methods.php:303
 msgid "Mail a check after the order is received."
 msgstr "Envoyez un chèque par courrier une fois la commande reçue."
 
-#: includes/payment_methods.php:323
+#: includes/payment_methods.php:327
 msgctxt "Amazon Gift Card payment method"
 msgid "Amazon Gift Card TradeIn Payment"
 msgstr "Paiement de reprise par carte cadeau Amazon"
 
-#: includes/payment_methods.php:324
+#: includes/payment_methods.php:328
 msgid "Send payment via Amazon Gift Card after the order is received."
-msgstr "Envoyez le paiement par carte cadeau Amazon une fois la commande reçue."
+msgstr ""
+"Envoyez le paiement par carte cadeau Amazon une fois la commande reçue."
 
-#: includes/payment_methods.php:351
+#: includes/payment_methods.php:355
 msgctxt "Zelle payment method"
 msgid "Zelle TradeIn Payments"
 msgstr "Paiements de reprise Zelle"
 
-#: includes/payment_methods.php:352
+#: includes/payment_methods.php:356
 msgid "Send payment via Zelle after the order is received."
 msgstr "Envoyez le paiement via Zelle une fois la commande reçue."
 
-#: includes/payment_methods.php:378
+#: includes/payment_methods.php:382
 msgctxt "Venmo payment method"
 msgid "Venmo TradeIn Payments"
 msgstr "Paiements de reprise Venmo"
 
-#: includes/payment_methods.php:379
+#: includes/payment_methods.php:383
 msgid "Send payment via Venmo after the order is received."
 msgstr "Envoyez le paiement via Venmo une fois la commande reçue."
 
-#: includes/payment_methods.php:405
+#: includes/payment_methods.php:409
 msgctxt "Interac e-Transfer payment method"
 msgid "Interac e-Transfer TradeIn Payments"
 msgstr "Paiements de reprise Interac e-Transfer"
 
-#: includes/payment_methods.php:406
+#: includes/payment_methods.php:410
 msgid "Send payment via Interac e-Transfer after the order is received."
 msgstr "Envoyez le paiement via Interac e-Transfer une fois la commande reçue."
 
-#: includes/payment_methods.php:434
+#: includes/payment_methods.php:438
 msgctxt "UK Bank Transfer payment method"
 msgid "UK Bank Transfer TradeIn Payments"
 msgstr "Paiements de reprise par virement bancaire (Royaume-Uni)"
 
-#: includes/payment_methods.php:435
+#: includes/payment_methods.php:439
 msgid "Send payment via UK Bank Transfer after the order is received."
-msgstr "Envoyez le paiement par virement bancaire (Royaume-Uni) une fois la commande reçue."
+msgstr ""
+"Envoyez le paiement par virement bancaire (Royaume-Uni) une fois la commande "
+"reçue."
 
-#: includes/payment_methods.php:463
+#: includes/payment_methods.php:467
 msgctxt "ACH for established customers"
 msgid "ACH TradeIn Payments"
 msgstr "Paiements de reprise ACH"
 
-#: includes/payment_methods.php:464
+#: includes/payment_methods.php:468
 msgid "ACH transfers for established customers with account numbers on file."
-msgstr "Virements ACH pour les clients établis dont les numéros de compte sont enregistrés."
+msgstr ""
+"Virements ACH pour les clients établis dont les numéros de compte sont "
+"enregistrés."
+
+#: includes/payment_methods.php:496
+msgctxt "Crypto payment method"
+msgid "Crypto / Stablecoin TradeIn Payments"
+msgstr "Paiements de reprise Crypto / Stablecoin"
+
+#: includes/payment_methods.php:497
+msgid ""
+"Send a crypto or stablecoin payment to the customer's wallet after the order "
+"is received."
+msgstr ""
+"Envoyez un paiement en crypto ou stablecoin vers le portefeuille du client "
+"une fois la commande reçue."
 
 #: includes/settings.php:58
 msgid "Please carefully utilize all of the settings below"
@@ -853,7 +909,9 @@ msgstr "Adresse postale"
 
 #: includes/settings.php:71
 msgid "Where do you want the products you're buying to be mailed to?"
-msgstr "À quelle adresse souhaitez-vous que les produits que vous achetez soient envoyés ?"
+msgstr ""
+"À quelle adresse souhaitez-vous que les produits que vous achetez soient "
+"envoyés ?"
 
 #: includes/settings.php:76
 msgid "Company Name"
@@ -944,12 +1002,10 @@ msgid "Billing details replacement"
 msgstr "Remplacement des détails de facturation"
 
 #: includes/settings.php:163
-msgid ""
-"Change \"Billing details\" and \"Billing & Shipping\" to \"Contact "
-"Information\""
+msgid "Change \"Billing details\" and \"Billing & Shipping\" to \"Contact Information\""
 msgstr ""
-"Remplacer « Détails de facturation » et « Facturation et expédition » par "
-"« Coordonnées »"
+"Remplacer « Détails de facturation » et « Facturation et expédition » par « "
+"Coordonnées »"
 
 #: includes/settings.php:164
 msgid ""
@@ -967,7 +1023,8 @@ msgstr "Supprimer le nom de l'entreprise"
 msgid ""
 "Remove the \"Company Name\" input from Contact Information when checking out"
 msgstr ""
-"Supprimer le champ « Nom de l'entreprise » des coordonnées lors de la commande"
+"Supprimer le champ « Nom de l'entreprise » des coordonnées lors de la "
+"commande"
 
 #: includes/settings.php:174
 msgid "One less field helps smooth out the checkout process."
@@ -1003,8 +1060,8 @@ msgid ""
 "Hide various fields in the product-variations administration screen to make "
 "it easier to set up and change prices."
 msgstr ""
-"Masquez divers champs dans l'écran d'administration des variations de produit "
-"pour faciliter la configuration et la modification des prix."
+"Masquez divers champs dans l'écran d'administration des variations de produit"
+" pour faciliter la configuration et la modification des prix."
 
 #: includes/settings.php:224 includes/settings.php:305
 msgid "Image"
@@ -1075,8 +1132,8 @@ msgid ""
 msgstr ""
 "Recevez des mises à jour de suivi en temps réel depuis EasyPost. Ajoutez "
 "cette URL en tant que webhook dans votre <a "
-"href=\"https://www.easypost.com/account/webhooks\" "
-"target=\"_blank\">tableau de bord EasyPost</a> : <code>%s</code>"
+"href=\"https://www.easypost.com/account/webhooks\" target=\"_blank\">tableau "
+"de bord EasyPost</a> : <code>%s</code>"
 
 #: includes/settings.php:374
 msgid "Webhook Secret"
@@ -1131,7 +1188,9 @@ msgstr "Ignorer la validation d'adresse Easypost"
 
 #: includes/settings.php:410
 msgid "Disable Easypost Address Validation before creating shipping labels"
-msgstr "Désactiver la validation d'adresse Easypost avant la création des étiquettes d'expédition"
+msgstr ""
+"Désactiver la validation d'adresse Easypost avant la création des étiquettes "
+"d'expédition"
 
 #: includes/settings.php:411
 msgid ""
@@ -1140,8 +1199,8 @@ msgid ""
 "label errors."
 msgstr ""
 "Activez cette option uniquement si vous rencontrez des problèmes récurrents "
-"d'échec de vérification d'adresse avec EasyPost. L'utilisation d'adresses non "
-"validées peut entraîner des erreurs d'étiquette d'expédition."
+"d'échec de vérification d'adresse avec EasyPost. L'utilisation d'adresses non"
+" validées peut entraîner des erreurs d'étiquette d'expédition."
 
 #: includes/settings.php:417
 msgid "Royal Mail Predefined Package"
@@ -1156,8 +1215,8 @@ msgid ""
 "For Royal Mail ONLY - Select a default package size for shipping label "
 "generation"
 msgstr ""
-"Pour Royal Mail UNIQUEMENT - Sélectionnez une taille de colis par défaut "
-"pour la génération des étiquettes d'expédition"
+"Pour Royal Mail UNIQUEMENT - Sélectionnez une taille de colis par défaut pour"
+" la génération des étiquettes d'expédition"
 
 #: includes/settings.php:430
 msgid "Label Format"
@@ -1188,8 +1247,8 @@ msgid ""
 "Preferred format for shipping labels. Leave at default to use the carrier's "
 "standard format."
 msgstr ""
-"Format préféré pour les étiquettes d'expédition. Laissez la valeur par "
-"défaut pour utiliser le format standard du transporteur."
+"Format préféré pour les étiquettes d'expédition. Laissez la valeur par défaut"
+" pour utiliser le format standard du transporteur."
 
 #: includes/settings.php:444
 msgid "Enable Shipping Insurance"
@@ -1221,7 +1280,9 @@ msgstr "Montant d'assurance personnalisé ($)"
 
 #: includes/settings.php:464
 msgid "Fixed insurance amount when \"Custom Amount\" is selected above."
-msgstr "Montant d'assurance fixe lorsque « Montant personnalisé » est sélectionné ci-dessus."
+msgstr ""
+"Montant d'assurance fixe lorsque « Montant personnalisé » est sélectionné ci-"
+"dessus."
 
 #: includes/settings.php:476
 msgid "Email Content"
@@ -1237,8 +1298,8 @@ msgstr "Instructions de dépôt local"
 
 #: includes/settings.php:485
 msgid ""
-"Custom information for local drop-off customers. Default is \"Thanks for "
-"your order.  Please drop off your item(s) during our normal business hours.\""
+"Custom information for local drop-off customers. Default is \"Thanks for your"
+" order.  Please drop off your item(s) during our normal business hours.\""
 msgstr ""
 "Informations personnalisées pour les clients effectuant un dépôt local. La "
 "valeur par défaut est « Merci pour votre commande. Veuillez déposer votre ou "
@@ -1259,7 +1320,9 @@ msgstr ""
 
 #: templates/emails/customer-completed-order.php:31
 msgid "We have finished processing your order and your payment has been sent."
-msgstr "Nous avons terminé le traitement de votre commande et votre paiement a été envoyé."
+msgstr ""
+"Nous avons terminé le traitement de votre commande et votre paiement a été "
+"envoyé."
 
 #: templates/emails/customer-on-hold-order.php:28
 msgid ""
@@ -1269,7 +1332,8 @@ msgstr ""
 "Merci pour votre commande. Veuillez déposer votre ou vos article(s) pendant "
 "nos heures d'ouverture habituelles."
 
-#. translators: %1$s: opening <a> tag linking to the shipping label, %2$s: closing </a> tag
+#. translators: %1$s: opening <a> tag linking to the shipping label, %2$s:
+#. closing </a> tag
 #: templates/emails/customer-on-hold-order.php:44
 #, php-format
 msgid ""
@@ -1277,12 +1341,14 @@ msgid ""
 "your item(s) below carefully!"
 msgstr ""
 "Merci pour votre commande. Veuillez %1$simprimer votre étiquette "
-"d'expédition%2$s et emballer soigneusement votre ou vos article(s) "
-"ci-dessous !"
+"d'expédition%2$s et emballer soigneusement votre ou vos article(s) ci-dessous"
+" !"
 
 #: templates/emails/customer-on-hold-order.php:56
 msgid "Thanks for your order. Something went wrong with your shipping label."
-msgstr "Merci pour votre commande. Un problème est survenu avec votre étiquette d'expédition."
+msgstr ""
+"Merci pour votre commande. Un problème est survenu avec votre étiquette "
+"d'expédition."
 
 #. translators: %s: error message from the shipping provider
 #: templates/emails/customer-on-hold-order.php:59
@@ -1292,4 +1358,6 @@ msgstr "L'erreur était : %s"
 
 #: templates/emails/customer-on-hold-order.php:61
 msgid "Please contact us to get a copy of your shipping label."
-msgstr "Veuillez nous contacter pour obtenir une copie de votre étiquette d'expédition."
+msgstr ""
+"Veuillez nous contacter pour obtenir une copie de votre étiquette "
+"d'expédition."

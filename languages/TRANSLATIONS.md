@@ -1,6 +1,6 @@
 # Gyta BuyBack — Translations
 
-Text domain: `gyta-buyback` · Template: [`gyta-buyback.pot`](gyta-buyback.pot) · 263 strings.
+Text domain: `gyta-buyback` · Template: [`gyta-buyback.pot`](gyta-buyback.pot) · 271 strings.
 
 Bundled translations load automatically (Pro build) via the `init`-hooked
 `load_plugin_textdomain()` in `gyta-buyback.php`, plus a `load_textdomain_mofile`
@@ -10,17 +10,17 @@ filter that prefers these bundled files over any translate.wordpress.org pack.
 
 | Locale  | Language              | Quality                          | Strings |
 |---------|-----------------------|----------------------------------|---------|
-| de_DE   | German (Germany)      | Native-quality (formal "Sie")    | 263/263 |
-| de_AT   | German (Austria)      | Native-quality — customer deliverable | 263/263 |
-| es_ES   | Spanish (Spain)       | AI-assisted — pending native review | 263/263 |
-| fr_FR   | French (France)       | AI-assisted — pending native review | 263/263 |
-| it_IT   | Italian               | AI-assisted — pending native review | 263/263 |
-| pt_BR   | Portuguese (Brazil)   | AI-assisted — pending native review | 263/263 |
-| nl_NL   | Dutch                 | AI-assisted — pending native review | 263/263 |
-| ru_RU   | Russian               | AI-assisted — pending native review | 263/263 |
-| ja      | Japanese              | AI-assisted — pending native review | 263/263 |
-| zh_CN   | Chinese (Simplified)  | AI-assisted — pending native review | 263/263 |
-| pl_PL   | Polish                | AI-assisted — pending native review | 263/263 |
+| de_DE   | German (Germany)      | Native-quality (formal "Sie")    | 271/271 |
+| de_AT   | German (Austria)      | Native-quality — customer deliverable | 271/271 |
+| es_ES   | Spanish (Spain)       | AI-assisted — pending native review | 271/271 |
+| fr_FR   | French (France)       | AI-assisted — pending native review | 271/271 |
+| it_IT   | Italian               | AI-assisted — pending native review | 271/271 |
+| pt_BR   | Portuguese (Brazil)   | AI-assisted — pending native review | 271/271 |
+| nl_NL   | Dutch                 | AI-assisted — pending native review | 271/271 |
+| ru_RU   | Russian               | AI-assisted — pending native review | 271/271 |
+| ja      | Japanese              | AI-assisted — pending native review | 271/271 |
+| zh_CN   | Chinese (Simplified)  | AI-assisted — pending native review | 271/271 |
+| pl_PL   | Polish                | AI-assisted — pending native review | 271/271 |
 
 AI-assisted `.po` files carry a `# NOTE: AI-assisted translation — pending native
 review.` header line. Prioritise native review of **email, money, legal, and
