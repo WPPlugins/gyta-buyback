@@ -27,7 +27,12 @@ function wcpti_billing_field_strings( $translated_text, $text, $domain ) {
 	switch ( $text ) {
 		case 'Billing details':
 		case 'Billing &amp; Shipping':
-			$translated_text = __( 'Contact Information', 'gyta-buyback' );
+			// Only relabel when the cart is actually a trade-in. In buyback mode
+			// this is always true (unchanged behavior); in dual mode a normal
+			// purchase keeps WooCommerce's standard "Billing details" heading.
+			if ( wcpti_cart_is_tradein() ) {
+				$translated_text = __( 'Contact Information', 'gyta-buyback' );
+			}
 			break;
 	}
 
@@ -39,6 +44,11 @@ if(get_option( 'wcpti_settings_billing_details_display_change' )=='yes') {
 
 
 function wcpti_custom_override_checkout_fields( $fields ) {
+	// Only reshape the checkout for trade-in carts. A normal purchase in a dual
+	// store keeps WooCommerce's standard fields (incl. company name).
+	if ( ! wcpti_cart_is_tradein() ) {
+		return $fields;
+	}
 	if(get_option( 'wcpti_settings_billing_details_remove_company_name' )=='yes') {
 		unset($fields['billing']['billing_company']);
 	}
@@ -85,12 +95,17 @@ function wcpti_translate_woocommerce_strings( $translated, $untranslated, $domai
 
 		 case 'Shipping to %s.':
 
-			$translated = '';
+			// Hide the "Shipping to ..." line only for trade-in carts.
+			if ( wcpti_cart_is_tradein() ) {
+				$translated = '';
+			}
 			break;
 
 		 case 'Billing address':
 
-			$translated = __( 'Contact Information', 'gyta-buyback' );
+			if ( wcpti_cart_is_tradein() ) {
+				$translated = __( 'Contact Information', 'gyta-buyback' );
+			}
 			break;
 
 	  }

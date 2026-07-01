@@ -20,6 +20,7 @@ function wcpti_register_gateway_i18n_strings() {
     __( 'PayPal', 'gyta-buyback' );
     __( 'Check', 'gyta-buyback' );
     __( 'Amazon Gift Card', 'gyta-buyback' );
+    __( 'Store Credit', 'gyta-buyback' );
     __( 'Zelle', 'gyta-buyback' );
     __( 'Venmo', 'gyta-buyback' );
     __( 'Interac e-Transfer', 'gyta-buyback' );
@@ -30,6 +31,7 @@ function wcpti_register_gateway_i18n_strings() {
     __( 'Get Paid via PayPal after we receive your package.', 'gyta-buyback' );
     __( 'Receive a check payment after we receive your package.', 'gyta-buyback' );
     __( 'Receive an Amazon Gift Card after we receive your package.', 'gyta-buyback' );
+    __( 'Receive store credit (a coupon code) after we receive your item.', 'gyta-buyback' );
     __( 'Receive a payment via Zelle after we receive your package.', 'gyta-buyback' );
     __( 'Receive a payment via Venmo after we receive your package.', 'gyta-buyback' );
     __( 'Receive a payment via Interac e-Transfer after we receive your package.', 'gyta-buyback' );
@@ -345,6 +347,25 @@ function wcpti_init_gateway_class() {
 
     }
 
+    // ─── Store Credit (coupon payout) — registered only on premium ───
+    class WCPTI_StoreCredit extends WCPTI_generic_gateway {
+        protected $gateway_default_title = 'Store Credit';
+
+        protected $gateway_default_description = 'Receive store credit (a coupon code) after we receive your item.';
+
+        protected $gateway_default_enabled = 'no';
+
+        function __construct() {
+            $this->id = 'wcpti_store_credit';
+            $this->icon = apply_filters( 'woocommerce_cheque_icon', '' );
+            $this->has_fields = false;
+            $this->method_title = _x( 'Store Credit TradeIn Payments', 'Store credit payment method', 'gyta-buyback' );
+            $this->method_description = __( 'Issue store credit (an automatically generated coupon) after the order is received.', 'gyta-buyback' );
+            $this->generalSetup();
+        }
+
+    }
+
 }
 
 function wcpti_add_gateways(  $methods  ) {
@@ -355,6 +376,49 @@ function wcpti_add_gateways(  $methods  ) {
 }
 
 add_filter( 'woocommerce_payment_gateways', 'wcpti_add_gateways' );
+/**
+ * Route payment gateways by cart mode.
+ *
+ * Our payout gateways all have IDs prefixed `wcpti_`. A trade-in cart pays the
+ * customer → show only payout gateways; a normal purchase charges the customer
+ * → show only the real gateways. In "buyback" mode every cart is a trade-in, so
+ * only payout gateways are shown (previously all gateways were shown, which
+ * could surface a "pay by card" method next to the payout methods).
+ *
+ * Zero-gateways guard: if filtering would leave the customer with no payment
+ * method (e.g. dual mode enabled but no real gateway configured), we fall back
+ * to the unfiltered set rather than dead-ending checkout with WooCommerce's
+ * "no payment methods available" error.
+ *
+ * @param array $gateways Available gateways keyed by ID.
+ * @return array
+ */
+function wcpti_filter_gateways_by_mode(  $gateways  ) {
+    // Never interfere in wp-admin (e.g. manual order creation, settings).
+    if ( is_admin() ) {
+        return $gateways;
+    }
+    // In buyback mode every cart is a trade-in (a payout), so the shared filter
+    // below keeps only payout gateways — no separate branch needed. A store still
+    // on the default single "buyback" mode therefore no longer shows a stray
+    // "pay by card" method next to the payout methods.
+    $is_tradein = wcpti_cart_is_tradein();
+    $filtered = array();
+    foreach ( $gateways as $id => $gateway ) {
+        $is_payout = 0 === strpos( $id, 'wcpti_' );
+        if ( $is_tradein === $is_payout ) {
+            // trade-in cart keeps payout gateways; purchase cart keeps the rest.
+            $filtered[$id] = $gateway;
+        }
+    }
+    // Don't strand the customer with no payment options.
+    if ( empty( $filtered ) ) {
+        return $gateways;
+    }
+    return $filtered;
+}
+
+add_filter( 'woocommerce_available_payment_gateways', 'wcpti_filter_gateways_by_mode', 100 );
 /**
  * End: TradeIn Payment Methods
  **/

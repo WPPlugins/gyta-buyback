@@ -3,28 +3,50 @@
 if ( !defined( 'ABSPATH' ) ) {
     die( "No cheating!" );
 }
-// Handle save action
-if ( isset( $_POST['wcpti_save_settings'] ) && check_admin_referer( 'wcpti_settings_save', 'wcpti_settings_nonce' ) ) {
-    woocommerce_update_options( WCPTI_Settings_Tab::get_settings() );
-    echo '<div class="notice notice-success is-dismissible"><p><strong>' . esc_html__( 'Settings saved.', 'gyta-buyback' ) . '</strong></p></div>';
-}
-// Current tab
-$current_tab = ( isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'general' );
+// Current tab — Checkout is the default/first tab.
+$current_tab = ( isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'checkout' );
 // Tab definitions — each lists the setting section IDs it contains
 $tabs = array(
-    'general'  => __( 'General', 'gyta-buyback' ),
     'checkout' => __( 'Checkout', 'gyta-buyback' ),
+    'general'  => __( 'Address', 'gyta-buyback' ),
     'shipping' => __( 'EasyPost', 'gyta-buyback' ),
     'email'    => __( 'Email', 'gyta-buyback' ),
     'batch'    => __( 'Batch Labels', 'gyta-buyback' ),
+    'reports'  => __( 'Reports', 'gyta-buyback' ),
 );
 // Map setting section title IDs to tabs
 $tab_sections = array(
     'general'  => array('wcpti_settings_tab_section_title_mailing_address'),
-    'checkout' => array('wcpti_settings_tab_section_title_checkout_options', 'wcpti_settings_tab_section_title_variable_products'),
+    'checkout' => array('wcpti_settings_tab_section_title_checkout_options', 'wcpti_settings_tab_variable_product_options'),
     'shipping' => array('wcpti_settings_tab_section_title_easypost_options', 'wcpti_settings_tab_section_title_easypost_advanced', 'wcpti_settings_tab_section_title_webhooks'),
     'email'    => array('wcpti_settings_tab_section_title_email_options'),
 );
+// Build the settings that belong to the current tab — used for BOTH save and
+// render, so saving one tab never blanks fields on the others.
+$tab_settings = array();
+if ( wcpti_isWooCommerceActivated() ) {
+    $all_settings = WCPTI_Settings_Tab::get_settings();
+    $tab_field_ids = ( isset( $tab_sections[$current_tab] ) ? $tab_sections[$current_tab] : array() );
+    $in_tab = false;
+    foreach ( $all_settings as $field ) {
+        if ( isset( $field['type'], $field['id'] ) && 'title' === $field['type'] && in_array( $field['id'], $tab_field_ids, true ) ) {
+            $in_tab = true;
+        }
+        if ( isset( $field['type'] ) && 'sectionend' === $field['type'] && $in_tab ) {
+            $tab_settings[] = $field;
+            $in_tab = false;
+            continue;
+        }
+        if ( $in_tab ) {
+            $tab_settings[] = $field;
+        }
+    }
+}
+// Handle save — only the current tab's settings.
+if ( isset( $_POST['wcpti_save_settings'] ) && check_admin_referer( 'wcpti_settings_save', 'wcpti_settings_nonce' ) ) {
+    woocommerce_update_options( $tab_settings );
+    echo '<div class="notice notice-success is-dismissible"><p><strong>' . esc_html__( 'Settings saved.', 'gyta-buyback' ) . '</strong></p></div>';
+}
 // EasyPost status
 $ep_client = new WCPTI_EasyPost_Client();
 $key_mode = $ep_client->get_key_mode();
@@ -182,29 +204,118 @@ if ( !wcpti_isWooCommerceActivated() ) {
 		<?php 
     ?>
 	<?php 
+} elseif ( $current_tab === 'reports' ) {
+    ?>
+		<?php 
+    ?>
+			<div class="wcpti-batch-upgrade-wrap">
+				<div class="wcpti-batch-upgrade-cta">
+					<span class="dashicons dashicons-lock"></span>
+					<div>
+						<h3><?php 
+    esc_html_e( 'Buyback Reports is a Premium Feature', 'gyta-buyback' );
+    ?></h3>
+						<p><?php 
+    esc_html_e( 'See total paid out, pending payouts, and devices awaiting action at a glance — without WooCommerce sales reports miscounting payouts as revenue.', 'gyta-buyback' );
+    ?></p>
+						<a href="<?php 
+    echo esc_url( admin_url( 'admin.php?page=wcpti-menu-pricing' ) );
+    ?>" class="button button-primary">
+							<?php 
+    esc_html_e( 'Upgrade to Pro →', 'gyta-buyback' );
+    ?>
+						</a>
+					</div>
+				</div>
+				<div class="wcpti-batch-upgrade-overlay">
+					<div class="wcpti-batch-preview">
+						<div style="display:flex;gap:16px;flex-wrap:wrap;">
+							<?php 
+    foreach ( array(
+        __( 'Total paid out', 'gyta-buyback' ),
+        __( 'Pending payouts', 'gyta-buyback' ),
+        __( 'Devices awaiting action', 'gyta-buyback' ),
+        __( 'Completed this month', 'gyta-buyback' )
+    ) as $wcpti_card ) {
+        ?>
+								<div style="flex:1;min-width:150px;background:#fff;border:1px solid #dcdcde;border-radius:6px;padding:16px;">
+									<div style="font-size:12px;color:#787c82;text-transform:uppercase;letter-spacing:.03em;"><?php 
+        echo esc_html( $wcpti_card );
+        ?></div>
+									<div style="font-size:26px;font-weight:700;color:#c3c4c7;margin-top:6px;">&mdash;</div>
+								</div>
+							<?php 
+    }
+    ?>
+						</div>
+					</div>
+				</div>
+			</div>
+		<?php 
+    ?>
+	<?php 
 } else {
     ?>
 		<?php 
-    // Filter settings to only show fields belonging to the current tab's sections
-    $all_settings = WCPTI_Settings_Tab::get_settings();
-    $tab_field_ids = ( isset( $tab_sections[$current_tab] ) ? $tab_sections[$current_tab] : array() );
-    // Walk through settings and extract only fields within our tab's sections
-    $tab_settings = array();
-    $in_tab = false;
-    foreach ( $all_settings as $field ) {
-        // Check if this is a section title that belongs to this tab
-        if ( $field['type'] === 'title' && isset( $field['id'] ) && in_array( $field['id'], $tab_field_ids, true ) ) {
-            $in_tab = true;
+    // $tab_settings was built above (shared with the save + render).
+    // Address tab: prefill empty plugin address fields from the WooCommerce
+    // store base address (as placeholders / pre-selected option), and warn
+    // cleanly if the store address itself is not set.
+    if ( 'general' === $current_tab ) {
+        $wc_country_raw = (string) get_option( 'woocommerce_default_country' );
+        $wc_country = $wc_country_raw;
+        $wc_state = '';
+        if ( false !== strpos( $wc_country_raw, ':' ) ) {
+            list( $wc_country, $wc_state ) = array_pad( explode( ':', $wc_country_raw, 2 ), 2, '' );
         }
-        // Check if this is a sectionend that closes a section we're in
-        if ( $field['type'] === 'sectionend' && $in_tab ) {
-            $tab_settings[] = $field;
-            $in_tab = false;
-            continue;
+        $wc_store = array(
+            'wcpti_settings_company_name' => (string) get_option( 'blogname' ),
+            'wcpti_settings_address_1'    => (string) get_option( 'woocommerce_store_address' ),
+            'wcpti_settings_address_2'    => (string) get_option( 'woocommerce_store_address_2' ),
+            'wcpti_settings_city'         => (string) get_option( 'woocommerce_store_city' ),
+            'wcpti_settings_postal_code'  => (string) get_option( 'woocommerce_store_postcode' ),
+            'wcpti_settings_state'        => (string) $wc_state,
+            'wcpti_settings_country'      => (string) $wc_country,
+        );
+        foreach ( $tab_settings as &$f ) {
+            if ( !isset( $f['id'] ) || !isset( $wc_store[$f['id']] ) ) {
+                continue;
+            }
+            $val = $wc_store[$f['id']];
+            if ( '' === $val || '' !== (string) get_option( $f['id'], '' ) ) {
+                continue;
+            }
+            if ( isset( $f['type'] ) && 'select' === $f['type'] ) {
+                $f['default'] = $val;
+                // pre-select (e.g. country).
+            } else {
+                $f['custom_attributes'] = ( isset( $f['custom_attributes'] ) ? $f['custom_attributes'] : array() );
+                $f['custom_attributes']['placeholder'] = $val;
+            }
         }
-        if ( $in_tab ) {
-            $tab_settings[] = $field;
+        unset($f);
+    }
+    ?>
+
+		<?php 
+    if ( 'general' === $current_tab ) {
+        ?>
+			<?php 
+        if ( '' === (string) get_option( 'woocommerce_store_address' ) && '' === (string) get_option( 'wcpti_settings_address_1', '' ) ) {
+            ?>
+				<div class="notice notice-warning inline"><p><?php 
+            esc_html_e( 'Your store address is not set yet. Add it below so shipping labels can be generated.', 'gyta-buyback' );
+            ?></p></div>
+			<?php 
+        } else {
+            ?>
+				<div class="notice notice-info inline"><p><?php 
+            esc_html_e( 'Grayed values are prefilled from your WooCommerce store address — fill in and Save changes to use them on shipping labels.', 'gyta-buyback' );
+            ?></p></div>
+			<?php 
         }
+        ?>
+		<?php 
     }
     ?>
 
@@ -226,48 +337,65 @@ if ( !wcpti_isWooCommerceActivated() ) {
 ?>
 
 	<?php 
-if ( wcpti_fs()->is_free_plan() ) {
-    ?>
+?>
 		<div class='postbox' style="margin-top: 20px;">
 			<div class="postbox-header"><h2 class="hndle"><?php 
-    esc_html_e( 'Upgrade', 'gyta-buyback' );
-    ?></h2></div>
+esc_html_e( 'Upgrade', 'gyta-buyback' );
+?></h2></div>
 			<div class='inside'>
-				<p><?php 
-    esc_html_e( "Features you're missing out on:", 'gyta-buyback' );
-    ?></p>
-				<ul style="list-style: disc; margin-left: 20px;">
+								<ul style="list-style: disc; margin-left: 20px;">
+					<li><strong><?php 
+esc_html_e( 'Store Modes', 'gyta-buyback' );
+?></strong> &mdash; <?php 
+esc_html_e( 'Dual (buy + trade-in) and Net settlement (trade in toward a purchase)', 'gyta-buyback' );
+?></li>
+					<li><strong><?php 
+esc_html_e( 'More payout methods', 'gyta-buyback' );
+?></strong> &mdash; <?php 
+esc_html_e( 'Store Credit (with bonus %), Venmo, Zelle, Interac, ACH, UK Bank Transfer, Crypto / Stablecoin', 'gyta-buyback' );
+?></li>
+					<li><strong><?php 
+esc_html_e( 'Trade-in device details', 'gyta-buyback' );
+?></strong> &mdash; <?php 
+esc_html_e( 'capture condition, IMEI / serial and notes', 'gyta-buyback' );
+?></li>
+					<li><strong><?php 
+esc_html_e( 'Re-quote &amp; counter-offer', 'gyta-buyback' );
+?></strong> &mdash; <?php 
+esc_html_e( 'adjust the offer after inspection, with customer approval', 'gyta-buyback' );
+?></li>
+					<li><strong><?php 
+esc_html_e( 'Customer status timeline', 'gyta-buyback' );
+?></strong> &mdash; <?php 
+esc_html_e( 'a live progress tracker on the order page', 'gyta-buyback' );
+?></li>
+					<li><strong><?php 
+esc_html_e( 'Buyback Reports', 'gyta-buyback' );
+?></strong> &mdash; <?php 
+esc_html_e( 'total paid out, pending payouts and devices awaiting action', 'gyta-buyback' );
+?></li>
+					<li><strong><?php 
+esc_html_e( 'Shipping labels &amp; tracking', 'gyta-buyback' );
+?></strong> &mdash; <?php 
+esc_html_e( 'view / download labels and real-time tracking in the admin order view', 'gyta-buyback' );
+?></li>
+					<li><strong><?php 
+esc_html_e( 'Batch Labels &amp; Scan Forms', 'gyta-buyback' );
+?></strong> &mdash; <?php 
+esc_html_e( 'create shipping labels in bulk for high-volume days', 'gyta-buyback' );
+?></li>
 					<li><?php 
-    esc_html_e( 'Premium Support', 'gyta-buyback' );
-    ?></li>
+esc_html_e( 'Hide unneeded product variation fields', 'gyta-buyback' );
+?></li>
 					<li><?php 
-    esc_html_e( 'Venmo Payment Method', 'gyta-buyback' );
-    ?></li>
-					<li><?php 
-    esc_html_e( 'Zelle Payment Method', 'gyta-buyback' );
-    ?></li>
-					<li><?php 
-    esc_html_e( 'Interac eTransfer Payment Method', 'gyta-buyback' );
-    ?></li>
-					<li><?php 
-    esc_html_e( 'Tracking Number in admin order-view', 'gyta-buyback' );
-    ?></li>
-					<li><?php 
-    esc_html_e( 'Link to Shipping Label in admin order-view', 'gyta-buyback' );
-    ?></li>
-					<li><?php 
-    esc_html_e( 'Batch Labels &amp; Scan Forms', 'gyta-buyback' );
-    ?></li>
-					<li><?php 
-    esc_html_e( 'Hide unneeded product variation fields', 'gyta-buyback' );
-    ?></li>
+esc_html_e( 'Premium support', 'gyta-buyback' );
+?></li>
 				</ul>
 				<p><a href="admin.php?page=wcpti-menu-pricing" class="button"><?php 
-    esc_html_e( 'Upgrade now', 'gyta-buyback' );
-    ?></a></p>
+esc_html_e( 'Upgrade now', 'gyta-buyback' );
+?></a></p>
 			</div>
 		</div>
 	<?php 
-}
 ?>
 </div>

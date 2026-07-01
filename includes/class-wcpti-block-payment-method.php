@@ -109,11 +109,25 @@ class WCPTI_Block_Payment_Method extends AbstractPaymentMethodType {
             $fields = $reflection->getValue( $gateway );
         }
 
-        return array(
-            'title'       => $gateway->get_title(),
-            'description' => $gateway->get_description(),
+        // Use the raw title/description (not get_title()/get_description()) so the
+        // classic-checkout badge/description filters don't inject HTML that the
+        // block would render as literal text. The store-credit bonus badge is
+        // passed as structured data for the block JS to render instead.
+        $data = array(
+            'title'       => $gateway->title,
+            'description' => $gateway->description,
             'supports'    => $gateway->supports,
             'fields'      => $fields,
         );
+
+        if ( 'wcpti_store_credit' === $this->name && function_exists( 'wcpti_store_credit_badge_text' ) ) {
+            $badge = wcpti_store_credit_badge_text();
+            if ( '' !== $badge ) {
+                $data['badge_text']  = $badge;
+                $data['badge_color'] = wcpti_store_credit_badge_color();
+            }
+        }
+
+        return $data;
     }
 }

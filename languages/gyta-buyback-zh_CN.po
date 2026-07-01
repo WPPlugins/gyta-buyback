@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gyta BuyBack (Premium) 1.5.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gyta-buyback\n"
-"POT-Creation-Date: 2026-06-10T20:23:06+00:00\n"
+"POT-Creation-Date: 2026-07-01T06:19:50+00:00\n"
 "PO-Revision-Date: 2026-06-09T21:40:41+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -31,9 +31,11 @@ msgstr "https://gytabuyback.com/"
 #: gyta-buyback.php
 msgid ""
 "Complete Product Trade-In and BuyBack System. Upgrades WooCommerce into a "
-"trade-in system so you can run a buyback site purchasing phones, electronics,"
-" or anything else."
-msgstr "完整的产品以旧换新与回购系统。将 WooCommerce 升级为以旧换新系统，让您可以运营回购网站，收购手机、电子产品或任何其他物品。"
+"trade-in system so you can run a buyback site purchasing phones, "
+"electronics, or anything else."
+msgstr ""
+"完整的产品以旧换新与回购系统。将 WooCommerce 升级为以旧换新系统，让您可以运营"
+"回购网站，收购手机、电子产品或任何其他物品。"
 
 #. Author of the plugin
 #: gyta-buyback.php
@@ -45,170 +47,254 @@ msgstr "Gaucho Plugins"
 msgid "https://gauchoplugins.com"
 msgstr "https://gauchoplugins.com"
 
-#: admin/dashboard.php:8 admin/settings-page.php:19
-msgid "Settings saved."
-msgstr "设置已保存。"
-
-#: admin/dashboard.php:16
-msgid "General"
-msgstr "常规"
-
-#: admin/dashboard.php:17
+#: admin/dashboard.php:10 includes/settings.php:347
 msgid "Checkout"
 msgstr "结账"
 
-#: admin/dashboard.php:18 includes/settings.php:334
+#: admin/dashboard.php:11
+msgid "Address"
+msgstr ""
+
+#: admin/dashboard.php:12 includes/settings.php:566
 msgid "EasyPost"
 msgstr "EasyPost"
 
-#: admin/dashboard.php:19
+#: admin/dashboard.php:13
 msgid "Email"
 msgstr "电子邮件"
 
-#: admin/dashboard.php:20 includes/class-wcpti-batch-shipping.php:221
+#: admin/dashboard.php:14 includes/class-wcpti-batch-shipping.php:221
 msgid "Batch Labels"
 msgstr "批量面单"
 
-#: admin/dashboard.php:59 admin/settings-page.php:33
+#: admin/dashboard.php:15
+msgid "Reports"
+msgstr ""
+
+#: admin/dashboard.php:62 admin/settings-page.php:19
+msgid "Settings saved."
+msgstr "设置已保存。"
+
+#: admin/dashboard.php:82 admin/settings-page.php:33
 msgid "EasyPost Test Mode"
 msgstr "EasyPost 测试模式"
 
-#: admin/dashboard.php:59
+#: admin/dashboard.php:82
 msgid "Test API key active. Labels use test endpoints."
 msgstr "测试 API 密钥已启用。面单使用测试端点。"
 
-#: admin/dashboard.php:61 admin/settings-page.php:37
+#: admin/dashboard.php:84 admin/settings-page.php:37
 msgid "EasyPost Production Mode"
 msgstr "EasyPost 生产模式"
 
-#: admin/dashboard.php:61
+#: admin/dashboard.php:84
 msgid "Live shipments and charges."
 msgstr "真实发货与扣费。"
 
-#: admin/dashboard.php:74
+#: admin/dashboard.php:97
 msgid "WooCommerce must be installed and activated"
 msgstr "必须安装并启用 WooCommerce"
 
-#: admin/dashboard.php:74
+#: admin/dashboard.php:97
 msgid "to configure Gyta BuyBack settings."
 msgstr "才能配置 Gyta BuyBack 设置。"
 
-#: admin/dashboard.php:85
+#: admin/dashboard.php:108
 msgid "Batch Labels is a Premium Feature"
 msgstr "批量面单是高级版功能"
 
-#: admin/dashboard.php:86
+#: admin/dashboard.php:109
 msgid ""
 "Create shipping labels in bulk, generate scan forms for carrier pickup, and "
 "manage high-volume orders with ease."
 msgstr "批量创建运输面单、生成供承运商揽收的扫描单，并轻松管理大批量订单。"
 
-#: admin/dashboard.php:88 gyta-buyback.php:320
-#: includes/cart_to_order_conversion.php:50 includes/settings.php:302
+#: admin/dashboard.php:111 admin/dashboard.php:161 gyta-buyback.php:354
+#: includes/cart_to_order_conversion.php:56 includes/product_meta.php:235
+#: includes/requote.php:112 includes/settings.php:23 includes/settings.php:219
+#: includes/settings.php:534
 msgid "Upgrade to Pro →"
 msgstr "升级到 Pro →"
 
-#: admin/dashboard.php:94
+#: admin/dashboard.php:117
 msgid "Orders Without Shipping Labels"
 msgstr "无运输面单的订单"
 
-#: admin/dashboard.php:98 admin/dashboard.php:113
+#: admin/dashboard.php:121 admin/dashboard.php:136
 #: includes/class-wcpti-batch-shipping.php:252
 #: includes/class-wcpti-batch-shipping.php:294
 msgid "Order"
 msgstr "订单"
 
-#: admin/dashboard.php:99 admin/dashboard.php:114
+#: admin/dashboard.php:122 admin/dashboard.php:137
 #: includes/class-wcpti-batch-shipping.php:253
 #: includes/class-wcpti-batch-shipping.php:295
 msgid "Date"
 msgstr "日期"
 
-#: admin/dashboard.php:100 includes/class-wcpti-batch-shipping.php:255
+#: admin/dashboard.php:123 includes/class-wcpti-batch-shipping.php:255
+#: includes/reports.php:127
 msgid "Status"
 msgstr "状态"
 
-#: admin/dashboard.php:101 includes/class-wcpti-batch-shipping.php:254
+#: admin/dashboard.php:124 includes/class-wcpti-batch-shipping.php:254
 msgid "Customer"
 msgstr "客户"
 
-#: admin/dashboard.php:102 includes/class-wcpti-batch-shipping.php:256
+#: admin/dashboard.php:125 includes/class-wcpti-batch-shipping.php:256
+#: includes/reports.php:127
 msgid "Total"
 msgstr "合计"
 
-#: admin/dashboard.php:105
+#: admin/dashboard.php:128
 msgid "Upgrade to view and manage orders here"
 msgstr "升级后可在此查看和管理订单"
 
-#: admin/dashboard.php:109 includes/class-wcpti-batch-shipping.php:284
+#: admin/dashboard.php:132 includes/class-wcpti-batch-shipping.php:284
 msgid "Recent Orders with Labels"
 msgstr "近期已生成面单的订单"
 
-#: admin/dashboard.php:115 includes/class-wcpti-batch-shipping.php:298
+#: admin/dashboard.php:138 includes/class-wcpti-batch-shipping.php:298
 msgid "Label"
 msgstr "面单"
 
-#: admin/dashboard.php:116 includes/class-wcpti-batch-shipping.php:296
+#: admin/dashboard.php:139 includes/class-wcpti-batch-shipping.php:296
 msgid "Tracking"
 msgstr "物流跟踪"
 
-#: admin/dashboard.php:117 includes/class-wcpti-batch-shipping.php:297
+#: admin/dashboard.php:140 includes/class-wcpti-batch-shipping.php:297
 msgid "Carrier"
 msgstr "承运商"
 
-#: admin/dashboard.php:120
+#: admin/dashboard.php:143
 msgid "Upgrade to view label history here"
 msgstr "升级后可在此查看面单历史记录"
 
-#: admin/dashboard.php:160 admin/settings-page.php:54
+#: admin/dashboard.php:158
+msgid "Buyback Reports is a Premium Feature"
+msgstr ""
+
+#: admin/dashboard.php:159
+msgid ""
+"See total paid out, pending payouts, and devices awaiting action at a glance "
+"— without WooCommerce sales reports miscounting payouts as revenue."
+msgstr ""
+
+#: admin/dashboard.php:169 includes/reports.php:94
+msgid "Total paid out"
+msgstr ""
+
+#: admin/dashboard.php:170
+msgid "Pending payouts"
+msgstr ""
+
+#: admin/dashboard.php:171 includes/reports.php:106
+msgid "Devices awaiting action"
+msgstr ""
+
+#: admin/dashboard.php:172
+msgid "Completed this month"
+msgstr ""
+
+#: admin/dashboard.php:227
+msgid ""
+"Your store address is not set yet. Add it below so shipping labels can be "
+"generated."
+msgstr ""
+
+#: admin/dashboard.php:229
+msgid ""
+"Grayed values are prefilled from your WooCommerce store address — fill in "
+"and Save changes to use them on shipping labels."
+msgstr ""
+
+#: admin/dashboard.php:240 admin/settings-page.php:54
 msgid "Save changes"
 msgstr "保存更改"
 
-#: admin/dashboard.php:168
+#: admin/dashboard.php:248
 msgid "Upgrade"
 msgstr "升级"
 
-#: admin/dashboard.php:170
-msgid "Features you're missing out on:"
-msgstr "您尚未使用的功能："
+#: admin/dashboard.php:251
+msgid "Store Modes"
+msgstr ""
 
-#: admin/dashboard.php:172
-msgid "Premium Support"
-msgstr "高级技术支持"
+#: admin/dashboard.php:251
+msgid "Dual (buy + trade-in) and Net settlement (trade in toward a purchase)"
+msgstr ""
 
-#: admin/dashboard.php:173
-msgid "Venmo Payment Method"
-msgstr "Venmo 付款方式"
+#: admin/dashboard.php:252
+msgid "More payout methods"
+msgstr ""
 
-#: admin/dashboard.php:174
-msgid "Zelle Payment Method"
-msgstr "Zelle 付款方式"
+#: admin/dashboard.php:252
+msgid ""
+"Store Credit (with bonus %), Venmo, Zelle, Interac, ACH, UK Bank Transfer, "
+"Crypto / Stablecoin"
+msgstr ""
 
-#: admin/dashboard.php:175
-msgid "Interac eTransfer Payment Method"
-msgstr "Interac eTransfer 付款方式"
+#: admin/dashboard.php:253
+msgid "Trade-in device details"
+msgstr ""
 
-#: admin/dashboard.php:176
-msgid "Tracking Number in admin order-view"
-msgstr "在后台订单视图中显示物流单号"
+#: admin/dashboard.php:253
+msgid "capture condition, IMEI / serial and notes"
+msgstr ""
 
-#: admin/dashboard.php:177
-msgid "Link to Shipping Label in admin order-view"
-msgstr "在后台订单视图中显示运输面单链接"
+#: admin/dashboard.php:254
+msgid "Re-quote &amp; counter-offer"
+msgstr ""
 
-#: admin/dashboard.php:178
+#: admin/dashboard.php:254
+msgid "adjust the offer after inspection, with customer approval"
+msgstr ""
+
+#: admin/dashboard.php:255
+msgid "Customer status timeline"
+msgstr ""
+
+#: admin/dashboard.php:255
+msgid "a live progress tracker on the order page"
+msgstr ""
+
+#: admin/dashboard.php:256 includes/reports.php:112
+msgid "Buyback Reports"
+msgstr ""
+
+#: admin/dashboard.php:256
+msgid "total paid out, pending payouts and devices awaiting action"
+msgstr ""
+
+#: admin/dashboard.php:257
+msgid "Shipping labels &amp; tracking"
+msgstr ""
+
+#: admin/dashboard.php:257
+msgid "view / download labels and real-time tracking in the admin order view"
+msgstr ""
+
+#: admin/dashboard.php:258
 msgid "Batch Labels &amp; Scan Forms"
 msgstr "批量面单 &amp; 扫描单"
 
-#: admin/dashboard.php:179
+#: admin/dashboard.php:258
+msgid "create shipping labels in bulk for high-volume days"
+msgstr ""
+
+#: admin/dashboard.php:259
 msgid "Hide unneeded product variation fields"
 msgstr "隐藏不需要的产品变体字段"
 
-#: admin/dashboard.php:181
+#: admin/dashboard.php:260
+msgid "Premium support"
+msgstr ""
+
+#: admin/dashboard.php:262
 msgid "Upgrade now"
 msgstr "立即升级"
 
-#: admin/settings-page.php:29 includes/settings.php:56
+#: admin/settings-page.php:29 includes/settings.php:94
 msgid "Gyta BuyBack Settings"
 msgstr "Gyta BuyBack 设置"
 
@@ -235,53 +321,54 @@ msgstr "正在使用官方 EasyPost PHP SDK v%s 以提升可靠性。"
 msgid "Unauthorized"
 msgstr "未授权"
 
-#: gyta-buyback.php:271 gyta-buyback.php:402
+#: gyta-buyback.php:305 gyta-buyback.php:447
 msgid "Waiting for customer approval"
 msgstr "等待客户确认"
 
-#: gyta-buyback.php:276
+#: gyta-buyback.php:310
 #, php-format
 msgid "Waiting for customer approval (%s)"
 msgid_plural "Waiting for customer approval (%s)"
 msgstr[0] "等待客户确认 (%s)"
 
-#: gyta-buyback.php:279 includes/cart_to_order_conversion.php:73
+#: gyta-buyback.php:313 includes/cart_to_order_conversion.php:79
 msgid "Customer Approved"
 msgstr "客户已确认"
 
-#: gyta-buyback.php:284
+#: gyta-buyback.php:318
 #, php-format
 msgid "Customer approved (%s)"
 msgid_plural "Customer approved (%s)"
 msgstr[0] "客户已确认 (%s)"
 
-#: gyta-buyback.php:287 gyta-buyback.php:404
+#: gyta-buyback.php:321 gyta-buyback.php:449
 msgid "Customer disapproved"
 msgstr "客户已拒绝"
 
-#: gyta-buyback.php:292
+#: gyta-buyback.php:326
 #, php-format
 msgid "Customer disapproved (%s)"
 msgid_plural "Customer disapproved (%s)"
 msgstr[0] "客户已拒绝 (%s)"
 
-#: gyta-buyback.php:373
+#: gyta-buyback.php:418
 msgid ""
 "This approval link has expired. Please use the buttons below to approve or "
 "decline your order."
 msgstr "此确认链接已过期。请使用下方按钮确认或拒绝您的订单。"
 
 #. translators: %d: order ID
-#: gyta-buyback.php:386
+#: gyta-buyback.php:431
 #, php-format
 msgid "Order %d Approved by Customer"
 msgstr "订单 %d 已由客户确认"
 
 #. translators: 1: order ID, 2: order edit URL
-#: gyta-buyback.php:386
+#: gyta-buyback.php:431
 #, php-format
 msgid ""
-"Congrats!  Order %1$d has been APPROVED and should now be paid and closed out.\n"
+"Congrats!  Order %1$d has been APPROVED and should now be paid and closed "
+"out.\n"
 "\n"
 "Order link: %2$s\n"
 "\n"
@@ -296,16 +383,17 @@ msgstr ""
 "Gyta BuyBack Plugin"
 
 #. translators: %d: order ID
-#: gyta-buyback.php:389
+#: gyta-buyback.php:434
 #, php-format
 msgid "Order %d Disapproved by Customer"
 msgstr "订单 %d 已被客户拒绝"
 
 #. translators: 1: order ID, 2: order edit URL
-#: gyta-buyback.php:389
+#: gyta-buyback.php:434
 #, php-format
 msgid ""
-"Sorry!  Order %1$d has been DISAPPROVED and should now be sent back to the customer.\n"
+"Sorry!  Order %1$d has been DISAPPROVED and should now be sent back to the "
+"customer.\n"
 "\n"
 "Order link: %2$s\n"
 "\n"
@@ -319,7 +407,7 @@ msgstr ""
 "--\n"
 "Gyta BuyBack Plugin"
 
-#: gyta-buyback.php:403
+#: gyta-buyback.php:448
 msgid "Customer approved"
 msgstr "客户已确认"
 
@@ -351,153 +439,179 @@ msgstr "加密货币网络："
 msgid "PayPal Address:"
 msgstr "PayPal 地址："
 
-#: includes/admin_order_modifications.php:64
+#: includes/admin_order_modifications.php:66
 msgid "Amazon Gift Card Address:"
 msgstr "Amazon Gift Card 地址："
 
-#: includes/admin_order_modifications.php:73
-#: includes/admin_order_modifications.php:85
-#: includes/email-shipping-info.php:53 includes/email-shipping-info.php:73
+#: includes/admin_order_modifications.php:75
+#: includes/admin_order_modifications.php:87
+#: includes/email-shipping-info.php:60 includes/email-shipping-info.php:80
 msgid "Shipping Label:"
 msgstr "运输面单："
 
-#: includes/admin_order_modifications.php:74
+#: includes/admin_order_modifications.php:76
 msgid "No Label Needed:"
 msgstr "无需面单："
 
-#: includes/admin_order_modifications.php:87
+#: includes/admin_order_modifications.php:89
 msgid "View / Download"
 msgstr "查看 / 下载"
 
-#: includes/admin_order_modifications.php:90
+#: includes/admin_order_modifications.php:92
 msgid "View and download shipping labels with Pro."
 msgstr "使用 Pro 版查看并下载运输面单。"
 
-#: includes/admin_order_modifications.php:94
-#: includes/email-shipping-info.php:56 includes/email-shipping-info.php:81
+#: includes/admin_order_modifications.php:96
+#: includes/email-shipping-info.php:63 includes/email-shipping-info.php:88
 msgid "Tracking Number:"
 msgstr "物流单号："
 
-#: includes/admin_order_modifications.php:103
+#: includes/admin_order_modifications.php:105
 msgid "See tracking numbers and links with Pro."
 msgstr "使用 Pro 版查看物流单号和链接。"
 
-#: includes/admin_order_modifications.php:107
+#: includes/admin_order_modifications.php:109
 msgid "Shipment ID:"
 msgstr "货件 ID："
 
-#: includes/admin_order_modifications.php:113
+#: includes/admin_order_modifications.php:115
 msgid "Shipping Label Error"
 msgstr "运输面单错误"
 
-#: includes/admin_order_modifications.php:119
+#: includes/admin_order_modifications.php:121
 msgid "Order Weight:"
 msgstr "订单重量："
 
-#: includes/admin_order_modifications.php:137
+#: includes/admin_order_modifications.php:139
 msgid "* Send \"Order Created\" Email"
 msgstr "* 发送“订单已创建”邮件"
 
-#: includes/admin_order_modifications.php:138
+#: includes/admin_order_modifications.php:140
 msgid "* Send \"Order Received\" Email"
 msgstr "* 发送“订单已收到”邮件"
 
-#: includes/admin_order_modifications.php:139
+#: includes/admin_order_modifications.php:141
 msgid "* Send \"Order Completed\" Email"
 msgstr "* 发送“订单已完成”邮件"
 
-#: includes/admin_order_modifications.php:142
+#: includes/admin_order_modifications.php:144
 msgid "* Send \"Payment Pending Customer Approval\" Email"
 msgstr "* 发送“付款待客户确认”邮件"
 
-#: includes/admin_order_modifications.php:144
+#: includes/admin_order_modifications.php:146
 msgid "* Refund Shipping Label (EasyPost)"
 msgstr "* 退还运输面单 (EasyPost)"
 
-#: includes/admin_order_modifications.php:160
+#: includes/admin_order_modifications.php:162
 msgid "\"Order Processing\" Email Sent"
 msgstr "“订单处理中”邮件已发送"
 
-#: includes/admin_order_modifications.php:168
+#: includes/admin_order_modifications.php:170
 msgid "\"Order Created\" Email Resent"
 msgstr "“订单已创建”邮件已重新发送"
 
-#: includes/admin_order_modifications.php:176
+#: includes/admin_order_modifications.php:178
 msgid "\"Order Completed\" Email Sent"
 msgstr "“订单已完成”邮件已发送"
 
-#: includes/admin_order_modifications.php:183
+#: includes/admin_order_modifications.php:185
 msgid "Your order is ready for review.  Please click the order number below."
 msgstr "您的订单已可供审核。请点击下方的订单编号。"
 
-#: includes/admin_order_modifications.php:186
+#: includes/admin_order_modifications.php:188
 msgid "\"Order Pending Review Approval\" Email Sent"
 msgstr "“订单待审核确认”邮件已发送"
 
-#: includes/admin_order_modifications.php:194
+#: includes/admin_order_modifications.php:196
 msgid "Shipping label refund failed: No shipment ID found."
 msgstr "运输面单退还失败：未找到货件 ID。"
 
 #. translators: 1: refund status, 2: EasyPost shipment ID
-#: includes/admin_order_modifications.php:203
+#: includes/admin_order_modifications.php:205
 #, php-format
 msgid "Shipping label refund requested. Status: %1$s (Shipment: %2$s)"
 msgstr "已申请退还运输面单。状态：%1$s（货件：%2$s）"
 
 #. translators: %s: refund error detail
-#: includes/admin_order_modifications.php:206
+#: includes/admin_order_modifications.php:208
 #, php-format
 msgid "Shipping label refund failed: %s"
 msgstr "运输面单退还失败：%s"
 
-#: includes/cart_to_order_conversion.php:18
+#: includes/cart.php:74
+msgid ""
+"Your cart contains items to buy. Please check out or empty your cart before "
+"starting a trade-in."
+msgstr ""
+
+#: includes/cart.php:78
+msgid ""
+"Your cart contains a trade-in. Please complete or empty it before adding "
+"items to buy."
+msgstr ""
+
+#: includes/cart.php:96
+msgid "Type"
+msgstr ""
+
+#: includes/cart.php:97
+msgid "Trade-in"
+msgstr ""
+
+#: includes/cart.php:184
+msgid ""
+"You are selling these items to us — you will be paid after we receive and "
+"inspect them."
+msgstr ""
+
+#: includes/cart_to_order_conversion.php:24
 msgid "Error obtaining shipping label:"
 msgstr "获取运输面单时出错："
 
-#: includes/cart_to_order_conversion.php:25
+#: includes/cart_to_order_conversion.php:31
 msgid "Print Shipping Label"
 msgstr "打印运输面单"
 
-#: includes/cart_to_order_conversion.php:30
+#: includes/cart_to_order_conversion.php:36
 msgid "Download Shipping Label"
 msgstr "下载运输面单"
 
-#: includes/cart_to_order_conversion.php:41
+#: includes/cart_to_order_conversion.php:47
 msgid "Track Shipment"
 msgstr "跟踪货件"
 
-#: includes/cart_to_order_conversion.php:49
+#: includes/cart_to_order_conversion.php:55
 msgid "Track your shipment in real-time with Pro."
 msgstr "使用 Pro 版实时跟踪您的货件。"
 
 #. translators: %s: shipping method name (e.g. Local pickup)
-#: includes/cart_to_order_conversion.php:61
+#: includes/cart_to_order_conversion.php:67
 #, php-format
 msgid "%s instructions"
 msgstr "%s 说明"
 
-#: includes/cart_to_order_conversion.php:76
+#: includes/cart_to_order_conversion.php:82
 msgid "Customer Disapproved"
 msgstr "客户已拒绝"
 
 #. translators: %s: current order status
-#: includes/cart_to_order_conversion.php:82
+#: includes/cart_to_order_conversion.php:88
 #, php-format
 msgid "Your Current Status is: %s"
 msgstr "您当前的状态为：%s"
 
 #. translators: %s: order total with currency symbol
-#: includes/cart_to_order_conversion.php:109
+#: includes/cart_to_order_conversion.php:115
 #, php-format
 msgid "I approve this order for %s"
 msgstr "我确认此订单，金额为 %s"
 
-#: includes/cart_to_order_conversion.php:117
+#: includes/cart_to_order_conversion.php:123
 msgid "I DO NOT approve this order"
 msgstr "我不确认此订单"
 
 #. translators: %s: address validation error detail
-#: includes/cart_to_order_conversion.php:206
+#: includes/cart_to_order_conversion.php:230
 #, php-format
 msgid "Shipping Validation Error: %s"
 msgstr "运输地址验证错误：%s"
@@ -514,7 +628,9 @@ msgstr "<strong>Gyta BuyBack</strong> 需要安装并启用 WooCommerce。"
 msgid ""
 "<strong>Gyta BuyBack</strong> requires WooCommerce %1$s or later. You are "
 "running %2$s."
-msgstr "<strong>Gyta BuyBack</strong> 需要 WooCommerce %1$s 或更高版本。您当前运行的是 %2$s。"
+msgstr ""
+"<strong>Gyta BuyBack</strong> 需要 WooCommerce %1$s 或更高版本。您当前运行的"
+"是 %2$s。"
 
 #. translators: %s: Gyta BuyBack settings page URL
 #: includes/class-wcpti-admin-notices.php:68
@@ -523,8 +639,8 @@ msgid ""
 "<strong>Gyta BuyBack</strong> — No EasyPost API key configured. <a "
 "href=\"%s\">Add your API key</a> to enable shipping labels."
 msgstr ""
-"<strong>Gyta BuyBack</strong> — 尚未配置 EasyPost API 密钥。<a href=\"%s\">添加您的 API "
-"密钥</a>以启用运输面单。"
+"<strong>Gyta BuyBack</strong> — 尚未配置 EasyPost API 密钥。<a href=\"%s\">添"
+"加您的 API 密钥</a>以启用运输面单。"
 
 #: includes/class-wcpti-admin-notices.php:126
 msgid "Invalid nonce"
@@ -608,21 +724,282 @@ msgstr "物流跟踪：%s"
 msgid "Rate: $%1$s (%2$s %3$s)"
 msgstr "费率：$%1$s（%2$s %3$s）"
 
-#: includes/email-shipping-info.php:50 includes/email-shipping-info.php:69
+#: includes/device_details.php:59
+msgid "Like New"
+msgstr ""
+
+#: includes/device_details.php:60
+msgid "Good"
+msgstr ""
+
+#: includes/device_details.php:61
+msgid "Fair"
+msgstr ""
+
+#: includes/device_details.php:62
+msgid "Broken / For Parts"
+msgstr ""
+
+#: includes/device_details.php:99 includes/device_details.php:246
+msgid "Condition"
+msgstr ""
+
+#: includes/device_details.php:101
+msgid "Select condition…"
+msgstr ""
+
+#: includes/device_details.php:106 includes/device_details.php:249
+msgid "IMEI / Serial"
+msgstr ""
+
+#: includes/device_details.php:108
+msgid "Notes (optional)"
+msgstr ""
+
+#: includes/device_details.php:132
+msgid "Tell us about your device"
+msgstr ""
+
+#: includes/device_details.php:160
+msgid "Click “Update cart” to save."
+msgstr ""
+
+#: includes/device_details.php:195
+msgid "Device Details"
+msgstr ""
+
+#: includes/device_details.php:196
+msgid "Tell us about the item(s) you are sending in."
+msgstr ""
+
+#: includes/device_details.php:199 includes/device_details.php:291
+msgid "Item"
+msgstr ""
+
+#: includes/device_details.php:222
+msgid "Please provide the IMEI / serial number for each device."
+msgstr ""
+
+#: includes/device_details.php:252
+msgid "Customer Notes"
+msgstr ""
+
+#: includes/email-shipping-info.php:57 includes/email-shipping-info.php:76
 msgid "Shipping Information"
 msgstr "运输信息"
 
-#: includes/email-shipping-info.php:58
+#: includes/email-shipping-info.php:65
 msgid "Track Package:"
 msgstr "跟踪包裹："
 
-#: includes/email-shipping-info.php:75
+#: includes/email-shipping-info.php:82
 msgid "Download / Print Label"
 msgstr "下载 / 打印面单"
 
-#: includes/label_changes.php:30 includes/label_changes.php:93
+#: includes/label_changes.php:34 includes/label_changes.php:107
 msgid "Contact Information"
 msgstr "联系信息"
+
+#: includes/net-blocks.php:72
+msgid "Applied trade-in credit."
+msgstr ""
+
+#: includes/net_settlement.php:68 includes/settings.php:426
+msgid "Have a device to trade in? Get instant credit"
+msgstr ""
+
+#: includes/net_settlement.php:143
+msgid "Trade-in credit is not available."
+msgstr ""
+
+#: includes/net_settlement.php:146
+msgid "Add the item you want to buy before applying a trade-in."
+msgstr ""
+
+#: includes/net_settlement.php:150
+msgid "That item is not eligible for trade-in credit."
+msgstr ""
+
+#. translators: %s: traded device name
+#: includes/net_settlement.php:240
+#, php-format
+msgid "Trade-in credit — %s"
+msgstr ""
+
+#: includes/net_settlement.php:242
+msgid "Trade-in credit"
+msgstr ""
+
+#: includes/net_settlement.php:364
+msgid "Trade-in applied"
+msgstr ""
+
+#: includes/net_settlement.php:368
+msgid "Remove"
+msgstr ""
+
+#: includes/net_settlement.php:377
+msgid "No trade-in devices are available right now."
+msgstr ""
+
+#: includes/net_settlement.php:382
+msgid "Select your old device to instantly knock its value off your order."
+msgstr ""
+
+#: includes/net_settlement.php:384
+msgid "Your device"
+msgstr ""
+
+#: includes/net_settlement.php:385
+msgid "Select a device & condition…"
+msgstr ""
+
+#: includes/net_settlement.php:395
+msgid "IMEI / Serial (optional)"
+msgstr ""
+
+#: includes/net_settlement.php:398
+msgid "Apply trade-in credit"
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/net_settlement.php:409
+#, php-format
+msgid ""
+"A prepaid return label will be emailed to you. Mail your trade-in within %d "
+"days of receiving your new item."
+msgstr ""
+
+#: includes/net_settlement.php:411
+msgid ""
+"We will send return instructions for your trade-in after your order is "
+"placed."
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/net_settlement.php:415
+#, php-format
+msgid ""
+"A prepaid return label will be included with your new item. Mail your trade-"
+"in within %d days of receiving it."
+msgstr ""
+
+#: includes/net_settlement.php:468
+msgid "Please select a device first."
+msgstr ""
+
+#: includes/net_settlement.php:469
+msgid "Could not apply the trade-in credit. Please try again."
+msgstr ""
+
+#. translators: 1: device, 2: credit amount with symbol
+#: includes/net_settlement.php:527
+#, php-format
+msgid "Trade-in credit applied: %1$s (−%2$s). Customer returns this device."
+msgstr ""
+
+#. translators: %d: order ID
+#: includes/net_settlement.php:543
+#, php-format
+msgid ""
+"Trade-in excess credit for order #%d (trade-in value exceeded the purchase)."
+msgstr ""
+
+#. translators: 1: coupon code, 2: amount with symbol
+#: includes/net_settlement.php:552
+#, php-format
+msgid ""
+"Trade-in exceeded the purchase — issued excess-credit coupon %1$s worth %2$s."
+msgstr ""
+
+#. translators: 1: amount with symbol, 2: coupon code
+#: includes/net_settlement.php:560
+#, php-format
+msgid ""
+"Your trade-in was worth more than your purchase. Here is a coupon for the "
+"difference: %1$s — use code %2$s on your next order (single use; tied to "
+"your email)."
+msgstr ""
+
+#: includes/net_settlement.php:580
+msgid ""
+"ACTION: include the prepaid trade-in RETURN label in the box with the new "
+"item."
+msgstr ""
+
+#: includes/net_settlement.php:605 includes/net_settlement.php:651
+msgid "Your trade-in"
+msgstr ""
+
+#. translators: %d days
+#: includes/net_settlement.php:611
+#, php-format
+msgid ""
+"Your prepaid return label is ready. Mail %1$s within %2$d days of receiving "
+"your new item."
+msgstr ""
+
+#. translators: %d days
+#: includes/net_settlement.php:614
+#, php-format
+msgid ""
+"A prepaid return label is included with your new item. Mail %1$s within %2$d "
+"days of receiving it."
+msgstr ""
+
+#: includes/net_settlement.php:616
+msgid "We will send return instructions shortly."
+msgstr ""
+
+#: includes/net_settlement.php:624
+msgid "Return label:"
+msgstr ""
+
+#: includes/net_settlement.php:632 includes/net_settlement.php:654
+msgid "credit"
+msgstr ""
+
+#: includes/net_settlement.php:635
+msgid "Download / print return label"
+msgstr ""
+
+#: includes/net_settlement.php:673
+msgid "Trade-In Credit Applied"
+msgstr ""
+
+#: includes/net_settlement.php:675
+msgid "Device:"
+msgstr ""
+
+#: includes/net_settlement.php:678
+msgid "Condition:"
+msgstr ""
+
+#: includes/net_settlement.php:681
+msgid "IMEI / Serial:"
+msgstr ""
+
+#: includes/net_settlement.php:684
+msgid "Credit given:"
+msgstr ""
+
+#: includes/net_settlement.php:687
+msgid "Include the prepaid RETURN label in the box with the new item."
+msgstr ""
+
+#: includes/net_settlement.php:689
+msgid "Return label emailed to the customer."
+msgstr ""
+
+#: includes/net_settlement.php:692
+msgid "View / print return label"
+msgstr ""
+
+#: includes/net_settlement.php:694
+msgid ""
+"Inspect the device on arrival; adjust manually (refund/charge) if it differs "
+"from what was declared."
+msgstr ""
 
 #: includes/payment_methods.php:20
 msgid "PayPal"
@@ -637,599 +1014,1117 @@ msgid "Amazon Gift Card"
 msgstr "Amazon Gift Card"
 
 #: includes/payment_methods.php:23
+msgid "Store Credit"
+msgstr ""
+
+#: includes/payment_methods.php:24
 msgid "Zelle"
 msgstr "Zelle"
 
-#: includes/payment_methods.php:24
+#: includes/payment_methods.php:25
 msgid "Venmo"
 msgstr "Venmo"
 
-#: includes/payment_methods.php:25
+#: includes/payment_methods.php:26
 msgid "Interac e-Transfer"
 msgstr "Interac e-Transfer"
 
-#: includes/payment_methods.php:26
+#: includes/payment_methods.php:27
 msgid "Bank Transfer"
 msgstr "银行转账"
 
-#: includes/payment_methods.php:27
+#: includes/payment_methods.php:28
 msgid "ACH Transfer"
 msgstr "ACH 转账"
 
-#: includes/payment_methods.php:28
+#: includes/payment_methods.php:29
 msgid "Crypto / Stablecoin"
 msgstr "加密货币 / 稳定币"
 
-#: includes/payment_methods.php:31
+#: includes/payment_methods.php:32
 msgid "Get Paid via PayPal after we receive your package."
 msgstr "我们收到您的包裹后，将通过 PayPal 向您付款。"
 
-#: includes/payment_methods.php:32
+#: includes/payment_methods.php:33
 msgid "Receive a check payment after we receive your package."
 msgstr "我们收到您的包裹后，您将收到支票付款。"
 
-#: includes/payment_methods.php:33
+#: includes/payment_methods.php:34
 msgid "Receive an Amazon Gift Card after we receive your package."
 msgstr "我们收到您的包裹后，您将收到 Amazon Gift Card。"
 
-#: includes/payment_methods.php:34
+#: includes/payment_methods.php:35
+msgid "Receive store credit (a coupon code) after we receive your item."
+msgstr ""
+
+#: includes/payment_methods.php:36
 msgid "Receive a payment via Zelle after we receive your package."
 msgstr "我们收到您的包裹后，您将通过 Zelle 收到付款。"
 
-#: includes/payment_methods.php:35
+#: includes/payment_methods.php:37
 msgid "Receive a payment via Venmo after we receive your package."
 msgstr "我们收到您的包裹后，您将通过 Venmo 收到付款。"
 
-#: includes/payment_methods.php:36
+#: includes/payment_methods.php:38
 msgid "Receive a payment via Interac e-Transfer after we receive your package."
 msgstr "我们收到您的包裹后，您将通过 Interac e-Transfer 收到付款。"
 
-#: includes/payment_methods.php:37
+#: includes/payment_methods.php:39
 msgid "Receive a payment via bank transfer after we receive your package."
 msgstr "我们收到您的包裹后，您将通过银行转账收到付款。"
 
-#: includes/payment_methods.php:38
+#: includes/payment_methods.php:40
 msgid "ACH Transfer for established customers"
 msgstr "面向老客户的 ACH 转账"
 
-#: includes/payment_methods.php:39
+#: includes/payment_methods.php:41
 msgid ""
 "Receive a stablecoin payment to your wallet after we receive your package."
 msgstr "我们收到您的包裹后，您将收到发送至您钱包的稳定币付款。"
 
-#: includes/payment_methods.php:42
+#: includes/payment_methods.php:44
 msgid "PayPal Email Address"
 msgstr "PayPal 电子邮箱地址"
 
-#: includes/payment_methods.php:43
+#: includes/payment_methods.php:45
 msgid "Amazon Gift Card email address"
 msgstr "Amazon Gift Card 电子邮箱地址"
 
-#: includes/payment_methods.php:44
+#: includes/payment_methods.php:46
 msgid "Zelle Address [email or phone]"
 msgstr "Zelle 地址 [电子邮箱或电话]"
 
-#: includes/payment_methods.php:45
+#: includes/payment_methods.php:47
 msgid "Venmo Address [email or phone]"
 msgstr "Venmo 地址 [电子邮箱或电话]"
 
-#: includes/payment_methods.php:46
+#: includes/payment_methods.php:48
 msgid "Interac e-Transfer email address"
 msgstr "Interac e-Transfer 电子邮箱地址"
 
-#: includes/payment_methods.php:47
+#: includes/payment_methods.php:49
 msgid "Full Name"
 msgstr "全名"
 
-#: includes/payment_methods.php:48
+#: includes/payment_methods.php:50
 msgid "Account Number"
 msgstr "账号"
 
-#: includes/payment_methods.php:49
+#: includes/payment_methods.php:51
 msgid "Sort Code"
 msgstr "银行分行代码"
 
-#: includes/payment_methods.php:50
+#: includes/payment_methods.php:52
 msgid "Wallet Address"
 msgstr "钱包地址"
 
-#: includes/payment_methods.php:51
+#: includes/payment_methods.php:53
 msgid "Network / Chain [e.g. Ethereum, Polygon, Solana]"
 msgstr "网络 / 链 [例如 Ethereum、Polygon、Solana]"
 
-#: includes/payment_methods.php:125
+#: includes/payment_methods.php:127
 msgid "Enable/Disable"
 msgstr "启用/停用"
 
 #. translators: %s: payment method title
-#: includes/payment_methods.php:127
+#: includes/payment_methods.php:129
 #, php-format
 msgid "Enable %s"
 msgstr "启用 %s"
 
-#: includes/payment_methods.php:133
+#: includes/payment_methods.php:135
 msgid "Title"
 msgstr "标题"
 
-#: includes/payment_methods.php:135
+#: includes/payment_methods.php:137
 msgid "This controls the title which the user sees during checkout."
 msgstr "用于控制用户在结账时看到的标题。"
 
-#: includes/payment_methods.php:140 includes/settings.php:275
-#: includes/settings.php:308
+#: includes/payment_methods.php:142 includes/settings.php:507
+#: includes/settings.php:540
 msgid "Description"
 msgstr "描述"
 
-#: includes/payment_methods.php:142
+#: includes/payment_methods.php:144
 msgid "This controls the description which the user sees during checkout."
 msgstr "用于控制用户在结账时看到的描述。"
 
-#: includes/payment_methods.php:207
+#: includes/payment_methods.php:209
 msgid "\"Order Created\" email sent. Gyta Automatic Status Handling:"
 msgstr "“订单已创建”邮件已发送。Gyta 自动状态处理："
 
 #. translators: %s: the required checkout field's label
-#: includes/payment_methods.php:226
+#: includes/payment_methods.php:228
 #, php-format
 msgid "%s is required"
 msgstr "%s 为必填项"
 
-#: includes/payment_methods.php:286
+#: includes/payment_methods.php:288
 msgctxt "PayPal payment method"
 msgid "PayPal TradeIn Payments"
 msgstr "PayPal 以旧换新付款"
 
-#: includes/payment_methods.php:287
+#: includes/payment_methods.php:289
 msgid "Pay via PayPal after the order is received from the customer."
 msgstr "在收到客户寄来的订单后通过 PayPal 付款。"
 
-#: includes/payment_methods.php:302
+#: includes/payment_methods.php:304
 msgctxt "Check payment method"
 msgid "Check TradeIn Payments"
 msgstr "支票以旧换新付款"
 
-#: includes/payment_methods.php:303
+#: includes/payment_methods.php:305
 msgid "Mail a check after the order is received."
 msgstr "在收到订单后邮寄支票。"
 
-#: includes/payment_methods.php:327
+#: includes/payment_methods.php:329
 msgctxt "Amazon Gift Card payment method"
 msgid "Amazon Gift Card TradeIn Payment"
 msgstr "Amazon Gift Card 以旧换新付款"
 
-#: includes/payment_methods.php:328
+#: includes/payment_methods.php:330
 msgid "Send payment via Amazon Gift Card after the order is received."
 msgstr "在收到订单后通过 Amazon Gift Card 付款。"
 
-#: includes/payment_methods.php:355
+#: includes/payment_methods.php:345
+msgctxt "Store credit payment method"
+msgid "Store Credit TradeIn Payments"
+msgstr ""
+
+#: includes/payment_methods.php:346
+msgid ""
+"Issue store credit (an automatically generated coupon) after the order is "
+"received."
+msgstr ""
+
+#: includes/payment_methods.php:373
 msgctxt "Zelle payment method"
 msgid "Zelle TradeIn Payments"
 msgstr "Zelle 以旧换新付款"
 
-#: includes/payment_methods.php:356
+#: includes/payment_methods.php:374
 msgid "Send payment via Zelle after the order is received."
 msgstr "在收到订单后通过 Zelle 付款。"
 
-#: includes/payment_methods.php:382
+#: includes/payment_methods.php:400
 msgctxt "Venmo payment method"
 msgid "Venmo TradeIn Payments"
 msgstr "Venmo 以旧换新付款"
 
-#: includes/payment_methods.php:383
+#: includes/payment_methods.php:401
 msgid "Send payment via Venmo after the order is received."
 msgstr "在收到订单后通过 Venmo 付款。"
 
-#: includes/payment_methods.php:409
+#: includes/payment_methods.php:427
 msgctxt "Interac e-Transfer payment method"
 msgid "Interac e-Transfer TradeIn Payments"
 msgstr "Interac e-Transfer 以旧换新付款"
 
-#: includes/payment_methods.php:410
+#: includes/payment_methods.php:428
 msgid "Send payment via Interac e-Transfer after the order is received."
 msgstr "在收到订单后通过 Interac e-Transfer 付款。"
 
-#: includes/payment_methods.php:438
+#: includes/payment_methods.php:456
 msgctxt "UK Bank Transfer payment method"
 msgid "UK Bank Transfer TradeIn Payments"
 msgstr "英国银行转账以旧换新付款"
 
-#: includes/payment_methods.php:439
+#: includes/payment_methods.php:457
 msgid "Send payment via UK Bank Transfer after the order is received."
 msgstr "在收到订单后通过英国银行转账付款。"
 
-#: includes/payment_methods.php:467
+#: includes/payment_methods.php:485
 msgctxt "ACH for established customers"
 msgid "ACH TradeIn Payments"
 msgstr "ACH 以旧换新付款"
 
-#: includes/payment_methods.php:468
+#: includes/payment_methods.php:486
 msgid "ACH transfers for established customers with account numbers on file."
 msgstr "面向已存档账号的老客户的 ACH 转账。"
 
-#: includes/payment_methods.php:496
+#: includes/payment_methods.php:514
 msgctxt "Crypto payment method"
 msgid "Crypto / Stablecoin TradeIn Payments"
 msgstr "加密货币 / 稳定币以旧换新付款"
 
-#: includes/payment_methods.php:497
+#: includes/payment_methods.php:515
 msgid ""
 "Send a crypto or stablecoin payment to the customer's wallet after the order "
 "is received."
 msgstr "在收到订单后将加密货币或稳定币付款发送至客户的钱包。"
 
-#: includes/settings.php:58
+#: includes/product_meta.php:181 includes/product_meta.php:195
+#: includes/settings.php:258 includes/settings.php:269
+msgid "Trade in / Sell to us"
+msgstr ""
+
+#: includes/product_meta.php:206 includes/settings.php:277
+msgid "Get my offer"
+msgstr ""
+
+#: includes/product_meta.php:223 includes/product_meta.php:239
+#: includes/product_meta.php:319 includes/product_meta.php:339
+msgid "Gyta: Buy / Trade-in"
+msgstr ""
+
+#: includes/product_meta.php:224
+msgid ""
+"Override this product's role in Dual / Net store mode. Leave as \"Store "
+"default\" to follow your Trade-in categories (Gyta Buyback → Checkout)."
+msgstr ""
+
+#: includes/product_meta.php:240
+msgid ""
+"Set a product's role for Dual / Net store modes (buy, trade-in, or both)."
+msgstr ""
+
+#: includes/product_meta.php:259
+msgid "— No change —"
+msgstr ""
+
+#: includes/product_meta.php:260
+msgid "Store default"
+msgstr ""
+
+#: includes/product_meta.php:261
+msgid "Sell only"
+msgstr ""
+
+#: includes/product_meta.php:262 includes/product_meta.php:269
+msgid "Trade-in only"
+msgstr ""
+
+#: includes/product_meta.php:263 includes/product_meta.php:270
+msgid "Both buy & trade-in"
+msgstr ""
+
+#: includes/product_meta.php:267
+msgid "Store default (by mode / trade-in category)"
+msgstr ""
+
+#: includes/product_meta.php:268
+msgid "Sell only (Add to Cart)"
+msgstr ""
+
+#: includes/product_meta.php:299
+msgid "Gyta role"
+msgstr ""
+
+#. translators: %d: number of completed orders
+#: includes/reports.php:97
+#, php-format
+msgid "%d completed order"
+msgid_plural "%d completed orders"
+msgstr[0] ""
+
+#: includes/reports.php:100
+msgid "Pending payouts (owed)"
+msgstr ""
+
+#. translators: %d: number of open orders
+#: includes/reports.php:103
+#, php-format
+msgid "%d open order"
+msgid_plural "%d open orders"
+msgstr[0] ""
+
+#: includes/reports.php:108
+msgid "received / awaiting approval"
+msgstr ""
+
+#: includes/reports.php:113
+msgid ""
+"Trade-in payouts are not sales — native WooCommerce reports count them as "
+"revenue. Use these figures instead."
+msgstr ""
+
+#: includes/reports.php:125
+msgid "By status"
+msgstr ""
+
+#: includes/reports.php:127
+msgid "Orders"
+msgstr ""
+
+#: includes/reports.php:130
+msgid "No trade-in orders yet."
+msgstr ""
+
+#: includes/requote.php:61 includes/requote.php:110
+msgid "Trade-In Re-Quote"
+msgstr ""
+
+#: includes/requote.php:64
+msgid "Original payout:"
+msgstr ""
+
+#: includes/requote.php:67
+msgid "Last revised offer:"
+msgstr ""
+
+#: includes/requote.php:71
+msgid ""
+"Enable \"Customer Order Approval\" (Gyta Buyback → Checkout) to send a "
+"revised offer the customer can approve or decline."
+msgstr ""
+
+#: includes/requote.php:81
+msgid "Revised payout amount"
+msgstr ""
+
+#: includes/requote.php:85
+msgid "Reason / note to customer (optional)"
+msgstr ""
+
+#: includes/requote.php:88
+msgid "Send revised offer to customer"
+msgstr ""
+
+#: includes/requote.php:111
+msgid ""
+"Revise the payout after inspection and send the customer a new offer they "
+"can approve or decline — right from the order screen."
+msgstr ""
+
+#: includes/requote.php:125
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/requote.php:141
+msgid "Revised offer not sent: invalid amount."
+msgstr ""
+
+#. translators: 1: previous amount, 2: revised amount (both already include the currency symbol)
+#: includes/requote.php:160
+#, php-format
+msgid "Revised offer sent to customer: %1$s → %2$s"
+msgstr ""
+
+#: includes/requote.php:168
+msgid "Gyta Re-Quote: awaiting customer approval of revised offer."
+msgstr ""
+
+#. translators: 1: revised amount with currency symbol, 2: merchant's reason
+#: includes/requote.php:176
+#, php-format
+msgid ""
+"We have revised your offer to %1$s. %2$s Please review and approve or "
+"decline it on your order page."
+msgstr ""
+
+#. translators: %s: revised amount with currency symbol
+#: includes/requote.php:182
+#, php-format
+msgid ""
+"We have revised your offer to %s. Please review and approve or decline it on "
+"your order page."
+msgstr ""
+
+#: includes/settings.php:96
 msgid "Please carefully utilize all of the settings below"
 msgstr "请谨慎使用下方的所有设置"
 
-#: includes/settings.php:69
+#: includes/settings.php:107
 msgid "Mailing Address"
 msgstr "邮寄地址"
 
-#: includes/settings.php:71
+#: includes/settings.php:109
 msgid "Where do you want the products you're buying to be mailed to?"
 msgstr "您希望将所收购的产品邮寄到哪里？"
 
-#: includes/settings.php:76
+#: includes/settings.php:114
 msgid "Company Name"
 msgstr "公司名称"
 
-#: includes/settings.php:83
+#: includes/settings.php:121
 msgid "Name"
 msgstr "名称"
 
-#: includes/settings.php:85 includes/settings.php:99
+#: includes/settings.php:123 includes/settings.php:137
 msgid "Optional"
 msgstr "可选"
 
-#: includes/settings.php:90
+#: includes/settings.php:128
 msgid "Address Line 1"
 msgstr "地址行 1"
 
-#: includes/settings.php:97
+#: includes/settings.php:135
 msgid "Address Line 2"
 msgstr "地址行 2"
 
-#: includes/settings.php:104
+#: includes/settings.php:142
 msgid "Town/City"
 msgstr "城镇/城市"
 
-#: includes/settings.php:111
+#: includes/settings.php:149
 msgid "State or Province Abbreviation, or County if in the UK"
 msgstr "州或省的缩写；如在英国则填写郡"
 
-#: includes/settings.php:118
+#: includes/settings.php:156
 msgid "Postal Code"
 msgstr "邮政编码"
 
-#: includes/settings.php:125
+#: includes/settings.php:163
 msgid "Country"
 msgstr "国家/地区"
 
-#: includes/settings.php:127
+#: includes/settings.php:165
 msgid "United States"
 msgstr "美国"
 
-#: includes/settings.php:128
+#: includes/settings.php:166
 msgid "Australia"
 msgstr "澳大利亚"
 
-#: includes/settings.php:129
+#: includes/settings.php:167
 msgid "Austria"
 msgstr "奥地利"
 
-#: includes/settings.php:130
+#: includes/settings.php:168
 msgid "Canada"
 msgstr "加拿大"
 
-#: includes/settings.php:131
+#: includes/settings.php:169
 msgid "Germany"
 msgstr "德国"
 
-#: includes/settings.php:132
+#: includes/settings.php:170
 msgid "Spain"
 msgstr "西班牙"
 
-#: includes/settings.php:133
+#: includes/settings.php:171
 msgid "Mexico"
 msgstr "墨西哥"
 
-#: includes/settings.php:134
+#: includes/settings.php:172
 msgid "United Kingdom"
 msgstr "英国"
 
-#: includes/settings.php:141
+#: includes/settings.php:179
 msgid "Phone Number"
 msgstr "电话号码"
 
-#: includes/settings.php:153
+#: includes/settings.php:191
 msgid "Checkout Options"
 msgstr "结账选项"
 
-#: includes/settings.php:155
+#: includes/settings.php:193
 msgid ""
 "Clean up and modify the WooCommerce default checkout options to make it more "
 "buyback friendly"
 msgstr "清理并修改 WooCommerce 默认结账选项，使其更适合回购流程"
 
-#: includes/settings.php:160
+#: includes/settings.php:205
+msgid "Buyback only — the entire store is a trade-in site (default)"
+msgstr ""
+
+#: includes/settings.php:207
+msgid "Dual — customers can buy OR trade in (separate flows)"
+msgstr ""
+
+#: includes/settings.php:208
+msgid "Dual — buy OR trade in (Pro)"
+msgstr ""
+
+#: includes/settings.php:210
+msgid "Net settlement — trade in toward a purchase (pay the difference)"
+msgstr ""
+
+#: includes/settings.php:211
+msgid "Net — trade in toward a purchase (Pro)"
+msgstr ""
+
+#. translators: %s: docs link
+#: includes/settings.php:215
+#, php-format
+msgid ""
+"How your store behaves: Buyback only, Dual (buy + trade-in), or Net (trade "
+"in toward a purchase). %s"
+msgstr ""
+
+#: includes/settings.php:216
+msgid "Learn about store modes →"
+msgstr ""
+
+#: includes/settings.php:223
+msgid "Store Mode"
+msgstr ""
+
+#: includes/settings.php:227
+msgid ""
+"Dual: a cart is either a purchase or a trade-in (never mixed). Net: the "
+"customer buys and applies trade-in credit, paying the difference."
+msgstr ""
+
+#: includes/settings.php:236
+msgid "Trade-in categories"
+msgstr ""
+
+#: includes/settings.php:240
+msgid ""
+"Products in these categories are offered for trade-in (Dual &amp; Net modes) "
+"— no need to tag each product. A per-product role still overrides this."
+msgstr ""
+
+#: includes/settings.php:241
+msgid ""
+"Set your trade-in catalog once. Switching between Dual and Net needs no re-"
+"tagging. Sub-categories of a selected category are included."
+msgstr ""
+
+#: includes/settings.php:246
+msgid "Trade-in devices are also for sale"
+msgstr ""
+
+#: includes/settings.php:248
+msgid ""
+"Also sell the devices in your trade-in categories (for refurbishers who both "
+"sell and accept the same models)."
+msgstr ""
+
+#: includes/settings.php:249
+msgid ""
+"Off by default: trade-in-category devices are accepted for trade-in but not "
+"sold."
+msgstr ""
+
+#: includes/settings.php:254
+msgid "Trade-in button label"
+msgstr ""
+
+#: includes/settings.php:256
+msgid "Text for the trade-in button shown in Dual mode."
+msgstr ""
+
+#: includes/settings.php:265
+msgid "Buyback button label"
+msgstr ""
+
+#: includes/settings.php:267
+msgid ""
+"Label for the product \"Add to cart\" button in Buyback mode. Your customers "
+"sell to you, so it defaults to \"Trade in / Sell to us\"."
+msgstr ""
+
+#: includes/settings.php:273
+msgid "Buyback checkout button label"
+msgstr ""
+
+#: includes/settings.php:275
+msgid ""
+"Label for the checkout \"Place order\" button in Buyback mode. Defaults to "
+"\"Get my offer\"."
+msgstr ""
+
+#: includes/settings.php:282
 msgid "Billing details replacement"
 msgstr "账单详情替换"
 
-#: includes/settings.php:163
-msgid "Change \"Billing details\" and \"Billing & Shipping\" to \"Contact Information\""
+#: includes/settings.php:285
+msgid ""
+"Change \"Billing details\" and \"Billing & Shipping\" to \"Contact "
+"Information\""
 msgstr "将“账单详情”和“账单与配送”更改为“联系信息”"
 
-#: includes/settings.php:164
+#: includes/settings.php:286
 msgid ""
 "WooCommerce assumes you are selling a product instead of buying one.  This "
 "fixes a visual issue in the checkout process."
-msgstr "WooCommerce 默认您是在销售产品而非收购产品。此选项可修正结账流程中的显示问题。"
+msgstr ""
+"WooCommerce 默认您是在销售产品而非收购产品。此选项可修正结账流程中的显示问"
+"题。"
 
-#: includes/settings.php:170
+#: includes/settings.php:292
 msgid "Remove Company Name"
 msgstr "移除公司名称"
 
-#: includes/settings.php:173
+#: includes/settings.php:295
 msgid ""
 "Remove the \"Company Name\" input from Contact Information when checking out"
 msgstr "在结账时从联系信息中移除“公司名称”输入框"
 
-#: includes/settings.php:174
+#: includes/settings.php:296
 msgid "One less field helps smooth out the checkout process."
 msgstr "减少一个字段有助于让结账流程更加顺畅。"
 
-#: includes/settings.php:180
+#: includes/settings.php:302
 msgid "Customer Order Approval"
 msgstr "客户订单确认"
 
-#: includes/settings.php:183
+#: includes/settings.php:305
 msgid ""
 "Require customers to approve received order changes before payment is "
 "processed"
 msgstr "在处理付款之前，要求客户确认收货后对订单所做的更改"
 
-#: includes/settings.php:184
+#: includes/settings.php:306
 msgid ""
 "Best for businesses doing bulk or PO-based buybacks where changes to the "
 "order after receiving are common."
-msgstr "最适合开展批量或基于采购订单的回购业务的商家，这类业务在收货后常需要更改订单。"
+msgstr ""
+"最适合开展批量或基于采购订单的回购业务的商家，这类业务在收货后常需要更改订"
+"单。"
 
-#: includes/settings.php:215
+#: includes/settings.php:336
+msgid "Collect trade-in device details"
+msgstr ""
+
+#: includes/settings.php:338
+msgid ""
+"Ask for each traded-in item's condition, IMEI / serial, and notes (Buyback "
+"&amp; Dual modes)."
+msgstr ""
+
+#: includes/settings.php:339
+msgid ""
+"Captured per line item and shown on the order, emails, and the customer "
+"order view. For the Net \"trade in toward a purchase\" picker, see the Net "
+"settings below."
+msgstr ""
+
+#: includes/settings.php:344
+msgid "Collect device details on"
+msgstr ""
+
+#: includes/settings.php:348
+msgid "Cart"
+msgstr ""
+
+#: includes/settings.php:349
+msgid "Single product page"
+msgstr ""
+
+#: includes/settings.php:350
+msgid "All (product page, cart & checkout)"
+msgstr ""
+
+#: includes/settings.php:352
+msgid "Where the condition / IMEI / notes fields appear for trade-in items."
+msgstr ""
+
+#: includes/settings.php:357
+msgid "Condition options"
+msgstr ""
+
+#: includes/settings.php:359
+msgid ""
+"One condition per line. Shown as a dropdown when collecting device details."
+msgstr ""
+
+#: includes/settings.php:365
+msgid "Require IMEI / serial number"
+msgstr ""
+
+#: includes/settings.php:367
+msgid "Make the IMEI / serial number a required field for each device."
+msgstr ""
+
+#: includes/settings.php:373
+msgid "Store credit bonus (%)"
+msgstr ""
+
+#: includes/settings.php:375
+msgid ""
+"Extra percentage when the customer is paid via Store Credit (e.g. 10 pays "
+"110% of the offer as a coupon). Leave 0 for no bonus."
+msgstr ""
+
+#: includes/settings.php:381
+msgid "Store credit bonus badge color"
+msgstr ""
+
+#: includes/settings.php:383
+msgid ""
+"Color of the \"+X% bonus\" badge shown on the Store Credit payment method "
+"(used only when the bonus is above 0)."
+msgstr ""
+
+#: includes/settings.php:390
+msgid "Net: return shipping label"
+msgstr ""
+
+#: includes/settings.php:393
+msgid "Apple-style — include the return label with the new item"
+msgstr ""
+
+#: includes/settings.php:394
+msgid "Samsung-style — email the return label at checkout"
+msgstr ""
+
+#: includes/settings.php:395
+msgid "Manual — no automatic return label"
+msgstr ""
+
+#: includes/settings.php:397
+msgid ""
+"How the customer gets the prepaid label to mail back their traded-in device "
+"(Net store mode only)."
+msgstr ""
+
+#: includes/settings.php:402
+msgid "Net: days to return device"
+msgstr ""
+
+#: includes/settings.php:404
+msgid ""
+"Deadline shown to the customer to mail their trade-in after receiving the "
+"new item."
+msgstr ""
+
+#: includes/settings.php:410
+msgid "Net: show trade-in selector on"
+msgstr ""
+
+#: includes/settings.php:413
+msgid "Cart and Checkout"
+msgstr ""
+
+#: includes/settings.php:414
+msgid "Cart only"
+msgstr ""
+
+#: includes/settings.php:415
+msgid "Checkout only"
+msgstr ""
+
+#: includes/settings.php:417
+msgid "Where the \"trade in for credit\" selector appears during the purchase."
+msgstr ""
+
+#: includes/settings.php:422
+msgid "Net: trade-in selector label"
+msgstr ""
+
+#: includes/settings.php:424
+msgid "Headline for the trade-in selector."
+msgstr ""
+
+#: includes/settings.php:430
+msgid "Net: when trade-in value exceeds cart total"
+msgstr ""
+
+#: includes/settings.php:433
+msgid "Coupon for the difference — issue a coupon for the leftover credit"
+msgstr ""
+
+#: includes/settings.php:434
+msgid "Balance to zero — cap credit at the cart total (forfeit the rest)"
+msgstr ""
+
+#: includes/settings.php:436
+msgid ""
+"If a customer trades in a device worth more than their purchase (e.g. a $400 "
+"device toward a $300 order), what happens to the extra credit."
+msgstr ""
+
+#: includes/settings.php:447
 msgid "Variable Product Fields"
 msgstr "可变产品字段"
 
-#: includes/settings.php:217
+#: includes/settings.php:449
 msgid ""
 "Hide various fields in the product-variations administration screen to make "
 "it easier to set up and change prices."
 msgstr "在产品变体管理界面中隐藏各类字段，以便更轻松地设置和更改价格。"
 
-#: includes/settings.php:224 includes/settings.php:305
+#: includes/settings.php:456 includes/settings.php:537
 msgid "Image"
 msgstr "图片"
 
-#: includes/settings.php:227 includes/settings.php:305
+#: includes/settings.php:459 includes/settings.php:537
 msgid "Hide Image display"
 msgstr "隐藏图片显示"
 
-#: includes/settings.php:234 includes/settings.php:306
+#: includes/settings.php:466 includes/settings.php:538
 msgid "SKU"
 msgstr "SKU"
 
-#: includes/settings.php:237 includes/settings.php:306
+#: includes/settings.php:469 includes/settings.php:538
 msgid "Hide SKU display"
 msgstr "隐藏 SKU 显示"
 
-#: includes/settings.php:244 includes/settings.php:307
+#: includes/settings.php:476 includes/settings.php:539
 msgid "Stock Status"
 msgstr "库存状态"
 
-#: includes/settings.php:247 includes/settings.php:307
+#: includes/settings.php:479 includes/settings.php:539
 msgid "Hide Stock Status display"
 msgstr "隐藏库存状态显示"
 
-#: includes/settings.php:278 includes/settings.php:308
+#: includes/settings.php:510 includes/settings.php:540
 msgid "Hide Description display"
 msgstr "隐藏描述显示"
 
-#: includes/settings.php:286 includes/settings.php:309
+#: includes/settings.php:518 includes/settings.php:541
 msgid "Use EasyPost"
 msgstr "使用 EasyPost"
 
-#: includes/settings.php:289 includes/settings.php:309
+#: includes/settings.php:521 includes/settings.php:541
 msgid "Use EasyPost to generate shipping labels"
 msgstr "使用 EasyPost 生成运输面单"
 
-#: includes/settings.php:300
+#: includes/settings.php:532
 msgid "Simplify your product editing workflow."
 msgstr "简化您的产品编辑流程。"
 
-#: includes/settings.php:336
+#: includes/settings.php:568
 msgid "Use EasyPost to handle shipping label generation"
 msgstr "使用 EasyPost 处理运输面单生成"
 
-#: includes/settings.php:352
+#: includes/settings.php:584
 msgid "API Key"
 msgstr "API 密钥"
 
-#: includes/settings.php:354
+#: includes/settings.php:586
 msgid ""
 "In your EasyPost account, click on your account name in the left navigation "
 "and go to \"API Keys\""
 msgstr "在您的 EasyPost 账户中，点击左侧导航栏中的账户名称，然后前往“API Keys”"
 
-#: includes/settings.php:364
+#: includes/settings.php:596
 msgid "Webhooks"
 msgstr "Webhook"
 
-#: includes/settings.php:368
+#: includes/settings.php:600
 #, php-format
 msgid ""
 "Receive real-time tracking updates from EasyPost. Add this URL as a webhook "
 "in your <a href=\"https://www.easypost.com/account/webhooks\" "
 "target=\"_blank\">EasyPost Dashboard</a>: <code>%s</code>"
 msgstr ""
-"从 EasyPost 接收实时物流跟踪更新。请在您的 <a "
-"href=\"https://www.easypost.com/account/webhooks\" target=\"_blank\">EasyPost"
-" 控制台</a>中将此 URL 添加为 webhook：<code>%s</code>"
+"从 EasyPost 接收实时物流跟踪更新。请在您的 <a href=\"https://"
+"www.easypost.com/account/webhooks\" target=\"_blank\">EasyPost 控制台</a>中将"
+"此 URL 添加为 webhook：<code>%s</code>"
 
-#: includes/settings.php:374
+#: includes/settings.php:606
 msgid "Webhook Secret"
 msgstr "Webhook 密钥"
 
-#: includes/settings.php:376
+#: includes/settings.php:608
 msgid ""
 "HMAC secret from your EasyPost webhook configuration. Leave blank to skip "
 "signature validation (not recommended for production)."
-msgstr "来自您 EasyPost webhook 配置的 HMAC 密钥。留空将跳过签名验证（不建议在生产环境中使用）。"
+msgstr ""
+"来自您 EasyPost webhook 配置的 HMAC 密钥。留空将跳过签名验证（不建议在生产环"
+"境中使用）。"
 
-#: includes/settings.php:380
+#: includes/settings.php:612
 msgid "Auto-Complete on Delivery"
 msgstr "送达后自动完成"
 
-#: includes/settings.php:382
+#: includes/settings.php:614
 msgid ""
 "Automatically mark orders as \"Completed\" when EasyPost reports the package "
 "as delivered."
 msgstr "当 EasyPost 报告包裹已送达时，自动将订单标记为“已完成”。"
 
-#: includes/settings.php:393
+#: includes/settings.php:625
 msgid "EasyPost Advanced"
 msgstr "EasyPost 高级设置"
 
-#: includes/settings.php:395
+#: includes/settings.php:627
 msgid ""
 "Shipping service, label format, insurance, and carrier-specific options."
 msgstr "运输服务、面单格式、保险以及承运商专属选项。"
 
-#: includes/settings.php:401
+#: includes/settings.php:633
 msgid "Preferred Shipping Service"
 msgstr "首选运输服务"
 
-#: includes/settings.php:404
+#: includes/settings.php:636
 msgid ""
 "Selected your preferred shipping service.  If it is unavailable, the system "
 "will choose the least expensive available rate for you."
 msgstr "选择您的首选运输服务。如该服务不可用，系统将为您选择可用的最低费率。"
 
-#: includes/settings.php:408
+#: includes/settings.php:640
 msgid "Skip Easypost Address Validation"
 msgstr "跳过 Easypost 地址验证"
 
-#: includes/settings.php:410
+#: includes/settings.php:642
 msgid "Disable Easypost Address Validation before creating shipping labels"
 msgstr "在创建运输面单之前停用 Easypost 地址验证"
 
-#: includes/settings.php:411
+#: includes/settings.php:643
 msgid ""
 "Enable this option only if you are having repeated problems with EasyPost "
 "failing address verification. Using unvalidated addresses may cause shipping "
 "label errors."
-msgstr "仅当您反复遇到 EasyPost 地址验证失败的问题时才启用此选项。使用未经验证的地址可能导致运输面单出错。"
+msgstr ""
+"仅当您反复遇到 EasyPost 地址验证失败的问题时才启用此选项。使用未经验证的地址"
+"可能导致运输面单出错。"
 
-#: includes/settings.php:417
+#: includes/settings.php:649
 msgid "Royal Mail Predefined Package"
 msgstr "Royal Mail 预定义包裹"
 
-#: includes/settings.php:419
+#: includes/settings.php:651
 msgid "Please Select"
 msgstr "请选择"
 
-#: includes/settings.php:426
+#: includes/settings.php:658
 msgid ""
 "For Royal Mail ONLY - Select a default package size for shipping label "
 "generation"
 msgstr "仅适用于 Royal Mail —— 选择用于生成运输面单的默认包裹尺寸"
 
-#: includes/settings.php:430
+#: includes/settings.php:662
 msgid "Label Format"
 msgstr "面单格式"
 
-#: includes/settings.php:433
+#: includes/settings.php:665
 msgid "Default (carrier default)"
 msgstr "默认（承运商默认）"
 
-#: includes/settings.php:434
+#: includes/settings.php:666
 msgid "PNG (Image)"
 msgstr "PNG（图片）"
 
-#: includes/settings.php:435
+#: includes/settings.php:667
 msgid "PDF (Document)"
 msgstr "PDF（文档）"
 
-#: includes/settings.php:436
+#: includes/settings.php:668
 msgid "ZPL (Thermal Printer)"
 msgstr "ZPL（热敏打印机）"
 
-#: includes/settings.php:437
+#: includes/settings.php:669
 msgid "EPL2 (Thermal Printer)"
 msgstr "EPL2（热敏打印机）"
 
-#: includes/settings.php:439
+#: includes/settings.php:671
 msgid ""
 "Preferred format for shipping labels. Leave at default to use the carrier's "
 "standard format."
 msgstr "运输面单的首选格式。保持默认即可使用承运商的标准格式。"
 
-#: includes/settings.php:444
+#: includes/settings.php:676
 msgid "Enable Shipping Insurance"
 msgstr "启用运输保险"
 
-#: includes/settings.php:446
+#: includes/settings.php:678
 msgid "Automatically add shipping insurance to labels."
 msgstr "自动为面单添加运输保险。"
 
-#: includes/settings.php:451
+#: includes/settings.php:683
 msgid "Insurance Amount"
 msgstr "保险金额"
 
-#: includes/settings.php:454
+#: includes/settings.php:686
 msgid "Use Order Total"
 msgstr "使用订单合计"
 
-#: includes/settings.php:455
+#: includes/settings.php:687
 msgid "Custom Amount (enter below)"
 msgstr "自定义金额（在下方输入）"
 
-#: includes/settings.php:457
+#: includes/settings.php:689
 msgid "How to calculate the insurance value."
 msgstr "如何计算保险价值。"
 
-#: includes/settings.php:462
+#: includes/settings.php:694
 msgid "Custom Insurance Amount ($)"
 msgstr "自定义保险金额（$）"
 
-#: includes/settings.php:464
+#: includes/settings.php:696
 msgid "Fixed insurance amount when \"Custom Amount\" is selected above."
 msgstr "在上方选择“自定义金额”时所使用的固定保险金额。"
 
-#: includes/settings.php:476
+#: includes/settings.php:708
 msgid "Email Content"
 msgstr "邮件内容"
 
-#: includes/settings.php:478
+#: includes/settings.php:710
 msgid "Additional customization to emails."
 msgstr "对邮件的额外自定义。"
 
-#: includes/settings.php:483
+#: includes/settings.php:715
 msgid "Local Drop Off Instructions"
 msgstr "本地送达说明"
 
-#: includes/settings.php:485
+#: includes/settings.php:717
 msgid ""
-"Custom information for local drop-off customers. Default is \"Thanks for your"
-" order.  Please drop off your item(s) during our normal business hours.\""
-msgstr "面向本地送达客户的自定义信息。默认为“感谢您的订单。请在我们的正常营业时间内送达您的物品。”"
+"Custom information for local drop-off customers. Default is \"Thanks for "
+"your order.  Please drop off your item(s) during our normal business hours.\""
+msgstr ""
+"面向本地送达客户的自定义信息。默认为“感谢您的订单。请在我们的正常营业时间内送"
+"达您的物品。”"
 
-#: includes/settings.php:490
+#: includes/settings.php:722
 msgid "Order Completed"
 msgstr "订单已完成"
 
-#: includes/settings.php:492
+#: includes/settings.php:724
 msgid ""
 "Email sent when status is changed to \"Completed\".  Default is \"We have "
 "finished processing your order and your payment has been sent.\""
-msgstr "当状态更改为“已完成”时发送的邮件。默认为“我们已处理完您的订单，并已发出您的款项。”"
+msgstr ""
+"当状态更改为“已完成”时发送的邮件。默认为“我们已处理完您的订单，并已发出您的款"
+"项。”"
+
+#: includes/status_timeline.php:67
+msgid "Order placed"
+msgstr ""
+
+#: includes/status_timeline.php:68
+msgid "Prepaid label sent"
+msgstr ""
+
+#: includes/status_timeline.php:69
+msgid "On its way to us"
+msgstr ""
+
+#: includes/status_timeline.php:70
+msgid "Received & inspected"
+msgstr ""
+
+#: includes/status_timeline.php:75
+msgid "Offer declined"
+msgstr ""
+
+#: includes/status_timeline.php:75
+msgid "Offer approved"
+msgstr ""
+
+#: includes/status_timeline.php:78
+msgid "Payment sent"
+msgstr ""
+
+#: includes/status_timeline.php:81
+msgid "Your trade-in status"
+msgstr ""
+
+#. translators: %d: order ID
+#: includes/store_credit.php:55
+#, php-format
+msgid "Trade-in store credit for order #%d"
+msgstr ""
+
+#. translators: 1: coupon code, 2: amount with currency symbol
+#: includes/store_credit.php:70
+#, php-format
+msgid "Store credit issued: code %1$s worth %2$s"
+msgstr ""
+
+#. translators: 1: amount with currency symbol, 2: coupon code
+#: includes/store_credit.php:80
+#, php-format
+msgid ""
+"Your store credit is ready: %1$s. Use code %2$s at checkout on your next "
+"purchase. (Single use; tied to your email address.)"
+msgstr ""
+
+#. translators: %s: bonus percentage
+#: includes/store_credit.php:141
+#, php-format
+msgid "+%s%% bonus"
+msgstr ""
+
+#. translators: 1: amount, 2: bonus percentage
+#: includes/store_credit.php:179
+#, php-format
+msgid "You will receive %1$s in store credit (incl. %2$s%% bonus)."
+msgstr ""
 
 #: templates/emails/customer-completed-order.php:31
 msgid "We have finished processing your order and your payment has been sent."
@@ -1241,14 +2136,14 @@ msgid ""
 "business hours."
 msgstr "感谢您的订单。请在我们的正常营业时间内送达您的物品。"
 
-#. translators: %1$s: opening <a> tag linking to the shipping label, %2$s:
-#. closing </a> tag
+#. translators: %1$s: opening <a> tag linking to the shipping label, %2$s: closing </a> tag
 #: templates/emails/customer-on-hold-order.php:44
 #, php-format
 msgid ""
 "Thanks for your order. Please %1$sprint your shipping label%2$s and package "
 "your item(s) below carefully!"
-msgstr "感谢您的订单。请%1$s打印您的运输面单%2$s，并按照下方说明仔细包装您的物品！"
+msgstr ""
+"感谢您的订单。请%1$s打印您的运输面单%2$s，并按照下方说明仔细包装您的物品！"
 
 #: templates/emails/customer-on-hold-order.php:56
 msgid "Thanks for your order. Something went wrong with your shipping label."
@@ -1263,3 +2158,27 @@ msgstr "错误信息为：%s"
 #: templates/emails/customer-on-hold-order.php:61
 msgid "Please contact us to get a copy of your shipping label."
 msgstr "请联系我们以获取您运输面单的副本。"
+
+#~ msgid "Features you're missing out on:"
+#~ msgstr "您尚未使用的功能："
+
+#~ msgid "Premium Support"
+#~ msgstr "高级技术支持"
+
+#~ msgid "Venmo Payment Method"
+#~ msgstr "Venmo 付款方式"
+
+#~ msgid "Zelle Payment Method"
+#~ msgstr "Zelle 付款方式"
+
+#~ msgid "Interac eTransfer Payment Method"
+#~ msgstr "Interac eTransfer 付款方式"
+
+#~ msgid "Tracking Number in admin order-view"
+#~ msgstr "在后台订单视图中显示物流单号"
+
+#~ msgid "Link to Shipping Label in admin order-view"
+#~ msgstr "在后台订单视图中显示运输面单链接"
+
+#~ msgid "General"
+#~ msgstr "常规"

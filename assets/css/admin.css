@@ -69,3 +69,34 @@
 .wcpti-batch-upgrade-cta .button-primary {
     margin-top: 4px;
 }
+
+/* Free-plan locked settings rows + Pro upsell badge/link. */
+.form-table .wcpti-locked,
+.form-table tr.wcpti-locked input,
+.form-table tr.wcpti-locked select,
+.form-table tr.wcpti-locked textarea {
+    opacity: .6;
+}
+.wcpti-pro-badge {
+    display: inline-block;
+    background: #8e44ad;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: .03em;
+    padding: 2px 5px;
+    border-radius: 3px;
+    vertical-align: middle;
+    margin: 0 2px;
+}
+.wcpti-pro-link {
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Hidden data-carrier column for Quick Edit (Products list). */
+.column-wcpti_cap {
+    display: none !important;
+}

@@ -7,7 +7,7 @@ Tags: woocommerce, buyback, trade-in, tradein, easypost
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.5.4
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,8 +52,8 @@ Gyta BuyBack is purpose-built for businesses that buy products from consumers:
 
 * **Reversed Payment Gateways** — WooCommerce-native payment methods (Check, PayPal, Amazon Gift Card) that pay the customer instead of charging them.
 * **EasyPost Shipping Integration** — Automatically generate USPS, UPS, and FedEx prepaid return shipping labels from within WooCommerce orders.
-* **Automatic Label Emails** — Shipping labels and tracking info are automatically included in WooCommerce order emails sent to customers.
-* **Batch Label Creation** — Generate shipping labels for multiple orders at once from a dedicated admin page.
+* **Customer Shipping Labels** — Customers can print or download their prepaid return label from the order confirmation page and order emails.
+* **Buyback Button Labels** — Product and checkout buttons read as a sale to you ("Trade in / Sell to us", "Get my offer") instead of "Add to cart" — fully customizable.
 * **Real-Time Tracking Webhooks** — Receive EasyPost tracking event updates via a secure REST API webhook endpoint. Tracking events are stored on the order.
 * **Custom Order Statuses** — Optional "Waiting for Customer Approval", "Customer Approved", and "Customer Disapproved" statuses for a complete approval workflow.
 * **WP-CLI Commands** — Manage labels, verify addresses, and debug orders from the command line for advanced users and automation.
@@ -71,10 +71,13 @@ Gyta BuyBack is purpose-built for businesses that buy products from consumers:
 
 Upgrade to unlock powerful tools for scaling your buyback business:
 
-* **Zelle Payment Gateway** — Pay customers directly via Zelle.
-* **Venmo Payment Gateway** — Pay customers directly via Venmo.
-* **Interac eTransfer Gateway** — Pay Canadian customers via Interac eTransfer.
-* **Crypto / Stablecoin Gateway** — Collect the customer's wallet address and network at checkout, then pay them in USDC or any other crypto from your own wallet.
+* **Store Modes** — Run your store as Dual (buy + trade-in side by side) or Net settlement (trade in toward a purchase and pay the difference), instead of buyback-only.
+* **More Payout Methods** — Pay customers via Zelle, Venmo, Interac eTransfer, ACH, UK Bank Transfer, Crypto / Stablecoin, or Store Credit (with an optional bonus %).
+* **Trade-In Device Details** — Capture each item's condition, IMEI / serial number, and notes on the product page, cart, or checkout.
+* **Re-Quote & Counter-Offer** — Revise the payout after inspection and send the customer a new offer to approve or decline.
+* **Customer Status Timeline** — A live progress tracker on the customer's order page, from label sent to payment sent.
+* **Buyback Reports** — Total paid out, pending payouts, and devices awaiting action at a glance.
+* **Batch Labels & Scan Forms** — Generate shipping labels for many orders at once from a dedicated admin page.
 * **Shipping Label & Tracking in Admin** — View label PDFs, tracking numbers, and delivery status directly from the WooCommerce order edit screen.
 * **Hide Variation Fields** — Declutter WooCommerce product variation panels by hiding fields you don't use (image, SKU, stock status, description).
 * **Priority Support** — Get faster, dedicated support for your buyback operation.
@@ -245,6 +248,17 @@ This plugin includes the Freemius SDK for premium licensing and updates. Data is
 * [Freemius Privacy Policy](https://freemius.com/privacy/)
 
 == Changelog ==
+
+= 1.6.0 =
+* New (Premium): Store Modes — run your store as Buyback (default), Dual (buy + trade-in), or Net settlement (trade in toward a purchase). https://docs.gytabuyback.com/features/store-modes/
+* New (Premium): Net settlement with Apple- or Samsung-style prepaid return labels.
+* New (Premium): Trade-in device details — condition, IMEI/serial, and notes.
+* New (Premium): Store Credit payout with an optional bonus.
+* New (Premium): Buyback Reports, post-inspection re-quotes, and a customer status timeline.
+* New: Buyback buttons now read as a sale — "Trade in / Sell to us" and "Get my offer" (editable).
+* New: Set your trade-in catalog by product category, with per-product overrides.
+* Fix: Block checkout now saves payout destinations and device details; the Amazon Gift Card method appears.
+* Fix: Settings save per tab; the Variable Product Fields section renders again.
 
 = 1.5.4 =
 * New (Premium): Crypto / Stablecoin payout method — customers enter their wallet address and network at checkout, and you pay them in USDC or any other crypto from your own wallet.

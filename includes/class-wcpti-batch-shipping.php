@@ -33,20 +33,6 @@ class WCPTI_Batch_Shipping {
     }
 
     /**
-     * Add batch labels admin page under Gyta menu.
-     */
-    public static function register_admin_page() {
-        add_submenu_page(
-            'wcpti-menu',
-            'Batch Labels',
-            'Batch Labels',
-            'manage_options',
-            'wcpti-batch-labels',
-            array(__CLASS__, 'render_page')
-        );
-    }
-
-    /**
      * Add bulk action to WooCommerce orders list.
      *
      * @param array $actions Existing bulk actions.

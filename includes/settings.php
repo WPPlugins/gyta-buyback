@@ -5,6 +5,47 @@ if ( !defined( 'ABSPATH' ) ) {
     // Exit if accessed directly
 }
 /**
+ * Lock a premium settings field on the free plan: disable the input, gray it
+ * (class `wcpti-locked`), and append a "PRO" badge + upgrade link so the option
+ * stays visible as an upsell instead of being hidden. On premium, returns the
+ * field unchanged. Server-side enforcement still lives in wcpti_store_mode().
+ *
+ * @param array $field A WooCommerce settings field definition.
+ * @return array
+ */
+function wcpti_settings_lock(  array $field  ) {
+    if ( function_exists( 'wcpti_fs' ) && wcpti_fs()->can_use_premium_code__premium_only() ) {
+        return $field;
+    }
+    $field['custom_attributes'] = ( isset( $field['custom_attributes'] ) ? $field['custom_attributes'] : array() );
+    $field['custom_attributes']['disabled'] = 'disabled';
+    $field['class'] = trim( (( isset( $field['class'] ) ? $field['class'] : '' )) . ' wcpti-locked' );
+    $link = '<a href="' . esc_url( admin_url( 'admin.php?page=wcpti-menu-pricing' ) ) . '" class="wcpti-pro-link">' . esc_html__( 'Upgrade to Pro →', 'gyta-buyback' ) . '</a>';
+    $field['desc'] = (( isset( $field['desc'] ) ? $field['desc'] : '' )) . ' <span class="wcpti-pro-badge">PRO</span> ' . $link;
+    return $field;
+}
+
+/**
+ * Product-category options (term_id => name) for the trade-in catalog
+ * multiselect. Used by the "Trade-in categories" setting.
+ *
+ * @return array
+ */
+function wcpti_product_cat_options() {
+    $opts = array();
+    $terms = get_terms( array(
+        'taxonomy'   => 'product_cat',
+        'hide_empty' => false,
+    ) );
+    if ( !is_wp_error( $terms ) && is_array( $terms ) ) {
+        foreach ( $terms as $term ) {
+            $opts[(string) $term->term_id] = $term->name;
+        }
+    }
+    return $opts;
+}
+
+/**
  * Start: Settings tab
  **/
 // from: https://www.speakinginbytes.com/2014/07/woocommerce-settings-tab/
@@ -123,6 +164,85 @@ class WCPTI_Settings_Tab {
             'desc' => __( 'Clean up and modify the WooCommerce default checkout options to make it more buyback friendly', 'gyta-buyback' ),
             'id'   => 'wcpti_settings_tab_section_title_checkout_options',
         );
+        // Store Mode — controls whether the whole store is a trade-in site
+        // (default, legacy) or a dual store where customers can buy OR trade in.
+        // wcpti_store_mode() forces 'buyback' on the free plan regardless of what
+        // is stored here.
+        //
+        // 'dual' is premium-only and is enforced server-side by wcpti_store_mode()
+        // (free installs always behave as buyback regardless of what is stored).
+        $is_premium = wcpti_fs()->can_use_premium_code__premium_only();
+        $store_mode_options = array(
+            'buyback' => __( 'Buyback only — the entire store is a trade-in site (default)', 'gyta-buyback' ),
+            'dual'    => ( $is_premium ? __( 'Dual — customers can buy OR trade in (separate flows)', 'gyta-buyback' ) : __( 'Dual — buy OR trade in (Pro)', 'gyta-buyback' ) ),
+            'net'     => ( $is_premium ? __( 'Net settlement — trade in toward a purchase (pay the difference)', 'gyta-buyback' ) : __( 'Net — trade in toward a purchase (Pro)', 'gyta-buyback' ) ),
+        );
+        $store_mode_desc = sprintf( 
+            /* translators: %s: docs link */
+            __( 'How your store behaves: Buyback only, Dual (buy + trade-in), or Net (trade in toward a purchase). %s', 'gyta-buyback' ),
+            '<a href="https://docs.gytabuyback.com/features/store-modes/" target="_blank" rel="noopener">' . esc_html__( 'Learn about store modes →', 'gyta-buyback' ) . '</a>'
+         );
+        if ( !$is_premium ) {
+            $store_mode_desc .= ' <span class="wcpti-pro-badge">PRO</span> <a href="' . esc_url( admin_url( 'admin.php?page=wcpti-menu-pricing' ) ) . '" class="wcpti-pro-link">' . esc_html__( 'Upgrade to Pro →', 'gyta-buyback' ) . '</a>';
+        }
+        $settings[] = array(
+            'name'     => __( 'Store Mode', 'gyta-buyback' ),
+            'type'     => 'select',
+            'options'  => $store_mode_options,
+            'desc'     => $store_mode_desc,
+            'desc_tip' => __( 'Dual: a cart is either a purchase or a trade-in (never mixed). Net: the customer buys and applies trade-in credit, paying the difference.', 'gyta-buyback' ),
+            'id'       => 'wcpti_settings_store_mode',
+            'default'  => 'buyback',
+        );
+        // ── Trade-in catalog (Dual & Net) — designate which products are trade-in
+        // devices once, site-wide, by category. Per-product roles (product editor /
+        // Quick Edit) override this. Mode-agnostic: the same catalog drives Dual
+        // buttons and the Net selector with no re-tagging when switching modes.
+        $settings[] = wcpti_settings_lock( array(
+            'name'     => __( 'Trade-in categories', 'gyta-buyback' ),
+            'type'     => 'multiselect',
+            'class'    => 'wc-enhanced-select',
+            'options'  => wcpti_product_cat_options(),
+            'desc'     => __( 'Products in these categories are offered for trade-in (Dual &amp; Net modes) — no need to tag each product. A per-product role still overrides this.', 'gyta-buyback' ),
+            'desc_tip' => __( 'Set your trade-in catalog once. Switching between Dual and Net needs no re-tagging. Sub-categories of a selected category are included.', 'gyta-buyback' ),
+            'id'       => 'wcpti_settings_tradein_categories',
+            'default'  => array(),
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'     => __( 'Trade-in devices are also for sale', 'gyta-buyback' ),
+            'type'     => 'checkbox',
+            'desc'     => __( 'Also sell the devices in your trade-in categories (for refurbishers who both sell and accept the same models).', 'gyta-buyback' ),
+            'desc_tip' => __( 'Off by default: trade-in-category devices are accepted for trade-in but not sold.', 'gyta-buyback' ),
+            'id'       => 'wcpti_settings_tradein_devices_sellable',
+            'default'  => 'no',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'        => __( 'Trade-in button label', 'gyta-buyback' ),
+            'type'        => 'text',
+            'desc'        => __( 'Text for the trade-in button shown in Dual mode.', 'gyta-buyback' ),
+            'id'          => 'wcpti_settings_tradein_button_label',
+            'placeholder' => __( 'Trade in / Sell to us', 'gyta-buyback' ),
+            'default'     => '',
+        ) );
+        // ── Buyback-mode button labels (free). The whole store is a trade-in,
+        // so the product "Add to cart" and checkout "Place order" buttons are
+        // really sell actions — relabel them. Auto-applies via the default.
+        $settings[] = array(
+            'name'        => __( 'Buyback button label', 'gyta-buyback' ),
+            'type'        => 'text',
+            'desc'        => __( 'Label for the product "Add to cart" button in Buyback mode. Your customers sell to you, so it defaults to "Trade in / Sell to us".', 'gyta-buyback' ),
+            'id'          => 'wcpti_settings_buyback_button_label',
+            'placeholder' => __( 'Trade in / Sell to us', 'gyta-buyback' ),
+            'default'     => '',
+        );
+        $settings[] = array(
+            'name'        => __( 'Buyback checkout button label', 'gyta-buyback' ),
+            'type'        => 'text',
+            'desc'        => __( 'Label for the checkout "Place order" button in Buyback mode. Defaults to "Get my offer".', 'gyta-buyback' ),
+            'id'          => 'wcpti_settings_buyback_checkout_button_label',
+            'placeholder' => __( 'Get my offer', 'gyta-buyback' ),
+            'default'     => '',
+        );
         $settings[] = array(
             'name'     => __( 'Billing details replacement', 'gyta-buyback' ),
             'type'     => 'checkbox',
@@ -167,6 +287,122 @@ class WCPTI_Settings_Tab {
         	'id'   => 'wcpti_settings_remove_ship_to',
         ),
         */
+        // ── Trade-in device details (Buyback & Dual) ──────────────
+        // Per-line-item condition / IMEI / notes for items the customer is trading
+        // in. This is NOT the Net "trade in toward a purchase" picker (that lives in
+        // includes/net_settlement.php and shows only in Net mode). Premium; locked on
+        // free. Per-mode show/hide is handled in assets/js/admin-settings.js.
+        $settings[] = wcpti_settings_lock( array(
+            'name'     => __( 'Collect trade-in device details', 'gyta-buyback' ),
+            'type'     => 'checkbox',
+            'desc'     => __( 'Ask for each traded-in item\'s condition, IMEI / serial, and notes (Buyback &amp; Dual modes).', 'gyta-buyback' ),
+            'desc_tip' => __( 'Captured per line item and shown on the order, emails, and the customer order view. For the Net "trade in toward a purchase" picker, see the Net settings below.', 'gyta-buyback' ),
+            'id'       => 'wcpti_settings_collect_device_details',
+            'default'  => 'no',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Collect device details on', 'gyta-buyback' ),
+            'type'    => 'select',
+            'options' => array(
+                'checkout' => __( 'Checkout', 'gyta-buyback' ),
+                'cart'     => __( 'Cart', 'gyta-buyback' ),
+                'product'  => __( 'Single product page', 'gyta-buyback' ),
+                'all'      => __( 'All (product page, cart & checkout)', 'gyta-buyback' ),
+            ),
+            'desc'    => __( 'Where the condition / IMEI / notes fields appear for trade-in items.', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_device_details_placement',
+            'default' => 'checkout',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Condition options', 'gyta-buyback' ),
+            'type'    => 'textarea',
+            'desc'    => __( 'One condition per line. Shown as a dropdown when collecting device details.', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_device_conditions',
+            'css'     => 'min-height:90px;',
+            'default' => "Like New\nGood\nFair\nBroken / For Parts",
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Require IMEI / serial number', 'gyta-buyback' ),
+            'type'    => 'checkbox',
+            'desc'    => __( 'Make the IMEI / serial number a required field for each device.', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_device_imei_required',
+            'default' => 'no',
+        ) );
+        // ── Store credit payout ──────────────
+        $settings[] = wcpti_settings_lock( array(
+            'name'              => __( 'Store credit bonus (%)', 'gyta-buyback' ),
+            'type'              => 'number',
+            'desc'              => __( 'Extra percentage when the customer is paid via Store Credit (e.g. 10 pays 110% of the offer as a coupon). Leave 0 for no bonus.', 'gyta-buyback' ),
+            'id'                => 'wcpti_settings_store_credit_bonus_percent',
+            'default'           => '0',
+            'custom_attributes' => array(
+                'min'  => '0',
+                'step' => '1',
+            ),
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Store credit bonus badge color', 'gyta-buyback' ),
+            'type'    => 'text',
+            'desc'    => __( 'Color of the "+X% bonus" badge shown on the Store Credit payment method (used only when the bonus is above 0).', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_store_credit_badge_color',
+            'class'   => 'wcpti-color-picker',
+            'default' => '#2e7d32',
+        ) );
+        // ── Net settlement (trade in toward a purchase) — Net mode only ──
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Net: return shipping label', 'gyta-buyback' ),
+            'type'    => 'select',
+            'options' => array(
+                'apple'   => __( 'Apple-style — include the return label with the new item', 'gyta-buyback' ),
+                'samsung' => __( 'Samsung-style — email the return label at checkout', 'gyta-buyback' ),
+                'none'    => __( 'Manual — no automatic return label', 'gyta-buyback' ),
+            ),
+            'desc'    => __( 'How the customer gets the prepaid label to mail back their traded-in device (Net store mode only).', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_net_return_label_mode',
+            'default' => 'apple',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'              => __( 'Net: days to return device', 'gyta-buyback' ),
+            'type'              => 'number',
+            'desc'              => __( 'Deadline shown to the customer to mail their trade-in after receiving the new item.', 'gyta-buyback' ),
+            'id'                => 'wcpti_settings_net_return_days',
+            'default'           => '14',
+            'custom_attributes' => array(
+                'min'  => '1',
+                'step' => '1',
+            ),
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Net: show trade-in selector on', 'gyta-buyback' ),
+            'type'    => 'select',
+            'options' => array(
+                'both'     => __( 'Cart and Checkout', 'gyta-buyback' ),
+                'cart'     => __( 'Cart only', 'gyta-buyback' ),
+                'checkout' => __( 'Checkout only', 'gyta-buyback' ),
+            ),
+            'desc'    => __( 'Where the "trade in for credit" selector appears during the purchase.', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_net_selector_placement',
+            'default' => 'both',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'        => __( 'Net: trade-in selector label', 'gyta-buyback' ),
+            'type'        => 'text',
+            'desc'        => __( 'Headline for the trade-in selector.', 'gyta-buyback' ),
+            'id'          => 'wcpti_settings_net_tradein_label',
+            'placeholder' => __( 'Have a device to trade in? Get instant credit', 'gyta-buyback' ),
+            'default'     => '',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Net: when trade-in value exceeds cart total', 'gyta-buyback' ),
+            'type'    => 'select',
+            'options' => array(
+                'coupon' => __( 'Coupon for the difference — issue a coupon for the leftover credit', 'gyta-buyback' ),
+                'zero'   => __( 'Balance to zero — cap credit at the cart total (forfeit the rest)', 'gyta-buyback' ),
+            ),
+            'desc'    => __( 'If a customer trades in a device worth more than their purchase (e.g. a $400 device toward a $300 order), what happens to the extra credit.', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_net_excess_handling',
+            'default' => 'coupon',
+        ) );
         $settings[] = array(
             'type' => 'sectionend',
             'id'   => 'wcpti_settings_tab_section_2_end',

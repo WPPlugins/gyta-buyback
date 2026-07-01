@@ -5,7 +5,7 @@
  * Plugin URI: https://gytabuyback.com/
  * Description: Complete Product Trade-In and BuyBack System. Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
  * Author: Gaucho Plugins
- * Version: 1.5.4
+ * Version: 1.6.0
  * Requires PHP: 8.0
  * Author URI: https://gauchoplugins.com
  * WC requires at least: 4.8
@@ -19,7 +19,7 @@ if ( !defined( 'ABSPATH' ) ) {
     // Exit if accessed directly
 }
 // Plugin constants
-define( 'WCPTI_VERSION', '1.5.4' );
+define( 'WCPTI_VERSION', '1.6.0' );
 define( 'WCPTI_PLUGIN_FILE', __FILE__ );
 define( 'WCPTI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WCPTI_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -107,7 +107,7 @@ function wcpti_handle_batch_create_labels() {
         'wcpti_batch_success' => $results['success'],
         'wcpti_batch_failed'  => $results['failed'],
         'wcpti_batch_skipped' => $results['skipped'],
-    ), admin_url( 'admin.php?page=wcpti-batch-labels' ) ) );
+    ), admin_url( 'admin.php?page=wcpti-menu&tab=batch' ) ) );
     exit;
 }
 
@@ -166,15 +166,49 @@ register_deactivation_hook( __FILE__, array('WCPTI_Deactivator', 'deactivate') )
 add_action( 'plugins_loaded', array('WCPTI_Migrator', 'run'), 5 );
 // Init admin notices
 WCPTI_Admin_Notices::init();
-// Enqueue admin styles
+// Enqueue admin styles + the settings-page JS (dynamic per-mode visibility + color picker).
 add_action( 'admin_enqueue_scripts', 'wcpti_enqueue_admin_assets' );
-function wcpti_enqueue_admin_assets() {
+function wcpti_enqueue_admin_assets(  $hook = ''  ) {
     wp_enqueue_style(
         'wcpti-admin',
         WCPTI_PLUGIN_URL . 'assets/css/admin.css',
         array(),
         WCPTI_VERSION
     );
+    // Products list: Quick-Edit pre-select for the Buy / Trade-in role (premium).
+    $is_products = 'edit.php' === $hook && isset( $_GET['post_type'] ) && 'product' === $_GET['post_type'];
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    if ( $is_products && function_exists( 'wcpti_fs' ) && wcpti_fs()->can_use_premium_code__premium_only() ) {
+        wp_enqueue_script(
+            'wcpti-product-admin',
+            WCPTI_PLUGIN_URL . 'assets/js/product-admin.js',
+            array('jquery'),
+            WCPTI_VERSION,
+            true
+        );
+    }
+    // Only on the Gyta Buyback settings screen.
+    $is_settings = false !== strpos( (string) $hook, 'wcpti-menu' ) || isset( $_GET['page'] ) && 'wcpti-menu' === $_GET['page'];
+    // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+    if ( !$is_settings ) {
+        return;
+    }
+    wp_enqueue_style( 'wp-color-picker' );
+    // Searchable multiselect for the trade-in categories field (WooCommerce
+    // registers these in admin; WC is a hard dependency of this plugin).
+    wp_enqueue_script( 'wc-enhanced-select' );
+    wp_enqueue_style( 'woocommerce_admin_styles' );
+    wp_enqueue_script(
+        'wcpti-admin-settings',
+        WCPTI_PLUGIN_URL . 'assets/js/admin-settings.js',
+        array('jquery', 'wp-color-picker'),
+        WCPTI_VERSION,
+        true
+    );
+    wp_localize_script( 'wcpti-admin-settings', 'wcptiAdmin', array(
+        'isPremium' => ( function_exists( 'wcpti_fs' ) && wcpti_fs()->can_use_premium_code__premium_only() ? 1 : 0 ),
+        'pricing'   => esc_url_raw( admin_url( 'admin.php?page=wcpti-menu-pricing' ) ),
+    ) );
 }
 
 if ( function_exists( 'wcpti_fs' ) ) {
@@ -326,12 +360,23 @@ if ( function_exists( 'wcpti_fs' ) ) {
      **/
     // if ( in_array( 'woocommerce/woocommerce.php', apply_filters( 'active_plugins', get_option( 'active_plugins' ) ) ) ) {
     if ( wcpti_isWooCommerceActivated() ) {
+        require_once __DIR__ . '/includes/mode.php';
+        require_once __DIR__ . '/includes/product_meta.php';
+        require_once __DIR__ . '/includes/buttons.php';
+        require_once __DIR__ . '/includes/cart.php';
         require_once __DIR__ . '/includes/payment_methods.php';
         require_once __DIR__ . '/includes/label_changes.php';
         require_once __DIR__ . '/includes/settings.php';
         require_once __DIR__ . '/includes/admin_order_modifications.php';
         require_once __DIR__ . '/includes/easypost.php';
         require_once __DIR__ . '/includes/cart_to_order_conversion.php';
+        require_once __DIR__ . '/includes/device_details.php';
+        require_once __DIR__ . '/includes/requote.php';
+        require_once __DIR__ . '/includes/status_timeline.php';
+        require_once __DIR__ . '/includes/store_credit.php';
+        require_once __DIR__ . '/includes/net_settlement.php';
+        require_once __DIR__ . '/includes/net-blocks.php';
+        require_once __DIR__ . '/includes/reports.php';
         // https://jilt.com/blog/woocommerce-custom-order-status-2/
         // Add to list of WC Order statuses
         /*

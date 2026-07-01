@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Gyta BuyBack (Premium) 1.5.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gyta-buyback\n"
-"POT-Creation-Date: 2026-06-10T20:23:06+00:00\n"
+"POT-Creation-Date: 2026-07-01T06:19:50+00:00\n"
 "PO-Revision-Date: 2026-06-09T21:40:41+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -13,7 +13,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Domain: gyta-buyback\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
@@ -31,12 +32,12 @@ msgstr "https://gytabuyback.com/"
 #: gyta-buyback.php
 msgid ""
 "Complete Product Trade-In and BuyBack System. Upgrades WooCommerce into a "
-"trade-in system so you can run a buyback site purchasing phones, electronics,"
-" or anything else."
+"trade-in system so you can run a buyback site purchasing phones, "
+"electronics, or anything else."
 msgstr ""
-"Полноценная система обмена и выкупа товаров. Превращает WooCommerce в систему"
-" trade-in, позволяя вам запустить сайт выкупа для приобретения телефонов, "
-"электроники и чего угодно ещё."
+"Полноценная система обмена и выкупа товаров. Превращает WooCommerce в "
+"систему trade-in, позволяя вам запустить сайт выкупа для приобретения "
+"телефонов, электроники и чего угодно ещё."
 
 #. Author of the plugin
 #: gyta-buyback.php
@@ -48,60 +49,64 @@ msgstr "Gaucho Plugins"
 msgid "https://gauchoplugins.com"
 msgstr "https://gauchoplugins.com"
 
-#: admin/dashboard.php:8 admin/settings-page.php:19
-msgid "Settings saved."
-msgstr "Настройки сохранены."
-
-#: admin/dashboard.php:16
-msgid "General"
-msgstr "Общие"
-
-#: admin/dashboard.php:17
+#: admin/dashboard.php:10 includes/settings.php:347
 msgid "Checkout"
 msgstr "Оформление заказа"
 
-#: admin/dashboard.php:18 includes/settings.php:334
+#: admin/dashboard.php:11
+msgid "Address"
+msgstr ""
+
+#: admin/dashboard.php:12 includes/settings.php:566
 msgid "EasyPost"
 msgstr "EasyPost"
 
-#: admin/dashboard.php:19
+#: admin/dashboard.php:13
 msgid "Email"
 msgstr "Электронная почта"
 
-#: admin/dashboard.php:20 includes/class-wcpti-batch-shipping.php:221
+#: admin/dashboard.php:14 includes/class-wcpti-batch-shipping.php:221
 msgid "Batch Labels"
 msgstr "Пакетные этикетки"
 
-#: admin/dashboard.php:59 admin/settings-page.php:33
+#: admin/dashboard.php:15
+msgid "Reports"
+msgstr ""
+
+#: admin/dashboard.php:62 admin/settings-page.php:19
+msgid "Settings saved."
+msgstr "Настройки сохранены."
+
+#: admin/dashboard.php:82 admin/settings-page.php:33
 msgid "EasyPost Test Mode"
 msgstr "Тестовый режим EasyPost"
 
-#: admin/dashboard.php:59
+#: admin/dashboard.php:82
 msgid "Test API key active. Labels use test endpoints."
 msgstr ""
 "Активен тестовый API-ключ. Этикетки используют тестовые конечные точки."
 
-#: admin/dashboard.php:61 admin/settings-page.php:37
+#: admin/dashboard.php:84 admin/settings-page.php:37
 msgid "EasyPost Production Mode"
 msgstr "Рабочий режим EasyPost"
 
-#: admin/dashboard.php:61
+#: admin/dashboard.php:84
 msgid "Live shipments and charges."
 msgstr "Реальные отправления и списания."
 
-#: admin/dashboard.php:74
+#: admin/dashboard.php:97
 msgid "WooCommerce must be installed and activated"
 msgstr "WooCommerce должен быть установлен и активирован"
 
-#: admin/dashboard.php:74
+#: admin/dashboard.php:97
 msgid "to configure Gyta BuyBack settings."
 msgstr "для настройки параметров Gyta BuyBack."
 
-#: admin/dashboard.php:85
+#: admin/dashboard.php:108
 msgid "Batch Labels is a Premium Feature"
 msgstr "Пакетные этикетки — это премиум-функция"
 
-#: admin/dashboard.php:86
+#: admin/dashboard.php:109
 msgid ""
 "Create shipping labels in bulk, generate scan forms for carrier pickup, and "
 "manage high-volume orders with ease."
@@ -109,114 +114,194 @@ msgstr ""
 "Создавайте транспортные этикетки массово, формируйте сканированные ведомости "
 "для приёма перевозчиком и с лёгкостью управляйте большим объёмом заказов."
 
-#: admin/dashboard.php:88 gyta-buyback.php:320
-#: includes/cart_to_order_conversion.php:50 includes/settings.php:302
+#: admin/dashboard.php:111 admin/dashboard.php:161 gyta-buyback.php:354
+#: includes/cart_to_order_conversion.php:56 includes/product_meta.php:235
+#: includes/requote.php:112 includes/settings.php:23 includes/settings.php:219
+#: includes/settings.php:534
 msgid "Upgrade to Pro →"
 msgstr "Перейти на Pro →"
 
-#: admin/dashboard.php:94
+#: admin/dashboard.php:117
 msgid "Orders Without Shipping Labels"
 msgstr "Заказы без транспортных этикеток"
 
-#: admin/dashboard.php:98 admin/dashboard.php:113
+#: admin/dashboard.php:121 admin/dashboard.php:136
 #: includes/class-wcpti-batch-shipping.php:252
 #: includes/class-wcpti-batch-shipping.php:294
 msgid "Order"
 msgstr "Заказ"
 
-#: admin/dashboard.php:99 admin/dashboard.php:114
+#: admin/dashboard.php:122 admin/dashboard.php:137
 #: includes/class-wcpti-batch-shipping.php:253
 #: includes/class-wcpti-batch-shipping.php:295
 msgid "Date"
 msgstr "Дата"
 
-#: admin/dashboard.php:100 includes/class-wcpti-batch-shipping.php:255
+#: admin/dashboard.php:123 includes/class-wcpti-batch-shipping.php:255
+#: includes/reports.php:127
 msgid "Status"
 msgstr "Статус"
 
-#: admin/dashboard.php:101 includes/class-wcpti-batch-shipping.php:254
+#: admin/dashboard.php:124 includes/class-wcpti-batch-shipping.php:254
 msgid "Customer"
 msgstr "Покупатель"
 
-#: admin/dashboard.php:102 includes/class-wcpti-batch-shipping.php:256
+#: admin/dashboard.php:125 includes/class-wcpti-batch-shipping.php:256
+#: includes/reports.php:127
 msgid "Total"
 msgstr "Итого"
 
-#: admin/dashboard.php:105
+#: admin/dashboard.php:128
 msgid "Upgrade to view and manage orders here"
 msgstr ""
 "Перейдите на платную версию, чтобы просматривать заказы и управлять ими здесь"
 
-#: admin/dashboard.php:109 includes/class-wcpti-batch-shipping.php:284
+#: admin/dashboard.php:132 includes/class-wcpti-batch-shipping.php:284
 msgid "Recent Orders with Labels"
 msgstr "Недавние заказы с этикетками"
 
-#: admin/dashboard.php:115 includes/class-wcpti-batch-shipping.php:298
+#: admin/dashboard.php:138 includes/class-wcpti-batch-shipping.php:298
 msgid "Label"
 msgstr "Этикетка"
 
-#: admin/dashboard.php:116 includes/class-wcpti-batch-shipping.php:296
+#: admin/dashboard.php:139 includes/class-wcpti-batch-shipping.php:296
 msgid "Tracking"
 msgstr "Отслеживание"
 
-#: admin/dashboard.php:117 includes/class-wcpti-batch-shipping.php:297
+#: admin/dashboard.php:140 includes/class-wcpti-batch-shipping.php:297
 msgid "Carrier"
 msgstr "Перевозчик"
 
-#: admin/dashboard.php:120
+#: admin/dashboard.php:143
 msgid "Upgrade to view label history here"
 msgstr ""
 "Перейдите на платную версию, чтобы просматривать историю этикеток здесь"
 
-#: admin/dashboard.php:160 admin/settings-page.php:54
+#: admin/dashboard.php:158
+msgid "Buyback Reports is a Premium Feature"
+msgstr ""
+
+#: admin/dashboard.php:159
+msgid ""
+"See total paid out, pending payouts, and devices awaiting action at a glance "
+"— without WooCommerce sales reports miscounting payouts as revenue."
+msgstr ""
+
+#: admin/dashboard.php:169 includes/reports.php:94
+msgid "Total paid out"
+msgstr ""
+
+#: admin/dashboard.php:170
+msgid "Pending payouts"
+msgstr ""
+
+#: admin/dashboard.php:171 includes/reports.php:106
+msgid "Devices awaiting action"
+msgstr ""
+
+#: admin/dashboard.php:172
+msgid "Completed this month"
+msgstr ""
+
+#: admin/dashboard.php:227
+msgid ""
+"Your store address is not set yet. Add it below so shipping labels can be "
+"generated."
+msgstr ""
+
+#: admin/dashboard.php:229
+msgid ""
+"Grayed values are prefilled from your WooCommerce store address — fill in "
+"and Save changes to use them on shipping labels."
+msgstr ""
+
+#: admin/dashboard.php:240 admin/settings-page.php:54
 msgid "Save changes"
 msgstr "Сохранить изменения"
 
-#: admin/dashboard.php:168
+#: admin/dashboard.php:248
 msgid "Upgrade"
 msgstr "Обновить"
 
-#: admin/dashboard.php:170
-msgid "Features you're missing out on:"
-msgstr "Функции, которые вы упускаете:"
+#: admin/dashboard.php:251
+msgid "Store Modes"
+msgstr ""
 
-#: admin/dashboard.php:172
-msgid "Premium Support"
-msgstr "Премиум-поддержка"
+#: admin/dashboard.php:251
+msgid "Dual (buy + trade-in) and Net settlement (trade in toward a purchase)"
+msgstr ""
 
-#: admin/dashboard.php:173
-msgid "Venmo Payment Method"
-msgstr "Способ оплаты Venmo"
+#: admin/dashboard.php:252
+msgid "More payout methods"
+msgstr ""
 
-#: admin/dashboard.php:174
-msgid "Zelle Payment Method"
-msgstr "Способ оплаты Zelle"
+#: admin/dashboard.php:252
+msgid ""
+"Store Credit (with bonus %), Venmo, Zelle, Interac, ACH, UK Bank Transfer, "
+"Crypto / Stablecoin"
+msgstr ""
 
-#: admin/dashboard.php:175
-msgid "Interac eTransfer Payment Method"
-msgstr "Способ оплаты Interac eTransfer"
+#: admin/dashboard.php:253
+msgid "Trade-in device details"
+msgstr ""
 
-#: admin/dashboard.php:176
-msgid "Tracking Number in admin order-view"
-msgstr "Трек-номер в просмотре заказа в админ-панели"
+#: admin/dashboard.php:253
+msgid "capture condition, IMEI / serial and notes"
+msgstr ""
 
-#: admin/dashboard.php:177
-msgid "Link to Shipping Label in admin order-view"
-msgstr "Ссылка на транспортную этикетку в просмотре заказа в админ-панели"
+#: admin/dashboard.php:254
+msgid "Re-quote &amp; counter-offer"
+msgstr ""
 
-#: admin/dashboard.php:178
+#: admin/dashboard.php:254
+msgid "adjust the offer after inspection, with customer approval"
+msgstr ""
+
+#: admin/dashboard.php:255
+msgid "Customer status timeline"
+msgstr ""
+
+#: admin/dashboard.php:255
+msgid "a live progress tracker on the order page"
+msgstr ""
+
+#: admin/dashboard.php:256 includes/reports.php:112
+msgid "Buyback Reports"
+msgstr ""
+
+#: admin/dashboard.php:256
+msgid "total paid out, pending payouts and devices awaiting action"
+msgstr ""
+
+#: admin/dashboard.php:257
+msgid "Shipping labels &amp; tracking"
+msgstr ""
+
+#: admin/dashboard.php:257
+msgid "view / download labels and real-time tracking in the admin order view"
+msgstr ""
+
+#: admin/dashboard.php:258
 msgid "Batch Labels &amp; Scan Forms"
 msgstr "Пакетные этикетки &amp; сканированные ведомости"
 
-#: admin/dashboard.php:179
+#: admin/dashboard.php:258
+msgid "create shipping labels in bulk for high-volume days"
+msgstr ""
+
+#: admin/dashboard.php:259
 msgid "Hide unneeded product variation fields"
 msgstr "Скрыть ненужные поля вариаций товара"
 
-#: admin/dashboard.php:181
+#: admin/dashboard.php:260
+msgid "Premium support"
+msgstr ""
+
+#: admin/dashboard.php:262
 msgid "Upgrade now"
 msgstr "Обновить сейчас"
 
-#: admin/settings-page.php:29 includes/settings.php:56
+#: admin/settings-page.php:29 includes/settings.php:94
 msgid "Gyta BuyBack Settings"
 msgstr "Настройки Gyta BuyBack"
 
@@ -246,11 +331,11 @@ msgstr ""
 msgid "Unauthorized"
 msgstr "Не авторизовано"
 
-#: gyta-buyback.php:271 gyta-buyback.php:402
+#: gyta-buyback.php:305 gyta-buyback.php:447
 msgid "Waiting for customer approval"
 msgstr "Ожидается подтверждение покупателя"
 
-#: gyta-buyback.php:276
+#: gyta-buyback.php:310
 #, php-format
 msgid "Waiting for customer approval (%s)"
 msgid_plural "Waiting for customer approval (%s)"
@@ -258,11 +343,11 @@ msgstr[0] "Ожидается подтверждение покупателя (%
 msgstr[1] "Ожидается подтверждение покупателя (%s)"
 msgstr[2] "Ожидается подтверждение покупателя (%s)"
 
-#: gyta-buyback.php:279 includes/cart_to_order_conversion.php:73
+#: gyta-buyback.php:313 includes/cart_to_order_conversion.php:79
 msgid "Customer Approved"
 msgstr "Покупатель подтвердил"
 
-#: gyta-buyback.php:284
+#: gyta-buyback.php:318
 #, php-format
 msgid "Customer approved (%s)"
 msgid_plural "Customer approved (%s)"
@@ -270,11 +355,11 @@ msgstr[0] "Покупатель подтвердил (%s)"
 msgstr[1] "Покупатель подтвердил (%s)"
 msgstr[2] "Покупатель подтвердил (%s)"
 
-#: gyta-buyback.php:287 gyta-buyback.php:404
+#: gyta-buyback.php:321 gyta-buyback.php:449
 msgid "Customer disapproved"
 msgstr "Покупатель отклонил"
 
-#: gyta-buyback.php:292
+#: gyta-buyback.php:326
 #, php-format
 msgid "Customer disapproved (%s)"
 msgid_plural "Customer disapproved (%s)"
@@ -282,7 +367,7 @@ msgstr[0] "Покупатель отклонил (%s)"
 msgstr[1] "Покупатель отклонил (%s)"
 msgstr[2] "Покупатель отклонил (%s)"
 
-#: gyta-buyback.php:373
+#: gyta-buyback.php:418
 msgid ""
 "This approval link has expired. Please use the buttons below to approve or "
 "decline your order."
@@ -291,23 +376,25 @@ msgstr ""
 "кнопки ниже, чтобы подтвердить или отклонить ваш заказ."
 
 #. translators: %d: order ID
-#: gyta-buyback.php:386
+#: gyta-buyback.php:431
 #, php-format
 msgid "Order %d Approved by Customer"
 msgstr "Заказ %d подтверждён покупателем"
 
 #. translators: 1: order ID, 2: order edit URL
-#: gyta-buyback.php:386
+#: gyta-buyback.php:431
 #, php-format
 msgid ""
-"Congrats!  Order %1$d has been APPROVED and should now be paid and closed out.\n"
+"Congrats!  Order %1$d has been APPROVED and should now be paid and closed "
+"out.\n"
 "\n"
 "Order link: %2$s\n"
 "\n"
 "--\n"
 "Gyta BuyBack Plugin"
 msgstr ""
-"Поздравляем!  Заказ %1$d был ПОДТВЕРЖДЁН, и теперь его следует оплатить и закрыть.\n"
+"Поздравляем!  Заказ %1$d был ПОДТВЕРЖДЁН, и теперь его следует оплатить и "
+"закрыть.\n"
 "\n"
 "Ссылка на заказ: %2$s\n"
 "\n"
@@ -315,30 +402,32 @@ msgstr ""
 "Gyta BuyBack Plugin"
 
 #. translators: %d: order ID
-#: gyta-buyback.php:389
+#: gyta-buyback.php:434
 #, php-format
 msgid "Order %d Disapproved by Customer"
 msgstr "Заказ %d отклонён покупателем"
 
 #. translators: 1: order ID, 2: order edit URL
-#: gyta-buyback.php:389
+#: gyta-buyback.php:434
 #, php-format
 msgid ""
-"Sorry!  Order %1$d has been DISAPPROVED and should now be sent back to the customer.\n"
+"Sorry!  Order %1$d has been DISAPPROVED and should now be sent back to the "
+"customer.\n"
 "\n"
 "Order link: %2$s\n"
 "\n"
 "--\n"
 "Gyta BuyBack Plugin"
 msgstr ""
-"Сожалеем!  Заказ %1$d был ОТКЛОНЁН, и теперь его следует отправить обратно покупателю.\n"
+"Сожалеем!  Заказ %1$d был ОТКЛОНЁН, и теперь его следует отправить обратно "
+"покупателю.\n"
 "\n"
 "Ссылка на заказ: %2$s\n"
 "\n"
 "--\n"
 "Gyta BuyBack Plugin"
 
-#: gyta-buyback.php:403
+#: gyta-buyback.php:448
 msgid "Customer approved"
 msgstr "Покупатель подтвердил"
 
@@ -370,158 +459,184 @@ msgstr "Криптосеть:"
 msgid "PayPal Address:"
 msgstr "Адрес PayPal:"
 
-#: includes/admin_order_modifications.php:64
+#: includes/admin_order_modifications.php:66
 msgid "Amazon Gift Card Address:"
 msgstr "Адрес Amazon Gift Card:"
 
-#: includes/admin_order_modifications.php:73
-#: includes/admin_order_modifications.php:85
-#: includes/email-shipping-info.php:53 includes/email-shipping-info.php:73
+#: includes/admin_order_modifications.php:75
+#: includes/admin_order_modifications.php:87
+#: includes/email-shipping-info.php:60 includes/email-shipping-info.php:80
 msgid "Shipping Label:"
 msgstr "Транспортная этикетка:"
 
-#: includes/admin_order_modifications.php:74
+#: includes/admin_order_modifications.php:76
 msgid "No Label Needed:"
 msgstr "Этикетка не требуется:"
 
-#: includes/admin_order_modifications.php:87
+#: includes/admin_order_modifications.php:89
 msgid "View / Download"
 msgstr "Просмотреть / Скачать"
 
-#: includes/admin_order_modifications.php:90
+#: includes/admin_order_modifications.php:92
 msgid "View and download shipping labels with Pro."
 msgstr "Просматривайте и скачивайте транспортные этикетки с версией Pro."
 
-#: includes/admin_order_modifications.php:94
-#: includes/email-shipping-info.php:56 includes/email-shipping-info.php:81
+#: includes/admin_order_modifications.php:96
+#: includes/email-shipping-info.php:63 includes/email-shipping-info.php:88
 msgid "Tracking Number:"
 msgstr "Трек-номер:"
 
-#: includes/admin_order_modifications.php:103
+#: includes/admin_order_modifications.php:105
 msgid "See tracking numbers and links with Pro."
 msgstr "Просматривайте трек-номера и ссылки с версией Pro."
 
-#: includes/admin_order_modifications.php:107
+#: includes/admin_order_modifications.php:109
 msgid "Shipment ID:"
 msgstr "Идентификатор отправления:"
 
-#: includes/admin_order_modifications.php:113
+#: includes/admin_order_modifications.php:115
 msgid "Shipping Label Error"
 msgstr "Ошибка транспортной этикетки"
 
-#: includes/admin_order_modifications.php:119
+#: includes/admin_order_modifications.php:121
 msgid "Order Weight:"
 msgstr "Вес заказа:"
 
-#: includes/admin_order_modifications.php:137
+#: includes/admin_order_modifications.php:139
 msgid "* Send \"Order Created\" Email"
 msgstr "* Отправить письмо «Заказ создан»"
 
-#: includes/admin_order_modifications.php:138
+#: includes/admin_order_modifications.php:140
 msgid "* Send \"Order Received\" Email"
 msgstr "* Отправить письмо «Заказ получен»"
 
-#: includes/admin_order_modifications.php:139
+#: includes/admin_order_modifications.php:141
 msgid "* Send \"Order Completed\" Email"
 msgstr "* Отправить письмо «Заказ выполнен»"
 
-#: includes/admin_order_modifications.php:142
+#: includes/admin_order_modifications.php:144
 msgid "* Send \"Payment Pending Customer Approval\" Email"
 msgstr "* Отправить письмо «Оплата ожидает подтверждения покупателя»"
 
-#: includes/admin_order_modifications.php:144
+#: includes/admin_order_modifications.php:146
 msgid "* Refund Shipping Label (EasyPost)"
 msgstr "* Возврат средств за транспортную этикетку (EasyPost)"
 
-#: includes/admin_order_modifications.php:160
+#: includes/admin_order_modifications.php:162
 msgid "\"Order Processing\" Email Sent"
 msgstr "Письмо «Заказ в обработке» отправлено"
 
-#: includes/admin_order_modifications.php:168
+#: includes/admin_order_modifications.php:170
 msgid "\"Order Created\" Email Resent"
 msgstr "Письмо «Заказ создан» отправлено повторно"
 
-#: includes/admin_order_modifications.php:176
+#: includes/admin_order_modifications.php:178
 msgid "\"Order Completed\" Email Sent"
 msgstr "Письмо «Заказ выполнен» отправлено"
 
-#: includes/admin_order_modifications.php:183
+#: includes/admin_order_modifications.php:185
 msgid "Your order is ready for review.  Please click the order number below."
 msgstr ""
 "Ваш заказ готов к рассмотрению.  Пожалуйста, нажмите на номер заказа ниже."
 
-#: includes/admin_order_modifications.php:186
+#: includes/admin_order_modifications.php:188
 msgid "\"Order Pending Review Approval\" Email Sent"
 msgstr "Письмо «Заказ ожидает подтверждения после рассмотрения» отправлено"
 
-#: includes/admin_order_modifications.php:194
+#: includes/admin_order_modifications.php:196
 msgid "Shipping label refund failed: No shipment ID found."
 msgstr ""
 "Не удалось вернуть средства за транспортную этикетку: идентификатор "
 "отправления не найден."
 
 #. translators: 1: refund status, 2: EasyPost shipment ID
-#: includes/admin_order_modifications.php:203
+#: includes/admin_order_modifications.php:205
 #, php-format
 msgid "Shipping label refund requested. Status: %1$s (Shipment: %2$s)"
 msgstr ""
-"Запрошен возврат средств за транспортную этикетку. Статус: %1$s (Отправление:"
-" %2$s)"
+"Запрошен возврат средств за транспортную этикетку. Статус: %1$s "
+"(Отправление: %2$s)"
 
 #. translators: %s: refund error detail
-#: includes/admin_order_modifications.php:206
+#: includes/admin_order_modifications.php:208
 #, php-format
 msgid "Shipping label refund failed: %s"
 msgstr "Не удалось вернуть средства за транспортную этикетку: %s"
 
-#: includes/cart_to_order_conversion.php:18
+#: includes/cart.php:74
+msgid ""
+"Your cart contains items to buy. Please check out or empty your cart before "
+"starting a trade-in."
+msgstr ""
+
+#: includes/cart.php:78
+msgid ""
+"Your cart contains a trade-in. Please complete or empty it before adding "
+"items to buy."
+msgstr ""
+
+#: includes/cart.php:96
+msgid "Type"
+msgstr ""
+
+#: includes/cart.php:97
+msgid "Trade-in"
+msgstr ""
+
+#: includes/cart.php:184
+msgid ""
+"You are selling these items to us — you will be paid after we receive and "
+"inspect them."
+msgstr ""
+
+#: includes/cart_to_order_conversion.php:24
 msgid "Error obtaining shipping label:"
 msgstr "Ошибка при получении транспортной этикетки:"
 
-#: includes/cart_to_order_conversion.php:25
+#: includes/cart_to_order_conversion.php:31
 msgid "Print Shipping Label"
 msgstr "Распечатать транспортную этикетку"
 
-#: includes/cart_to_order_conversion.php:30
+#: includes/cart_to_order_conversion.php:36
 msgid "Download Shipping Label"
 msgstr "Скачать транспортную этикетку"
 
-#: includes/cart_to_order_conversion.php:41
+#: includes/cart_to_order_conversion.php:47
 msgid "Track Shipment"
 msgstr "Отследить отправление"
 
-#: includes/cart_to_order_conversion.php:49
+#: includes/cart_to_order_conversion.php:55
 msgid "Track your shipment in real-time with Pro."
 msgstr "Отслеживайте ваше отправление в реальном времени с версией Pro."
 
 #. translators: %s: shipping method name (e.g. Local pickup)
-#: includes/cart_to_order_conversion.php:61
+#: includes/cart_to_order_conversion.php:67
 #, php-format
 msgid "%s instructions"
 msgstr "Инструкции: %s"
 
-#: includes/cart_to_order_conversion.php:76
+#: includes/cart_to_order_conversion.php:82
 msgid "Customer Disapproved"
 msgstr "Покупатель отклонил"
 
 #. translators: %s: current order status
-#: includes/cart_to_order_conversion.php:82
+#: includes/cart_to_order_conversion.php:88
 #, php-format
 msgid "Your Current Status is: %s"
 msgstr "Ваш текущий статус: %s"
 
 #. translators: %s: order total with currency symbol
-#: includes/cart_to_order_conversion.php:109
+#: includes/cart_to_order_conversion.php:115
 #, php-format
 msgid "I approve this order for %s"
 msgstr "Я подтверждаю этот заказ на сумму %s"
 
-#: includes/cart_to_order_conversion.php:117
+#: includes/cart_to_order_conversion.php:123
 msgid "I DO NOT approve this order"
 msgstr "Я НЕ подтверждаю этот заказ"
 
 #. translators: %s: address validation error detail
-#: includes/cart_to_order_conversion.php:206
+#: includes/cart_to_order_conversion.php:230
 #, php-format
 msgid "Shipping Validation Error: %s"
 msgstr "Ошибка проверки адреса доставки: %s"
@@ -638,21 +753,282 @@ msgstr "Отслеживание: %s"
 msgid "Rate: $%1$s (%2$s %3$s)"
 msgstr "Тариф: $%1$s (%2$s %3$s)"
 
-#: includes/email-shipping-info.php:50 includes/email-shipping-info.php:69
+#: includes/device_details.php:59
+msgid "Like New"
+msgstr ""
+
+#: includes/device_details.php:60
+msgid "Good"
+msgstr ""
+
+#: includes/device_details.php:61
+msgid "Fair"
+msgstr ""
+
+#: includes/device_details.php:62
+msgid "Broken / For Parts"
+msgstr ""
+
+#: includes/device_details.php:99 includes/device_details.php:246
+msgid "Condition"
+msgstr ""
+
+#: includes/device_details.php:101
+msgid "Select condition…"
+msgstr ""
+
+#: includes/device_details.php:106 includes/device_details.php:249
+msgid "IMEI / Serial"
+msgstr ""
+
+#: includes/device_details.php:108
+msgid "Notes (optional)"
+msgstr ""
+
+#: includes/device_details.php:132
+msgid "Tell us about your device"
+msgstr ""
+
+#: includes/device_details.php:160
+msgid "Click “Update cart” to save."
+msgstr ""
+
+#: includes/device_details.php:195
+msgid "Device Details"
+msgstr ""
+
+#: includes/device_details.php:196
+msgid "Tell us about the item(s) you are sending in."
+msgstr ""
+
+#: includes/device_details.php:199 includes/device_details.php:291
+msgid "Item"
+msgstr ""
+
+#: includes/device_details.php:222
+msgid "Please provide the IMEI / serial number for each device."
+msgstr ""
+
+#: includes/device_details.php:252
+msgid "Customer Notes"
+msgstr ""
+
+#: includes/email-shipping-info.php:57 includes/email-shipping-info.php:76
 msgid "Shipping Information"
 msgstr "Информация о доставке"
 
-#: includes/email-shipping-info.php:58
+#: includes/email-shipping-info.php:65
 msgid "Track Package:"
 msgstr "Отследить посылку:"
 
-#: includes/email-shipping-info.php:75
+#: includes/email-shipping-info.php:82
 msgid "Download / Print Label"
 msgstr "Скачать / Распечатать этикетку"
 
-#: includes/label_changes.php:30 includes/label_changes.php:93
+#: includes/label_changes.php:34 includes/label_changes.php:107
 msgid "Contact Information"
 msgstr "Контактная информация"
+
+#: includes/net-blocks.php:72
+msgid "Applied trade-in credit."
+msgstr ""
+
+#: includes/net_settlement.php:68 includes/settings.php:426
+msgid "Have a device to trade in? Get instant credit"
+msgstr ""
+
+#: includes/net_settlement.php:143
+msgid "Trade-in credit is not available."
+msgstr ""
+
+#: includes/net_settlement.php:146
+msgid "Add the item you want to buy before applying a trade-in."
+msgstr ""
+
+#: includes/net_settlement.php:150
+msgid "That item is not eligible for trade-in credit."
+msgstr ""
+
+#. translators: %s: traded device name
+#: includes/net_settlement.php:240
+#, php-format
+msgid "Trade-in credit — %s"
+msgstr ""
+
+#: includes/net_settlement.php:242
+msgid "Trade-in credit"
+msgstr ""
+
+#: includes/net_settlement.php:364
+msgid "Trade-in applied"
+msgstr ""
+
+#: includes/net_settlement.php:368
+msgid "Remove"
+msgstr ""
+
+#: includes/net_settlement.php:377
+msgid "No trade-in devices are available right now."
+msgstr ""
+
+#: includes/net_settlement.php:382
+msgid "Select your old device to instantly knock its value off your order."
+msgstr ""
+
+#: includes/net_settlement.php:384
+msgid "Your device"
+msgstr ""
+
+#: includes/net_settlement.php:385
+msgid "Select a device & condition…"
+msgstr ""
+
+#: includes/net_settlement.php:395
+msgid "IMEI / Serial (optional)"
+msgstr ""
+
+#: includes/net_settlement.php:398
+msgid "Apply trade-in credit"
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/net_settlement.php:409
+#, php-format
+msgid ""
+"A prepaid return label will be emailed to you. Mail your trade-in within %d "
+"days of receiving your new item."
+msgstr ""
+
+#: includes/net_settlement.php:411
+msgid ""
+"We will send return instructions for your trade-in after your order is "
+"placed."
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/net_settlement.php:415
+#, php-format
+msgid ""
+"A prepaid return label will be included with your new item. Mail your trade-"
+"in within %d days of receiving it."
+msgstr ""
+
+#: includes/net_settlement.php:468
+msgid "Please select a device first."
+msgstr ""
+
+#: includes/net_settlement.php:469
+msgid "Could not apply the trade-in credit. Please try again."
+msgstr ""
+
+#. translators: 1: device, 2: credit amount with symbol
+#: includes/net_settlement.php:527
+#, php-format
+msgid "Trade-in credit applied: %1$s (−%2$s). Customer returns this device."
+msgstr ""
+
+#. translators: %d: order ID
+#: includes/net_settlement.php:543
+#, php-format
+msgid ""
+"Trade-in excess credit for order #%d (trade-in value exceeded the purchase)."
+msgstr ""
+
+#. translators: 1: coupon code, 2: amount with symbol
+#: includes/net_settlement.php:552
+#, php-format
+msgid ""
+"Trade-in exceeded the purchase — issued excess-credit coupon %1$s worth %2$s."
+msgstr ""
+
+#. translators: 1: amount with symbol, 2: coupon code
+#: includes/net_settlement.php:560
+#, php-format
+msgid ""
+"Your trade-in was worth more than your purchase. Here is a coupon for the "
+"difference: %1$s — use code %2$s on your next order (single use; tied to "
+"your email)."
+msgstr ""
+
+#: includes/net_settlement.php:580
+msgid ""
+"ACTION: include the prepaid trade-in RETURN label in the box with the new "
+"item."
+msgstr ""
+
+#: includes/net_settlement.php:605 includes/net_settlement.php:651
+msgid "Your trade-in"
+msgstr ""
+
+#. translators: %d days
+#: includes/net_settlement.php:611
+#, php-format
+msgid ""
+"Your prepaid return label is ready. Mail %1$s within %2$d days of receiving "
+"your new item."
+msgstr ""
+
+#. translators: %d days
+#: includes/net_settlement.php:614
+#, php-format
+msgid ""
+"A prepaid return label is included with your new item. Mail %1$s within %2$d "
+"days of receiving it."
+msgstr ""
+
+#: includes/net_settlement.php:616
+msgid "We will send return instructions shortly."
+msgstr ""
+
+#: includes/net_settlement.php:624
+msgid "Return label:"
+msgstr ""
+
+#: includes/net_settlement.php:632 includes/net_settlement.php:654
+msgid "credit"
+msgstr ""
+
+#: includes/net_settlement.php:635
+msgid "Download / print return label"
+msgstr ""
+
+#: includes/net_settlement.php:673
+msgid "Trade-In Credit Applied"
+msgstr ""
+
+#: includes/net_settlement.php:675
+msgid "Device:"
+msgstr ""
+
+#: includes/net_settlement.php:678
+msgid "Condition:"
+msgstr ""
+
+#: includes/net_settlement.php:681
+msgid "IMEI / Serial:"
+msgstr ""
+
+#: includes/net_settlement.php:684
+msgid "Credit given:"
+msgstr ""
+
+#: includes/net_settlement.php:687
+msgid "Include the prepaid RETURN label in the box with the new item."
+msgstr ""
+
+#: includes/net_settlement.php:689
+msgid "Return label emailed to the customer."
+msgstr ""
+
+#: includes/net_settlement.php:692
+msgid "View / print return label"
+msgstr ""
+
+#: includes/net_settlement.php:694
+msgid ""
+"Inspect the device on arrival; adjust manually (refund/charge) if it differs "
+"from what was declared."
+msgstr ""
 
 #: includes/payment_methods.php:20
 msgid "PayPal"
@@ -667,228 +1043,247 @@ msgid "Amazon Gift Card"
 msgstr "Amazon Gift Card"
 
 #: includes/payment_methods.php:23
+msgid "Store Credit"
+msgstr ""
+
+#: includes/payment_methods.php:24
 msgid "Zelle"
 msgstr "Zelle"
 
-#: includes/payment_methods.php:24
+#: includes/payment_methods.php:25
 msgid "Venmo"
 msgstr "Venmo"
 
-#: includes/payment_methods.php:25
+#: includes/payment_methods.php:26
 msgid "Interac e-Transfer"
 msgstr "Interac e-Transfer"
 
-#: includes/payment_methods.php:26
+#: includes/payment_methods.php:27
 msgid "Bank Transfer"
 msgstr "Банковский перевод"
 
-#: includes/payment_methods.php:27
+#: includes/payment_methods.php:28
 msgid "ACH Transfer"
 msgstr "Перевод ACH"
 
-#: includes/payment_methods.php:28
+#: includes/payment_methods.php:29
 msgid "Crypto / Stablecoin"
 msgstr "Криптовалюта / стейблкоин"
 
-#: includes/payment_methods.php:31
+#: includes/payment_methods.php:32
 msgid "Get Paid via PayPal after we receive your package."
 msgstr "Получите оплату через PayPal после того, как мы получим вашу посылку."
 
-#: includes/payment_methods.php:32
+#: includes/payment_methods.php:33
 msgid "Receive a check payment after we receive your package."
 msgstr "Получите оплату чеком после того, как мы получим вашу посылку."
 
-#: includes/payment_methods.php:33
+#: includes/payment_methods.php:34
 msgid "Receive an Amazon Gift Card after we receive your package."
 msgstr "Получите Amazon Gift Card после того, как мы получим вашу посылку."
 
-#: includes/payment_methods.php:34
+#: includes/payment_methods.php:35
+msgid "Receive store credit (a coupon code) after we receive your item."
+msgstr ""
+
+#: includes/payment_methods.php:36
 msgid "Receive a payment via Zelle after we receive your package."
 msgstr "Получите оплату через Zelle после того, как мы получим вашу посылку."
 
-#: includes/payment_methods.php:35
+#: includes/payment_methods.php:37
 msgid "Receive a payment via Venmo after we receive your package."
 msgstr "Получите оплату через Venmo после того, как мы получим вашу посылку."
 
-#: includes/payment_methods.php:36
+#: includes/payment_methods.php:38
 msgid "Receive a payment via Interac e-Transfer after we receive your package."
 msgstr ""
 "Получите оплату через Interac e-Transfer после того, как мы получим вашу "
 "посылку."
 
-#: includes/payment_methods.php:37
+#: includes/payment_methods.php:39
 msgid "Receive a payment via bank transfer after we receive your package."
 msgstr ""
 "Получите оплату банковским переводом после того, как мы получим вашу посылку."
 
-#: includes/payment_methods.php:38
+#: includes/payment_methods.php:40
 msgid "ACH Transfer for established customers"
 msgstr "Перевод ACH для постоянных клиентов"
 
-#: includes/payment_methods.php:39
+#: includes/payment_methods.php:41
 msgid ""
 "Receive a stablecoin payment to your wallet after we receive your package."
 msgstr ""
 "Получите выплату в стейблкоинах на ваш кошелёк после того, как мы получим "
 "вашу посылку."
 
-#: includes/payment_methods.php:42
+#: includes/payment_methods.php:44
 msgid "PayPal Email Address"
 msgstr "Адрес электронной почты PayPal"
 
-#: includes/payment_methods.php:43
+#: includes/payment_methods.php:45
 msgid "Amazon Gift Card email address"
 msgstr "Адрес электронной почты для Amazon Gift Card"
 
-#: includes/payment_methods.php:44
+#: includes/payment_methods.php:46
 msgid "Zelle Address [email or phone]"
 msgstr "Адрес Zelle [эл. почта или телефон]"
 
-#: includes/payment_methods.php:45
+#: includes/payment_methods.php:47
 msgid "Venmo Address [email or phone]"
 msgstr "Адрес Venmo [эл. почта или телефон]"
 
-#: includes/payment_methods.php:46
+#: includes/payment_methods.php:48
 msgid "Interac e-Transfer email address"
 msgstr "Адрес электронной почты для Interac e-Transfer"
 
-#: includes/payment_methods.php:47
+#: includes/payment_methods.php:49
 msgid "Full Name"
 msgstr "Полное имя"
 
-#: includes/payment_methods.php:48
+#: includes/payment_methods.php:50
 msgid "Account Number"
 msgstr "Номер счёта"
 
-#: includes/payment_methods.php:49
+#: includes/payment_methods.php:51
 msgid "Sort Code"
 msgstr "Банковский код (Sort Code)"
 
-#: includes/payment_methods.php:50
+#: includes/payment_methods.php:52
 msgid "Wallet Address"
 msgstr "Адрес кошелька"
 
-#: includes/payment_methods.php:51
+#: includes/payment_methods.php:53
 msgid "Network / Chain [e.g. Ethereum, Polygon, Solana]"
 msgstr "Сеть / блокчейн [напр. Ethereum, Polygon, Solana]"
 
-#: includes/payment_methods.php:125
+#: includes/payment_methods.php:127
 msgid "Enable/Disable"
 msgstr "Включить/Отключить"
 
 #. translators: %s: payment method title
-#: includes/payment_methods.php:127
+#: includes/payment_methods.php:129
 #, php-format
 msgid "Enable %s"
 msgstr "Включить %s"
 
-#: includes/payment_methods.php:133
+#: includes/payment_methods.php:135
 msgid "Title"
 msgstr "Название"
 
-#: includes/payment_methods.php:135
+#: includes/payment_methods.php:137
 msgid "This controls the title which the user sees during checkout."
 msgstr "Это задаёт название, которое пользователь видит при оформлении заказа."
 
-#: includes/payment_methods.php:140 includes/settings.php:275
-#: includes/settings.php:308
+#: includes/payment_methods.php:142 includes/settings.php:507
+#: includes/settings.php:540
 msgid "Description"
 msgstr "Описание"
 
-#: includes/payment_methods.php:142
+#: includes/payment_methods.php:144
 msgid "This controls the description which the user sees during checkout."
 msgstr "Это задаёт описание, которое пользователь видит при оформлении заказа."
 
-#: includes/payment_methods.php:207
+#: includes/payment_methods.php:209
 msgid "\"Order Created\" email sent. Gyta Automatic Status Handling:"
 msgstr ""
 "Письмо «Заказ создан» отправлено. Автоматическая обработка статусов Gyta:"
 
 #. translators: %s: the required checkout field's label
-#: includes/payment_methods.php:226
+#: includes/payment_methods.php:228
 #, php-format
 msgid "%s is required"
 msgstr "Поле «%s» обязательно для заполнения"
 
-#: includes/payment_methods.php:286
+#: includes/payment_methods.php:288
 msgctxt "PayPal payment method"
 msgid "PayPal TradeIn Payments"
 msgstr "Выплаты по trade-in через PayPal"
 
-#: includes/payment_methods.php:287
+#: includes/payment_methods.php:289
 msgid "Pay via PayPal after the order is received from the customer."
 msgstr "Оплата через PayPal после получения заказа от покупателя."
 
-#: includes/payment_methods.php:302
+#: includes/payment_methods.php:304
 msgctxt "Check payment method"
 msgid "Check TradeIn Payments"
 msgstr "Выплаты по trade-in чеком"
 
-#: includes/payment_methods.php:303
+#: includes/payment_methods.php:305
 msgid "Mail a check after the order is received."
 msgstr "Отправка чека по почте после получения заказа."
 
-#: includes/payment_methods.php:327
+#: includes/payment_methods.php:329
 msgctxt "Amazon Gift Card payment method"
 msgid "Amazon Gift Card TradeIn Payment"
 msgstr "Выплата по trade-in через Amazon Gift Card"
 
-#: includes/payment_methods.php:328
+#: includes/payment_methods.php:330
 msgid "Send payment via Amazon Gift Card after the order is received."
 msgstr "Отправка оплаты через Amazon Gift Card после получения заказа."
 
-#: includes/payment_methods.php:355
+#: includes/payment_methods.php:345
+msgctxt "Store credit payment method"
+msgid "Store Credit TradeIn Payments"
+msgstr ""
+
+#: includes/payment_methods.php:346
+msgid ""
+"Issue store credit (an automatically generated coupon) after the order is "
+"received."
+msgstr ""
+
+#: includes/payment_methods.php:373
 msgctxt "Zelle payment method"
 msgid "Zelle TradeIn Payments"
 msgstr "Выплаты по trade-in через Zelle"
 
-#: includes/payment_methods.php:356
+#: includes/payment_methods.php:374
 msgid "Send payment via Zelle after the order is received."
 msgstr "Отправка оплаты через Zelle после получения заказа."
 
-#: includes/payment_methods.php:382
+#: includes/payment_methods.php:400
 msgctxt "Venmo payment method"
 msgid "Venmo TradeIn Payments"
 msgstr "Выплаты по trade-in через Venmo"
 
-#: includes/payment_methods.php:383
+#: includes/payment_methods.php:401
 msgid "Send payment via Venmo after the order is received."
 msgstr "Отправка оплаты через Venmo после получения заказа."
 
-#: includes/payment_methods.php:409
+#: includes/payment_methods.php:427
 msgctxt "Interac e-Transfer payment method"
 msgid "Interac e-Transfer TradeIn Payments"
 msgstr "Выплаты по trade-in через Interac e-Transfer"
 
-#: includes/payment_methods.php:410
+#: includes/payment_methods.php:428
 msgid "Send payment via Interac e-Transfer after the order is received."
 msgstr "Отправка оплаты через Interac e-Transfer после получения заказа."
 
-#: includes/payment_methods.php:438
+#: includes/payment_methods.php:456
 msgctxt "UK Bank Transfer payment method"
 msgid "UK Bank Transfer TradeIn Payments"
 msgstr "Выплаты по trade-in банковским переводом в Великобритании"
 
-#: includes/payment_methods.php:439
+#: includes/payment_methods.php:457
 msgid "Send payment via UK Bank Transfer after the order is received."
 msgstr ""
 "Отправка оплаты банковским переводом в Великобритании после получения заказа."
 
-#: includes/payment_methods.php:467
+#: includes/payment_methods.php:485
 msgctxt "ACH for established customers"
 msgid "ACH TradeIn Payments"
 msgstr "Выплаты по trade-in через ACH"
 
-#: includes/payment_methods.php:468
+#: includes/payment_methods.php:486
 msgid "ACH transfers for established customers with account numbers on file."
 msgstr "Переводы ACH для постоянных клиентов с сохранёнными номерами счетов."
 
-#: includes/payment_methods.php:496
+#: includes/payment_methods.php:514
 msgctxt "Crypto payment method"
 msgid "Crypto / Stablecoin TradeIn Payments"
 msgstr "Выплаты по trade-in в криптовалюте / стейблкоинах"
 
-#: includes/payment_methods.php:497
+#: includes/payment_methods.php:515
 msgid ""
 "Send a crypto or stablecoin payment to the customer's wallet after the order "
 "is received."
@@ -896,95 +1291,266 @@ msgstr ""
 "Отправка оплаты в криптовалюте или стейблкоинах на кошелёк клиента после "
 "получения заказа."
 
-#: includes/settings.php:58
+#: includes/product_meta.php:181 includes/product_meta.php:195
+#: includes/settings.php:258 includes/settings.php:269
+msgid "Trade in / Sell to us"
+msgstr ""
+
+#: includes/product_meta.php:206 includes/settings.php:277
+msgid "Get my offer"
+msgstr ""
+
+#: includes/product_meta.php:223 includes/product_meta.php:239
+#: includes/product_meta.php:319 includes/product_meta.php:339
+msgid "Gyta: Buy / Trade-in"
+msgstr ""
+
+#: includes/product_meta.php:224
+msgid ""
+"Override this product's role in Dual / Net store mode. Leave as \"Store "
+"default\" to follow your Trade-in categories (Gyta Buyback → Checkout)."
+msgstr ""
+
+#: includes/product_meta.php:240
+msgid ""
+"Set a product's role for Dual / Net store modes (buy, trade-in, or both)."
+msgstr ""
+
+#: includes/product_meta.php:259
+msgid "— No change —"
+msgstr ""
+
+#: includes/product_meta.php:260
+msgid "Store default"
+msgstr ""
+
+#: includes/product_meta.php:261
+msgid "Sell only"
+msgstr ""
+
+#: includes/product_meta.php:262 includes/product_meta.php:269
+msgid "Trade-in only"
+msgstr ""
+
+#: includes/product_meta.php:263 includes/product_meta.php:270
+msgid "Both buy & trade-in"
+msgstr ""
+
+#: includes/product_meta.php:267
+msgid "Store default (by mode / trade-in category)"
+msgstr ""
+
+#: includes/product_meta.php:268
+msgid "Sell only (Add to Cart)"
+msgstr ""
+
+#: includes/product_meta.php:299
+msgid "Gyta role"
+msgstr ""
+
+#. translators: %d: number of completed orders
+#: includes/reports.php:97
+#, php-format
+msgid "%d completed order"
+msgid_plural "%d completed orders"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: includes/reports.php:100
+msgid "Pending payouts (owed)"
+msgstr ""
+
+#. translators: %d: number of open orders
+#: includes/reports.php:103
+#, php-format
+msgid "%d open order"
+msgid_plural "%d open orders"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: includes/reports.php:108
+msgid "received / awaiting approval"
+msgstr ""
+
+#: includes/reports.php:113
+msgid ""
+"Trade-in payouts are not sales — native WooCommerce reports count them as "
+"revenue. Use these figures instead."
+msgstr ""
+
+#: includes/reports.php:125
+msgid "By status"
+msgstr ""
+
+#: includes/reports.php:127
+msgid "Orders"
+msgstr ""
+
+#: includes/reports.php:130
+msgid "No trade-in orders yet."
+msgstr ""
+
+#: includes/requote.php:61 includes/requote.php:110
+msgid "Trade-In Re-Quote"
+msgstr ""
+
+#: includes/requote.php:64
+msgid "Original payout:"
+msgstr ""
+
+#: includes/requote.php:67
+msgid "Last revised offer:"
+msgstr ""
+
+#: includes/requote.php:71
+msgid ""
+"Enable \"Customer Order Approval\" (Gyta Buyback → Checkout) to send a "
+"revised offer the customer can approve or decline."
+msgstr ""
+
+#: includes/requote.php:81
+msgid "Revised payout amount"
+msgstr ""
+
+#: includes/requote.php:85
+msgid "Reason / note to customer (optional)"
+msgstr ""
+
+#: includes/requote.php:88
+msgid "Send revised offer to customer"
+msgstr ""
+
+#: includes/requote.php:111
+msgid ""
+"Revise the payout after inspection and send the customer a new offer they "
+"can approve or decline — right from the order screen."
+msgstr ""
+
+#: includes/requote.php:125
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/requote.php:141
+msgid "Revised offer not sent: invalid amount."
+msgstr ""
+
+#. translators: 1: previous amount, 2: revised amount (both already include the currency symbol)
+#: includes/requote.php:160
+#, php-format
+msgid "Revised offer sent to customer: %1$s → %2$s"
+msgstr ""
+
+#: includes/requote.php:168
+msgid "Gyta Re-Quote: awaiting customer approval of revised offer."
+msgstr ""
+
+#. translators: 1: revised amount with currency symbol, 2: merchant's reason
+#: includes/requote.php:176
+#, php-format
+msgid ""
+"We have revised your offer to %1$s. %2$s Please review and approve or "
+"decline it on your order page."
+msgstr ""
+
+#. translators: %s: revised amount with currency symbol
+#: includes/requote.php:182
+#, php-format
+msgid ""
+"We have revised your offer to %s. Please review and approve or decline it on "
+"your order page."
+msgstr ""
+
+#: includes/settings.php:96
 msgid "Please carefully utilize all of the settings below"
 msgstr "Пожалуйста, внимательно используйте все настройки ниже"
 
-#: includes/settings.php:69
+#: includes/settings.php:107
 msgid "Mailing Address"
 msgstr "Почтовый адрес"
 
-#: includes/settings.php:71
+#: includes/settings.php:109
 msgid "Where do you want the products you're buying to be mailed to?"
 msgstr "На какой адрес следует отправлять товары, которые вы выкупаете?"
 
-#: includes/settings.php:76
+#: includes/settings.php:114
 msgid "Company Name"
 msgstr "Название компании"
 
-#: includes/settings.php:83
+#: includes/settings.php:121
 msgid "Name"
 msgstr "Имя"
 
-#: includes/settings.php:85 includes/settings.php:99
+#: includes/settings.php:123 includes/settings.php:137
 msgid "Optional"
 msgstr "Необязательно"
 
-#: includes/settings.php:90
+#: includes/settings.php:128
 msgid "Address Line 1"
 msgstr "Адрес, строка 1"
 
-#: includes/settings.php:97
+#: includes/settings.php:135
 msgid "Address Line 2"
 msgstr "Адрес, строка 2"
 
-#: includes/settings.php:104
+#: includes/settings.php:142
 msgid "Town/City"
 msgstr "Город/Населённый пункт"
 
-#: includes/settings.php:111
+#: includes/settings.php:149
 msgid "State or Province Abbreviation, or County if in the UK"
 msgstr "Сокращение штата или провинции, или графства для Великобритании"
 
-#: includes/settings.php:118
+#: includes/settings.php:156
 msgid "Postal Code"
 msgstr "Почтовый индекс"
 
-#: includes/settings.php:125
+#: includes/settings.php:163
 msgid "Country"
 msgstr "Страна"
 
-#: includes/settings.php:127
+#: includes/settings.php:165
 msgid "United States"
 msgstr "США"
 
-#: includes/settings.php:128
+#: includes/settings.php:166
 msgid "Australia"
 msgstr "Австралия"
 
-#: includes/settings.php:129
+#: includes/settings.php:167
 msgid "Austria"
 msgstr "Австрия"
 
-#: includes/settings.php:130
+#: includes/settings.php:168
 msgid "Canada"
 msgstr "Канада"
 
-#: includes/settings.php:131
+#: includes/settings.php:169
 msgid "Germany"
 msgstr "Германия"
 
-#: includes/settings.php:132
+#: includes/settings.php:170
 msgid "Spain"
 msgstr "Испания"
 
-#: includes/settings.php:133
+#: includes/settings.php:171
 msgid "Mexico"
 msgstr "Мексика"
 
-#: includes/settings.php:134
+#: includes/settings.php:172
 msgid "United Kingdom"
 msgstr "Великобритания"
 
-#: includes/settings.php:141
+#: includes/settings.php:179
 msgid "Phone Number"
 msgstr "Номер телефона"
 
-#: includes/settings.php:153
+#: includes/settings.php:191
 msgid "Checkout Options"
 msgstr "Параметры оформления заказа"
 
-#: includes/settings.php:155
+#: includes/settings.php:193
 msgid ""
 "Clean up and modify the WooCommerce default checkout options to make it more "
 "buyback friendly"
@@ -992,16 +1558,120 @@ msgstr ""
 "Очистите и измените стандартные параметры оформления заказа WooCommerce, "
 "чтобы сделать их более удобными для выкупа"
 
-#: includes/settings.php:160
+#: includes/settings.php:205
+msgid "Buyback only — the entire store is a trade-in site (default)"
+msgstr ""
+
+#: includes/settings.php:207
+msgid "Dual — customers can buy OR trade in (separate flows)"
+msgstr ""
+
+#: includes/settings.php:208
+msgid "Dual — buy OR trade in (Pro)"
+msgstr ""
+
+#: includes/settings.php:210
+msgid "Net settlement — trade in toward a purchase (pay the difference)"
+msgstr ""
+
+#: includes/settings.php:211
+msgid "Net — trade in toward a purchase (Pro)"
+msgstr ""
+
+#. translators: %s: docs link
+#: includes/settings.php:215
+#, php-format
+msgid ""
+"How your store behaves: Buyback only, Dual (buy + trade-in), or Net (trade "
+"in toward a purchase). %s"
+msgstr ""
+
+#: includes/settings.php:216
+msgid "Learn about store modes →"
+msgstr ""
+
+#: includes/settings.php:223
+msgid "Store Mode"
+msgstr ""
+
+#: includes/settings.php:227
+msgid ""
+"Dual: a cart is either a purchase or a trade-in (never mixed). Net: the "
+"customer buys and applies trade-in credit, paying the difference."
+msgstr ""
+
+#: includes/settings.php:236
+msgid "Trade-in categories"
+msgstr ""
+
+#: includes/settings.php:240
+msgid ""
+"Products in these categories are offered for trade-in (Dual &amp; Net modes) "
+"— no need to tag each product. A per-product role still overrides this."
+msgstr ""
+
+#: includes/settings.php:241
+msgid ""
+"Set your trade-in catalog once. Switching between Dual and Net needs no re-"
+"tagging. Sub-categories of a selected category are included."
+msgstr ""
+
+#: includes/settings.php:246
+msgid "Trade-in devices are also for sale"
+msgstr ""
+
+#: includes/settings.php:248
+msgid ""
+"Also sell the devices in your trade-in categories (for refurbishers who both "
+"sell and accept the same models)."
+msgstr ""
+
+#: includes/settings.php:249
+msgid ""
+"Off by default: trade-in-category devices are accepted for trade-in but not "
+"sold."
+msgstr ""
+
+#: includes/settings.php:254
+msgid "Trade-in button label"
+msgstr ""
+
+#: includes/settings.php:256
+msgid "Text for the trade-in button shown in Dual mode."
+msgstr ""
+
+#: includes/settings.php:265
+msgid "Buyback button label"
+msgstr ""
+
+#: includes/settings.php:267
+msgid ""
+"Label for the product \"Add to cart\" button in Buyback mode. Your customers "
+"sell to you, so it defaults to \"Trade in / Sell to us\"."
+msgstr ""
+
+#: includes/settings.php:273
+msgid "Buyback checkout button label"
+msgstr ""
+
+#: includes/settings.php:275
+msgid ""
+"Label for the checkout \"Place order\" button in Buyback mode. Defaults to "
+"\"Get my offer\"."
+msgstr ""
+
+#: includes/settings.php:282
 msgid "Billing details replacement"
 msgstr "Замена платёжных данных"
 
-#: includes/settings.php:163
-msgid "Change \"Billing details\" and \"Billing & Shipping\" to \"Contact Information\""
+#: includes/settings.php:285
+msgid ""
+"Change \"Billing details\" and \"Billing & Shipping\" to \"Contact "
+"Information\""
 msgstr ""
 "Заменить «Платёжные данные» и «Оплата и доставка» на «Контактную информацию»"
 
-#: includes/settings.php:164
+#: includes/settings.php:286
 msgid ""
 "WooCommerce assumes you are selling a product instead of buying one.  This "
 "fixes a visual issue in the checkout process."
@@ -1009,26 +1679,26 @@ msgstr ""
 "WooCommerce предполагает, что вы продаёте товар, а не покупаете его.  Это "
 "устраняет визуальную проблему в процессе оформления заказа."
 
-#: includes/settings.php:170
+#: includes/settings.php:292
 msgid "Remove Company Name"
 msgstr "Удалить название компании"
 
-#: includes/settings.php:173
+#: includes/settings.php:295
 msgid ""
 "Remove the \"Company Name\" input from Contact Information when checking out"
 msgstr ""
 "Удалить поле «Название компании» из контактной информации при оформлении "
 "заказа"
 
-#: includes/settings.php:174
+#: includes/settings.php:296
 msgid "One less field helps smooth out the checkout process."
 msgstr "Одно поле меньше помогает упростить процесс оформления заказа."
 
-#: includes/settings.php:180
+#: includes/settings.php:302
 msgid "Customer Order Approval"
 msgstr "Подтверждение заказа покупателем"
 
-#: includes/settings.php:183
+#: includes/settings.php:305
 msgid ""
 "Require customers to approve received order changes before payment is "
 "processed"
@@ -1036,7 +1706,7 @@ msgstr ""
 "Требовать от покупателей подтверждения изменений полученного заказа до "
 "обработки оплаты"
 
-#: includes/settings.php:184
+#: includes/settings.php:306
 msgid ""
 "Best for businesses doing bulk or PO-based buybacks where changes to the "
 "order after receiving are common."
@@ -1045,67 +1715,219 @@ msgstr ""
 "заказам на закупку, где изменения заказа после получения являются обычным "
 "делом."
 
-#: includes/settings.php:215
+#: includes/settings.php:336
+msgid "Collect trade-in device details"
+msgstr ""
+
+#: includes/settings.php:338
+msgid ""
+"Ask for each traded-in item's condition, IMEI / serial, and notes (Buyback "
+"&amp; Dual modes)."
+msgstr ""
+
+#: includes/settings.php:339
+msgid ""
+"Captured per line item and shown on the order, emails, and the customer "
+"order view. For the Net \"trade in toward a purchase\" picker, see the Net "
+"settings below."
+msgstr ""
+
+#: includes/settings.php:344
+msgid "Collect device details on"
+msgstr ""
+
+#: includes/settings.php:348
+msgid "Cart"
+msgstr ""
+
+#: includes/settings.php:349
+msgid "Single product page"
+msgstr ""
+
+#: includes/settings.php:350
+msgid "All (product page, cart & checkout)"
+msgstr ""
+
+#: includes/settings.php:352
+msgid "Where the condition / IMEI / notes fields appear for trade-in items."
+msgstr ""
+
+#: includes/settings.php:357
+msgid "Condition options"
+msgstr ""
+
+#: includes/settings.php:359
+msgid ""
+"One condition per line. Shown as a dropdown when collecting device details."
+msgstr ""
+
+#: includes/settings.php:365
+msgid "Require IMEI / serial number"
+msgstr ""
+
+#: includes/settings.php:367
+msgid "Make the IMEI / serial number a required field for each device."
+msgstr ""
+
+#: includes/settings.php:373
+msgid "Store credit bonus (%)"
+msgstr ""
+
+#: includes/settings.php:375
+msgid ""
+"Extra percentage when the customer is paid via Store Credit (e.g. 10 pays "
+"110% of the offer as a coupon). Leave 0 for no bonus."
+msgstr ""
+
+#: includes/settings.php:381
+msgid "Store credit bonus badge color"
+msgstr ""
+
+#: includes/settings.php:383
+msgid ""
+"Color of the \"+X% bonus\" badge shown on the Store Credit payment method "
+"(used only when the bonus is above 0)."
+msgstr ""
+
+#: includes/settings.php:390
+msgid "Net: return shipping label"
+msgstr ""
+
+#: includes/settings.php:393
+msgid "Apple-style — include the return label with the new item"
+msgstr ""
+
+#: includes/settings.php:394
+msgid "Samsung-style — email the return label at checkout"
+msgstr ""
+
+#: includes/settings.php:395
+msgid "Manual — no automatic return label"
+msgstr ""
+
+#: includes/settings.php:397
+msgid ""
+"How the customer gets the prepaid label to mail back their traded-in device "
+"(Net store mode only)."
+msgstr ""
+
+#: includes/settings.php:402
+msgid "Net: days to return device"
+msgstr ""
+
+#: includes/settings.php:404
+msgid ""
+"Deadline shown to the customer to mail their trade-in after receiving the "
+"new item."
+msgstr ""
+
+#: includes/settings.php:410
+msgid "Net: show trade-in selector on"
+msgstr ""
+
+#: includes/settings.php:413
+msgid "Cart and Checkout"
+msgstr ""
+
+#: includes/settings.php:414
+msgid "Cart only"
+msgstr ""
+
+#: includes/settings.php:415
+msgid "Checkout only"
+msgstr ""
+
+#: includes/settings.php:417
+msgid "Where the \"trade in for credit\" selector appears during the purchase."
+msgstr ""
+
+#: includes/settings.php:422
+msgid "Net: trade-in selector label"
+msgstr ""
+
+#: includes/settings.php:424
+msgid "Headline for the trade-in selector."
+msgstr ""
+
+#: includes/settings.php:430
+msgid "Net: when trade-in value exceeds cart total"
+msgstr ""
+
+#: includes/settings.php:433
+msgid "Coupon for the difference — issue a coupon for the leftover credit"
+msgstr ""
+
+#: includes/settings.php:434
+msgid "Balance to zero — cap credit at the cart total (forfeit the rest)"
+msgstr ""
+
+#: includes/settings.php:436
+msgid ""
+"If a customer trades in a device worth more than their purchase (e.g. a $400 "
+"device toward a $300 order), what happens to the extra credit."
+msgstr ""
+
+#: includes/settings.php:447
 msgid "Variable Product Fields"
 msgstr "Поля вариативного товара"
 
-#: includes/settings.php:217
+#: includes/settings.php:449
 msgid ""
 "Hide various fields in the product-variations administration screen to make "
 "it easier to set up and change prices."
 msgstr ""
-"Скрыть различные поля на экране управления вариациями товара, чтобы упростить"
-" настройку и изменение цен."
+"Скрыть различные поля на экране управления вариациями товара, чтобы "
+"упростить настройку и изменение цен."
 
-#: includes/settings.php:224 includes/settings.php:305
+#: includes/settings.php:456 includes/settings.php:537
 msgid "Image"
 msgstr "Изображение"
 
-#: includes/settings.php:227 includes/settings.php:305
+#: includes/settings.php:459 includes/settings.php:537
 msgid "Hide Image display"
 msgstr "Скрыть отображение изображения"
 
-#: includes/settings.php:234 includes/settings.php:306
+#: includes/settings.php:466 includes/settings.php:538
 msgid "SKU"
 msgstr "Артикул (SKU)"
 
-#: includes/settings.php:237 includes/settings.php:306
+#: includes/settings.php:469 includes/settings.php:538
 msgid "Hide SKU display"
 msgstr "Скрыть отображение артикула (SKU)"
 
-#: includes/settings.php:244 includes/settings.php:307
+#: includes/settings.php:476 includes/settings.php:539
 msgid "Stock Status"
 msgstr "Статус наличия"
 
-#: includes/settings.php:247 includes/settings.php:307
+#: includes/settings.php:479 includes/settings.php:539
 msgid "Hide Stock Status display"
 msgstr "Скрыть отображение статуса наличия"
 
-#: includes/settings.php:278 includes/settings.php:308
+#: includes/settings.php:510 includes/settings.php:540
 msgid "Hide Description display"
 msgstr "Скрыть отображение описания"
 
-#: includes/settings.php:286 includes/settings.php:309
+#: includes/settings.php:518 includes/settings.php:541
 msgid "Use EasyPost"
 msgstr "Использовать EasyPost"
 
-#: includes/settings.php:289 includes/settings.php:309
+#: includes/settings.php:521 includes/settings.php:541
 msgid "Use EasyPost to generate shipping labels"
 msgstr "Использовать EasyPost для создания транспортных этикеток"
 
-#: includes/settings.php:300
+#: includes/settings.php:532
 msgid "Simplify your product editing workflow."
 msgstr "Упростите процесс редактирования товаров."
 
-#: includes/settings.php:336
+#: includes/settings.php:568
 msgid "Use EasyPost to handle shipping label generation"
 msgstr "Использовать EasyPost для создания транспортных этикеток"
 
-#: includes/settings.php:352
+#: includes/settings.php:584
 msgid "API Key"
 msgstr "API-ключ"
 
-#: includes/settings.php:354
+#: includes/settings.php:586
 msgid ""
 "In your EasyPost account, click on your account name in the left navigation "
 "and go to \"API Keys\""
@@ -1113,11 +1935,11 @@ msgstr ""
 "В вашей учётной записи EasyPost нажмите на имя учётной записи в левой "
 "навигации и перейдите в раздел «API Keys»"
 
-#: includes/settings.php:364
+#: includes/settings.php:596
 msgid "Webhooks"
 msgstr "Вебхуки"
 
-#: includes/settings.php:368
+#: includes/settings.php:600
 #, php-format
 msgid ""
 "Receive real-time tracking updates from EasyPost. Add this URL as a webhook "
@@ -1125,15 +1947,14 @@ msgid ""
 "target=\"_blank\">EasyPost Dashboard</a>: <code>%s</code>"
 msgstr ""
 "Получайте обновления отслеживания в реальном времени от EasyPost. Добавьте "
-"этот URL как вебхук в вашей <a "
-"href=\"https://www.easypost.com/account/webhooks\" target=\"_blank\">панели "
-"управления EasyPost</a>: <code>%s</code>"
+"этот URL как вебхук в вашей <a href=\"https://www.easypost.com/account/"
+"webhooks\" target=\"_blank\">панели управления EasyPost</a>: <code>%s</code>"
 
-#: includes/settings.php:374
+#: includes/settings.php:606
 msgid "Webhook Secret"
 msgstr "Секретный ключ вебхука"
 
-#: includes/settings.php:376
+#: includes/settings.php:608
 msgid ""
 "HMAC secret from your EasyPost webhook configuration. Leave blank to skip "
 "signature validation (not recommended for production)."
@@ -1141,11 +1962,11 @@ msgstr ""
 "Секретный ключ HMAC из конфигурации вебхука EasyPost. Оставьте пустым, чтобы "
 "пропустить проверку подписи (не рекомендуется для рабочей среды)."
 
-#: includes/settings.php:380
+#: includes/settings.php:612
 msgid "Auto-Complete on Delivery"
 msgstr "Автозавершение при доставке"
 
-#: includes/settings.php:382
+#: includes/settings.php:614
 msgid ""
 "Automatically mark orders as \"Completed\" when EasyPost reports the package "
 "as delivered."
@@ -1153,22 +1974,22 @@ msgstr ""
 "Автоматически помечать заказы как «Выполнено», когда EasyPost сообщает о "
 "доставке посылки."
 
-#: includes/settings.php:393
+#: includes/settings.php:625
 msgid "EasyPost Advanced"
 msgstr "Расширенные настройки EasyPost"
 
-#: includes/settings.php:395
+#: includes/settings.php:627
 msgid ""
 "Shipping service, label format, insurance, and carrier-specific options."
 msgstr ""
 "Служба доставки, формат этикетки, страхование и параметры, специфичные для "
 "перевозчика."
 
-#: includes/settings.php:401
+#: includes/settings.php:633
 msgid "Preferred Shipping Service"
 msgstr "Предпочтительная служба доставки"
 
-#: includes/settings.php:404
+#: includes/settings.php:636
 msgid ""
 "Selected your preferred shipping service.  If it is unavailable, the system "
 "will choose the least expensive available rate for you."
@@ -1176,34 +1997,34 @@ msgstr ""
 "Выберите предпочтительную службу доставки.  Если она недоступна, система "
 "выберет для вас самый недорогой доступный тариф."
 
-#: includes/settings.php:408
+#: includes/settings.php:640
 msgid "Skip Easypost Address Validation"
 msgstr "Пропустить проверку адреса Easypost"
 
-#: includes/settings.php:410
+#: includes/settings.php:642
 msgid "Disable Easypost Address Validation before creating shipping labels"
 msgstr ""
 "Отключить проверку адреса Easypost перед созданием транспортных этикеток"
 
-#: includes/settings.php:411
+#: includes/settings.php:643
 msgid ""
 "Enable this option only if you are having repeated problems with EasyPost "
 "failing address verification. Using unvalidated addresses may cause shipping "
 "label errors."
 msgstr ""
-"Включайте эту опцию только если у вас постоянно возникают проблемы с тем, что"
-" EasyPost не проходит проверку адреса. Использование непроверенных адресов "
-"может привести к ошибкам транспортных этикеток."
+"Включайте эту опцию только если у вас постоянно возникают проблемы с тем, "
+"что EasyPost не проходит проверку адреса. Использование непроверенных "
+"адресов может привести к ошибкам транспортных этикеток."
 
-#: includes/settings.php:417
+#: includes/settings.php:649
 msgid "Royal Mail Predefined Package"
 msgstr "Предопределённая упаковка Royal Mail"
 
-#: includes/settings.php:419
+#: includes/settings.php:651
 msgid "Please Select"
 msgstr "Пожалуйста, выберите"
 
-#: includes/settings.php:426
+#: includes/settings.php:658
 msgid ""
 "For Royal Mail ONLY - Select a default package size for shipping label "
 "generation"
@@ -1211,31 +2032,31 @@ msgstr ""
 "ТОЛЬКО для Royal Mail — Выберите размер упаковки по умолчанию для создания "
 "транспортной этикетки"
 
-#: includes/settings.php:430
+#: includes/settings.php:662
 msgid "Label Format"
 msgstr "Формат этикетки"
 
-#: includes/settings.php:433
+#: includes/settings.php:665
 msgid "Default (carrier default)"
 msgstr "По умолчанию (стандарт перевозчика)"
 
-#: includes/settings.php:434
+#: includes/settings.php:666
 msgid "PNG (Image)"
 msgstr "PNG (изображение)"
 
-#: includes/settings.php:435
+#: includes/settings.php:667
 msgid "PDF (Document)"
 msgstr "PDF (документ)"
 
-#: includes/settings.php:436
+#: includes/settings.php:668
 msgid "ZPL (Thermal Printer)"
 msgstr "ZPL (термопринтер)"
 
-#: includes/settings.php:437
+#: includes/settings.php:669
 msgid "EPL2 (Thermal Printer)"
 msgstr "EPL2 (термопринтер)"
 
-#: includes/settings.php:439
+#: includes/settings.php:671
 msgid ""
 "Preferred format for shipping labels. Leave at default to use the carrier's "
 "standard format."
@@ -1243,71 +2064,135 @@ msgstr ""
 "Предпочтительный формат транспортных этикеток. Оставьте значение по "
 "умолчанию, чтобы использовать стандартный формат перевозчика."
 
-#: includes/settings.php:444
+#: includes/settings.php:676
 msgid "Enable Shipping Insurance"
 msgstr "Включить страхование доставки"
 
-#: includes/settings.php:446
+#: includes/settings.php:678
 msgid "Automatically add shipping insurance to labels."
 msgstr "Автоматически добавлять страхование доставки к этикеткам."
 
-#: includes/settings.php:451
+#: includes/settings.php:683
 msgid "Insurance Amount"
 msgstr "Сумма страхования"
 
-#: includes/settings.php:454
+#: includes/settings.php:686
 msgid "Use Order Total"
 msgstr "Использовать сумму заказа"
 
-#: includes/settings.php:455
+#: includes/settings.php:687
 msgid "Custom Amount (enter below)"
 msgstr "Произвольная сумма (введите ниже)"
 
-#: includes/settings.php:457
+#: includes/settings.php:689
 msgid "How to calculate the insurance value."
 msgstr "Как рассчитывать страховую стоимость."
 
-#: includes/settings.php:462
+#: includes/settings.php:694
 msgid "Custom Insurance Amount ($)"
 msgstr "Произвольная сумма страхования ($)"
 
-#: includes/settings.php:464
+#: includes/settings.php:696
 msgid "Fixed insurance amount when \"Custom Amount\" is selected above."
 msgstr ""
 "Фиксированная сумма страхования, когда выше выбрано «Произвольная сумма»."
 
-#: includes/settings.php:476
+#: includes/settings.php:708
 msgid "Email Content"
 msgstr "Содержимое письма"
 
-#: includes/settings.php:478
+#: includes/settings.php:710
 msgid "Additional customization to emails."
 msgstr "Дополнительная настройка писем."
 
-#: includes/settings.php:483
+#: includes/settings.php:715
 msgid "Local Drop Off Instructions"
 msgstr "Инструкции по местной сдаче товара"
 
-#: includes/settings.php:485
+#: includes/settings.php:717
 msgid ""
-"Custom information for local drop-off customers. Default is \"Thanks for your"
-" order.  Please drop off your item(s) during our normal business hours.\""
+"Custom information for local drop-off customers. Default is \"Thanks for "
+"your order.  Please drop off your item(s) during our normal business hours.\""
 msgstr ""
 "Произвольная информация для покупателей, сдающих товар на месте. По "
 "умолчанию: «Спасибо за ваш заказ.  Пожалуйста, сдайте ваши товары в наши "
 "обычные рабочие часы.»"
 
-#: includes/settings.php:490
+#: includes/settings.php:722
 msgid "Order Completed"
 msgstr "Заказ выполнен"
 
-#: includes/settings.php:492
+#: includes/settings.php:724
 msgid ""
 "Email sent when status is changed to \"Completed\".  Default is \"We have "
 "finished processing your order and your payment has been sent.\""
 msgstr ""
-"Письмо, отправляемое при изменении статуса на «Выполнено».  По умолчанию: «Мы"
-" завершили обработку вашего заказа, и ваша оплата была отправлена.»"
+"Письмо, отправляемое при изменении статуса на «Выполнено».  По умолчанию: "
+"«Мы завершили обработку вашего заказа, и ваша оплата была отправлена.»"
+
+#: includes/status_timeline.php:67
+msgid "Order placed"
+msgstr ""
+
+#: includes/status_timeline.php:68
+msgid "Prepaid label sent"
+msgstr ""
+
+#: includes/status_timeline.php:69
+msgid "On its way to us"
+msgstr ""
+
+#: includes/status_timeline.php:70
+msgid "Received & inspected"
+msgstr ""
+
+#: includes/status_timeline.php:75
+msgid "Offer declined"
+msgstr ""
+
+#: includes/status_timeline.php:75
+msgid "Offer approved"
+msgstr ""
+
+#: includes/status_timeline.php:78
+msgid "Payment sent"
+msgstr ""
+
+#: includes/status_timeline.php:81
+msgid "Your trade-in status"
+msgstr ""
+
+#. translators: %d: order ID
+#: includes/store_credit.php:55
+#, php-format
+msgid "Trade-in store credit for order #%d"
+msgstr ""
+
+#. translators: 1: coupon code, 2: amount with currency symbol
+#: includes/store_credit.php:70
+#, php-format
+msgid "Store credit issued: code %1$s worth %2$s"
+msgstr ""
+
+#. translators: 1: amount with currency symbol, 2: coupon code
+#: includes/store_credit.php:80
+#, php-format
+msgid ""
+"Your store credit is ready: %1$s. Use code %2$s at checkout on your next "
+"purchase. (Single use; tied to your email address.)"
+msgstr ""
+
+#. translators: %s: bonus percentage
+#: includes/store_credit.php:141
+#, php-format
+msgid "+%s%% bonus"
+msgstr ""
+
+#. translators: 1: amount, 2: bonus percentage
+#: includes/store_credit.php:179
+#, php-format
+msgid "You will receive %1$s in store credit (incl. %2$s%% bonus)."
+msgstr ""
 
 #: templates/emails/customer-completed-order.php:31
 msgid "We have finished processing your order and your payment has been sent."
@@ -1321,8 +2206,7 @@ msgstr ""
 "Спасибо за ваш заказ. Пожалуйста, сдайте ваши товары в наши обычные рабочие "
 "часы."
 
-#. translators: %1$s: opening <a> tag linking to the shipping label, %2$s:
-#. closing </a> tag
+#. translators: %1$s: opening <a> tag linking to the shipping label, %2$s: closing </a> tag
 #: templates/emails/customer-on-hold-order.php:44
 #, php-format
 msgid ""
@@ -1348,3 +2232,27 @@ msgid "Please contact us to get a copy of your shipping label."
 msgstr ""
 "Пожалуйста, свяжитесь с нами, чтобы получить копию вашей транспортной "
 "этикетки."
+
+#~ msgid "Features you're missing out on:"
+#~ msgstr "Функции, которые вы упускаете:"
+
+#~ msgid "Premium Support"
+#~ msgstr "Премиум-поддержка"
+
+#~ msgid "Venmo Payment Method"
+#~ msgstr "Способ оплаты Venmo"
+
+#~ msgid "Zelle Payment Method"
+#~ msgstr "Способ оплаты Zelle"
+
+#~ msgid "Interac eTransfer Payment Method"
+#~ msgstr "Способ оплаты Interac eTransfer"
+
+#~ msgid "Tracking Number in admin order-view"
+#~ msgstr "Трек-номер в просмотре заказа в админ-панели"
+
+#~ msgid "Link to Shipping Label in admin order-view"
+#~ msgstr "Ссылка на транспортную этикетку в просмотре заказа в админ-панели"
+
+#~ msgid "General"
+#~ msgstr "Общие"

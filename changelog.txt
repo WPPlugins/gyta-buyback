@@ -1,3 +1,14 @@
+= 1.6.0 =
+* New (Premium): Store Modes — run your store as Buyback (default), Dual (buy + trade-in), or Net settlement (trade in toward a purchase). https://docs.gytabuyback.com/features/store-modes/
+* New (Premium): Net settlement with Apple- or Samsung-style prepaid return labels.
+* New (Premium): Trade-in device details — condition, IMEI/serial, and notes.
+* New (Premium): Store Credit payout with an optional bonus.
+* New (Premium): Buyback Reports, post-inspection re-quotes, and a customer status timeline.
+* New: Buyback buttons now read as a sale — "Trade in / Sell to us" and "Get my offer" (editable).
+* New: Set your trade-in catalog by product category, with per-product overrides.
+* Fix: Block checkout now saves payout destinations and device details; the Amazon Gift Card method appears.
+* Fix: Settings save per tab; the Variable Product Fields section renders again.
+
 = 1.5.4 =
 * New (Premium): Crypto / Stablecoin payout method — customers enter their wallet address and network at checkout, and you pay them in USDC or any other crypto from your own wallet.
 

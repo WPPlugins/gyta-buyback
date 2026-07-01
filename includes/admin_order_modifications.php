@@ -36,7 +36,9 @@ if ( is_admin() ) {
         if ( $payment_method == 'wcpti_paypal' ) {
             echo '<p><strong>' . esc_html__( 'PayPal Address:', 'gyta-buyback' ) . '</strong> ' . esc_html( $order->get_meta( '_wcpti_paypal_address' ) ) . '</p>';
         }
-        if ( $payment_method == 'wcpti_amazon_gift_card' ) {
+        // Gateway id is 'wcpti_amazon_giftcard' (see WCPTI_AmazonGiftCard); the
+        // old 'wcpti_amazon_gift_card' never matched, so this block never showed.
+        if ( $payment_method == 'wcpti_amazon_giftcard' ) {
             echo '<p><strong>' . esc_html__( 'Amazon Gift Card Address:', 'gyta-buyback' ) . '</strong> ' . esc_html( $order->get_meta( '_wcpti_amazon-gift-card-address' ) ) . '</p>';
         }
         echo "</div>";

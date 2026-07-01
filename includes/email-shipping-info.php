@@ -28,6 +28,13 @@ function wcpti_email_shipping_info( $order, $sent_to_admin, $plain_text, $email 
         return;
     }
 
+    // Only for trade-in orders. (Normal purchases in a dual store never have an
+    // inbound label, so the label/tracking checks below would already bail —
+    // this is an explicit, cheap guard.)
+    if ( function_exists( 'wcpti_order_is_tradein' ) && ! wcpti_order_is_tradein( $order ) ) {
+        return;
+    }
+
     // Skip if local pickup
     if ( function_exists( 'isLocalPickup' ) && isLocalPickup( $order ) ) {
         return;

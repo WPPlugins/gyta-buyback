@@ -18,6 +18,12 @@ add_action(
 );
 function wcpti_content_thankyou(  $order_id  ) {
     $order = wc_get_order( $order_id );
+    // Trade-in specific UI (shipping label + customer approval). In buyback mode
+    // every order qualifies; in a dual store a normal purchase order shows the
+    // standard WooCommerce thank-you with none of this.
+    if ( !wcpti_order_is_tradein( $order ) ) {
+        return;
+    }
     $wcpti_easypost_postage_label_png_url = $order->get_meta( '_wcpti_easypost_postage_label_png_url' );
     if ( $wcpti_easypost_postage_label_png_url == '' ) {
         // WCPTI_EasyPost::createLabel(array('orderObj'=>$orderObj, 'order_id'=>$order_id));
@@ -46,21 +52,19 @@ function wcpti_content_thankyou(  $order_id  ) {
 		</a>
 		<?php 
     }
-    if ( wcpti_fs()->is_free_plan() ) {
-        ?>
+    ?>
 		<p style="color:#646970;font-style:italic;">
 			<span class="dashicons dashicons-lock" style="font-size:14px;width:14px;height:14px;color:#a7aaad;vertical-align:text-bottom;"></span>
 			<?php 
-        esc_html_e( 'Track your shipment in real-time with Pro.', 'gyta-buyback' );
-        ?>
+    esc_html_e( 'Track your shipment in real-time with Pro.', 'gyta-buyback' );
+    ?>
 			<a href="<?php 
-        echo esc_url( admin_url( 'admin.php?page=wcpti-menu-pricing' ) );
-        ?>"><?php 
-        esc_html_e( 'Upgrade to Pro →', 'gyta-buyback' );
-        ?></a>
+    echo esc_url( admin_url( 'admin.php?page=wcpti-menu-pricing' ) );
+    ?>"><?php 
+    esc_html_e( 'Upgrade to Pro →', 'gyta-buyback' );
+    ?></a>
 		</p>
 		<?php 
-    }
     //echo '<br>wcpti_settings_easypost_pre_checkout_address_validation = '.get_option( 'wcpti_settings_easypost_pre_checkout_address_validation' );
     //! show $text_to_display = get_option( 'wcpti_settings_order_placed_local_drop_off' ); here if it's local
     $orderObj = new WC_Order($order_id);
@@ -159,9 +163,21 @@ function wcpti_content_thankyou(  $order_id  ) {
 // From: https://www.businessbloomer.com/woocommerce-save-display-order-total-weight/
 add_action( 'woocommerce_checkout_update_order_meta', 'wcpti_save_weight_order' );
 function wcpti_save_weight_order(  $order_id  ) {
-    $weight = WC()->cart->get_cart_contents_weight();
     $order = wc_get_order( $order_id );
-    $order->update_meta_data( '_cart_weight', sanitize_text_field( $weight ) );
+    if ( !$order ) {
+        return;
+    }
+    // Stamp the order with whether it is a trade-in. This is the source of truth
+    // for wcpti_order_is_tradein() once the order exists (the cart is gone by
+    // then). In buyback mode this is always 'yes'.
+    $is_tradein = wcpti_cart_is_tradein();
+    $order->update_meta_data( '_wcpti_is_tradein', ( $is_tradein ? 'yes' : 'no' ) );
+    // Cart weight is only used to build the inbound shipping label, so only store
+    // it for trade-ins.
+    if ( $is_tradein ) {
+        $weight = WC()->cart->get_cart_contents_weight();
+        $order->update_meta_data( '_cart_weight', sanitize_text_field( $weight ) );
+    }
     $order->save();
 }
 
@@ -173,6 +189,11 @@ function wcpti_save_weight_order(  $order_id  ) {
  **/
 add_action( 'woocommerce_checkout_process', 'wcpti_validate_address_pre_checkout' );
 function wcpti_validate_address_pre_checkout() {
+    // Only validate the customer address for trade-ins (it becomes the inbound
+    // label's "from" address). Normal purchases in a dual store skip this.
+    if ( !wcpti_cart_is_tradein() ) {
+        return;
+    }
     $easypost_api_key = get_option( 'wcpti_settings_easypost_api_key' );
     if ( $easypost_api_key == '' ) {
         // If no key is on file, skip this check because it won't work anyways
