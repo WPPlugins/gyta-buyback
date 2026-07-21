@@ -139,7 +139,23 @@ function wcpti_render_requote_panel(  $order  ) {
 			}
 			btn.disabled = true;
 			window.fetch( btn.getAttribute( 'data-url' ), { method: 'POST', body: data, credentials: 'same-origin' } )
-				.then( function () { window.location.reload(); } )
+				.then( function ( response ) {
+					/*
+					 * fetch() resolves for 4xx/5xx too, so reloading unconditionally
+					 * turned every failure into a silent success: if the photos push
+					 * the request past post_max_size, PHP hands the script an EMPTY
+					 * $_POST, the nonce check dies with a 403, and the merchant just
+					 * saw the page reload and assumed the offer went out.
+					 */
+					if ( ! response.ok ) {
+						btn.disabled = false;
+						window.alert( '<?php 
+    echo esc_js( __( 'The revised offer was NOT sent. If you attached photos they may be too large for this server — try fewer or smaller images.', 'gyta-buyback' ) );
+    ?>' );
+						return;
+					}
+					window.location.reload();
+				} )
 				.catch( function () { btn.disabled = false; window.alert( '<?php 
     echo esc_js( __( 'Could not send the revised offer. Please try again.', 'gyta-buyback' ) );
     ?>' ); } );
@@ -205,6 +221,7 @@ function wcpti_handle_send_revised_offer() {
     // Inspection photos (optional): each revision REPLACES the current set,
     // the old set rolls into history. Media-library URLs are public — the
     // panel says so next to the file input.
+    $photos_submitted = !empty( $_FILES['wcpti_photos'] ) && !empty( $_FILES['wcpti_photos']['name'] );
     $photo_ids = wcpti_requote_handle_photo_uploads( $order );
     if ( !empty( $photo_ids ) ) {
         $previous = $order->get_meta( '_wcpti_requote_photos' );
@@ -218,6 +235,23 @@ function wcpti_handle_send_revised_offer() {
             $order->update_meta_data( '_wcpti_requote_photos_history', $history );
         }
         $order->update_meta_data( '_wcpti_requote_photos', $photo_ids );
+    } elseif ( $photos_submitted ) {
+        // The merchant attached photos and NONE survived (over upload_max_filesize,
+        // or a rejected mime type). Leaving the old set in place showed the previous
+        // offer's photos to the customer as the evidence for this NEW, lower amount.
+        // Retire them to history instead, and tell the merchant it happened.
+        $previous = $order->get_meta( '_wcpti_requote_photos' );
+        if ( is_array( $previous ) && !empty( $previous ) ) {
+            $history = $order->get_meta( '_wcpti_requote_photos_history' );
+            $history = ( is_array( $history ) ? $history : array() );
+            $history[] = array(
+                'ids'  => $previous,
+                'time' => time(),
+            );
+            $order->update_meta_data( '_wcpti_requote_photos_history', $history );
+            $order->update_meta_data( '_wcpti_requote_photos', array() );
+        }
+        $order->add_order_note( __( 'Revised offer sent, but the inspection photos could not be uploaded (too large, or an unsupported file type). The customer is seeing this offer without photos.', 'gyta-buyback' ) );
     }
     // Internal audit note.
     $order->add_order_note( sprintf( 
@@ -306,6 +340,10 @@ function wcpti_requote_handle_photo_uploads(  $order  ) {
             'size'     => $files['size'][$i],
         ), 0 );
         if ( !is_wp_error( $attachment_id ) ) {
+            // Tag it so the REST/media-library filters below can keep inspection
+            // photos out of public enumeration. These frames routinely show IMEI
+            // and serial stickers, lock screens and the customer's property.
+            update_post_meta( $attachment_id, '_wcpti_inspection_photo', 1 );
             $ids[] = (int) $attachment_id;
         }
     }
@@ -401,4 +439,61 @@ function wcpti_requote_photos_email(
         }
     }
     echo '</p>';
+}
+
+/* ─────────────── Inspection-photo privacy ───────────────
+ * media_handle_sideload() files land in the Media Library as ordinary
+ * unattached attachments (post_parent 0, post_status inherit). WordPress's
+ * /wp/v2/media endpoint is readable by ANY anonymous visitor, so without this
+ * every inspection photo the store has ever taken is enumerable as a complete,
+ * chronological index — and those frames routinely show IMEI/serial stickers,
+ * lock screens and the customer's device.
+ *
+ * Photos are tagged with _wcpti_inspection_photo on upload; here they are
+ * hidden from REST enumeration and the media grid for anyone who cannot manage
+ * orders. Direct URLs still resolve, which is what lets the customer see the
+ * evidence for their revised offer in email and on the order page — the hole
+ * this closes is DISCOVERY, not the individual signed-ish link.
+ */
+function wcpti_user_can_see_inspection_photos() {
+    return current_user_can( 'edit_shop_orders' ) || current_user_can( 'manage_woocommerce' ) || current_user_can( 'manage_options' );
+}
+
+add_filter(
+    'rest_attachment_query',
+    'wcpti_hide_inspection_photos_from_rest',
+    10,
+    2
+);
+function wcpti_hide_inspection_photos_from_rest(  $args, $request  ) {
+    if ( wcpti_user_can_see_inspection_photos() ) {
+        return $args;
+    }
+    if ( !isset( $args['meta_query'] ) || !is_array( $args['meta_query'] ) ) {
+        $args['meta_query'] = array();
+        // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+    }
+    $args['meta_query'][] = array(
+        'key'     => '_wcpti_inspection_photo',
+        'compare' => 'NOT EXISTS',
+    );
+    return $args;
+}
+
+// Same treatment for the wp-admin media grid, so a subscriber-level user with
+// upload_files cannot browse them either.
+add_filter( 'ajax_query_attachments_args', 'wcpti_hide_inspection_photos_from_grid' );
+function wcpti_hide_inspection_photos_from_grid(  $args  ) {
+    if ( wcpti_user_can_see_inspection_photos() ) {
+        return $args;
+    }
+    if ( !isset( $args['meta_query'] ) || !is_array( $args['meta_query'] ) ) {
+        $args['meta_query'] = array();
+        // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+    }
+    $args['meta_query'][] = array(
+        'key'     => '_wcpti_inspection_photo',
+        'compare' => 'NOT EXISTS',
+    );
+    return $args;
 }

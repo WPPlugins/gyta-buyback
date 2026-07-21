@@ -179,7 +179,16 @@ function wcpti_no_stock_for_tradein( $reduce, $order ) {
 add_filter( 'woocommerce_coupon_is_valid', 'wcpti_no_coupons_for_tradein', 10, 3 );
 
 function wcpti_no_coupons_for_tradein( $valid, $coupon = null, $disc = null ) {
-	if ( 'dual' !== wcpti_store_mode() ) {
+	// Net mode is the one mode where a coupon is legitimate on a cart containing
+	// a trade-in: the cart also holds the PURCHASE the credit is applied against,
+	// and a promo code should still discount that purchase.
+	//
+	// Everywhere else the cart is a pure payout. This used to skip unless the mode
+	// was 'dual', which left the guard inert in Buyback — the DEFAULT mode, where
+	// every cart is a payout, and where the plugin's own store-credit email tells
+	// the customer to spend their coupon "on your next purchase". Following that
+	// on a buyback store reduced the payout they were owed.
+	if ( 'net' === wcpti_store_mode() ) {
 		return $valid;
 	}
 	return wcpti_cart_is_tradein() ? false : $valid;

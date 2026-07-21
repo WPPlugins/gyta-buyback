@@ -56,7 +56,8 @@ function wcpti_quiz_parse( $raw ) {
 		if ( '' === $label || empty( $parts ) ) {
 			continue;
 		}
-		$answers = array();
+		$answers  = array();
+		$used_keys = array();
 		foreach ( $parts as $part ) {
 			// "Answer label: pct" — split on the LAST colon so labels may contain colons.
 			$pos = strrpos( $part, ':' );
@@ -65,11 +66,32 @@ function wcpti_quiz_parse( $raw ) {
 			}
 			$a_label = trim( substr( $part, 0, $pos ) );
 			$a_pct   = trim( substr( $part, $pos + 1 ) );
+			// The settings field is labelled "Answer: percent", so "-35%" is the
+			// natural thing to type — and is_numeric() rejects it. That silently
+			// dropped the answer, and dropping below 2 answers deleted the WHOLE
+			// question, quoting every device at 100% of base.
+			$a_pct = rtrim( $a_pct, " \t%" );
 			if ( '' === $a_label || ! is_numeric( $a_pct ) ) {
 				continue;
 			}
+			// Keys are sanitize_title() of the label, so "A+" and "A" both collapse
+			// to "a" (likewise "Yes!"/"Yes"). The matcher takes the first answer
+			// with a given key, so a collision quotes one price and charges another
+			// and records the wrong condition. Keep keys unique per question.
+			$a_key = sanitize_title( $a_label );
+			if ( '' === $a_key ) {
+				$a_key = 'answer';
+			}
+			if ( isset( $used_keys[ $a_key ] ) ) {
+				$suffix = 2;
+				while ( isset( $used_keys[ $a_key . '-' . $suffix ] ) ) {
+					$suffix++;
+				}
+				$a_key = $a_key . '-' . $suffix;
+			}
+			$used_keys[ $a_key ] = true;
 			$answers[] = array(
-				'key'   => sanitize_title( $a_label ),
+				'key'   => $a_key,
 				'label' => $a_label,
 				'pct'   => (float) $a_pct,
 			);
@@ -109,7 +131,12 @@ function wcpti_quiz_sanitize_answers( $raw ) {
 	}
 	$clean = array();
 	foreach ( wcpti_quiz_questions() as $q ) {
-		$submitted = isset( $raw[ $q['key'] ] ) ? sanitize_title( wp_unslash( $raw[ $q['key'] ] ) ) : '';
+		// is_scalar guard: $raw comes straight from $_REQUEST on a PUBLIC product
+		// page, so a visitor can send wcpti_quiz[<key>][]=x. sanitize_title() ->
+		// remove_accents() -> preg_match() throws a TypeError on an array, which
+		// is an uncaught fatal (HTTP 500) for any anonymous caller.
+		$value     = isset( $raw[ $q['key'] ] ) && is_scalar( $raw[ $q['key'] ] ) ? $raw[ $q['key'] ] : '';
+		$submitted = '' === $value ? '' : sanitize_title( wp_unslash( (string) $value ) );
 		foreach ( $q['answers'] as $a ) {
 			if ( $a['key'] === $submitted ) {
 				$clean[ $q['key'] ] = $submitted;
@@ -126,7 +153,11 @@ function wcpti_quiz_sanitize_answers( $raw ) {
  */
 function wcpti_quiz_is_complete( $answers ) {
 	foreach ( wcpti_quiz_questions() as $q ) {
-		if ( empty( $answers[ $q['key'] ] ) ) {
+		// NOT empty(): an answer key of "0" is falsy but perfectly valid, and
+		// "0" is a natural label ("How many cracks | 0 | 1 | 2 or more"). Using
+		// empty() here meant the best-condition customer could answer every
+		// question and still never be allowed to add the item to the cart.
+		if ( ! isset( $answers[ $q['key'] ] ) || '' === $answers[ $q['key'] ] ) {
 			return false;
 		}
 	}

@@ -468,6 +468,11 @@ class WCPTI_Payouts_Queue {
 			<button type="submit" class="button"><?php 
         esc_html_e( 'Download CSV', 'gyta-buyback' );
         ?></button>
+			<span style="flex-basis:100%;color:#646970;font-size:12px;">
+				<?php 
+        esc_html_e( 'With "Paid only" ticked the dates filter on the payout date — the same date the CSV\'s Date column shows. Untick it and they filter on the order date instead, since unpaid rows have no payout date yet.', 'gyta-buyback' );
+        ?>
+			</span>
 		</form>
 		<?php 
     }
@@ -583,7 +588,7 @@ class WCPTI_Payouts_Queue {
                 'limit'      => 100,
                 'paged'      => $page,
                 'type'       => 'shop_order',
-                'orderby'    => 'date',
+                'orderby'    => 'ID',
                 'order'      => 'ASC',
                 'meta_query' => array(
                     // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
@@ -597,7 +602,24 @@ class WCPTI_Payouts_Queue {
                 ),
             );
             if ( $date_from || $date_to ) {
-                $args['date_created'] = (( $date_from ? $date_from : '1970-01-01' )) . '...' . (( $date_to ? $date_to : gmdate( 'Y-m-d' ) ));
+                // Filter on the SAME date the Date column prints. For paid rows that
+                // is _wcpti_payout_completed_at, and a trade-in is ordered days or
+                // weeks before it is paid — so filtering on date_created returned a
+                // month's ORDERS, not a month's PAYOUTS: rows dated outside the range
+                // were included and payouts actually made inside it were missed.
+                // Unpaid rows have no payout timestamp, so they keep using date_created.
+                if ( $paid_only ) {
+                    $from_ts = ( $date_from ? strtotime( $date_from . ' 00:00:00' ) : 0 );
+                    $to_ts = ( $date_to ? strtotime( $date_to . ' 23:59:59' ) : time() );
+                    $args['meta_query'][] = array(
+                        'key'     => '_wcpti_payout_completed_at',
+                        'value'   => array($from_ts, $to_ts),
+                        'compare' => 'BETWEEN',
+                        'type'    => 'NUMERIC',
+                    );
+                } else {
+                    $args['date_created'] = (( $date_from ? $date_from : '1970-01-01' )) . '...' . (( $date_to ? $date_to : gmdate( 'Y-m-d' ) ));
+                }
             }
             $orders = wc_get_orders( $args );
             foreach ( $orders as $order ) {

@@ -41,6 +41,14 @@ function wcpti_quote_locked_until( $order ) {
  * @return bool True when a lock exists and has lapsed.
  */
 function wcpti_quote_is_expired( $order ) {
+	// 0 means the feature is OFF, and it has to be a real kill switch. Stamping
+	// already stops at 0, but without this check every order stamped while the
+	// setting was >0 stays blocked forever — so a merchant who trials quote
+	// expiry and turns it back off cannot unblock their in-flight orders.
+	// This also covers a Pro -> free downgrade, where the days helper returns 0.
+	if ( wcpti_quote_expiry_days() <= 0 ) {
+		return false;
+	}
 	$until = wcpti_quote_locked_until( $order );
 	return $until > 0 && time() > $until;
 }

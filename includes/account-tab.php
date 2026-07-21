@@ -180,8 +180,9 @@ function wcpti_account_render_tradeins(  $page  ) {
         'paged'       => $page,
         'type'        => 'shop_order',
         'customer_id' => $customer_id,
-        'orderby'     => 'date',
+        'orderby'     => 'ID',
         'order'       => 'DESC',
+        'status'      => array_diff( array_keys( wc_get_order_statuses() ), array('wc-checkout-draft') ),
     );
     // Buyback mode: every order is a trade-in (older orders predate the flag).
     // Dual/net: scope to flagged orders.

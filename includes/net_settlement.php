@@ -953,7 +953,20 @@ function wcpti_net_save_to_order( $order ) {
 	// Excess credit: the fixed_cart coupon caps at the cart total, so trade-ins
 	// worth more than the purchase would silently lose the difference. Optionally
 	// issue a coupon for the leftover.
-	$purchase_subtotal = (float) $order->get_subtotal();
+	// What the PURCHASE can actually absorb — not its subtotal. get_subtotal() is
+	// pre-discount, so if the customer also used a promo code the trade-in credit
+	// had less room than this suggested and the leftover coupon was under-issued
+	// by exactly that discount: a $200 device against a $100 order with $50 off
+	// paid out $100 of excess credit instead of $150. The customer silently lost
+	// the difference, with nothing on the order to show it.
+	$other_discounts = 0.0;
+	$net_code        = function_exists( 'wcpti_net_coupon_code' ) ? strtolower( wcpti_net_coupon_code() ) : '';
+	foreach ( $order->get_items( 'coupon' ) as $coupon_item ) {
+		if ( strtolower( $coupon_item->get_code() ) !== $net_code ) {
+			$other_discounts += (float) $coupon_item->get_discount();
+		}
+	}
+	$purchase_subtotal = max( 0, (float) $order->get_subtotal() - $other_discounts );
 	$remainder         = round( $total - $purchase_subtotal, wc_get_price_decimals() );
 	if ( $remainder > 0 && 'coupon' === wcpti_net_excess_handling() && function_exists( 'wcpti_create_credit_coupon' ) ) {
 		$excess_code = wcpti_create_credit_coupon(

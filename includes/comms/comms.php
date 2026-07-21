@@ -82,6 +82,14 @@ function wcpti_sms_phone(  $order  ) {
         return '';
         // no country context — better silent than wrong.
     }
+    // The customer may already have typed their country code without a "+"
+    // ("1-555-123-4567" is a very common US habit). Prepending it again produced
+    // +115551234567 — an invalid number Twilio rejects, so the label / received /
+    // payout texts we promised simply never arrived.
+    $cc = ltrim( (string) $calling, '+' );
+    if ( '' !== $cc && 0 === strpos( $digits, $cc ) && strlen( $digits ) > strlen( $cc ) + 6 ) {
+        return '+' . $digits;
+    }
     return $calling . ltrim( $digits, '0' );
 }
 
@@ -128,6 +136,16 @@ function wcpti_send_sms_cb(  $order_id, $event  ) {
     }
     $order = wc_get_order( $order_id );
     if ( !$order ) {
+        return;
+    }
+    // Idempotency belongs HERE, not only in wcpti_sms_queue(). Action Scheduler
+    // re-runs an action whose process timed out, and a duplicate action can be
+    // enqueued if two hooks fire before the first marker is written — either way
+    // this callback runs twice for one event. 'queued' means this run owns the
+    // send; any other non-empty marker is a SID (or 'yes') from a send that
+    // already happened, so bail rather than text the customer a second time.
+    $marker = (string) $order->get_meta( '_wcpti_sms_sent_' . $event );
+    if ( '' !== $marker && 'queued' !== $marker ) {
         return;
     }
     $phone = wcpti_sms_phone( $order );

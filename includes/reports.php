@@ -57,6 +57,16 @@ class WCPTI_Reports {
 				'limit' => 100,
 				'paged' => $page,
 				'type'  => 'shop_order',
+				// Stable sort. Paging by date alone has no deterministic order for
+				// rows sharing a created-at second, so across LIMIT/OFFSET an order
+				// could be counted on two pages or skipped entirely — in the very
+				// figures a merchant reconciles against.
+				'orderby' => 'ID',
+				'order'   => 'ASC',
+				// The block checkout creates a wc-checkout-draft the moment a
+				// logged-in shopper opens checkout, so every abandoned checkout was
+				// landing in these totals as a real money row.
+				'status'  => array_diff( array_keys( wc_get_order_statuses() ), array( 'wc-checkout-draft' ) ),
 			);
 			// In dual/net mode, scope to flagged trade-in orders only. In
 			// buyback mode every order is a trade-in (older orders predate the
@@ -177,8 +187,12 @@ class WCPTI_Reports {
 					if ( '' === $cost || null === $cost || false === $cost ) {
 						continue;
 					}
-					$qty     = max( 1, (int) $item->get_quantity() );
-					$revenue = (float) $item->get_total();
+					$qty = max( 1, (int) $item->get_quantity() );
+					// Net of refunds. get_total() is what was CHARGED, so a resale that
+					// was refunded still counted as earned and inflated the one figure a
+					// merchant uses to decide what a device is worth buying.
+					// get_total_refunded_for_item() returns a positive amount.
+					$revenue = (float) $item->get_total() - (float) $order->get_total_refunded_for_item( $item->get_id() );
 					$lcost   = (float) $cost * $qty;
 					$stats['realized_rev']  += $revenue;
 					$stats['realized_cost'] += $lcost;

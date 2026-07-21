@@ -8,7 +8,7 @@ Requires at least: 5.9
 Tested up to: 7.0
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -285,6 +285,19 @@ Used only if you enable automatic payouts via Wise and enter your own Wise API t
 * [Wise Privacy Policy](https://wise.com/gb/legal/privacy-policy)
 
 == Changelog ==
+
+= 1.6.2 =
+* Security: Inspection photos taken during a re-quote are now private to store staff — they were previously listed in the site's public media library.
+* Fix: Coupons and store credit can no longer be applied to a trade-in payout cart, so a payout can't be reduced by a coupon.
+* Fix: An already-decided trade-in can no longer be flipped by re-opening or replaying the approval link after it was paid.
+* Fix: Condition quiz — answers that share a grade (like A+ and A) are now priced correctly, "0" answers work, and percentages typed with a "%" are accepted.
+* Fix: SMS notifications now reach customers who enter their number with a country code, and no longer send twice on a retry.
+* Fix: Net settlement — leftover trade-in credit is calculated correctly when another coupon is on the order.
+* Fix: Re-quote warns you when inspection photos are too large to upload instead of failing silently, and never shows an earlier offer's photos with a new one.
+* Fix: Reports and the accounting CSV no longer double-count or skip orders, exclude abandoned checkouts, and count refunds against resale margin; the payout CSV now filters by payout date.
+* Fix: Setting "Quote lock" to 0 now fully turns the feature off, including for orders already in progress.
+* Fix: Batch Labels leaves shipping-kit orders for their own step, and the Orders-screen "Create Shipping Labels" action now confirms what it queued.
+* Fix: A clear warning now appears if EasyPost tracking stops because the webhook signing secret was never added.
 
 = 1.6.1 =
 * Fix: Saving a trade-in order — status changes, "mark complete", order actions, and sending a revised offer — works again. A 1.6.0 re-quote panel placed a form inside the order screen that could block WooCommerce's own Save on stores using the classic (non-HPOS) order storage.

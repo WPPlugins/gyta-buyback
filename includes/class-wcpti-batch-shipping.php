@@ -33,6 +33,8 @@ class WCPTI_Batch_Shipping {
             10,
             3
         );
+        // Report the result back on the Orders screen the bulk action returns to.
+        add_action( 'admin_notices', array(__CLASS__, 'render_bulk_action_notice') );
         add_action( self::HOOK_LABEL, array(__CLASS__, 'create_label_for_order') );
     }
 
@@ -64,6 +66,37 @@ class WCPTI_Batch_Shipping {
             'wcpti_batch_skipped' => $results['skipped'],
         ), $redirect_url );
         return $redirect_url;
+    }
+
+    /**
+     * Render the batch result on the WooCommerce Orders screen.
+     *
+     * handle_bulk_action() puts the counts in the redirect URL, but only the
+     * plugin's own Batch Labels page rendered them — so a merchant who used the
+     * Orders-screen bulk action saw the page reload completely unchanged: no
+     * count, no "queued", no error. Since 1.6.x buys labels in the background
+     * there is nothing else on screen to confirm anything happened.
+     */
+    public static function render_bulk_action_notice() {
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- display-only counters from our own redirect.
+        if ( !isset( $_GET['wcpti_batch_queued'] ) ) {
+            return;
+        }
+        // Only on the Orders list. The plugin's own Batch Labels page already
+        // renders these same counters inline, and would otherwise show them twice.
+        $screen = ( function_exists( 'get_current_screen' ) ? get_current_screen() : null );
+        if ( !$screen || !in_array( $screen->id, array('edit-shop_order', 'woocommerce_page_wc-orders'), true ) ) {
+            return;
+        }
+        $queued = (int) $_GET['wcpti_batch_queued'];
+        $skipped = ( isset( $_GET['wcpti_batch_skipped'] ) ? (int) $_GET['wcpti_batch_skipped'] : 0 );
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
+        printf( '<div class="notice notice-%1$s is-dismissible"><p>%2$s</p></div>', ( $queued > 0 ? 'success' : 'warning' ), esc_html( sprintf( 
+            /* translators: 1: number of orders queued, 2: number skipped */
+            __( 'Gyta BuyBack: %1$d shipping label(s) queued in the background, %2$d skipped (already labelled, local pickup, or a shipping kit awaiting dispatch). Labels appear on the orders as each purchase completes.', 'gyta-buyback' ),
+            $queued,
+            $skipped
+         ) ) );
     }
 
     /**
@@ -123,6 +156,14 @@ class WCPTI_Batch_Shipping {
         if ( !empty( $order->get_meta( '_wcpti_easypost_shipment_id' ) ) ) {
             return 'skipped';
             // already has a label.
+        }
+        // A shipping-kit order deliberately has NO inbound label until the
+        // merchant marks the kit sent — that is what buys it, so the label can
+        // travel in the box. Batch-buying it here would both jump the gun and
+        // permanently block "Mark kit sent" (kits.php bails once the shipment
+        // id exists), stranding the kit flow.
+        if ( function_exists( 'wcpti_order_is_kit' ) && wcpti_order_is_kit( $order ) ) {
+            return 'skipped';
         }
         if ( function_exists( 'isLocalPickup' ) && isLocalPickup( $order ) ) {
             return 'skipped';
@@ -306,7 +347,10 @@ class WCPTI_Batch_Shipping {
         $candidates = array();
         foreach ( $orders_without_labels as $order ) {
             $sid = $order->get_meta( '_wcpti_easypost_shipment_id' );
-            if ( empty( $sid ) && (!function_exists( 'isLocalPickup' ) || !isLocalPickup( $order )) ) {
+            // Kit orders are excluded for the same reason as in precheck(): their
+            // inbound label belongs to "Mark kit sent", not to batch.
+            $is_pending_kit = function_exists( 'wcpti_order_is_kit' ) && wcpti_order_is_kit( $order );
+            if ( empty( $sid ) && !$is_pending_kit && (!function_exists( 'isLocalPickup' ) || !isLocalPickup( $order )) ) {
                 $candidates[] = $order;
             }
         }

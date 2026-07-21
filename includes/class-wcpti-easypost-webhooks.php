@@ -18,6 +18,12 @@ class WCPTI_EasyPost_Webhooks {
     /** Option holding the timestamp the post-upgrade grace window expires. */
     const GRACE_OPTION = 'wcpti_easypost_webhook_grace_until';
 
+    /**
+     * Set once the upgrade grace window has been granted. Rotating the signing
+     * secret must never buy another unsigned-webhook window.
+     */
+    const GRACE_USED_OPTION = 'wcpti_easypost_webhook_grace_used';
+
     /** How long an upgrading store may keep sending unsigned webhooks. */
     const GRACE_PERIOD = 14 * DAY_IN_SECONDS;
 
@@ -58,8 +64,16 @@ class WCPTI_EasyPost_Webhooks {
         // nothing on screen to explain why. So we grant a grace window, warn
         // loudly, and enforce after it. A fresh install has no live webhook to
         // break and is enforced from the first request.
-        if ( '' !== (string) get_option( 'wcpti_settings_easypost_api_key', '' ) ) {
+        // ...and only ONCE, ever. This runs every time a secret is generated, so
+        // without the marker a merchant ROTATING their secret — most likely
+        // because it leaked, i.e. exactly when enforcement matters most — silently
+        // reopened a fresh 14-day window in which unsigned webhooks are accepted
+        // again. Worse, it only did so for stores that had already completed the
+        // first grace period correctly.
+        if ( '' !== (string) get_option( 'wcpti_settings_easypost_api_key', '' )
+            && ! get_option( self::GRACE_USED_OPTION, false ) ) {
             add_option( self::GRACE_OPTION, time() + self::GRACE_PERIOD, '', false );
+            update_option( self::GRACE_USED_OPTION, time(), false );
             WCPTI_Logger::warning(
                 'EasyPost webhook signing secret generated for an existing install. Unsigned webhooks '
                 . 'are still accepted until ' . gmdate( 'Y-m-d', time() + self::GRACE_PERIOD )

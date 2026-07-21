@@ -128,6 +128,24 @@ class WCPTI_Admin_Notices {
                     )
                 );
             }
+        } elseif ( class_exists( 'WCPTI_EasyPost_Webhooks' )
+            && WCPTI_EasyPost_Webhooks::grace_ends_at() > 0
+            && ! self::is_dismissed( 'wcpti_webhook_secret_lapsed' ) ) {
+            // The window EXISTS but is no longer open, and end_grace_period() never
+            // cleared it — meaning no signed webhook ever arrived. Enforcement is
+            // now live and EasyPost's unsigned POSTs are being rejected, so
+            // tracking has silently stopped: no delivery updates, no
+            // auto-complete-on-delivery, and no payout that hangs off completion.
+            // Without this the merchant got a countdown and then nothing at all.
+            self::render_notice(
+                'wcpti_webhook_secret_lapsed',
+                'error',
+                sprintf(
+                    /* translators: %s: settings page URL */
+                    __( '<strong>Gyta BuyBack</strong> — EasyPost tracking updates are being rejected because the webhook signing secret was never added at EasyPost. Trade-ins will stop advancing until you fix it. <a href="%s">Copy your secret</a> into your EasyPost webhook settings.', 'gyta-buyback' ),
+                    esc_url( admin_url( 'admin.php?page=wcpti-menu&tab=shipping' ) )
+                )
+            );
         }
 
         // 1.6.0 read the insurance toggle from an option key that settings.php

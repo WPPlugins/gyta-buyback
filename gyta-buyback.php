@@ -5,7 +5,7 @@
  * Plugin URI: https://gytabuyback.com/
  * Description: Complete Product Trade-In and BuyBack System. Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
  * Author: Gaucho Plugins
- * Version: 1.6.1
+ * Version: 1.6.2
  * Requires at least: 5.9
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
@@ -23,7 +23,7 @@ if ( !defined( 'ABSPATH' ) ) {
     // Exit if accessed directly
 }
 // Plugin constants
-define( 'WCPTI_VERSION', '1.6.1' );
+define( 'WCPTI_VERSION', '1.6.2' );
 define( 'WCPTI_PLUGIN_FILE', __FILE__ );
 define( 'WCPTI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WCPTI_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -480,6 +480,18 @@ if ( function_exists( 'wcpti_fs' ) ) {
                             $orderObj = new WC_Order($order_id);
                             $admin_email = get_option( 'admin_email' );
                             $approval = ( isset( $_REQUEST['approval'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['approval'] ) ) : '' );
+                            // Only an order actually AWAITING a decision may be decided.
+                            // The nonce lives 30 days, so without this a customer who
+                            // approved, was paid and completed could press Back (or replay
+                            // a bookmarked link) and flip the order to "Customer
+                            // disapproved" — which also fires wcpti_offer_declined and
+                            // mails the device back on an order the store already paid.
+                            if ( !$orderObj->has_status( 'wait-cust-app' ) ) {
+                                if ( function_exists( 'wc_add_notice' ) ) {
+                                    wc_add_notice( __( 'This trade-in has already been decided, so no change was made.', 'gyta-buyback' ), 'notice' );
+                                }
+                                return;
+                            }
                             if ( $approval === 'true' ) {
                                 /**
                                  * Last-gate veto before a customer approval is accepted.
