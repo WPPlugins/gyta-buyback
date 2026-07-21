@@ -3,9 +3,9 @@
 # This file is distributed under the same license as the Gyta BuyBack (Premium) plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gyta BuyBack (Premium) 1.5.4\n"
+"Project-Id-Version: Gyta BuyBack (Premium) 1.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gyta-buyback\n"
-"POT-Creation-Date: 2026-07-01T06:19:50+00:00\n"
+"POT-Creation-Date: 2026-07-21T03:01:58+00:00\n"
 "PO-Revision-Date: 2026-06-09T21:40:41+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -48,63 +48,83 @@ msgstr "Gaucho Plugins"
 msgid "https://gauchoplugins.com"
 msgstr "https://gauchoplugins.com"
 
-#: admin/dashboard.php:10 includes/settings.php:347
+#: admin/dashboard.php:10 includes/settings.php:385
 msgid "Checkout"
 msgstr "Afrekenen"
 
-#: admin/dashboard.php:11
-msgid "Address"
-msgstr ""
+#: admin/dashboard.php:11 includes/settings.php:961
+msgid "Design"
+msgstr "Vormgeving"
 
-#: admin/dashboard.php:12 includes/settings.php:566
+#: admin/dashboard.php:12
+msgid "Address"
+msgstr "Adres"
+
+#: admin/dashboard.php:13 includes/settings.php:675
 msgid "EasyPost"
 msgstr "EasyPost"
 
-#: admin/dashboard.php:13
+#: admin/dashboard.php:14 includes/comms/comms.php:530
 msgid "Email"
 msgstr "E-mail"
 
-#: admin/dashboard.php:14 includes/class-wcpti-batch-shipping.php:221
+#: admin/dashboard.php:15 includes/class-wcpti-batch-shipping.php:316
 msgid "Batch Labels"
 msgstr "Batchlabels"
 
-#: admin/dashboard.php:15
-msgid "Reports"
-msgstr ""
+#: admin/dashboard.php:16
+msgid "Import"
+msgstr "Importeren"
 
-#: admin/dashboard.php:62 admin/settings-page.php:19
+#: admin/dashboard.php:17
+msgid "Payouts"
+msgstr "Uitbetalingen"
+
+#: admin/dashboard.php:18
+msgid "Reports"
+msgstr "Rapporten"
+
+#: admin/dashboard.php:75
 msgid "Settings saved."
 msgstr "Instellingen opgeslagen."
 
-#: admin/dashboard.php:82 admin/settings-page.php:33
+#: admin/dashboard.php:80
+msgid "Dual / Net store modes are Pro features"
+msgstr "De winkelmodi Dual en Net zijn Pro-functies"
+
+#: admin/dashboard.php:81
+msgid "your store stays in Buyback mode."
+msgstr "uw winkel blijft in de Buyback-modus."
+
+#: admin/dashboard.php:103
 msgid "EasyPost Test Mode"
 msgstr "EasyPost-testmodus"
 
-#: admin/dashboard.php:82
+#: admin/dashboard.php:103
 msgid "Test API key active. Labels use test endpoints."
 msgstr "Test-API-sleutel actief. Labels gebruiken testeindpunten."
 
-#: admin/dashboard.php:84 admin/settings-page.php:37
+#: admin/dashboard.php:105
 msgid "EasyPost Production Mode"
 msgstr "EasyPost-productiemodus"
 
-#: admin/dashboard.php:84
+#: admin/dashboard.php:105
 msgid "Live shipments and charges."
 msgstr "Live zendingen en kosten."
 
-#: admin/dashboard.php:97
+#: admin/dashboard.php:120
 msgid "WooCommerce must be installed and activated"
 msgstr "WooCommerce moet geïnstalleerd en geactiveerd zijn"
 
-#: admin/dashboard.php:97
+#: admin/dashboard.php:120
 msgid "to configure Gyta BuyBack settings."
 msgstr "om de instellingen van Gyta BuyBack te configureren."
 
-#: admin/dashboard.php:108
+#: admin/dashboard.php:131
 msgid "Batch Labels is a Premium Feature"
 msgstr "Batchlabels is een premiumfunctie"
 
-#: admin/dashboard.php:109
+#: admin/dashboard.php:132
 msgid ""
 "Create shipping labels in bulk, generate scan forms for carrier pickup, and "
 "manage high-volume orders with ease."
@@ -112,256 +132,401 @@ msgstr ""
 "Maak verzendlabels in bulk aan, genereer scanformulieren voor ophaling door "
 "de vervoerder en beheer moeiteloos bestellingen met een hoog volume."
 
-#: admin/dashboard.php:111 admin/dashboard.php:161 gyta-buyback.php:354
-#: includes/cart_to_order_conversion.php:56 includes/product_meta.php:235
-#: includes/requote.php:112 includes/settings.php:23 includes/settings.php:219
-#: includes/settings.php:534
-msgid "Upgrade to Pro →"
-msgstr "Upgrade naar Pro →"
-
-#: admin/dashboard.php:117
+#: admin/dashboard.php:140
 msgid "Orders Without Shipping Labels"
 msgstr "Bestellingen zonder verzendlabels"
 
-#: admin/dashboard.php:121 admin/dashboard.php:136
-#: includes/class-wcpti-batch-shipping.php:252
-#: includes/class-wcpti-batch-shipping.php:294
+#: admin/dashboard.php:144 admin/dashboard.php:159 admin/dashboard.php:239
+#: includes/class-wcpti-batch-shipping.php:398
+#: includes/class-wcpti-batch-shipping.php:440
+#: includes/class-wcpti-payouts-queue.php:218
+#: includes/class-wcpti-payouts-queue.php:277
 msgid "Order"
 msgstr "Bestelling"
 
-#: admin/dashboard.php:122 admin/dashboard.php:137
-#: includes/class-wcpti-batch-shipping.php:253
-#: includes/class-wcpti-batch-shipping.php:295
+#: admin/dashboard.php:145 admin/dashboard.php:160
+#: includes/class-wcpti-batch-shipping.php:399
+#: includes/class-wcpti-batch-shipping.php:441
+#: includes/class-wcpti-payouts-queue.php:219
 msgid "Date"
 msgstr "Datum"
 
-#: admin/dashboard.php:123 includes/class-wcpti-batch-shipping.php:255
-#: includes/reports.php:127
+#: admin/dashboard.php:146 includes/class-wcpti-batch-shipping.php:401
+#: includes/class-wcpti-payouts-queue.php:220
+#: includes/class-wcpti-payouts-queue.php:281 includes/reports.php:298
 msgid "Status"
 msgstr "Status"
 
-#: admin/dashboard.php:124 includes/class-wcpti-batch-shipping.php:254
+#: admin/dashboard.php:147 admin/dashboard.php:240
+#: includes/class-wcpti-batch-shipping.php:400
+#: includes/class-wcpti-payouts-queue.php:221
 msgid "Customer"
 msgstr "Klant"
 
-#: admin/dashboard.php:125 includes/class-wcpti-batch-shipping.php:256
-#: includes/reports.php:127
+#: admin/dashboard.php:148 includes/class-wcpti-batch-shipping.php:402
+#: includes/reports.php:298
 msgid "Total"
 msgstr "Totaal"
 
-#: admin/dashboard.php:128
+#: admin/dashboard.php:151
 msgid "Upgrade to view and manage orders here"
 msgstr "Upgrade om hier bestellingen te bekijken en te beheren"
 
-#: admin/dashboard.php:132 includes/class-wcpti-batch-shipping.php:284
+#: admin/dashboard.php:155 includes/class-wcpti-batch-shipping.php:430
 msgid "Recent Orders with Labels"
 msgstr "Recente bestellingen met labels"
 
-#: admin/dashboard.php:138 includes/class-wcpti-batch-shipping.php:298
+#: admin/dashboard.php:161 includes/class-wcpti-batch-shipping.php:444
 msgid "Label"
 msgstr "Label"
 
-#: admin/dashboard.php:139 includes/class-wcpti-batch-shipping.php:296
+#: admin/dashboard.php:162 includes/class-wcpti-batch-shipping.php:442
 msgid "Tracking"
 msgstr "Tracering"
 
-#: admin/dashboard.php:140 includes/class-wcpti-batch-shipping.php:297
+#: admin/dashboard.php:163 includes/class-wcpti-batch-shipping.php:443
 msgid "Carrier"
 msgstr "Vervoerder"
 
-#: admin/dashboard.php:143
+#: admin/dashboard.php:166
 msgid "Upgrade to view label history here"
 msgstr "Upgrade om hier de labelgeschiedenis te bekijken"
 
-#: admin/dashboard.php:158
-msgid "Buyback Reports is a Premium Feature"
-msgstr ""
+#: admin/dashboard.php:181
+msgid "Catalog Import is a Premium Feature"
+msgstr "Catalogusimport is een premiumfunctie"
 
-#: admin/dashboard.php:159
+#: admin/dashboard.php:182
+msgid ""
+"Load your whole trade-in price list from a CSV — devices, conditions, "
+"prices, and categories in one upload, with a safe dry-run preview."
+msgstr ""
+"Laad je volledige inruilprijslijst vanuit een CSV — apparaten, condities, "
+"prijzen en categorieën in één upload, met een veilige proefrun als voorbeeld."
+
+#: admin/dashboard.php:190 includes/class-wcpti-catalog-import.php:433
+msgid "Catalog import"
+msgstr "Catalogusimport"
+
+#: admin/dashboard.php:198
+msgid "Upgrade to import your price list here"
+msgstr "Upgrade om je prijslijst hier te importeren"
+
+#: admin/dashboard.php:215 admin/dashboard.php:343
+msgid "Save changes"
+msgstr "Wijzigingen opslaan"
+
+#: admin/dashboard.php:226
+msgid "Automatic Payouts is a Premium Feature"
+msgstr "Automatische uitbetalingen zijn een premiumfunctie"
+
+#: admin/dashboard.php:227
+msgid ""
+"Send trade-in payouts through PayPal Payouts or Wise in one click — with "
+"batch sending, automatic status tracking, and a QuickBooks-friendly "
+"accounting export."
+msgstr ""
+"Verstuur inruiluitbetalingen via PayPal Payouts of Wise met één klik — met "
+"batchverzending, automatische statustracking en een QuickBooks-vriendelijke "
+"boekhoudexport."
+
+#: admin/dashboard.php:235 includes/class-wcpti-payouts-queue.php:204
+msgid "Ready to pay"
+msgstr "Klaar om uit te betalen"
+
+#: admin/dashboard.php:241 includes/class-wcpti-payouts-queue.php:222
+#: includes/class-wcpti-payouts-queue.php:278
+msgid "Provider"
+msgstr "Provider"
+
+#: admin/dashboard.php:242 includes/class-wcpti-payouts-queue.php:223
+#: includes/class-wcpti-payouts-queue.php:279
+msgid "Destination"
+msgstr "Bestemming"
+
+#: admin/dashboard.php:243 includes/class-wcpti-payouts-queue.php:224
+#: includes/class-wcpti-payouts.php:738
+msgid "Payout"
+msgstr "Uitbetaling"
+
+#: admin/dashboard.php:246
+msgid "Upgrade to send payouts from here"
+msgstr "Upgrade om uitbetalingen vanaf hier te versturen"
+
+#: admin/dashboard.php:261
+msgid "Buyback Reports is a Premium Feature"
+msgstr "Terugkooprapporten is een premiumfunctie"
+
+#: admin/dashboard.php:262
 msgid ""
 "See total paid out, pending payouts, and devices awaiting action at a glance "
 "— without WooCommerce sales reports miscounting payouts as revenue."
 msgstr ""
+"Bekijk in één oogopslag het totaal uitbetaalde bedrag, openstaande "
+"uitbetalingen en apparaten die actie vereisen — zonder dat de "
+"verkooprapporten van WooCommerce uitbetalingen ten onrechte als omzet "
+"meetellen."
 
-#: admin/dashboard.php:169 includes/reports.php:94
+#: admin/dashboard.php:272 includes/reports.php:266
 msgid "Total paid out"
-msgstr ""
+msgstr "Totaal uitbetaald"
 
-#: admin/dashboard.php:170
+#: admin/dashboard.php:273
 msgid "Pending payouts"
-msgstr ""
+msgstr "Openstaande uitbetalingen"
 
-#: admin/dashboard.php:171 includes/reports.php:106
+#: admin/dashboard.php:274 includes/reports.php:277
 msgid "Devices awaiting action"
-msgstr ""
+msgstr "Apparaten die actie vereisen"
 
-#: admin/dashboard.php:172
+#: admin/dashboard.php:275
 msgid "Completed this month"
-msgstr ""
+msgstr "Voltooid deze maand"
 
-#: admin/dashboard.php:227
+#: admin/dashboard.php:330
 msgid ""
 "Your store address is not set yet. Add it below so shipping labels can be "
 "generated."
 msgstr ""
+"Uw winkeladres is nog niet ingesteld. Voeg het hieronder toe zodat "
+"verzendlabels kunnen worden aangemaakt."
 
-#: admin/dashboard.php:229
+#: admin/dashboard.php:332
 msgid ""
 "Grayed values are prefilled from your WooCommerce store address — fill in "
 "and Save changes to use them on shipping labels."
 msgstr ""
+"Grijze waarden zijn vooraf ingevuld op basis van uw WooCommerce-winkeladres "
+"— vul ze in en klik op Wijzigingen opslaan om ze op verzendlabels te "
+"gebruiken."
 
-#: admin/dashboard.php:240 admin/settings-page.php:54
-msgid "Save changes"
-msgstr "Wijzigingen opslaan"
-
-#: admin/dashboard.php:248
+#: admin/dashboard.php:353
 msgid "Upgrade"
 msgstr "Upgraden"
 
-#: admin/dashboard.php:251
+#: admin/dashboard.php:356
 msgid "Store Modes"
-msgstr ""
+msgstr "Winkelmodi"
 
-#: admin/dashboard.php:251
+#: admin/dashboard.php:356
 msgid "Dual (buy + trade-in) and Net settlement (trade in toward a purchase)"
-msgstr ""
+msgstr "Dual (kopen + inruilen) en nettoverrekening (inruilen bij een aankoop)"
 
-#: admin/dashboard.php:252
+#: admin/dashboard.php:357
 msgid "More payout methods"
-msgstr ""
+msgstr "Meer uitbetalingsmethoden"
 
-#: admin/dashboard.php:252
+#: admin/dashboard.php:357
 msgid ""
 "Store Credit (with bonus %), Venmo, Zelle, Interac, ACH, UK Bank Transfer, "
 "Crypto / Stablecoin"
 msgstr ""
+"Winkeltegoed (met bonus-%), Venmo, Zelle, Interac, ACH, Britse "
+"bankoverschrijving, crypto/stablecoin"
 
-#: admin/dashboard.php:253
+#: admin/dashboard.php:358
 msgid "Trade-in device details"
-msgstr ""
+msgstr "Apparaatgegevens bij inruil"
 
-#: admin/dashboard.php:253
+#: admin/dashboard.php:358
 msgid "capture condition, IMEI / serial and notes"
-msgstr ""
+msgstr "leg conditie, IMEI/serienummer en opmerkingen vast"
 
-#: admin/dashboard.php:254
+#: admin/dashboard.php:359
 msgid "Re-quote &amp; counter-offer"
-msgstr ""
+msgstr "Herzien bod &amp; tegenbod"
 
-#: admin/dashboard.php:254
-msgid "adjust the offer after inspection, with customer approval"
-msgstr ""
+#: admin/dashboard.php:359
+msgid "adjust the offer after inspection, with photos and customer approval"
+msgstr "pas het bod na inspectie aan, met foto's en goedkeuring van de klant"
 
-#: admin/dashboard.php:255
+#: admin/dashboard.php:360
+msgid "Automatic payouts"
+msgstr "Automatische uitbetalingen"
+
+#: admin/dashboard.php:360
+msgid ""
+"send real money via PayPal Payouts or Wise in one click, with an accounting "
+"CSV export"
+msgstr ""
+"verstuur echt geld via PayPal Payouts of Wise met één klik, met een CSV-"
+"boekhoudexport"
+
+#: admin/dashboard.php:361
+msgid "Condition quiz"
+msgstr "Conditiequiz"
+
+#: admin/dashboard.php:361
+msgid ""
+"Apple-style instant quotes: customers answer a few questions, the price "
+"adjusts automatically"
+msgstr ""
+"directe offertes in Apple-stijl: klanten beantwoorden een paar vragen en de "
+"prijs past zich automatisch aan"
+
+#: admin/dashboard.php:362
+msgid "Shipping kits &amp; QR drop-off"
+msgstr "Verzendkits &amp; QR-afgifte"
+
+#: admin/dashboard.php:362
+msgid ""
+"mail an empty prepaid box first, or let customers ship with a QR code — no "
+"printer needed"
+msgstr ""
+"stuur eerst een lege, vooruitbetaalde doos, of laat klanten verzenden met "
+"een QR-code — geen printer nodig"
+
+#: admin/dashboard.php:363
+msgid "Catalog CSV import"
+msgstr "Catalogus-CSV-import"
+
+#: admin/dashboard.php:363
+msgid "load your whole device price list in one upload"
+msgstr "laad je volledige apparaatprijslijst in één upload"
+
+#: admin/dashboard.php:364
+msgid "SMS &amp; follow-up emails"
+msgstr "Sms &amp; opvolgmails"
+
+#: admin/dashboard.php:364
+msgid ""
+"Twilio texts at every milestone, kit reminders, and abandoned-quote recovery"
+msgstr ""
+"Twilio-sms'jes bij elke mijlpaal, kitherinneringen en herstel van verlaten "
+"offertes"
+
+#: admin/dashboard.php:365
+msgid "Resale &amp; margin tracking"
+msgstr "Doorverkoop &amp; margetracking"
+
+#: admin/dashboard.php:365
+msgid ""
+"convert received devices to stock with cost tracking, margin reports, and "
+"VAT margin-scheme flags"
+msgstr ""
+"zet ontvangen apparaten om naar voorraad met kostenregistratie, "
+"margerapporten en markering voor de btw-margeregeling"
+
+#: admin/dashboard.php:366
+msgid "My Trade-ins portal"
+msgstr "Mijn inruilingen-portaal"
+
+#: admin/dashboard.php:366
+msgid ""
+"a dedicated account tab with live status, labels, and one-click offer "
+"approval"
+msgstr ""
+"een eigen accounttabblad met live status, labels en goedkeuring van het bod "
+"met één klik"
+
+#: admin/dashboard.php:367
 msgid "Customer status timeline"
-msgstr ""
+msgstr "Statustijdlijn voor klanten"
 
-#: admin/dashboard.php:255
+#: admin/dashboard.php:367
 msgid "a live progress tracker on the order page"
-msgstr ""
+msgstr "een live voortgangstracker op de bestelpagina"
 
-#: admin/dashboard.php:256 includes/reports.php:112
+#: admin/dashboard.php:368 includes/reports.php:283
 msgid "Buyback Reports"
-msgstr ""
+msgstr "Terugkooprapporten"
 
-#: admin/dashboard.php:256
+#: admin/dashboard.php:368
 msgid "total paid out, pending payouts and devices awaiting action"
 msgstr ""
+"totaal uitbetaald, openstaande uitbetalingen en apparaten die actie vereisen"
 
-#: admin/dashboard.php:257
+#: admin/dashboard.php:369
 msgid "Shipping labels &amp; tracking"
-msgstr ""
+msgstr "Verzendlabels &amp; tracering"
 
-#: admin/dashboard.php:257
+#: admin/dashboard.php:369
 msgid "view / download labels and real-time tracking in the admin order view"
 msgstr ""
+"bekijk/download labels en realtime tracering in de beheerdersweergave van de "
+"bestelling"
 
-#: admin/dashboard.php:258
+#: admin/dashboard.php:370
 msgid "Batch Labels &amp; Scan Forms"
 msgstr "Batchlabels &amp; scanformulieren"
 
-#: admin/dashboard.php:258
+#: admin/dashboard.php:370
 msgid "create shipping labels in bulk for high-volume days"
-msgstr ""
+msgstr "maak verzendlabels in bulk aan voor drukke dagen"
 
-#: admin/dashboard.php:259
+#: admin/dashboard.php:371
 msgid "Hide unneeded product variation fields"
 msgstr "Onnodige velden voor productvariaties verbergen"
 
-#: admin/dashboard.php:260
+#: admin/dashboard.php:372
 msgid "Premium support"
-msgstr ""
+msgstr "Premium ondersteuning"
 
-#: admin/dashboard.php:262
-msgid "Upgrade now"
-msgstr "Nu upgraden"
+#: admin/dashboard.php:376
+msgid "See pricing"
+msgstr "Bekijk prijzen"
 
-#: admin/settings-page.php:29 includes/settings.php:94
-msgid "Gyta BuyBack Settings"
-msgstr "Gyta BuyBack-instellingen"
-
-#: admin/settings-page.php:33
-msgid ""
-"You are using a test API key. Labels and tracking will use test endpoints."
-msgstr ""
-"U gebruikt een test-API-sleutel. Labels en tracering gebruiken "
-"testeindpunten."
-
-#: admin/settings-page.php:37
-msgid "API calls will create real shipments and charges."
-msgstr "API-aanroepen creëren echte zendingen en kosten."
-
-#: admin/settings-page.php:43
-msgid "EasyPost SDK Active"
-msgstr "EasyPost-SDK actief"
-
-#. translators: %s: EasyPost SDK version
-#: admin/settings-page.php:43
+#. translators: 1: required PHP version, 2: PHP version running on this server
+#: gyta-buyback.php:55
 #, php-format
-msgid "Using the official EasyPost PHP SDK v%s for enhanced reliability."
+msgid ""
+"requires PHP %1$s or newer. This server is running PHP %2$s, so the plugin "
+"has stopped itself to avoid breaking your site. Ask your host to upgrade PHP."
 msgstr ""
-"De officiële EasyPost PHP SDK v%s wordt gebruikt voor verbeterde "
-"betrouwbaarheid."
+"vereist PHP %1$s of nieuwer. Deze server draait PHP %2$s, dus de plugin "
+"heeft zichzelf gestopt om je site niet te breken. Vraag je hostingpartij om "
+"PHP bij te werken."
 
-#: gyta-buyback.php:108 includes/class-wcpti-admin-notices.php:130
+#: gyta-buyback.php:153 includes/class-wcpti-admin-notices.php:279
+#: includes/class-wcpti-catalog-import.php:322
+#: includes/class-wcpti-catalog-import.php:379
+#: includes/class-wcpti-payouts-queue.php:355
+#: includes/class-wcpti-payouts-queue.php:389
+#: includes/class-wcpti-payouts-queue.php:427
 msgid "Unauthorized"
 msgstr "Niet geautoriseerd"
 
-#: gyta-buyback.php:305 gyta-buyback.php:447
+#: gyta-buyback.php:336 gyta-buyback.php:377
 msgid "Waiting for customer approval"
 msgstr "Wachten op goedkeuring van de klant"
 
-#: gyta-buyback.php:310
+#. translators: %s: number of orders with this status
+#: gyta-buyback.php:342
 #, php-format
 msgid "Waiting for customer approval (%s)"
 msgid_plural "Waiting for customer approval (%s)"
 msgstr[0] "Wachten op goedkeuring van de klant (%s)"
 msgstr[1] "Wachten op goedkeuring van de klant (%s)"
 
-#: gyta-buyback.php:313 includes/cart_to_order_conversion.php:79
+#: gyta-buyback.php:345 includes/cart_to_order_conversion.php:82
 msgid "Customer Approved"
 msgstr "Klant heeft goedgekeurd"
 
-#: gyta-buyback.php:318
+#. translators: %s: number of orders with this status
+#: gyta-buyback.php:351
 #, php-format
 msgid "Customer approved (%s)"
 msgid_plural "Customer approved (%s)"
 msgstr[0] "Klant heeft goedgekeurd (%s)"
 msgstr[1] "Klant heeft goedgekeurd (%s)"
 
-#: gyta-buyback.php:321 gyta-buyback.php:449
+#: gyta-buyback.php:354 gyta-buyback.php:379
 msgid "Customer disapproved"
 msgstr "Klant heeft afgekeurd"
 
-#: gyta-buyback.php:326
+#. translators: %s: number of orders with this status
+#: gyta-buyback.php:360
 #, php-format
 msgid "Customer disapproved (%s)"
 msgid_plural "Customer disapproved (%s)"
 msgstr[0] "Klant heeft afgekeurd (%s)"
 msgstr[1] "Klant heeft afgekeurd (%s)"
 
-#: gyta-buyback.php:418
+#: gyta-buyback.php:378
+msgid "Customer approved"
+msgstr "Klant heeft goedgekeurd"
+
+#: gyta-buyback.php:483
 msgid ""
 "This approval link has expired. Please use the buttons below to approve or "
 "decline your order."
@@ -370,13 +535,13 @@ msgstr ""
 "bestelling goed te keuren of af te wijzen."
 
 #. translators: %d: order ID
-#: gyta-buyback.php:431
+#: gyta-buyback.php:508
 #, php-format
 msgid "Order %d Approved by Customer"
 msgstr "Bestelling %d goedgekeurd door klant"
 
 #. translators: 1: order ID, 2: order edit URL
-#: gyta-buyback.php:431
+#: gyta-buyback.php:508
 #, php-format
 msgid ""
 "Congrats!  Order %1$d has been APPROVED and should now be paid and closed "
@@ -396,13 +561,13 @@ msgstr ""
 "Gyta BuyBack Plugin"
 
 #. translators: %d: order ID
-#: gyta-buyback.php:434
+#: gyta-buyback.php:511
 #, php-format
 msgid "Order %d Disapproved by Customer"
 msgstr "Bestelling %d afgekeurd door klant"
 
 #. translators: 1: order ID, 2: order edit URL
-#: gyta-buyback.php:434
+#: gyta-buyback.php:511
 #, php-format
 msgid ""
 "Sorry!  Order %1$d has been DISAPPROVED and should now be sent back to the "
@@ -421,9 +586,94 @@ msgstr ""
 "--\n"
 "Gyta BuyBack Plugin"
 
-#: gyta-buyback.php:448
-msgid "Customer approved"
-msgstr "Klant heeft goedgekeurd"
+#: includes/account-tab.php:53 includes/account-tab.php:57
+#: includes/account-tab.php:237
+msgid "My Trade-ins"
+msgstr "Mijn inruilingen"
+
+#: includes/account-tab.php:73
+msgid "Awaiting device"
+msgstr "Wacht op apparaat"
+
+#: includes/account-tab.php:74
+msgid "Kit on the way"
+msgstr "Kit onderweg"
+
+#: includes/account-tab.php:75
+msgid "Action needed: review offer"
+msgstr "Actie nodig: bekijk het bod"
+
+#: includes/account-tab.php:76 includes/status_timeline.php:86
+#: includes/upsell.php:98
+msgid "Offer approved"
+msgstr "Bod goedgekeurd"
+
+#: includes/account-tab.php:77 includes/status_timeline.php:86
+msgid "Offer declined"
+msgstr "Bod afgewezen"
+
+#: includes/account-tab.php:78 includes/class-wcpti-payouts-queue.php:269
+#: includes/class-wcpti-payouts.php:724
+msgid "Processing"
+msgstr "In behandeling"
+
+#: includes/account-tab.php:79 includes/class-wcpti-payouts-queue.php:270
+#: includes/class-wcpti-payouts.php:725
+msgid "Paid"
+msgstr "Betaald"
+
+#: includes/account-tab.php:80
+msgid "Cancelled"
+msgstr "Geannuleerd"
+
+#: includes/account-tab.php:95
+msgid "Print label"
+msgstr "Label afdrukken"
+
+#: includes/account-tab.php:102
+msgid "Track"
+msgstr "Volgen"
+
+#: includes/account-tab.php:106
+msgid "QR code"
+msgstr "QR-code"
+
+#. translators: %s: order total with currency symbol
+#: includes/account-tab.php:132
+#, php-format
+msgid "Approve %s"
+msgstr "%s goedkeuren"
+
+#: includes/account-tab.php:139
+msgid "Decline"
+msgstr "Afwijzen"
+
+#: includes/account-tab.php:151
+msgid "My Trade-ins is a Pro feature"
+msgstr "Mijn inruilingen is een Pro-functie"
+
+#: includes/account-tab.php:152
+msgid ""
+"Give customers a dedicated trade-in dashboard: live status, labels, "
+"tracking, and one-click offer approval."
+msgstr ""
+"Geef klanten een eigen inruildashboard: live status, labels, tracking en "
+"goedkeuring van het bod met één klik."
+
+#: includes/account-tab.php:184
+msgid ""
+"No trade-ins yet. When you send us a device, you'll see its progress here."
+msgstr ""
+"Nog geen inruilingen. Zodra je ons een apparaat stuurt, zie je hier de "
+"voortgang."
+
+#: includes/account-tab.php:226 includes/class-wcpti-payouts-queue.php:189
+msgid "Newer"
+msgstr "Nieuwer"
+
+#: includes/account-tab.php:229 includes/class-wcpti-payouts-queue.php:192
+msgid "Older"
+msgstr "Ouder"
 
 #: includes/admin_order_modifications.php:32
 msgid "Zelle Address:"
@@ -441,200 +691,222 @@ msgstr "Interac e-Transfer:"
 msgid "Bank Transfer:"
 msgstr "Bankoverschrijving:"
 
-#: includes/admin_order_modifications.php:53
+#: includes/admin_order_modifications.php:54
 msgid "Crypto Wallet Address:"
 msgstr "Crypto-walletadres:"
 
-#: includes/admin_order_modifications.php:55
+#: includes/admin_order_modifications.php:56
 msgid "Crypto Network:"
 msgstr "Crypto-netwerk:"
 
-#: includes/admin_order_modifications.php:61
+#: includes/admin_order_modifications.php:62
 msgid "PayPal Address:"
 msgstr "PayPal-adres:"
 
-#: includes/admin_order_modifications.php:66
+#: includes/admin_order_modifications.php:67
 msgid "Amazon Gift Card Address:"
 msgstr "Amazon Gift Card-adres:"
 
-#: includes/admin_order_modifications.php:75
-#: includes/admin_order_modifications.php:87
+#: includes/admin_order_modifications.php:76
+#: includes/admin_order_modifications.php:88
 #: includes/email-shipping-info.php:60 includes/email-shipping-info.php:80
 msgid "Shipping Label:"
 msgstr "Verzendlabel:"
 
-#: includes/admin_order_modifications.php:76
+#: includes/admin_order_modifications.php:77
 msgid "No Label Needed:"
 msgstr "Geen label nodig:"
 
-#: includes/admin_order_modifications.php:89
+#: includes/admin_order_modifications.php:90
 msgid "View / Download"
 msgstr "Bekijken / Downloaden"
 
-#: includes/admin_order_modifications.php:92
-msgid "View and download shipping labels with Pro."
-msgstr "Bekijk en download verzendlabels met Pro."
-
 #: includes/admin_order_modifications.php:96
+msgid ""
+"Created — your customer already has their prepaid label (order page + email)."
+msgstr ""
+"Aangemaakt — uw klant heeft het vooruitbetaalde label al (bestelpagina + e-"
+"mail)."
+
+#: includes/admin_order_modifications.php:97
+msgid "View, download and batch-print labels here with Pro."
+msgstr "Bekijk, download en print labels hier in bulk met Pro."
+
+#: includes/admin_order_modifications.php:101
 #: includes/email-shipping-info.php:63 includes/email-shipping-info.php:88
 msgid "Tracking Number:"
 msgstr "Traceringsnummer:"
 
-#: includes/admin_order_modifications.php:105
-msgid "See tracking numbers and links with Pro."
-msgstr "Bekijk traceringsnummers en links met Pro."
+#: includes/admin_order_modifications.php:110
+msgid "Active for this shipment."
+msgstr "Actief voor deze zending."
 
-#: includes/admin_order_modifications.php:109
+#: includes/admin_order_modifications.php:111
+msgid "See the tracking number and live status here with Pro."
+msgstr "Bekijk hier het traceringsnummer en de live status met Pro."
+
+#: includes/admin_order_modifications.php:115
 msgid "Shipment ID:"
 msgstr "Zending-ID:"
 
-#: includes/admin_order_modifications.php:115
+#: includes/admin_order_modifications.php:121
 msgid "Shipping Label Error"
 msgstr "Fout bij verzendlabel"
 
-#: includes/admin_order_modifications.php:121
+#: includes/admin_order_modifications.php:127
 msgid "Order Weight:"
 msgstr "Gewicht van bestelling:"
 
-#: includes/admin_order_modifications.php:139
+#: includes/admin_order_modifications.php:145
 msgid "* Send \"Order Created\" Email"
 msgstr "* E-mail \"Bestelling aangemaakt\" verzenden"
 
-#: includes/admin_order_modifications.php:140
+#: includes/admin_order_modifications.php:146
 msgid "* Send \"Order Received\" Email"
 msgstr "* E-mail \"Bestelling ontvangen\" verzenden"
 
-#: includes/admin_order_modifications.php:141
+#: includes/admin_order_modifications.php:147
 msgid "* Send \"Order Completed\" Email"
 msgstr "* E-mail \"Bestelling voltooid\" verzenden"
 
-#: includes/admin_order_modifications.php:144
+#: includes/admin_order_modifications.php:150
 msgid "* Send \"Payment Pending Customer Approval\" Email"
 msgstr ""
 "* E-mail \"Betaling in afwachting van goedkeuring door klant\" verzenden"
 
-#: includes/admin_order_modifications.php:146
+#: includes/admin_order_modifications.php:152
 msgid "* Refund Shipping Label (EasyPost)"
 msgstr "* Verzendlabel terugbetalen (EasyPost)"
 
-#: includes/admin_order_modifications.php:162
+#: includes/admin_order_modifications.php:168
 msgid "\"Order Processing\" Email Sent"
 msgstr "E-mail \"Bestelling in behandeling\" verzonden"
 
-#: includes/admin_order_modifications.php:170
+#: includes/admin_order_modifications.php:176
 msgid "\"Order Created\" Email Resent"
 msgstr "E-mail \"Bestelling aangemaakt\" opnieuw verzonden"
 
-#: includes/admin_order_modifications.php:178
+#: includes/admin_order_modifications.php:184
 msgid "\"Order Completed\" Email Sent"
 msgstr "E-mail \"Bestelling voltooid\" verzonden"
 
-#: includes/admin_order_modifications.php:185
+#: includes/admin_order_modifications.php:191
 msgid "Your order is ready for review.  Please click the order number below."
 msgstr ""
 "Uw bestelling is gereed voor beoordeling.  Klik op het onderstaande "
 "bestelnummer."
 
-#: includes/admin_order_modifications.php:188
+#: includes/admin_order_modifications.php:194
 msgid "\"Order Pending Review Approval\" Email Sent"
 msgstr "E-mail \"Bestelling in afwachting van beoordeling\" verzonden"
 
-#: includes/admin_order_modifications.php:196
+#: includes/admin_order_modifications.php:202
 msgid "Shipping label refund failed: No shipment ID found."
 msgstr "Terugbetaling van verzendlabel mislukt: geen zending-ID gevonden."
 
 #. translators: 1: refund status, 2: EasyPost shipment ID
-#: includes/admin_order_modifications.php:205
+#: includes/admin_order_modifications.php:211
 #, php-format
 msgid "Shipping label refund requested. Status: %1$s (Shipment: %2$s)"
 msgstr ""
 "Terugbetaling van verzendlabel aangevraagd. Status: %1$s (Zending: %2$s)"
 
 #. translators: %s: refund error detail
-#: includes/admin_order_modifications.php:208
+#: includes/admin_order_modifications.php:214
 #, php-format
 msgid "Shipping label refund failed: %s"
 msgstr "Terugbetaling van verzendlabel mislukt: %s"
 
-#: includes/cart.php:74
+#: includes/cart.php:72
+msgid "This item is available for trade-in only and cannot be purchased."
+msgstr ""
+"Dit artikel is alleen beschikbaar voor inruil en kan niet worden gekocht."
+
+#: includes/cart.php:107
 msgid ""
 "Your cart contains items to buy. Please check out or empty your cart before "
 "starting a trade-in."
 msgstr ""
+"Uw winkelwagen bevat artikelen om te kopen. Reken af of leeg uw winkelwagen "
+"voordat u een inruil start."
 
-#: includes/cart.php:78
+#: includes/cart.php:111
 msgid ""
 "Your cart contains a trade-in. Please complete or empty it before adding "
 "items to buy."
 msgstr ""
+"Uw winkelwagen bevat een inruil. Rond deze af of leeg de winkelwagen voordat "
+"u artikelen om te kopen toevoegt."
 
-#: includes/cart.php:96
+#: includes/cart.php:129
 msgid "Type"
-msgstr ""
+msgstr "Type"
 
-#: includes/cart.php:97
+#: includes/cart.php:130
 msgid "Trade-in"
-msgstr ""
+msgstr "Inruil"
 
-#: includes/cart.php:184
+#: includes/cart.php:220 includes/cart.php:231
 msgid ""
 "You are selling these items to us — you will be paid after we receive and "
 "inspect them."
 msgstr ""
+"U verkoopt deze artikelen aan ons — u wordt betaald nadat wij ze hebben "
+"ontvangen en geïnspecteerd."
 
 #: includes/cart_to_order_conversion.php:24
 msgid "Error obtaining shipping label:"
 msgstr "Fout bij het verkrijgen van verzendlabel:"
 
-#: includes/cart_to_order_conversion.php:31
+#: includes/cart_to_order_conversion.php:32
 msgid "Print Shipping Label"
 msgstr "Verzendlabel afdrukken"
 
-#: includes/cart_to_order_conversion.php:36
+#: includes/cart_to_order_conversion.php:37
 msgid "Download Shipping Label"
 msgstr "Verzendlabel downloaden"
 
-#: includes/cart_to_order_conversion.php:47
+#: includes/cart_to_order_conversion.php:51
 msgid "Track Shipment"
 msgstr "Zending traceren"
 
-#: includes/cart_to_order_conversion.php:55
+#: includes/cart_to_order_conversion.php:60
 msgid "Track your shipment in real-time with Pro."
 msgstr "Traceer uw zending in realtime met Pro."
 
 #. translators: %s: shipping method name (e.g. Local pickup)
-#: includes/cart_to_order_conversion.php:67
+#: includes/cart_to_order_conversion.php:70
 #, php-format
 msgid "%s instructions"
 msgstr "Instructies voor %s"
 
-#: includes/cart_to_order_conversion.php:82
+#: includes/cart_to_order_conversion.php:85
 msgid "Customer Disapproved"
 msgstr "Klant heeft afgekeurd"
 
 #. translators: %s: current order status
-#: includes/cart_to_order_conversion.php:88
+#: includes/cart_to_order_conversion.php:91
 #, php-format
 msgid "Your Current Status is: %s"
 msgstr "Uw huidige status is: %s"
 
 #. translators: %s: order total with currency symbol
-#: includes/cart_to_order_conversion.php:115
+#: includes/cart_to_order_conversion.php:119
 #, php-format
 msgid "I approve this order for %s"
 msgstr "Ik keur deze bestelling goed voor %s"
 
-#: includes/cart_to_order_conversion.php:123
+#: includes/cart_to_order_conversion.php:127
 msgid "I DO NOT approve this order"
 msgstr "Ik keur deze bestelling NIET goed"
 
 #. translators: %s: address validation error detail
-#: includes/cart_to_order_conversion.php:230
+#: includes/cart_to_order_conversion.php:236
 #, php-format
 msgid "Shipping Validation Error: %s"
 msgstr "Fout bij verzendvalidatie: %s"
 
-#: includes/class-wcpti-admin-notices.php:39
+#: includes/class-wcpti-admin-notices.php:67
 msgid ""
 "<strong>Gyta BuyBack</strong> requires WooCommerce to be installed and "
 "activated."
@@ -643,7 +915,7 @@ msgstr ""
 "geactiveerd is."
 
 #. translators: 1: required WooCommerce version, 2: current WooCommerce version
-#: includes/class-wcpti-admin-notices.php:52
+#: includes/class-wcpti-admin-notices.php:80
 #, php-format
 msgid ""
 "<strong>Gyta BuyBack</strong> requires WooCommerce %1$s or later. You are "
@@ -652,8 +924,41 @@ msgstr ""
 "<strong>Gyta BuyBack</strong> vereist WooCommerce %1$s of hoger. U gebruikt "
 "%2$s."
 
+#. translators: 1: number of days remaining, 2: settings page URL
+#: includes/class-wcpti-admin-notices.php:120
+#, php-format
+msgid ""
+"<strong>Gyta BuyBack</strong> — EasyPost webhooks now need a signing secret. "
+"Tracking updates keep working for %1$d more day. <a href=\"%2$s\">Copy your "
+"secret</a> into your EasyPost webhook settings."
+msgid_plural ""
+"<strong>Gyta BuyBack</strong> — EasyPost webhooks now need a signing secret. "
+"Tracking updates keep working for %1$d more days. <a href=\"%2$s\">Copy your "
+"secret</a> into your EasyPost webhook settings."
+msgstr[0] ""
+"<strong>Gyta BuyBack</strong> — EasyPost-webhooks hebben nu een "
+"ondertekeningssleutel nodig. Trackingupdates werken nog %1$d dag. <a "
+"href=\"%2$s\">Kopieer je sleutel</a> naar je EasyPost-webhookinstellingen."
+msgstr[1] ""
+"<strong>Gyta BuyBack</strong> — EasyPost-webhooks hebben nu een "
+"ondertekeningssleutel nodig. Trackingupdates werken nog %1$d dagen. <a "
+"href=\"%2$s\">Kopieer je sleutel</a> naar je EasyPost-webhookinstellingen."
+
+#: includes/class-wcpti-admin-notices.php:144
+msgid "the order total"
+msgstr "het ordertotaal"
+
+#. translators: 1: insured value, 2: settings page URL
+#: includes/class-wcpti-admin-notices.php:150
+#, php-format
+msgid ""
+"<strong>Gyta BuyBack</strong> — shipping insurance now works (it never "
+"applied before this update). New labels are insured for %1$s and EasyPost "
+"bills the premium. <a href=\"%2$s\">Change or switch it off</a>."
+msgstr "<strong>Gyta BuyBack</strong> — verzendverzekering werkt nu (vóór deze update werd die nooit toegepast). Nieuwe labels zijn verzekerd voor %1$s en EasyPost brengt de premie in rekening. <a href=\"%2$s\">Wijzigen of uitschakelen</a>."
+
 #. translators: %s: Gyta BuyBack settings page URL
-#: includes/class-wcpti-admin-notices.php:68
+#: includes/class-wcpti-admin-notices.php:165
 #, php-format
 msgid ""
 "<strong>Gyta BuyBack</strong> — No EasyPost API key configured. <a "
@@ -662,148 +967,1059 @@ msgstr ""
 "<strong>Gyta BuyBack</strong> — Geen EasyPost-API-sleutel geconfigureerd. <a "
 "href=\"%s\">Voeg uw API-sleutel toe</a> om verzendlabels in te schakelen."
 
-#: includes/class-wcpti-admin-notices.php:126
+#. translators: 1: Gyta dashboard URL (sample-product button), 2: new-product URL
+#: includes/class-wcpti-admin-notices.php:186
+#, php-format
+msgid ""
+"<strong>Gyta BuyBack</strong> — No buyback products yet, so there is nothing "
+"customers can trade in. <a href=\"%1$s\">Create a sample product in one "
+"click</a> or <a href=\"%2$s\">add your own</a> — the product price is what "
+"you pay the customer."
+msgstr ""
+"<strong>Gyta BuyBack</strong> — Nog geen terugkoopproducten, dus klanten "
+"kunnen niets inruilen. <a href=\"%1$s\">Maak met één klik een "
+"voorbeeldproduct aan</a> of <a href=\"%2$s\">voeg uw eigen product toe</a> — "
+"de productprijs is wat u de klant betaalt."
+
+#. translators: %s: WooCommerce payments settings URL
+#: includes/class-wcpti-admin-notices.php:198
+#, php-format
+msgid ""
+"<strong>Gyta BuyBack</strong> — No payout method is enabled, so customers "
+"can't choose how to get paid. <a href=\"%s\">Enable Check or PayPal</a> to "
+"start accepting trade-ins."
+msgstr ""
+"<strong>Gyta BuyBack</strong> — Er is geen uitbetalingsmethode ingeschakeld, "
+"dus klanten kunnen niet kiezen hoe ze betaald willen worden. <a "
+"href=\"%s\">Schakel cheque of PayPal in</a> om inruilingen te accepteren."
+
+#. translators: 1: upgrade/trial URL, 2: upgrade/trial CTA text
+#: includes/class-wcpti-admin-notices.php:219
+#, php-format
+msgid ""
+"<strong>First shipping label created 🎉</strong> — your customer already has "
+"their prepaid label. See what Pro adds: live tracking, re-quotes, and batch "
+"labels. <a href=\"%1$s\">%2$s</a>"
+msgstr ""
+"<strong>Eerste verzendlabel aangemaakt 🎉</strong> — uw klant heeft het "
+"vooruitbetaalde label al. Ontdek wat Pro toevoegt: live tracering, herziene "
+"biedingen en batchlabels. <a href=\"%1$s\">%2$s</a>"
+
+#: includes/class-wcpti-admin-notices.php:275
 msgid "Invalid nonce"
 msgstr "Ongeldige nonce"
 
-#: includes/class-wcpti-batch-shipping.php:145
+#: includes/class-wcpti-batch-shipping.php:156
+msgid ""
+"Batch shipping: the label could not be created. Try again from the Batch "
+"labels screen."
+msgstr ""
+"Bulkverzending: het label kon niet worden aangemaakt. Probeer het opnieuw "
+"via het scherm Bulklabels."
+
+#: includes/class-wcpti-batch-shipping.php:201
 msgid "No shipment IDs provided"
 msgstr "Geen zending-ID's opgegeven"
 
-#: includes/class-wcpti-batch-shipping.php:150
+#: includes/class-wcpti-batch-shipping.php:206
 msgid "EasyPost SDK not available"
 msgstr "EasyPost-SDK niet beschikbaar"
 
-#. translators: 1: opening link tag, 2: closing link tag
-#: includes/class-wcpti-batch-shipping.php:226
-#, php-format
-msgid "Scan form created! %1$sDownload Scan Form (PDF)%2$s"
-msgstr "Scanformulier aangemaakt! %1$sScanformulier downloaden (PDF)%2$s"
+#: includes/class-wcpti-batch-shipping.php:324
+msgid ""
+"Your selection spans multiple carriers, so one scan form was created per "
+"carrier:"
+msgstr ""
+"Uw selectie omvat meerdere vervoerders, daarom is er per vervoerder één "
+"scanformulier aangemaakt:"
 
-#: includes/class-wcpti-batch-shipping.php:230
+#. translators: 1: carrier name + shipment count, 2: opening link tag, 3: closing link tag
+#: includes/class-wcpti-batch-shipping.php:332
+#, php-format
+msgid "Scan form created%1$s — %2$sDownload Scan Form (PDF)%3$s"
+msgstr "Scanformulier aangemaakt%1$s — %2$sScanformulier downloaden (PDF)%3$s"
+
+#: includes/class-wcpti-batch-shipping.php:341
+msgid "Some carriers could not be processed:"
+msgstr "Sommige vervoerders konden niet worden verwerkt:"
+
+#: includes/class-wcpti-batch-shipping.php:346
 msgid "Scan form error:"
 msgstr "Fout bij scanformulier:"
 
-#. translators: 1: created count, 2: failed count, 3: skipped count
-#: includes/class-wcpti-batch-shipping.php:237
+#. translators: 1: queued count, 2: skipped count
+#: includes/class-wcpti-batch-shipping.php:362
 #, php-format
-msgid "Batch complete: %1$d labels created, %2$d failed, %3$d skipped."
-msgstr ""
-"Batch voltooid: %1$d labels aangemaakt, %2$d mislukt, %3$d overgeslagen."
+msgid "%1$d label(s) queued, %2$d skipped."
+msgstr "%1$d label(s) in de wachtrij, %2$d overgeslagen."
+
+#. translators: %d: estimated minutes
+#: includes/class-wcpti-batch-shipping.php:364
+#, php-format
+msgid ""
+"They are bought in the background — this usually takes about %d minute. "
+"Reload this page to see them arrive; any failure is written to the order as "
+"a note."
+msgid_plural ""
+"They are bought in the background — this usually takes about %d minutes. "
+"Reload this page to see them arrive; any failure is written to the order as "
+"a note."
+msgstr[0] "Ze worden op de achtergrond gekocht — dit duurt meestal ongeveer %d minuut. Herlaad deze pagina om ze te zien; fouten komen als ordernotitie te staan."
+msgstr[1] "Ze worden op de achtergrond gekocht — dit duurt meestal ongeveer %d minuten. Herlaad deze pagina om ze te zien; fouten komen als ordernotitie te staan."
+
+#. translators: %d: number of labels still queued
+#: includes/class-wcpti-batch-shipping.php:382
+#, php-format
+msgid "%d label is still being bought in the background."
+msgid_plural "%d labels are still being bought in the background."
+msgstr[0] "%d label wordt nog op de achtergrond gekocht."
+msgstr[1] "%d labels worden nog op de achtergrond gekocht."
+
+#. translators: %d: number of labels still queued
+#: includes/class-wcpti-batch-shipping.php:383
+msgid "Reload"
+msgstr "Herladen"
 
 #. translators: %d: number of orders
-#: includes/class-wcpti-batch-shipping.php:241
+#: includes/class-wcpti-batch-shipping.php:387
 #, php-format
 msgid "Orders Needing Labels (%d)"
 msgstr "Bestellingen die labels nodig hebben (%d)"
 
-#: includes/class-wcpti-batch-shipping.php:243
+#: includes/class-wcpti-batch-shipping.php:389
 msgid "No pending orders need shipping labels."
 msgstr "Er zijn geen openstaande bestellingen die verzendlabels nodig hebben."
 
-#: includes/class-wcpti-batch-shipping.php:273
+#: includes/class-wcpti-batch-shipping.php:419
 msgid "Create Labels for Selected Orders"
 msgstr "Labels aanmaken voor geselecteerde bestellingen"
 
-#: includes/class-wcpti-batch-shipping.php:286
+#: includes/class-wcpti-batch-shipping.php:432
 msgid "No orders with shipping labels yet."
 msgstr "Nog geen bestellingen met verzendlabels."
 
-#: includes/class-wcpti-batch-shipping.php:315
+#: includes/class-wcpti-batch-shipping.php:461
 msgid "View"
 msgstr "Bekijken"
 
-#: includes/class-wcpti-batch-shipping.php:321
+#: includes/class-wcpti-batch-shipping.php:467
 msgid "Generate Scan Form for Selected"
 msgstr "Scanformulier genereren voor geselecteerde"
 
+#: includes/class-wcpti-catalog-import.php:50
+msgid "Could not read the uploaded file."
+msgstr "Kon het geüploade bestand niet lezen."
+
+#: includes/class-wcpti-catalog-import.php:55
+msgid "The file is empty."
+msgstr "Het bestand is leeg."
+
+#. translators: %s: column name
+#: includes/class-wcpti-catalog-import.php:68
+#, php-format
+msgid ""
+"Missing required column \"%s\". Download the sample CSV for the expected "
+"format."
+msgstr ""
+"Verplichte kolom \"%s\" ontbreekt. Download de voorbeeld-CSV voor het "
+"verwachte formaat."
+
+#. translators: %d: CSV line number
+#: includes/class-wcpti-catalog-import.php:152
+#, php-format
+msgid "Line %d: missing model."
+msgstr "Regel %d: model ontbreekt."
+
+#. translators: 1: CSV line number, 2: model
+#: includes/class-wcpti-catalog-import.php:157
+#, php-format
+msgid "Line %1$d (%2$s): invalid price."
+msgstr "Regel %1$d (%2$s): ongeldige prijs."
+
+#. translators: 1: CSV line number, 2: capability value
+#: includes/class-wcpti-catalog-import.php:162
+#, php-format
+msgid ""
+"Line %1$d: unknown capability \"%2$s\" (use sell, buyback, both, or leave "
+"empty)."
+msgstr ""
+"Regel %1$d: onbekende capability \"%2$s\" (gebruik sell, buyback, both, of "
+"laat leeg)."
+
+#. translators: %s: model name
+#: includes/class-wcpti-catalog-import.php:193
+#, php-format
+msgid ""
+"\"%s\": multiple products share this exact title — add a sku column to "
+"disambiguate. Skipped."
+msgstr ""
+"\"%s\": meerdere producten hebben exact deze titel — voeg een sku-kolom toe "
+"om onderscheid te maken. Overgeslagen."
+
+#. translators: %s: model name
+#: includes/class-wcpti-catalog-import.php:202
+#, php-format
+msgid ""
+"\"%s\": the CSV has conditions but the existing product is simple — convert "
+"it manually or drop the condition column. Skipped."
+msgstr ""
+"\"%s\": de CSV bevat condities, maar het bestaande product is enkelvoudig — "
+"zet het handmatig om of verwijder de conditiekolom. Overgeslagen."
+
+#. translators: %s: model name
+#: includes/class-wcpti-catalog-import.php:207
+#, php-format
+msgid ""
+"\"%s\": the existing product has condition variations but the CSV row has "
+"none — add condition values. Skipped."
+msgstr ""
+"\"%s\": het bestaande product heeft conditievariaties, maar de CSV-regel "
+"niet — voeg conditiewaarden toe. Overgeslagen."
+
+#. translators: 1: CSV line number, 2: model
+#: includes/class-wcpti-catalog-import.php:281
+#, php-format
+msgid ""
+"Line %1$d (%2$s): mixed rows — this device has conditions, so every row "
+"needs one."
+msgstr ""
+"Regel %1$d (%2$s): gemengde regels — dit apparaat heeft condities, dus elke "
+"regel moet er één hebben."
+
+#: includes/class-wcpti-catalog-import.php:325
+msgid "Catalog import is a Pro feature."
+msgstr "Catalogusimport is een Pro-functie."
+
+#. translators: 1: cap, 2: number of skipped rows
+#: includes/class-wcpti-catalog-import.php:362
+#, php-format
+msgid ""
+"File exceeds the %1$d-row cap — %2$d row(s) were not processed. Split the "
+"file and import again."
+msgstr ""
+"Het bestand overschrijdt de limiet van %1$d regels — %2$d regel(s) zijn niet "
+"verwerkt. Splits het bestand en importeer opnieuw."
+
+#: includes/class-wcpti-catalog-import.php:401
+msgid "Dry run complete (nothing was saved):"
+msgstr "Proefrun voltooid (er is niets opgeslagen):"
+
+#. translators: 1: created count, 2: updated count, 3: error count
+#: includes/class-wcpti-catalog-import.php:404
+#, php-format
+msgid "%1$d device(s) would be created, %2$d updated, %3$d error(s)."
+msgstr ""
+"%1$d apparaat/apparaten zouden worden aangemaakt, %2$d bijgewerkt, %3$d "
+"fout(en)."
+
+#: includes/class-wcpti-catalog-import.php:411
+msgid "Changes are live."
+msgstr "De wijzigingen zijn doorgevoerd."
+
+#: includes/class-wcpti-catalog-import.php:416
+msgid "No file was uploaded — choose a CSV and try again."
+msgstr "Er is geen bestand geüpload — kies een CSV en probeer opnieuw."
+
+#: includes/class-wcpti-catalog-import.php:421
+msgid "Rows that need attention:"
+msgstr "Regels die aandacht vragen:"
+
+#. translators: %d: number of additional errors
+#: includes/class-wcpti-catalog-import.php:427
+#, php-format
+msgid "… and %d more."
+msgstr "… en nog %d meer."
+
+#: includes/class-wcpti-catalog-import.php:435
+msgid ""
+"Load your whole trade-in price list from a CSV: one row per device + "
+"condition. Matching products (by sku, or exact title) are updated, new ones "
+"are created, and nothing is ever deleted. Start with a dry run — it shows "
+"exactly what would happen."
+msgstr ""
+"Laad je volledige inruilprijslijst vanuit een CSV: één regel per apparaat + "
+"conditie. Overeenkomende producten (op sku of exacte titel) worden "
+"bijgewerkt, nieuwe worden aangemaakt en er wordt nooit iets verwijderd. "
+"Begin met een proefrun — die laat precies zien wat er zou gebeuren."
+
+#: includes/class-wcpti-catalog-import.php:439
+msgid "Download sample CSV"
+msgstr "Voorbeeld-CSV downloaden"
+
+#: includes/class-wcpti-catalog-import.php:446
+msgid "Dry run"
+msgstr "Proefrun"
+
+#: includes/class-wcpti-catalog-import.php:446
+msgid "preview the result without saving anything"
+msgstr "bekijk het resultaat zonder iets op te slaan"
+
+#: includes/class-wcpti-catalog-import.php:448
+msgid "Import catalog"
+msgstr "Catalogus importeren"
+
 #. translators: %s: refund status
-#: includes/class-wcpti-cli.php:269
+#: includes/class-wcpti-cli.php:274
 #, php-format
 msgid "Label refund via WP-CLI. Status: %s"
 msgstr "Labelterugbetaling via WP-CLI. Status: %s"
 
-#: includes/class-wcpti-easypost-client.php:325
+#: includes/class-wcpti-easypost-client.php:494
+msgid "Return label (store → customer) created via EasyPost."
+msgstr "Retourlabel (winkel → klant) aangemaakt via EasyPost."
+
+#: includes/class-wcpti-easypost-client.php:496
+msgid "Trade-in kit label (store → customer) created via EasyPost."
+msgstr "Inruilkit-label (winkel → klant) aangemaakt via EasyPost."
+
+#: includes/class-wcpti-easypost-client.php:498
 msgid "Shipping label created via EasyPost SDK."
 msgstr "Verzendlabel aangemaakt via EasyPost-SDK."
 
 #. translators: 1: opening link tag, 2: closing link tag
-#: includes/class-wcpti-easypost-client.php:329
+#: includes/class-wcpti-easypost-client.php:503
 #, php-format
 msgid "Label: %1$sDownload / Print Label%2$s"
 msgstr "Label: %1$sLabel downloaden / afdrukken%2$s"
 
 #. translators: %s: tracking code
-#: includes/class-wcpti-easypost-client.php:333
+#: includes/class-wcpti-easypost-client.php:507
 #, php-format
 msgid "Tracking: %s"
 msgstr "Tracering: %s"
 
 #. translators: 1: rate amount, 2: carrier name, 3: service level
-#: includes/class-wcpti-easypost-client.php:337
+#: includes/class-wcpti-easypost-client.php:511
 #, php-format
 msgid "Rate: $%1$s (%2$s %3$s)"
 msgstr "Tarief: $%1$s (%2$s %3$s)"
 
-#: includes/device_details.php:59
-msgid "Like New"
-msgstr ""
+#. translators: 1: queued count, 2: skipped count
+#: includes/class-wcpti-payouts-queue.php:150
+#, php-format
+msgid "%1$d payout(s) queued, %2$d skipped."
+msgstr "%1$d uitbetaling(en) in de wachtrij gezet, %2$d overgeslagen."
 
-#: includes/device_details.php:60
-msgid "Good"
+#: includes/class-wcpti-payouts-queue.php:154
+msgid "Queued payouts are sent by the background scheduler within a minute."
 msgstr ""
+"Uitbetalingen in de wachtrij worden binnen een minuut verstuurd door de "
+"achtergrondplanner."
 
-#: includes/device_details.php:61
-msgid "Fair"
+#: includes/class-wcpti-payouts-queue.php:160
+msgid "PayPal SANDBOX mode"
+msgstr "PayPal SANDBOX-modus"
+
+#: includes/class-wcpti-payouts-queue.php:160
+#: includes/class-wcpti-payouts-queue.php:163
+msgid "payouts are test transactions. Switch off Sandbox below for real money."
 msgstr ""
+"uitbetalingen zijn testtransacties. Zet Sandbox hieronder uit voor echt geld."
 
-#: includes/device_details.php:62
-msgid "Broken / For Parts"
+#: includes/class-wcpti-payouts-queue.php:163
+msgid "Wise SANDBOX mode"
+msgstr "Wise SANDBOX-modus"
+
+#: includes/class-wcpti-payouts-queue.php:166
+msgid ""
+"Connect PayPal Payouts or Wise in the settings above, and eligible orders "
+"will appear here ready to pay in one click."
 msgstr ""
+"Koppel PayPal Payouts of Wise in de instellingen hierboven; bestellingen die "
+"in aanmerking komen verschijnen hier, klaar om met één klik uit te betalen."
 
-#: includes/device_details.php:99 includes/device_details.php:246
+#: includes/class-wcpti-payouts-queue.php:206
+msgid "No orders are waiting for a payout right now."
+msgstr "Er wachten op dit moment geen bestellingen op een uitbetaling."
+
+#: includes/class-wcpti-payouts-queue.php:212
+msgid "Select at least one order."
+msgstr "Selecteer minstens één bestelling."
+
+#: includes/class-wcpti-payouts-queue.php:212
+msgid "Send REAL money for the selected orders?"
+msgstr "ECHT geld versturen voor de geselecteerde bestellingen?"
+
+#: includes/class-wcpti-payouts-queue.php:212
+msgid "payout(s), total"
+msgstr "uitbetaling(en), totaal"
+
+#: includes/class-wcpti-payouts-queue.php:235
+msgid "FAILED — resending re-keys"
+msgstr "MISLUKT — opnieuw versturen genereert een nieuwe sleutel"
+
+#: includes/class-wcpti-payouts-queue.php:249
+msgid "Send selected payouts"
+msgstr "Geselecteerde uitbetalingen versturen"
+
+#: includes/class-wcpti-payouts-queue.php:266
+msgid "Recent payouts"
+msgstr "Recente uitbetalingen"
+
+#: includes/class-wcpti-payouts-queue.php:268
+#: includes/class-wcpti-payouts.php:723
+msgid "Queued"
+msgstr "In wachtrij"
+
+#: includes/class-wcpti-payouts-queue.php:271
+#: includes/class-wcpti-payouts.php:726
+msgid "Unclaimed"
+msgstr "Niet opgeëist"
+
+#: includes/class-wcpti-payouts-queue.php:272
+#: includes/class-wcpti-payouts.php:727
+msgid "Failed"
+msgstr "Mislukt"
+
+#: includes/class-wcpti-payouts-queue.php:280
+msgid "Amount"
+msgstr "Bedrag"
+
+#: includes/class-wcpti-payouts-queue.php:282
+#: includes/class-wcpti-payouts.php:747
+msgid "Transaction"
+msgstr "Transactie"
+
+#: includes/class-wcpti-payouts-queue.php:309
+msgid ""
+"This money is CLAIMABLE at PayPal. It will be CANCELLED there first, then "
+"resent — continue?"
+msgstr ""
+"Dit geld is OPEISBAAR bij PayPal. Het wordt daar eerst GEANNULEERD en daarna "
+"opnieuw verstuurd — doorgaan?"
+
+#: includes/class-wcpti-payouts-queue.php:310
+msgid "Cancel & resend"
+msgstr "Annuleren & opnieuw versturen"
+
+#. translators: %s: last recorded payout error
+#: includes/class-wcpti-payouts-queue.php:313
+#, php-format
+msgid ""
+"This payout MAY ALREADY HAVE BEEN SENT: \"%s\". Only continue if you have "
+"verified in the provider dashboard that the money did NOT go out. Resend "
+"under a new key?"
+msgstr ""
+"Deze uitbetaling is MOGELIJK AL VERSTUURD: \"%s\". Ga alleen door als je in "
+"het dashboard van de provider hebt gecontroleerd dat het geld NIET is "
+"uitgegaan. Opnieuw versturen onder een nieuwe sleutel?"
+
+#: includes/class-wcpti-payouts-queue.php:314
+msgid "Verify & retry"
+msgstr "Controleren & opnieuw proberen"
+
+#: includes/class-wcpti-payouts-queue.php:316
+msgid "Retry this payout under a NEW idempotency key?"
+msgstr ""
+"Deze uitbetaling opnieuw proberen onder een NIEUWE idempotentiesleutel?"
+
+#: includes/class-wcpti-payouts-queue.php:317
+msgid "Retry"
+msgstr "Opnieuw proberen"
+
+#: includes/class-wcpti-payouts-queue.php:337
+msgid "Accounting export"
+msgstr "Boekhoudexport"
+
+#: includes/class-wcpti-payouts-queue.php:338
+msgid ""
+"Download payout history as a QuickBooks-friendly CSV for your bookkeeper."
+msgstr ""
+"Download de uitbetalingsgeschiedenis als QuickBooks-vriendelijke CSV voor je "
+"boekhouder."
+
+#: includes/class-wcpti-payouts-queue.php:342
+msgid "From"
+msgstr "Van"
+
+#: includes/class-wcpti-payouts-queue.php:343
+msgid "To"
+msgstr "Tot"
+
+#: includes/class-wcpti-payouts-queue.php:344
+msgid "Paid only"
+msgstr "Alleen betaald"
+
+#: includes/class-wcpti-payouts-queue.php:345
+msgid "Download CSV"
+msgstr "CSV downloaden"
+
+#: includes/class-wcpti-payouts-queue.php:358
+#: includes/class-wcpti-payouts-queue.php:392
+#: includes/class-wcpti-payouts-queue.php:430
+#: includes/class-wcpti-payouts.php:202
+msgid "Payouts are a Pro feature."
+msgstr "Uitbetalingen zijn een Pro-functie."
+
+#: includes/class-wcpti-payouts-queue.php:468 includes/quiz.php:394
+#: includes/resale.php:84
+msgid "Condition assessment"
+msgstr "Conditiebeoordeling"
+
+#: includes/class-wcpti-payouts.php:107
+msgid ""
+"Payout had no pending background job — automatically rescheduled for a "
+"status check."
+msgstr ""
+"Voor de uitbetaling stond geen achtergrondtaak meer open — er is automatisch "
+"een statuscontrole opnieuw ingepland."
+
+#: includes/class-wcpti-payouts.php:206
+msgid "A payout for this order is already queued, in flight, or paid."
+msgstr ""
+"Er staat voor deze bestelling al een uitbetaling in de wachtrij, onderweg of "
+"betaald."
+
+#: includes/class-wcpti-payouts.php:211
+msgid ""
+"This payout is UNCLAIMED at the provider — use Retry on the Payouts tab, "
+"which cancels it before resending."
+msgstr ""
+"Deze uitbetaling is NIET OPGEËIST bij de provider — gebruik Opnieuw proberen "
+"op het tabblad Uitbetalingen; dat annuleert de uitbetaling voordat die "
+"opnieuw wordt verstuurd."
+
+#: includes/class-wcpti-payouts.php:214
+msgid ""
+"This payout may already have been sent — verify it in the provider "
+"dashboard, then use \"Verify & retry\" on the Payouts tab."
+msgstr ""
+"Deze uitbetaling is mogelijk al verstuurd — controleer dit in het dashboard "
+"van de provider en gebruik daarna \"Controleren & opnieuw proberen\" op het "
+"tabblad Uitbetalingen."
+
+#: includes/class-wcpti-payouts.php:218
+msgid "The payout amount is zero."
+msgstr "Het uitbetalingsbedrag is nul."
+
+#: includes/class-wcpti-payouts.php:222
+msgid ""
+"No payout provider can pay this order — check the Payouts settings and the "
+"order's payout details."
+msgstr ""
+"Geen enkele uitbetalingsprovider kan deze bestelling uitbetalen — controleer "
+"de Uitbetalingen-instellingen en de uitbetalingsgegevens van de bestelling."
+
+#. translators: 1: amount, 2: provider name, 3: trigger source
+#: includes/class-wcpti-payouts.php:238
+#, php-format
+msgid "Payout queued: %1$s via %2$s (%3$s)."
+msgstr "Uitbetaling in wachtrij: %1$s via %2$s (%3$s)."
+
+#: includes/class-wcpti-payouts.php:269
+msgid "Only failed or unclaimed payouts can be retried."
+msgstr ""
+"Alleen mislukte of niet-opgeëiste uitbetalingen kunnen opnieuw worden "
+"geprobeerd."
+
+#: includes/class-wcpti-payouts.php:272
+msgid ""
+"This payout may already have been sent — verify it in the provider dashboard "
+"first, then use \"Verify & retry\"."
+msgstr ""
+"Deze uitbetaling is mogelijk al verstuurd — controleer dit eerst in het "
+"dashboard van de provider en gebruik daarna \"Controleren & opnieuw "
+"proberen\"."
+
+#: includes/class-wcpti-payouts.php:280
+msgid ""
+"No PayPal payout item id is on file to cancel — cancel the unclaimed payout "
+"in your PayPal account, then use \"Verify & retry\"."
+msgstr ""
+"Er is geen PayPal payout-item-id bekend om te annuleren — annuleer de niet-"
+"opgeëiste uitbetaling in je PayPal-account en gebruik daarna \"Controleren & "
+"opnieuw proberen\"."
+
+#. translators: %s: error message
+#: includes/class-wcpti-payouts.php:287
+#, php-format
+msgid "Could not cancel the unclaimed payout: %s — nothing was resent."
+msgstr ""
+"Kon de niet-opgeëiste uitbetaling niet annuleren: %s — er is niets opnieuw "
+"verstuurd."
+
+#: includes/class-wcpti-payouts.php:291
+msgid ""
+"Unclaimed PayPal payout cancelled — the money returns to your account before "
+"the resend."
+msgstr ""
+"Niet-opgeëiste PayPal-uitbetaling geannuleerd — het geld komt terug op je "
+"account vóór het opnieuw versturen."
+
+#. translators: %s: error message
+#: includes/class-wcpti-payouts.php:334
+#, php-format
+msgid "Automatic payout not queued: %s"
+msgstr "Automatische uitbetaling niet in de wachtrij gezet: %s"
+
+#: includes/class-wcpti-payouts.php:383
+msgid ""
+"PayPal reports this payout was already sent, but no batch id is on file. "
+"Verify it in your PayPal account before retrying."
+msgstr ""
+"PayPal meldt dat deze uitbetaling al is verstuurd, maar er is geen batch-id "
+"bekend. Controleer dit in je PayPal-account voordat je het opnieuw probeert."
+
+#: includes/class-wcpti-payouts.php:413
+msgid "Unknown payout provider."
+msgstr "Onbekende uitbetalingsprovider."
+
+#: includes/class-wcpti-payouts.php:418
+msgid "Unknown error."
+msgstr "Onbekende fout."
+
+#. translators: %s: error message
+#: includes/class-wcpti-payouts.php:422
+#, php-format
+msgid ""
+"Payout attempt hit a network error (%s) — checking with the provider before "
+"anything is resent."
+msgstr ""
+"De uitbetalingspoging liep tegen een netwerkfout aan (%s) — we controleren "
+"bij de provider voordat er iets opnieuw wordt verstuurd."
+
+#: includes/class-wcpti-payouts.php:449
+msgid "Queued payout had no pending job — rescheduled automatically."
+msgstr ""
+"Uitbetaling in de wachtrij had geen openstaande taak — automatisch opnieuw "
+"ingepland."
+
+#: includes/class-wcpti-payouts.php:467
+msgid ""
+"The payout attempt did not return a PayPal batch id. Verify in your PayPal "
+"account whether it was sent before retrying."
+msgstr ""
+"De uitbetalingspoging leverde geen PayPal-batch-id op. Controleer in je "
+"PayPal-account of de uitbetaling is verstuurd voordat je het opnieuw "
+"probeert."
+
+#: includes/class-wcpti-payouts.php:480
+msgid ""
+"The payout attempt did not return a Wise transfer id. Verify in your Wise "
+"account whether it was sent before retrying."
+msgstr ""
+"De uitbetalingspoging leverde geen Wise-transfer-id op. Controleer in je "
+"Wise-account of de uitbetaling is verstuurd voordat je het opnieuw probeert."
+
+#: includes/class-wcpti-payouts.php:499
+msgid ""
+"Gave up checking after 30 days — verify this payout in the provider "
+"dashboard before retrying."
+msgstr ""
+"Na 30 dagen gestopt met controleren — controleer deze uitbetaling in het "
+"dashboard van de provider voordat je het opnieuw probeert."
+
+#: includes/class-wcpti-payouts.php:515
+msgid ""
+"PayPal payout is UNCLAIMED — the customer has no PayPal account for that "
+"email. PayPal holds it for 30 days, then returns the money automatically. We "
+"keep checking daily."
+msgstr ""
+"PayPal-uitbetaling is NIET OPGEËIST — de klant heeft geen PayPal-account "
+"voor dat e-mailadres. PayPal houdt het geld 30 dagen vast en stort het "
+"daarna automatisch terug. We blijven dagelijks controleren."
+
+#. translators: %s: provider status code
+#: includes/class-wcpti-payouts.php:522
+#, php-format
+msgid ""
+"The provider reported a final failure state (%s). The money was not "
+"delivered."
+msgstr ""
+"De provider meldde een definitieve foutstatus (%s). Het geld is niet "
+"afgeleverd."
+
+#: includes/class-wcpti-payouts.php:528
+msgid ""
+"Still not final after 30 days — verify this payout in the provider dashboard "
+"before retrying."
+msgstr ""
+"Na 30 dagen nog steeds niet definitief — controleer deze uitbetaling in het "
+"dashboard van de provider voordat je het opnieuw probeert."
+
+#. translators: 1: amount, 2: provider name
+#: includes/class-wcpti-payouts.php:552
+#, php-format
+msgid "Your payout of %1$s has been sent via %2$s. 🎉"
+msgstr "Je uitbetaling van %1$s is verstuurd via %2$s. 🎉"
+
+#: includes/class-wcpti-payouts.php:567
+msgid "Payout confirmed sent — order completed automatically."
+msgstr "Uitbetaling bevestigd als verstuurd — bestelling automatisch afgerond."
+
+#. translators: %s: error message
+#: includes/class-wcpti-payouts.php:587
+#, php-format
+msgid "Payout FAILED: %s"
+msgstr "Uitbetaling MISLUKT: %s"
+
+#: includes/class-wcpti-payouts.php:687
+msgid "* Send payout now"
+msgstr "* Uitbetaling nu versturen"
+
+#. translators: %s: error message
+#: includes/class-wcpti-payouts.php:706
+#, php-format
+msgid "Payout not queued: %s"
+msgstr "Uitbetaling niet in de wachtrij gezet: %s"
+
+#: includes/class-wcpti-payouts.php:722
+msgid "Ready to send"
+msgstr "Klaar om te versturen"
+
+#: includes/class-wcpti-payouts.php:759 includes/onboarding.php:286
+#: includes/payment_methods.php:20
+msgid "PayPal"
+msgstr "PayPal"
+
+#: includes/class-wcpti-payouts.php:760 includes/settings.php:1017
+msgid "Wise"
+msgstr "Wise"
+
+#: includes/class-wcpti-paypal-payouts-client.php:94
+#: includes/class-wcpti-paypal-payouts-client.php:140
+msgid ""
+"PayPal authentication failed — check the Client ID and Secret in Payouts "
+"settings."
+msgstr ""
+"PayPal-authenticatie mislukt — controleer de Client-ID en Secret in de "
+"Uitbetalingen-instellingen."
+
+#: includes/class-wcpti-paypal-payouts-client.php:156
+msgid "No valid PayPal email address on this order."
+msgstr "Geen geldig PayPal-e-mailadres op deze bestelling."
+
+#: includes/class-wcpti-paypal-payouts-client.php:168
+msgid "You have received your trade-in payout"
+msgstr "Je hebt je inruiluitbetaling ontvangen"
+
+#. translators: %s: order number
+#: includes/class-wcpti-paypal-payouts-client.php:180
+#, php-format
+msgid "Trade-in payout for order %s"
+msgstr "Inruiluitbetaling voor bestelling %s"
+
+#: includes/class-wcpti-paypal-payouts-client.php:223
+msgid ""
+"PayPal refused the payout (403). Enable \"Payouts\" for this app on "
+"developer.paypal.com and make sure your PayPal business account is approved "
+"for Payouts."
+msgstr ""
+"PayPal weigerde de uitbetaling (403). Schakel \"Payouts\" in voor deze app "
+"op developer.paypal.com en zorg dat je zakelijke PayPal-account is "
+"goedgekeurd voor Payouts."
+
+#. translators: %d: HTTP status code
+#: includes/class-wcpti-paypal-payouts-client.php:265
+#, php-format
+msgid "PayPal status lookup failed (HTTP %d)."
+msgstr "Statusopvraag bij PayPal mislukt (HTTP %d)."
+
+#. translators: %d: HTTP status code
+#: includes/class-wcpti-paypal-payouts-client.php:321
+#, php-format
+msgid "PayPal did not confirm the cancellation (HTTP %d)."
+msgstr "PayPal bevestigde de annulering niet (HTTP %d)."
+
+#: includes/class-wcpti-wise-client.php:138
+msgid "No bank details found on this order."
+msgstr "Geen bankgegevens gevonden op deze bestelling."
+
+#: includes/class-wcpti-wise-client.php:143
+msgid ""
+"Bank details on this order are not a valid UK sort code + account number (or "
+"IBAN)."
+msgstr ""
+"De bankgegevens op deze bestelling zijn geen geldige Britse sortcode + "
+"rekeningnummer (of IBAN)."
+
+#: includes/class-wcpti-wise-client.php:188
+msgid "Wise rejected the recipient bank details."
+msgstr "Wise weigerde de bankgegevens van de ontvanger."
+
+#: includes/class-wcpti-wise-client.php:228
+msgid "Wise quote failed."
+msgstr "Wise-offerte mislukt."
+
+#: includes/class-wcpti-wise-client.php:252
+msgid "Wise transfer failed."
+msgstr "Wise-overboeking mislukt."
+
+#. translators: %s: currency code
+#: includes/class-wcpti-wise-client.php:270
+#, php-format
+msgid ""
+"Wise could not fund the transfer — top up your %s Wise balance and use Retry "
+"payout."
+msgstr ""
+"Wise kon de overboeking niet financieren — vul je %s-saldo bij Wise aan en "
+"gebruik Uitbetaling opnieuw proberen."
+
+#. translators: %d: HTTP status code
+#: includes/class-wcpti-wise-client.php:298
+#, php-format
+msgid "Wise status lookup failed (HTTP %d)."
+msgstr "Statusopvraag bij Wise mislukt (HTTP %d)."
+
+#: includes/class-wcpti-wise-client.php:312
+msgid ""
+"Wise reports the payment bounced back — it will retry or refund; keep an eye "
+"on this transfer in Wise."
+msgstr ""
+"Wise meldt dat de betaling is teruggekomen — Wise probeert het opnieuw of "
+"stort terug; houd deze overboeking in Wise in de gaten."
+
+#: includes/comms/class-wcpti-email-abandoned-quote.php:26
+msgid "Abandoned trade-in quote"
+msgstr "Verlaten inruilofferte"
+
+#: includes/comms/class-wcpti-email-abandoned-quote.php:27
+msgid ""
+"A single follow-up when a customer gets a trade-in quote but does not finish "
+"checking out."
+msgstr ""
+"Eén opvolgmail wanneer een klant een inruilofferte krijgt maar het afrekenen "
+"niet afrondt."
+
+#: includes/comms/class-wcpti-email-abandoned-quote.php:35
+msgid "Your trade-in quote is still waiting"
+msgstr "Je inruilofferte staat nog voor je klaar"
+
+#: includes/comms/class-wcpti-email-abandoned-quote.php:39
+msgid "Still thinking it over?"
+msgstr "Nog aan het nadenken?"
+
+#: includes/comms/class-wcpti-email-kit-reminder.php:24
+msgid "Trade-in kit reminder"
+msgstr "Inruilkit-herinnering"
+
+#: includes/comms/class-wcpti-email-kit-reminder.php:25
+msgid ""
+"Nudges the customer a few days after their shipping kit arrived if the "
+"device has not been sent back yet."
+msgstr ""
+"Herinnert de klant een paar dagen na aankomst van de verzendkit als het "
+"apparaat nog niet is teruggestuurd."
+
+#: includes/comms/class-wcpti-email-kit-reminder.php:36
+msgid "Ready to send your device? Your prepaid label is waiting"
+msgstr ""
+"Klaar om je apparaat te versturen? Je vooruitbetaalde label staat klaar"
+
+#: includes/comms/class-wcpti-email-kit-reminder.php:40
+msgid "Your trade-in kit arrived — here's your next step"
+msgstr "Je inruilkit is aangekomen — dit is je volgende stap"
+
+#: includes/comms/class-wcpti-twilio-client.php:51
+msgid "Twilio is not configured."
+msgstr "Twilio is niet geconfigureerd."
+
+#. translators: %s: store name
+#: includes/comms/comms.php:143
+#, php-format
+msgid ""
+"%s: your trade-in shipping kit is on its way — everything you need is in the "
+"box."
+msgstr ""
+"%s: je inruilverzendkit is onderweg — alles wat je nodig hebt zit in de doos."
+
+#. translators: %s: store name
+#: includes/comms/comms.php:145
+#, php-format
+msgid ""
+"%s: your prepaid shipping label is ready — check your email to send in your "
+"device."
+msgstr ""
+"%s: je vooruitbetaalde verzendlabel is klaar — check je e-mail om je "
+"apparaat op te sturen."
+
+#. translators: %s: store name
+#: includes/comms/comms.php:149
+#, php-format
+msgid "%s: we received your device! We'll inspect it and be in touch shortly."
+msgstr ""
+"%s: we hebben je apparaat ontvangen! We inspecteren het en nemen snel "
+"contact met je op."
+
+#. translators: 1: store name, 2: order number
+#: includes/comms/comms.php:153
+#, php-format
+msgid ""
+"%1$s: your trade-in payout for order %2$s has been sent. Thanks for trading "
+"with us!"
+msgstr ""
+"%1$s: je inruiluitbetaling voor bestelling %2$s is verstuurd. Bedankt voor "
+"je inruil bij ons!"
+
+#. translators: 1: SMS event name, 2: provider error
+#: includes/comms/comms.php:196
+#, php-format
+msgid "SMS notification (%1$s) could not be sent: %2$s"
+msgstr "Sms-melding (%1$s) kon niet worden verzonden: %2$s"
+
+#: includes/comms/comms.php:198 includes/kits.php:133
+msgid "unknown error"
+msgstr "onbekende fout"
+
+#: includes/comms/comms.php:272
+msgid "Kit reminder email sent (device not shipped yet)."
+msgstr "Kitherinneringsmail verstuurd (apparaat nog niet verzonden)."
+
+#: includes/comms/comms.php:511 includes/comms/comms.php:541
+msgid "Gyta BuyBack — saved trade-in quote"
+msgstr "Gyta BuyBack — opgeslagen inruilofferte"
+
+#: includes/comms/comms.php:527
+msgid "Saved trade-in quote"
+msgstr "Opgeslagen inruilofferte"
+
+#: includes/comms/comms.php:531
+msgid "Devices"
+msgstr "Apparaten"
+
+#: includes/design.php:64
+msgid "Classic"
+msgstr "Klassiek"
+
+#: includes/design.php:65
+msgid "Soft boxed panels — the familiar look."
+msgstr "Panelen met zachte kaders — de vertrouwde look."
+
+#: includes/design.php:68
+msgid "Card"
+msgstr "Kaart"
+
+#: includes/design.php:69
+msgid "Elevated cards with rounded corners and pill buttons."
+msgstr "Verhoogde kaarten met afgeronde hoeken en pilvormige knoppen."
+
+#: includes/design.php:72
+msgid "Minimal"
+msgstr "Minimaal"
+
+#: includes/design.php:73
+msgid "No boxes — a slim accent line and your theme's typography."
+msgstr "Geen kaders — een dunne accentlijn en de typografie van uw thema."
+
+#: includes/design.php:94
+msgid ""
+"Applies to what your customers see: the trade-in picker, order actions, and "
+"status timeline."
+msgstr ""
+"Geldt voor wat uw klanten zien: de inruilkiezer, bestelacties en de "
+"statustijdlijn."
+
+#: includes/device_details.php:47 includes/device_details.php:78
+#: includes/device_details.php:170 includes/onboarding.php:237
+#: includes/onboarding.php:254 includes/reports.php:362
+#: assets/js/device-details-block.js:48
 msgid "Condition"
-msgstr ""
+msgstr "Conditie"
 
-#: includes/device_details.php:101
-msgid "Select condition…"
-msgstr ""
-
-#: includes/device_details.php:106 includes/device_details.php:249
+#: includes/device_details.php:48 includes/device_details.php:79
+#: includes/device_details.php:178 assets/js/device-details-block.js:53
 msgid "IMEI / Serial"
-msgstr ""
+msgstr "IMEI/serienummer"
 
-#: includes/device_details.php:108
-msgid "Notes (optional)"
-msgstr ""
-
-#: includes/device_details.php:132
-msgid "Tell us about your device"
-msgstr ""
-
-#: includes/device_details.php:160
-msgid "Click “Update cart” to save."
-msgstr ""
-
-#: includes/device_details.php:195
-msgid "Device Details"
-msgstr ""
-
-#: includes/device_details.php:196
-msgid "Tell us about the item(s) you are sending in."
-msgstr ""
-
-#: includes/device_details.php:199 includes/device_details.php:291
-msgid "Item"
-msgstr ""
-
-#: includes/device_details.php:222
-msgid "Please provide the IMEI / serial number for each device."
-msgstr ""
-
-#: includes/device_details.php:252
+#: includes/device_details.php:49 includes/device_details.php:80
 msgid "Customer Notes"
+msgstr "Opmerkingen van klant"
+
+#: includes/device_details.php:127 includes/onboarding.php:231
+msgid "Like New"
+msgstr "Zo goed als nieuw"
+
+#: includes/device_details.php:128 includes/onboarding.php:232
+#: includes/upsell.php:126
+msgid "Good"
+msgstr "Goed"
+
+#: includes/device_details.php:129 includes/onboarding.php:233
+msgid "Fair"
+msgstr "Redelijk"
+
+#: includes/device_details.php:130
+msgid "Broken / For Parts"
+msgstr "Defect / voor onderdelen"
+
+#: includes/device_details.php:172 assets/js/device-details-block.js:41
+msgid "Select condition…"
+msgstr "Selecteer conditie…"
+
+#: includes/device_details.php:180 assets/js/device-details-block.js:59
+msgid "Notes (optional)"
+msgstr "Opmerkingen (optioneel)"
+
+#: includes/device_details.php:204 includes/quiz.php:256
+msgid "Tell us about your device"
+msgstr "Vertel ons over uw apparaat"
+
+#: includes/device_details.php:232
+msgid "Click “Update cart” to save."
+msgstr "Klik op “Winkelwagen bijwerken” om op te slaan."
+
+#: includes/device_details.php:267 assets/js/device-details-block.js:78
+msgid "Device Details"
+msgstr "Apparaatgegevens"
+
+#: includes/device_details.php:268
+msgid "Tell us about the item(s) you are sending in."
+msgstr "Vertel ons over het artikel of de artikelen die u opstuurt."
+
+#: includes/device_details.php:271 includes/device_details.php:401
+msgid "Item"
+msgstr "Artikel"
+
+#: includes/device_details.php:313
+msgid "Please provide the IMEI / serial number for each device."
+msgstr "Geef voor elk apparaat het IMEI-/serienummer op."
+
+#: includes/easypost.php:296
+msgid "this carrier"
+msgstr "deze vervoerder"
+
+#. translators: 1: carrier used for the label, 2: comma-separated list of QR-capable carriers
+#: includes/easypost.php:299
+#, php-format
+msgid ""
+"QR drop-off unavailable: EasyPost only issues QR codes for %2$s, and this "
+"label shipped via %1$s. The printed label still works. To offer QR codes, "
+"pick a supported carrier under Gyta Buyback → EasyPost → Carrier/Service."
 msgstr ""
+"QR-afgifte niet beschikbaar: EasyPost geeft alleen QR-codes uit voor %2$s, "
+"en dit label is verzonden via %1$s. Het geprinte label werkt nog steeds. "
+"Kies een ondersteunde vervoerder onder Gyta Buyback → EasyPost → Vervoerder/"
+"Dienst om QR-codes aan te bieden."
+
+#: includes/easypost.php:349
+msgid ""
+"Shipping label could not be created at checkout — a retry has been "
+"scheduled. The customer is emailed automatically once the label exists."
+msgstr ""
+"Het verzendlabel kon bij het afrekenen niet worden aangemaakt — er is een "
+"nieuwe poging ingepland. De klant krijgt automatisch een e-mail zodra het "
+"label er is."
+
+#: includes/easypost.php:394
+msgid ""
+"Shipping label recovered — the original purchase had gone through at "
+"EasyPost despite the timeout, so no second label was bought."
+msgstr "Verzendlabel hersteld — de oorspronkelijke aankoop was bij EasyPost toch gelukt ondanks de time-out, dus er is geen tweede label gekocht."
+
+#: includes/easypost.php:420
+msgid "Shipping label created on retry."
+msgstr "Verzendlabel aangemaakt bij de nieuwe poging."
+
+#. translators: %d: number of attempts
+#: includes/easypost.php:432
+#, php-format
+msgid ""
+"Shipping label still could not be created after %d attempts. Create it "
+"manually from this order, or check your EasyPost settings."
+msgstr ""
+"Het verzendlabel kon na %d pogingen nog steeds niet worden aangemaakt. Maak "
+"het handmatig aan vanuit deze bestelling of controleer je EasyPost-"
+"instellingen."
 
 #: includes/email-shipping-info.php:57 includes/email-shipping-info.php:76
 msgid "Shipping Information"
@@ -817,250 +2033,709 @@ msgstr "Pakket traceren:"
 msgid "Download / Print Label"
 msgstr "Label downloaden / afdrukken"
 
+#: includes/kits.php:55 includes/kits.php:74 includes/kits.php:78
+msgid "Kit sent"
+msgstr "Kit verstuurd"
+
+#. translators: %s: count
+#: includes/kits.php:61
+#, php-format
+msgid "Kit sent (%s)"
+msgid_plural "Kit sent (%s)"
+msgstr[0] "Kit verstuurd (%s)"
+msgstr[1] "Kits verstuurd (%s)"
+
+#: includes/kits.php:93
+msgid "* Mark kit sent (buys the return label)"
+msgstr "* Kit markeren als verstuurd (koopt het retourlabel)"
+
+#: includes/kits.php:103
+msgid "Shipping kit handed to the carrier."
+msgstr "Verzendkit overgedragen aan de vervoerder."
+
+#. translators: %s: error message
+#: includes/kits.php:132
+#, php-format
+msgid "Kit sent, but the inbound return label could not be created: %s"
+msgstr ""
+"Kit verstuurd, maar het retourlabel voor de terugzending kon niet worden "
+"aangemaakt: %s"
+
+#. translators: %s: label URL
+#: includes/kits.php:143
+#, php-format
+msgid "Return label created — PRINT IT AND PUT IT IN THE KIT BOX: %s"
+msgstr "Retourlabel aangemaakt — PRINT HET EN STOP HET IN DE KITDOOS: %s"
+
+#. translators: %s: label URL
+#: includes/kits.php:150
+#, php-format
+msgid ""
+"Your shipping kit is on the way! When your device is packed, use this "
+"prepaid return label: %s"
+msgstr ""
+"Je verzendkit is onderweg! Gebruik dit vooruitbetaalde retourlabel zodra je "
+"apparaat is ingepakt: %s"
+
+#. translators: %s: tracking URL
+#: includes/kits.php:160
+#, php-format
+msgid "Track your shipping kit here: %s"
+msgstr "Volg je verzendkit hier: %s"
+
+#: includes/kits.php:188
+msgid "Your shipping kit"
+msgstr "Je verzendkit"
+
+#: includes/kits.php:190
+msgid ""
+"Your prepaid shipping kit is on the way. Pack your device when it arrives."
+msgstr ""
+"Je vooruitbetaalde verzendkit is onderweg. Pak je apparaat in zodra de kit "
+"aankomt."
+
+#: includes/kits.php:192
+msgid ""
+"We'll send you a prepaid shipping kit — a box with everything you need. No "
+"printer, no packaging, no cost."
+msgstr ""
+"We sturen je een vooruitbetaalde verzendkit — een doos met alles wat je "
+"nodig hebt. Geen printer, geen verpakking, geen kosten."
+
+#: includes/kits.php:195
+msgid ""
+"The prepaid return label is inside the box — attach it and drop the package "
+"off."
+msgstr ""
+"Het vooruitbetaalde retourlabel zit in de doos — plak het erop en geef het "
+"pakket af."
+
+#: includes/kits.php:197
+msgid "We'll email your prepaid return label when the kit ships."
+msgstr ""
+"We e-mailen je vooruitbetaalde retourlabel zodra de kit wordt verzonden."
+
+#: includes/kits.php:201
+msgid "Track your kit"
+msgstr "Volg je kit"
+
 #: includes/label_changes.php:34 includes/label_changes.php:107
 msgid "Contact Information"
 msgstr "Contactgegevens"
 
-#: includes/net-blocks.php:72
-msgid "Applied trade-in credit."
-msgstr ""
+#: includes/net-blocks.php:87
+msgid "Applied trade-in items."
+msgstr "Toegepaste inruilitems."
 
-#: includes/net_settlement.php:68 includes/settings.php:426
+#: includes/net-blocks.php:94
+msgid "Total trade-in credit."
+msgstr "Totaal inruiltegoed."
+
+#: includes/net-blocks.php:100
+msgid "Applied trade-in credit (aggregate, back-compat)."
+msgstr "Toegepast inruiltegoed (totaal, backwards compatible)."
+
+#: includes/net-blocks.php:178 includes/net_settlement.php:875
+#: assets/js/net-tradein-block.js:58
+msgid "Could not apply the trade-in credit. Please try again."
+msgstr "Het inruiltegoed kon niet worden toegepast. Probeer het opnieuw."
+
+#: includes/net_reconciliation.php:69 includes/net_reconciliation.php:109
+msgid "Trade-in reconciliation"
+msgstr "Inruilverrekening"
+
+#: includes/net_reconciliation.php:70
+msgid ""
+"Record the inspected value and settle the difference automatically — pay-"
+"link invoice or store credit."
+msgstr ""
+"Leg de geïnspecteerde waarde vast en verreken het verschil automatisch — via "
+"betaallinkfactuur of winkeltegoed."
+
+#: includes/net_reconciliation.php:84
+msgid "Trade-in reconciled"
+msgstr "Inruil verrekend"
+
+#: includes/net_reconciliation.php:85
+msgid "Credited"
+msgstr "Gecrediteerd"
+
+#: includes/net_reconciliation.php:86
+msgid "Actual"
+msgstr "Werkelijk"
+
+#: includes/net_reconciliation.php:91
+msgid "Difference order"
+msgstr "Verschilbestelling"
+
+#: includes/net_reconciliation.php:96
+msgid "Extra credit issued"
+msgstr "Extra tegoed uitgegeven"
+
+#. translators: %s: amount credited at checkout
+#: includes/net_reconciliation.php:114
+#, php-format
+msgid ""
+"Credit given at checkout: %s. After inspecting the device(s), enter what the "
+"trade-in bundle is actually worth — the difference settles automatically."
+msgstr ""
+"Tegoed gegeven bij het afrekenen: %s. Voer na inspectie van het apparaat of "
+"de apparaten in wat de inruilbundel werkelijk waard is — het verschil wordt "
+"automatisch verrekend."
+
+#: includes/net_reconciliation.php:120
+msgid "Actual value (whole trade-in bundle)"
+msgstr "Werkelijke waarde (hele inruilbundel)"
+
+#: includes/net_reconciliation.php:124
+msgid "Reason (shared with the customer)"
+msgstr "Reden (gedeeld met de klant)"
+
+#: includes/net_reconciliation.php:131
+msgid "Reconcile"
+msgstr "Verrekenen"
+
+#: includes/net_reconciliation.php:176 includes/onboarding.php:220
+#: includes/requote.php:168
+msgid "You are not allowed to do this."
+msgstr "U mag dit niet doen."
+
+#: includes/net_reconciliation.php:194
+msgid "Reconciliation not saved: invalid actual value."
+msgstr "Verrekening niet opgeslagen: ongeldige werkelijke waarde."
+
+#. translators: %s: merchant-entered reason
+#: includes/net_reconciliation.php:211
+#, php-format
+msgid "Reconciliation reason: %s"
+msgstr "Reden van verrekening: %s"
+
+#: includes/net_reconciliation.php:217
+msgid ""
+"Trade-in reconciled: the inspected value matches the credit given. Nothing "
+"to settle."
+msgstr ""
+"Inruil verrekend: de geïnspecteerde waarde komt overeen met het gegeven "
+"tegoed. Niets te verrekenen."
+
+#. translators: 1: coupon code, 2: amount
+#: includes/net_reconciliation.php:257
+#, php-format
+msgid "Reconciliation: unused excess-credit coupon %1$s (%2$s) cancelled."
+msgstr "Verrekening: ongebruikte extra-tegoedcoupon %1$s (%2$s) geannuleerd."
+
+#. translators: 1: coupon code, 2: clawed-back amount, 3: remaining coupon amount
+#: includes/net_reconciliation.php:266
+#, php-format
+msgid "Reconciliation: excess-credit coupon %1$s reduced by %2$s (now %3$s)."
+msgstr "Verrekening: extra-tegoedcoupon %1$s verlaagd met %2$s (nu %3$s)."
+
+#: includes/net_reconciliation.php:281
+msgid ""
+"Trade-in reconciled: the difference was fully covered by cancelling unused "
+"excess credit. Nothing further to collect."
+msgstr ""
+"Inruil verrekend: het verschil is volledig gedekt door het annuleren van "
+"ongebruikt extra tegoed. Er hoeft niets meer te worden geïnd."
+
+#: includes/net_reconciliation.php:291
+msgid ""
+"Reconciliation: could not create the difference order — collect the "
+"remainder manually."
+msgstr ""
+"Verrekening: kon de verschilbestelling niet aanmaken — incasseer het "
+"restbedrag handmatig."
+
+#. translators: %s: parent order number
+#: includes/net_reconciliation.php:297
+#, php-format
+msgid "Trade-in adjustment (order #%s)"
+msgstr "Inruilcorrectie (bestelling #%s)"
+
+#. translators: 1: amount owed, 2: difference-order number
+#: includes/net_reconciliation.php:314
+#, php-format
+msgid ""
+"Reconciliation: device graded lower — customer owes %1$s. Difference order "
+"#%2$s created."
+msgstr ""
+"Verrekening: apparaat lager beoordeeld — klant is %1$s verschuldigd. "
+"Verschilbestelling #%2$s aangemaakt."
+
+#. translators: %s: difference-order number
+#: includes/net_reconciliation.php:344
+#, php-format
+msgid ""
+"Difference order #%s was paid automatically with the saved payment method."
+msgstr ""
+"Verschilbestelling #%s is automatisch betaald met de opgeslagen "
+"betaalmethode."
+
+#: includes/net_reconciliation.php:355
+msgid "Payment-link invoice emailed to the customer for the difference."
+msgstr "Betaallinkfactuur voor het verschil naar de klant gemaild."
+
+#. translators: %s: order number
+#: includes/net_reconciliation.php:419
+#, php-format
+msgid "Trade-in reconciliation credit for order #%s (device graded higher)."
+msgstr ""
+"Inruilverrekeningstegoed voor bestelling #%s (apparaat hoger beoordeeld)."
+
+#. translators: 1: amount, 2: coupon code
+#: includes/net_reconciliation.php:431
+#, php-format
+msgid ""
+"Good news — your device inspected better than quoted! We added %1$s extra "
+"credit: use code %2$s on your next order."
+msgstr ""
+"Goed nieuws — je apparaat kwam beter uit de inspectie dan geoffreerd! We "
+"hebben %1$s extra tegoed toegevoegd: gebruik code %2$s bij je volgende "
+"bestelling."
+
+#. translators: %s: amount
+#: includes/net_reconciliation.php:440
+#, php-format
+msgid ""
+"Reconciliation: device graded HIGHER — customer is owed %s. Settle it "
+"manually (refund, transfer, or coupon)."
+msgstr ""
+"Verrekening: apparaat HOGER beoordeeld — klant heeft recht op %s. Verreken "
+"het handmatig (terugbetaling, overboeking of coupon)."
+
+#. translators: 1: difference-order number, 2: amount
+#: includes/net_reconciliation.php:465
+#, php-format
+msgid ""
+"Trade-in difference order #%1$s has been paid (%2$s). Reconciliation settled."
+msgstr ""
+"Inruilverschilbestelling #%1$s is betaald (%2$s). Verrekening afgerond."
+
+#: includes/net_settlement.php:73 includes/settings.php:497
 msgid "Have a device to trade in? Get instant credit"
-msgstr ""
+msgstr "Heeft u een apparaat om in te ruilen? Ontvang direct tegoed"
 
-#: includes/net_settlement.php:143
+#: includes/net_settlement.php:287
 msgid "Trade-in credit is not available."
-msgstr ""
+msgstr "Inruiltegoed is niet beschikbaar."
 
-#: includes/net_settlement.php:146
-msgid "Add the item you want to buy before applying a trade-in."
-msgstr ""
+#. translators: %d: maximum number of trade-in devices
+#: includes/net_settlement.php:300
+#, php-format
+msgid "You can trade in up to %d devices per order."
+msgstr "Je kunt maximaal %d apparaten per bestelling inruilen."
 
-#: includes/net_settlement.php:150
+#: includes/net_settlement.php:306 includes/quiz.php:334 includes/quiz.php:355
+msgid "Please answer the device-condition questions to get your quote."
+msgstr ""
+"Beantwoord de vragen over de conditie van je apparaat om je offerte te "
+"krijgen."
+
+#: includes/net_settlement.php:311 includes/net_settlement.php:318
 msgid "That item is not eligible for trade-in credit."
-msgstr ""
+msgstr "Dat artikel komt niet in aanmerking voor inruiltegoed."
+
+#: includes/net_settlement.php:404
+msgid "Trade-in credit applied."
+msgstr "Inruiltegoed toegepast."
 
 #. translators: %s: traded device name
-#: includes/net_settlement.php:240
+#: includes/net_settlement.php:505
 #, php-format
 msgid "Trade-in credit — %s"
-msgstr ""
+msgstr "Inruiltegoed — %s"
 
-#: includes/net_settlement.php:242
+#. translators: %d: number of traded devices
+#: includes/net_settlement.php:509
+#, php-format
+msgid "Trade-in credit — %d device"
+msgid_plural "Trade-in credit — %d devices"
+msgstr[0] "Inruiltegoed — %d apparaat"
+msgstr[1] "Inruiltegoed — %d apparaten"
+
+#: includes/net_settlement.php:511
 msgid "Trade-in credit"
-msgstr ""
+msgstr "Inruiltegoed"
 
-#: includes/net_settlement.php:364
+#. translators: %s: maximum quote with currency symbol
+#: includes/net_settlement.php:670
+#, php-format
+msgid "up to %s"
+msgstr "tot %s"
+
+#: includes/net_settlement.php:718
 msgid "Trade-in applied"
-msgstr ""
+msgstr "Inruil toegepast"
 
-#: includes/net_settlement.php:368
+#: includes/net_settlement.php:722 assets/js/net-tradein-block.js:67
 msgid "Remove"
-msgstr ""
+msgstr "Verwijderen"
 
-#: includes/net_settlement.php:377
+#: includes/net_settlement.php:726
+msgid "Total credit"
+msgstr "Totaal tegoed"
+
+#: includes/net_settlement.php:730
+msgid ""
+"Trade-in saved — your credit applies as soon as you add this to your cart."
+msgstr ""
+"Inruil opgeslagen — uw tegoed wordt toegepast zodra u dit aan uw winkelwagen "
+"toevoegt."
+
+#: includes/net_settlement.php:745
 msgid "No trade-in devices are available right now."
-msgstr ""
+msgstr "Er zijn momenteel geen inruilapparaten beschikbaar."
 
-#: includes/net_settlement.php:382
+#: includes/net_settlement.php:755
+msgid "Select your old device — its value comes off this purchase."
+msgstr "Selecteer uw oude apparaat — de waarde ervan gaat van deze aankoop af."
+
+#: includes/net_settlement.php:756
 msgid "Select your old device to instantly knock its value off your order."
 msgstr ""
+"Selecteer uw oude apparaat om de waarde ervan direct van uw bestelling af te "
+"trekken."
 
-#: includes/net_settlement.php:384
+#: includes/net_settlement.php:759 assets/js/net-tradein-block.js:107
+msgid "Add another device"
+msgstr "Nog een apparaat toevoegen"
+
+#: includes/net_settlement.php:762
 msgid "Your device"
-msgstr ""
+msgstr "Uw apparaat"
 
-#: includes/net_settlement.php:385
+#: includes/net_settlement.php:763 assets/js/net-tradein-block.js:77
 msgid "Select a device & condition…"
-msgstr ""
+msgstr "Selecteer een apparaat & conditie…"
 
-#: includes/net_settlement.php:395
+#: includes/net_settlement.php:773 assets/js/net-tradein-block.js:110
 msgid "IMEI / Serial (optional)"
-msgstr ""
+msgstr "IMEI/serienummer (optioneel)"
 
-#: includes/net_settlement.php:398
+#: includes/net_settlement.php:784 assets/js/net-tradein-block.js:111
 msgid "Apply trade-in credit"
-msgstr ""
+msgstr "Inruiltegoed toepassen"
 
 #. translators: %d: number of days
-#: includes/net_settlement.php:409
+#: includes/net_settlement.php:795
 #, php-format
 msgid ""
 "A prepaid return label will be emailed to you. Mail your trade-in within %d "
 "days of receiving your new item."
 msgstr ""
+"Een vooruitbetaald retourlabel wordt naar u gemaild. Verstuur uw "
+"inruilapparaat binnen %d dagen na ontvangst van uw nieuwe artikel."
 
-#: includes/net_settlement.php:411
+#: includes/net_settlement.php:797
 msgid ""
 "We will send return instructions for your trade-in after your order is "
 "placed."
 msgstr ""
+"Wij sturen retourinstructies voor uw inruil nadat uw bestelling is geplaatst."
 
 #. translators: %d: number of days
-#: includes/net_settlement.php:415
+#: includes/net_settlement.php:801
 #, php-format
 msgid ""
 "A prepaid return label will be included with your new item. Mail your trade-"
 "in within %d days of receiving it."
 msgstr ""
+"Een vooruitbetaald retourlabel wordt meegeleverd met uw nieuwe artikel. "
+"Verstuur uw inruilapparaat binnen %d dagen na ontvangst."
 
-#: includes/net_settlement.php:468
+#: includes/net_settlement.php:874
 msgid "Please select a device first."
-msgstr ""
+msgstr "Selecteer eerst een apparaat."
 
-#: includes/net_settlement.php:469
-msgid "Could not apply the trade-in credit. Please try again."
-msgstr ""
-
-#. translators: 1: device, 2: credit amount with symbol
-#: includes/net_settlement.php:527
+#. translators: 1: device list, 2: total credit with symbol
+#: includes/net_settlement.php:942
 #, php-format
-msgid "Trade-in credit applied: %1$s (−%2$s). Customer returns this device."
-msgstr ""
+msgid "Trade-in credit applied (%2$s): %1$s. Customer returns this device."
+msgid_plural ""
+"Trade-in credit applied (total −%2$s): %1$s. Customer returns these devices."
+msgstr[0] ""
+"Inruilkrediet toegepast (%2$s): %1$s. De klant stuurt dit apparaat terug."
+msgstr[1] ""
+"Inruilkrediet toegepast (totaal −%2$s): %1$s. De klant stuurt deze apparaten "
+"terug."
 
 #. translators: %d: order ID
-#: includes/net_settlement.php:543
+#: includes/net_settlement.php:963
 #, php-format
 msgid ""
 "Trade-in excess credit for order #%d (trade-in value exceeded the purchase)."
 msgstr ""
+"Resterend inruiltegoed voor bestelling #%d (inruilwaarde was hoger dan de "
+"aankoop)."
 
 #. translators: 1: coupon code, 2: amount with symbol
-#: includes/net_settlement.php:552
+#: includes/net_settlement.php:972
 #, php-format
 msgid ""
 "Trade-in exceeded the purchase — issued excess-credit coupon %1$s worth %2$s."
 msgstr ""
+"Inruilwaarde was hoger dan de aankoop — coupon %1$s ter waarde van %2$s "
+"uitgegeven voor het restant."
 
 #. translators: 1: amount with symbol, 2: coupon code
-#: includes/net_settlement.php:560
+#: includes/net_settlement.php:980
 #, php-format
 msgid ""
 "Your trade-in was worth more than your purchase. Here is a coupon for the "
 "difference: %1$s — use code %2$s on your next order (single use; tied to "
 "your email)."
 msgstr ""
+"Uw inruil was meer waard dan uw aankoop. Hier is een coupon voor het "
+"verschil: %1$s — gebruik code %2$s bij uw volgende bestelling (eenmalig te "
+"gebruiken; gekoppeld aan uw e-mailadres)."
 
-#: includes/net_settlement.php:580
+#: includes/net_settlement.php:1000
 msgid ""
 "ACTION: include the prepaid trade-in RETURN label in the box with the new "
 "item."
 msgstr ""
+"ACTIE: voeg het vooruitbetaalde RETOURLABEL voor de inruil toe aan de doos "
+"met het nieuwe artikel."
 
-#: includes/net_settlement.php:605 includes/net_settlement.php:651
+#: includes/net_settlement.php:1028 includes/net_settlement.php:1095
 msgid "Your trade-in"
-msgstr ""
+msgid_plural "Your trade-ins"
+msgstr[0] "Uw inruil"
+msgstr[1] "Uw inruilen"
 
 #. translators: %d days
-#: includes/net_settlement.php:611
+#: includes/net_settlement.php:1042
 #, php-format
 msgid ""
 "Your prepaid return label is ready. Mail %1$s within %2$d days of receiving "
 "your new item."
 msgstr ""
+"Uw vooruitbetaalde retourlabel is klaar. Verstuur %1$s binnen %2$d dagen na "
+"ontvangst van uw nieuwe artikel."
 
 #. translators: %d days
-#: includes/net_settlement.php:614
+#: includes/net_settlement.php:1045
 #, php-format
 msgid ""
 "A prepaid return label is included with your new item. Mail %1$s within %2$d "
 "days of receiving it."
 msgstr ""
+"Een vooruitbetaald retourlabel wordt meegeleverd met uw nieuwe artikel. "
+"Verstuur %1$s binnen %2$d dagen na ontvangst."
 
-#: includes/net_settlement.php:616
+#: includes/net_settlement.php:1047
 msgid "We will send return instructions shortly."
-msgstr ""
+msgstr "Wij sturen binnenkort retourinstructies."
 
-#: includes/net_settlement.php:624
+#: includes/net_settlement.php:1056 includes/net_settlement.php:1072
+#: includes/net_settlement.php:1105
+msgid "Total credit:"
+msgstr "Totaal tegoed:"
+
+#: includes/net_settlement.php:1060
 msgid "Return label:"
-msgstr ""
+msgstr "Retourlabel:"
 
-#: includes/net_settlement.php:632 includes/net_settlement.php:654
-msgid "credit"
-msgstr ""
-
-#: includes/net_settlement.php:635
+#: includes/net_settlement.php:1076
 msgid "Download / print return label"
-msgstr ""
+msgstr "Retourlabel downloaden/printen"
 
-#: includes/net_settlement.php:673
+#: includes/net_settlement.php:1101
+msgid "credit"
+msgstr "tegoed"
+
+#: includes/net_settlement.php:1127
 msgid "Trade-In Credit Applied"
-msgstr ""
+msgstr "Inruiltegoed toegepast"
 
-#: includes/net_settlement.php:675
-msgid "Device:"
-msgstr ""
+#: includes/net_settlement.php:1133
+msgid "IMEI:"
+msgstr "IMEI:"
 
-#: includes/net_settlement.php:678
-msgid "Condition:"
-msgstr ""
-
-#: includes/net_settlement.php:681
-msgid "IMEI / Serial:"
-msgstr ""
-
-#: includes/net_settlement.php:684
+#: includes/net_settlement.php:1137
 msgid "Credit given:"
-msgstr ""
+msgstr "Gegeven tegoed:"
 
-#: includes/net_settlement.php:687
+#: includes/net_settlement.php:1139
 msgid "Include the prepaid RETURN label in the box with the new item."
 msgstr ""
+"Voeg het vooruitbetaalde RETOURLABEL toe aan de doos met het nieuwe artikel."
 
-#: includes/net_settlement.php:689
+#: includes/net_settlement.php:1141
 msgid "Return label emailed to the customer."
-msgstr ""
+msgstr "Retourlabel per e-mail naar de klant verzonden."
 
-#: includes/net_settlement.php:692
+#: includes/net_settlement.php:1144
 msgid "View / print return label"
-msgstr ""
+msgstr "Retourlabel bekijken/printen"
 
-#: includes/net_settlement.php:694
+#: includes/net_settlement.php:1146
 msgid ""
 "Inspect the device on arrival; adjust manually (refund/charge) if it differs "
 "from what was declared."
 msgstr ""
+"Inspecteer het apparaat bij aankomst; pas handmatig aan (terugbetaling/"
+"bijbetaling) als het afwijkt van wat is opgegeven."
 
-#: includes/payment_methods.php:20
-msgid "PayPal"
-msgstr "PayPal"
+#: includes/onboarding.php:112
+msgid "Sample trade-in product created!"
+msgstr "Voorbeeld-inruilproduct aangemaakt!"
 
-#: includes/payment_methods.php:21
+#: includes/onboarding.php:112
+msgid "View it on your storefront, or edit its conditions and payout prices."
+msgstr "Bekijk het in uw winkel of bewerk de condities en uitbetalingsprijzen."
+
+#: includes/onboarding.php:136
+msgid "Set your mailing address (where trade-ins are shipped)"
+msgstr "Stel uw postadres in (waar inruilapparaten naartoe worden verzonden)"
+
+#: includes/onboarding.php:138
+msgid "Set address"
+msgstr "Adres instellen"
+
+#: includes/onboarding.php:141
+msgid "Connect EasyPost for prepaid shipping labels"
+msgstr "Verbind EasyPost voor vooruitbetaalde verzendlabels"
+
+#: includes/onboarding.php:143
+msgid "Add API key"
+msgstr "API-sleutel toevoegen"
+
+#: includes/onboarding.php:146
+msgid ""
+"Create your first buyback product (the price is what you pay the customer)"
+msgstr ""
+"Maak uw eerste terugkoopproduct aan (de prijs is wat u de klant betaalt)"
+
+#: includes/onboarding.php:148
+msgid "View sample product"
+msgstr "Voorbeeldproduct bekijken"
+
+#: includes/onboarding.php:148
+msgid "Create a sample product"
+msgstr "Voorbeeldproduct aanmaken"
+
+#: includes/onboarding.php:151
+msgid "Enable a payout method (how customers get paid)"
+msgstr "Schakel een uitbetalingsmethode in (hoe klanten betaald worden)"
+
+#: includes/onboarding.php:153
+msgid "Manage payments"
+msgstr "Betalingen beheren"
+
+#: includes/onboarding.php:156
+msgid "Receive your first trade-in order"
+msgstr "Ontvang uw eerste inruilbestelling"
+
+#: includes/onboarding.php:158
+msgid "Visit your store"
+msgstr "Bezoek uw winkel"
+
+#: includes/onboarding.php:165
+msgid "Welcome to Gyta Buyback — let's get your first trade-in"
+msgstr "Welkom bij Gyta Buyback — laten we uw eerste inruil binnenhalen"
+
+#: includes/onboarding.php:166
+msgid "Getting started"
+msgstr "Aan de slag"
+
+#. translators: 1: completed step count, 2: total step count
+#: includes/onboarding.php:168
+#, php-format
+msgid "(%1$d of %2$d done)"
+msgstr "(%1$d van %2$d voltooid)"
+
+#: includes/onboarding.php:187
+msgid ""
+"Pro adds Zelle/Venmo payouts, re-quotes, live tracking, batch labels and "
+"more."
+msgstr ""
+"Pro voegt Zelle-/Venmo-uitbetalingen, herziene biedingen, live tracering, "
+"batchlabels en meer toe."
+
+#: includes/onboarding.php:189
+msgid "Hide this checklist"
+msgstr "Deze checklist verbergen"
+
+#: includes/onboarding.php:243
+msgid "Sample Trade-In — Smartphone"
+msgstr "Voorbeeldinruil — smartphone"
+
+#: includes/onboarding.php:245
+msgid ""
+"Sample device created by Gyta Buyback. The price is what you pay the "
+"customer for each condition. Edit or delete freely."
+msgstr ""
+"Voorbeeldapparaat aangemaakt door Gyta Buyback. De prijs is wat u de klant "
+"betaalt per conditie. Bewerk of verwijder het gerust."
+
+#: includes/onboarding.php:285 includes/payment_methods.php:21
 msgid "Check"
 msgstr "Cheque"
 
-#: includes/payment_methods.php:22
+#: includes/onboarding.php:287 includes/payment_methods.php:22
 msgid "Amazon Gift Card"
 msgstr "Amazon Gift Card"
 
-#: includes/payment_methods.php:23
-msgid "Store Credit"
-msgstr ""
+#: includes/onboarding.php:290
+msgid "Store Credit (with bonus %)"
+msgstr "Winkeltegoed (met bonus-%)"
 
-#: includes/payment_methods.php:24
+#: includes/onboarding.php:291 includes/payment_methods.php:24
 msgid "Zelle"
 msgstr "Zelle"
 
-#: includes/payment_methods.php:25
+#: includes/onboarding.php:292 includes/payment_methods.php:25
 msgid "Venmo"
 msgstr "Venmo"
 
-#: includes/payment_methods.php:26
+#: includes/onboarding.php:293 includes/payment_methods.php:26
 msgid "Interac e-Transfer"
 msgstr "Interac e-Transfer"
+
+#: includes/onboarding.php:294
+msgid "UK Bank Transfer"
+msgstr "Britse bankoverschrijving"
+
+#: includes/onboarding.php:295 includes/payment_methods.php:28
+msgid "ACH Transfer"
+msgstr "ACH-overschrijving"
+
+#: includes/onboarding.php:296 includes/payment_methods.php:29
+msgid "Crypto / Stablecoin"
+msgstr "Crypto / stablecoin"
+
+#: includes/onboarding.php:300
+msgid "Payout methods"
+msgstr "Uitbetalingsmethoden"
+
+#: includes/onboarding.php:306
+msgid "Enabled"
+msgstr "Ingeschakeld"
+
+#: includes/onboarding.php:306
+msgid "Disabled"
+msgstr "Uitgeschakeld"
+
+#: includes/onboarding.php:307
+msgid "Manage"
+msgstr "Beheren"
+
+#: includes/onboarding.php:315
+msgid ""
+"Give customers their favorite way to get paid — more payout choices convert "
+"more trade-ins."
+msgstr ""
+"Geef klanten hun favoriete manier om betaald te worden — meer "
+"uitbetalingsopties leveren meer inruilingen op."
+
+#: includes/payment_methods.php:23
+msgid "Store Credit"
+msgstr "Winkeltegoed"
 
 #: includes/payment_methods.php:27
 msgid "Bank Transfer"
 msgstr "Bankoverschrijving"
-
-#: includes/payment_methods.php:28
-msgid "ACH Transfer"
-msgstr "ACH-overschrijving"
-
-#: includes/payment_methods.php:29
-msgid "Crypto / Stablecoin"
-msgstr "Crypto / stablecoin"
 
 #: includes/payment_methods.php:32
 msgid "Get Paid via PayPal after we receive your package."
@@ -1077,6 +2752,7 @@ msgstr "Ontvang een Amazon Gift Card nadat wij uw pakket hebben ontvangen."
 #: includes/payment_methods.php:35
 msgid "Receive store credit (a coupon code) after we receive your item."
 msgstr ""
+"Ontvang winkeltegoed (een couponcode) nadat wij uw artikel hebben ontvangen."
 
 #: includes/payment_methods.php:36
 msgid "Receive a payment via Zelle after we receive your package."
@@ -1167,123 +2843,125 @@ msgstr "Titel"
 msgid "This controls the title which the user sees during checkout."
 msgstr "Dit bepaalt de titel die de gebruiker tijdens het afrekenen ziet."
 
-#: includes/payment_methods.php:142 includes/settings.php:507
-#: includes/settings.php:540
+#: includes/payment_methods.php:143 includes/settings.php:612
+#: includes/settings.php:644
 msgid "Description"
 msgstr "Beschrijving"
 
-#: includes/payment_methods.php:144
+#: includes/payment_methods.php:145
 msgid "This controls the description which the user sees during checkout."
 msgstr ""
 "Dit bepaalt de beschrijving die de gebruiker tijdens het afrekenen ziet."
 
-#: includes/payment_methods.php:209
+#: includes/payment_methods.php:235
 msgid "\"Order Created\" email sent. Gyta Automatic Status Handling:"
 msgstr ""
 "E-mail \"Bestelling aangemaakt\" verzonden. Automatische statusafhandeling "
 "van Gyta:"
 
 #. translators: %s: the required checkout field's label
-#: includes/payment_methods.php:228
+#: includes/payment_methods.php:255
 #, php-format
 msgid "%s is required"
 msgstr "%s is verplicht"
 
-#: includes/payment_methods.php:288
+#: includes/payment_methods.php:319
 msgctxt "PayPal payment method"
 msgid "PayPal TradeIn Payments"
 msgstr "PayPal-inruilbetalingen"
 
-#: includes/payment_methods.php:289
+#: includes/payment_methods.php:320
 msgid "Pay via PayPal after the order is received from the customer."
 msgstr "Betaal via PayPal nadat de bestelling van de klant is ontvangen."
 
-#: includes/payment_methods.php:304
+#: includes/payment_methods.php:335
 msgctxt "Check payment method"
 msgid "Check TradeIn Payments"
 msgstr "Inruilbetalingen per cheque"
 
-#: includes/payment_methods.php:305
+#: includes/payment_methods.php:336
 msgid "Mail a check after the order is received."
 msgstr "Verstuur een cheque per post nadat de bestelling is ontvangen."
 
-#: includes/payment_methods.php:329
+#: includes/payment_methods.php:360
 msgctxt "Amazon Gift Card payment method"
 msgid "Amazon Gift Card TradeIn Payment"
 msgstr "Amazon Gift Card-inruilbetaling"
 
-#: includes/payment_methods.php:330
+#: includes/payment_methods.php:361
 msgid "Send payment via Amazon Gift Card after the order is received."
 msgstr ""
 "Verstuur betaling via Amazon Gift Card nadat de bestelling is ontvangen."
 
-#: includes/payment_methods.php:345
+#: includes/payment_methods.php:376
 msgctxt "Store credit payment method"
 msgid "Store Credit TradeIn Payments"
-msgstr ""
+msgstr "Winkeltegoed-inruilbetalingen"
 
-#: includes/payment_methods.php:346
+#: includes/payment_methods.php:377
 msgid ""
 "Issue store credit (an automatically generated coupon) after the order is "
 "received."
 msgstr ""
+"Geef winkeltegoed uit (een automatisch gegenereerde coupon) nadat de "
+"bestelling is ontvangen."
 
-#: includes/payment_methods.php:373
+#: includes/payment_methods.php:404
 msgctxt "Zelle payment method"
 msgid "Zelle TradeIn Payments"
 msgstr "Zelle-inruilbetalingen"
 
-#: includes/payment_methods.php:374
+#: includes/payment_methods.php:405
 msgid "Send payment via Zelle after the order is received."
 msgstr "Verstuur betaling via Zelle nadat de bestelling is ontvangen."
 
-#: includes/payment_methods.php:400
+#: includes/payment_methods.php:431
 msgctxt "Venmo payment method"
 msgid "Venmo TradeIn Payments"
 msgstr "Venmo-inruilbetalingen"
 
-#: includes/payment_methods.php:401
+#: includes/payment_methods.php:432
 msgid "Send payment via Venmo after the order is received."
 msgstr "Verstuur betaling via Venmo nadat de bestelling is ontvangen."
 
-#: includes/payment_methods.php:427
+#: includes/payment_methods.php:458
 msgctxt "Interac e-Transfer payment method"
 msgid "Interac e-Transfer TradeIn Payments"
 msgstr "Interac e-Transfer-inruilbetalingen"
 
-#: includes/payment_methods.php:428
+#: includes/payment_methods.php:459
 msgid "Send payment via Interac e-Transfer after the order is received."
 msgstr ""
 "Verstuur betaling via Interac e-Transfer nadat de bestelling is ontvangen."
 
-#: includes/payment_methods.php:456
+#: includes/payment_methods.php:487
 msgctxt "UK Bank Transfer payment method"
 msgid "UK Bank Transfer TradeIn Payments"
 msgstr "Inruilbetalingen via Britse bankoverschrijving"
 
-#: includes/payment_methods.php:457
+#: includes/payment_methods.php:488
 msgid "Send payment via UK Bank Transfer after the order is received."
 msgstr ""
 "Verstuur betaling via Britse bankoverschrijving nadat de bestelling is "
 "ontvangen."
 
-#: includes/payment_methods.php:485
+#: includes/payment_methods.php:516
 msgctxt "ACH for established customers"
 msgid "ACH TradeIn Payments"
 msgstr "ACH-inruilbetalingen"
 
-#: includes/payment_methods.php:486
+#: includes/payment_methods.php:517
 msgid "ACH transfers for established customers with account numbers on file."
 msgstr ""
 "ACH-overschrijvingen voor vaste klanten van wie het rekeningnummer bij ons "
 "bekend is."
 
-#: includes/payment_methods.php:514
+#: includes/payment_methods.php:545
 msgctxt "Crypto payment method"
 msgid "Crypto / Stablecoin TradeIn Payments"
 msgstr "Crypto/stablecoin-inruilbetalingen"
 
-#: includes/payment_methods.php:515
+#: includes/payment_methods.php:546
 msgid ""
 "Send a crypto or stablecoin payment to the customer's wallet after the order "
 "is received."
@@ -1291,264 +2969,634 @@ msgstr ""
 "Verstuur een crypto- of stablecoin-betaling naar de wallet van de klant "
 "nadat de bestelling is ontvangen."
 
-#: includes/product_meta.php:181 includes/product_meta.php:195
-#: includes/settings.php:258 includes/settings.php:269
+#: includes/privacy.php:26
+msgid "Customer (Public) Privacy Information"
+msgstr "Privacyinformatie voor klanten (openbaar)"
+
+#: includes/privacy.php:27
+msgid ""
+"This information is for your public privacy page and concerns customer data."
+msgstr ""
+"Deze informatie is bedoeld voor je openbare privacypagina en gaat over "
+"klantgegevens."
+
+#. translators: %s: EasyPost privacy policy URL
+#: includes/privacy.php:30
+#, php-format
+msgid ""
+"Your mailing address is used by EasyPost to create shipping labels. We also "
+"use EasyPost to validate the deliverability of your address. Their privacy "
+"policy is <a href=\"%s\" target=\"_blank\">here</a>."
+msgstr ""
+"Je postadres wordt door EasyPost gebruikt om verzendlabels aan te maken. We "
+"gebruiken EasyPost ook om te controleren of je adres bezorgbaar is. Hun "
+"privacybeleid vind je <a href=\"%s\" target=\"_blank\">hier</a>."
+
+#: includes/privacy.php:34
+msgid ""
+"You may wish to edit the statement below to more clearly identify where your "
+"order data privacy policy exists in your document."
+msgstr ""
+"Je wilt de onderstaande tekst mogelijk aanpassen zodat duidelijker wordt "
+"waar in je document het privacybeleid voor bestelgegevens staat."
+
+#: includes/privacy.php:35
+msgid ""
+"Your payment address information (such as PayPal, Venmo, Interac, or Zelle "
+"contact information) is stored in your order data. This data is used "
+"according to the WooCommerce policy sections in this document."
+msgstr ""
+"De gegevens van je uitbetalingsadres (zoals PayPal-, Venmo-, Interac- of "
+"Zelle-contactgegevens) worden opgeslagen bij je bestelgegevens. Deze "
+"gegevens worden gebruikt volgens de WooCommerce-onderdelen van dit document."
+
+#: includes/privacy.php:37
+msgid "WordPress Administrator (Private) Privacy Information"
+msgstr "Privacyinformatie voor de WordPress-beheerder (intern)"
+
+#: includes/privacy.php:38
+msgid ""
+"This information is for your internal use and may not be necessary for your "
+"public privacy page."
+msgstr ""
+"Deze informatie is voor intern gebruik en hoeft niet per se op je openbare "
+"privacypagina te staan."
+
+#. translators: %s: Gyta BuyBack privacy policy URL
+#: includes/privacy.php:42
+#, php-format
+msgid ""
+"Gyta BuyBack documentation and version history is stored on an external "
+"website. Their privacy policy is <a href=\"%s\" target=\"_blank\">here</a>."
+msgstr ""
+"De documentatie en versiegeschiedenis van Gyta BuyBack staan op een externe "
+"website. Hun privacybeleid vind je <a href=\"%s\" target=\"_blank\">hier</a>."
+
+#. translators: %s: Freemius privacy policy URL
+#: includes/privacy.php:47
+#, php-format
+msgid ""
+"Gyta BuyBack uses Freemius to track basic plugin usage statistics and to "
+"handle premium plugin accounts and account management. Their privacy policy "
+"is <a href=\"%s\" target=\"_blank\">here</a>."
+msgstr ""
+"Gyta BuyBack gebruikt Freemius om basisgebruiksstatistieken bij te houden en "
+"om premiumaccounts en accountbeheer af te handelen. Hun privacybeleid vind "
+"je <a href=\"%s\" target=\"_blank\">hier</a>."
+
+#. translators: %s: EasyPost privacy policy URL
+#: includes/privacy.php:52
+#, php-format
+msgid ""
+"Gyta BuyBack uses EasyPost to create shipping labels and verify addresses. "
+"Your account with their system is subject to their privacy policy. Their "
+"privacy policy is <a href=\"%s\" target=\"_blank\">here</a>."
+msgstr ""
+"Gyta BuyBack gebruikt EasyPost om verzendlabels aan te maken en adressen te "
+"controleren. Je account daar valt onder hun privacybeleid, dat je <a "
+"href=\"%s\" target=\"_blank\">hier</a> vindt."
+
+#: includes/product_meta.php:188 includes/product_meta.php:202
+#: includes/settings.php:296 includes/settings.php:307
 msgid "Trade in / Sell to us"
-msgstr ""
+msgstr "Inruilen / Verkoop aan ons"
 
-#: includes/product_meta.php:206 includes/settings.php:277
+#: includes/product_meta.php:213 includes/settings.php:315
 msgid "Get my offer"
-msgstr ""
+msgstr "Ontvang mijn bod"
 
-#: includes/product_meta.php:223 includes/product_meta.php:239
-#: includes/product_meta.php:319 includes/product_meta.php:339
+#: includes/product_meta.php:230 includes/product_meta.php:246
+#: includes/product_meta.php:326 includes/product_meta.php:346
 msgid "Gyta: Buy / Trade-in"
-msgstr ""
+msgstr "Gyta: kopen / inruilen"
 
-#: includes/product_meta.php:224
+#: includes/product_meta.php:231
 msgid ""
 "Override this product's role in Dual / Net store mode. Leave as \"Store "
 "default\" to follow your Trade-in categories (Gyta Buyback → Checkout)."
 msgstr ""
+"Overschrijf de rol van dit product in de Dual-/Net-winkelmodus. Laat op "
+"\"Winkelstandaard\" staan om uw inruilcategorieën te volgen (Gyta Buyback → "
+"Afrekenen)."
 
-#: includes/product_meta.php:240
+#: includes/product_meta.php:247
 msgid ""
 "Set a product's role for Dual / Net store modes (buy, trade-in, or both)."
 msgstr ""
+"Stel de rol van een product in voor de Dual-/Net-winkelmodi (kopen, inruilen "
+"of beide)."
 
-#: includes/product_meta.php:259
+#: includes/product_meta.php:266
 msgid "— No change —"
-msgstr ""
-
-#: includes/product_meta.php:260
-msgid "Store default"
-msgstr ""
-
-#: includes/product_meta.php:261
-msgid "Sell only"
-msgstr ""
-
-#: includes/product_meta.php:262 includes/product_meta.php:269
-msgid "Trade-in only"
-msgstr ""
-
-#: includes/product_meta.php:263 includes/product_meta.php:270
-msgid "Both buy & trade-in"
-msgstr ""
+msgstr "— Geen wijziging —"
 
 #: includes/product_meta.php:267
-msgid "Store default (by mode / trade-in category)"
-msgstr ""
+msgid "Store default"
+msgstr "Winkelstandaard"
 
 #: includes/product_meta.php:268
-msgid "Sell only (Add to Cart)"
-msgstr ""
+msgid "Sell only"
+msgstr "Alleen verkopen"
 
-#: includes/product_meta.php:299
+#: includes/product_meta.php:269 includes/product_meta.php:276
+msgid "Trade-in only"
+msgstr "Alleen inruilen"
+
+#: includes/product_meta.php:270 includes/product_meta.php:277
+msgid "Both buy & trade-in"
+msgstr "Zowel kopen als inruilen"
+
+#: includes/product_meta.php:274
+msgid "Store default (by mode / trade-in category)"
+msgstr "Winkelstandaard (op basis van modus/inruilcategorie)"
+
+#: includes/product_meta.php:275
+msgid "Sell only (Add to Cart)"
+msgstr "Alleen verkopen (In winkelwagen)"
+
+#: includes/product_meta.php:306
 msgid "Gyta role"
+msgstr "Gyta-rol"
+
+#: includes/qr_dropoff.php:37 includes/qr_dropoff.php:57
+msgid "No printer? No problem."
+msgstr "Geen printer? Geen probleem."
+
+#: includes/qr_dropoff.php:38
+msgid ""
+"Show this code at the carrier counter and they'll print the label for you."
 msgstr ""
+"Laat deze code zien aan de balie van de vervoerder en zij printen het label "
+"voor je."
+
+#: includes/qr_dropoff.php:39 includes/qr_dropoff.php:59
+msgid "Shipping QR code"
+msgstr "Verzend-QR-code"
+
+#: includes/qr_dropoff.php:54
+msgid "No printer? Show this QR code at the carrier counter:"
+msgstr "Geen printer? Laat deze QR-code zien aan de balie van de vervoerder:"
+
+#: includes/qr_dropoff.php:58
+msgid "Show this QR code at the carrier counter:"
+msgstr "Laat deze QR-code zien aan de balie van de vervoerder:"
+
+#: includes/quiz.php:34
+msgid ""
+"Does it power on? | Yes: 0 | No: -40\n"
+"Screen condition | Perfect: 0 | Scratched: -15 | Cracked: -35"
+msgstr ""
+"Gaat het apparaat aan? | Ja: 0 | Nee: -40\n"
+"Conditie van het scherm | Perfect: 0 | Krasjes: -15 | Gebarsten: -35"
+
+#: includes/quiz.php:258
+msgid "Your quote:"
+msgstr "Je offerte:"
+
+#. translators: %s: expiry date
+#: includes/quote_expiry.php:86
+#, php-format
+msgid "This offer expired on %s — we will send you an updated offer."
+msgstr "Dit bod is verlopen op %s — we sturen je een bijgewerkt bod."
+
+#. translators: 1: offer amount with currency symbol, 2: expiry date
+#: includes/quote_expiry.php:91
+#, php-format
+msgid "Your offer of %1$s is locked until %2$s."
+msgstr "Je bod van %1$s staat vast tot %2$s."
+
+#. translators: %s: expiry date/time
+#: includes/quote_expiry.php:144
+#, php-format
+msgid ""
+"Quote expired %s — customer approval is blocked until you send a revised "
+"offer."
+msgstr ""
+"Offerte verlopen op %s — goedkeuring door de klant is geblokkeerd totdat je "
+"een herzien bod stuurt."
+
+#. translators: %s: lock-until date/time
+#: includes/quote_expiry.php:147
+#, php-format
+msgid "Quote locked until %s."
+msgstr "Offerte vergrendeld tot %s."
+
+#: includes/quote_expiry.php:164
+msgid ""
+"Customer tried to approve after the quote expired — approval blocked. Send a "
+"revised offer to unlock."
+msgstr ""
+"De klant probeerde goed te keuren nadat de offerte was verlopen — "
+"goedkeuring geblokkeerd. Stuur een herzien bod om te ontgrendelen."
+
+#. translators: %d: order ID
+#: includes/quote_expiry.php:168
+#, php-format
+msgid "Order %d: approval blocked — quote expired"
+msgstr "Bestelling %d: goedkeuring geblokkeerd — offerte verlopen"
+
+#. translators: 1: order ID, 2: order edit URL
+#: includes/quote_expiry.php:170
+#, php-format
+msgid ""
+"The customer tried to approve order %1$d but the quote lock has lapsed. Send "
+"a revised offer to re-lock the price.\n"
+"\n"
+"Order link: %2$s\n"
+"\n"
+"--\n"
+"Gyta BuyBack Plugin"
+msgstr ""
+"De klant probeerde bestelling %1$d goed te keuren, maar de "
+"offertevergrendeling is verlopen. Stuur een herzien bod om de prijs opnieuw "
+"vast te zetten.\n"
+"\n"
+"Link naar bestelling: %2$s\n"
+"\n"
+"--\n"
+"Gyta BuyBack-plugin"
 
 #. translators: %d: number of completed orders
-#: includes/reports.php:97
+#: includes/reports.php:254
 #, php-format
 msgid "%d completed order"
 msgid_plural "%d completed orders"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d voltooide bestelling"
+msgstr[1] "%d voltooide bestellingen"
 
-#: includes/reports.php:100
+#. translators: %d: number of payouts sent by the payout engine
+#: includes/reports.php:260
+#, php-format
+msgid "%d sent automatically"
+msgid_plural "%d sent automatically"
+msgstr[0] "%d automatisch verstuurd"
+msgstr[1] "%d automatisch verstuurd"
+
+#: includes/reports.php:271
 msgid "Pending payouts (owed)"
-msgstr ""
+msgstr "Openstaande uitbetalingen (verschuldigd)"
 
 #. translators: %d: number of open orders
-#: includes/reports.php:103
+#: includes/reports.php:274
 #, php-format
 msgid "%d open order"
 msgid_plural "%d open orders"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d openstaande bestelling"
+msgstr[1] "%d openstaande bestellingen"
 
-#: includes/reports.php:108
+#: includes/reports.php:279
 msgid "received / awaiting approval"
-msgstr ""
+msgstr "ontvangen / in afwachting van goedkeuring"
 
-#: includes/reports.php:113
+#: includes/reports.php:284
 msgid ""
 "Trade-in payouts are not sales — native WooCommerce reports count them as "
 "revenue. Use these figures instead."
 msgstr ""
+"Inruiluitbetalingen zijn geen verkopen — standaard WooCommerce-rapporten "
+"tellen ze als omzet. Gebruik in plaats daarvan deze cijfers."
 
-#: includes/reports.php:125
+#: includes/reports.php:296
 msgid "By status"
-msgstr ""
+msgstr "Per status"
 
-#: includes/reports.php:127
+#: includes/reports.php:298
 msgid "Orders"
-msgstr ""
+msgstr "Bestellingen"
 
-#: includes/reports.php:130
+#: includes/reports.php:301
 msgid "No trade-in orders yet."
-msgstr ""
+msgstr "Nog geen inruilbestellingen."
 
-#: includes/requote.php:61 includes/requote.php:110
-msgid "Trade-In Re-Quote"
+#: includes/reports.php:321
+msgid "Resale margin"
+msgstr "Doorverkoopmarge"
+
+#: includes/reports.php:325
+msgid ""
+"No resale stock yet. Open a received trade-in order and run the \"Convert "
+"trade-in to resale stock\" order action — cost, stock, and margins show up "
+"here."
 msgstr ""
+"Nog geen doorverkoopvoorraad. Open een ontvangen inruilbestelling en voer de "
+"bestelactie \"Inruil omzetten naar doorverkoopvoorraad\" uit — kosten, "
+"voorraad en marges verschijnen hier."
+
+#: includes/reports.php:333
+msgid "Resale inventory (at cost)"
+msgstr "Doorverkoopvoorraad (tegen kostprijs)"
+
+#. translators: %d: number of devices in stock
+#: includes/reports.php:336
+#, php-format
+msgid "%d device in stock"
+msgid_plural "%d devices in stock"
+msgstr[0] "%d apparaat op voorraad"
+msgstr[1] "%d apparaten op voorraad"
+
+#: includes/reports.php:339
+msgid "Realized resale margin"
+msgstr "Gerealiseerde doorverkoopmarge"
+
+#. translators: 1: revenue, 2: cost
+#: includes/reports.php:343
+#, php-format
+msgid "%1$s revenue − %2$s cost"
+msgstr "%1$s omzet − %2$s kosten"
+
+#: includes/reports.php:361
+msgid "Device"
+msgstr "Apparaat"
+
+#: includes/reports.php:363
+msgid "Unit cost"
+msgstr "Kostprijs per stuk"
+
+#: includes/reports.php:364
+msgid "In stock"
+msgstr "Op voorraad"
+
+#: includes/reports.php:365
+msgid "Sold"
+msgstr "Verkocht"
+
+#: includes/reports.php:366
+msgid "Revenue"
+msgstr "Omzet"
+
+#: includes/reports.php:367
+msgid "Margin"
+msgstr "Marge"
+
+#: includes/reports.php:368 includes/vat_margin.php:121
+#: includes/vat_margin.php:158
+msgid "VAT"
+msgstr "Btw"
+
+#: includes/reports.php:379
+msgid "Margin scheme"
+msgstr "Margeregeling"
+
+#: includes/requote.php:61 includes/requote.php:153
+msgid "Trade-In Re-Quote"
+msgstr "Herzien inruilbod"
 
 #: includes/requote.php:64
 msgid "Original payout:"
-msgstr ""
+msgstr "Oorspronkelijke uitbetaling:"
 
 #: includes/requote.php:67
 msgid "Last revised offer:"
-msgstr ""
+msgstr "Laatste herziene bod:"
 
 #: includes/requote.php:71
 msgid ""
 "Enable \"Customer Order Approval\" (Gyta Buyback → Checkout) to send a "
 "revised offer the customer can approve or decline."
 msgstr ""
+"Schakel \"Goedkeuring bestelling door klant\" in (Gyta Buyback → Afrekenen) "
+"om een herzien bod te sturen dat de klant kan goedkeuren of afwijzen."
 
-#: includes/requote.php:81
+#: includes/requote.php:78
 msgid "Revised payout amount"
-msgstr ""
+msgstr "Herzien uitbetalingsbedrag"
 
-#: includes/requote.php:85
+#: includes/requote.php:82
 msgid "Reason / note to customer (optional)"
-msgstr ""
+msgstr "Reden/notitie aan de klant (optioneel)"
 
-#: includes/requote.php:88
+#: includes/requote.php:86
+msgid "Inspection photos (optional, up to 6)"
+msgstr "Inspectiefoto's (optioneel, maximaal 6)"
+
+#: includes/requote.php:89
+msgid ""
+"Shown to the customer with the revised offer. Note: uploaded images get "
+"public media URLs."
+msgstr ""
+"Getoond aan de klant bij het herziene bod. Let op: geüploade afbeeldingen "
+"krijgen openbare media-URL's."
+
+#: includes/requote.php:95
 msgid "Send revised offer to customer"
-msgstr ""
+msgstr "Herzien bod naar klant sturen"
 
-#: includes/requote.php:111
+#: includes/requote.php:120
+msgid "Please choose at most 6 photos."
+msgstr "Kies maximaal 6 foto's."
+
+#: includes/requote.php:130
+msgid "Could not send the revised offer. Please try again."
+msgstr "Kon het herziene bod niet versturen. Probeer het opnieuw."
+
+#: includes/requote.php:154
 msgid ""
 "Revise the payout after inspection and send the customer a new offer they "
 "can approve or decline — right from the order screen."
 msgstr ""
+"Herzie de uitbetaling na inspectie en stuur de klant een nieuw bod dat deze "
+"kan goedkeuren of afwijzen — rechtstreeks vanuit het bestelscherm."
 
-#: includes/requote.php:125
-msgid "You are not allowed to do this."
-msgstr ""
-
-#: includes/requote.php:141
+#: includes/requote.php:184
 msgid "Revised offer not sent: invalid amount."
-msgstr ""
+msgstr "Herzien bod niet verzonden: ongeldig bedrag."
 
 #. translators: 1: previous amount, 2: revised amount (both already include the currency symbol)
-#: includes/requote.php:160
+#: includes/requote.php:218
 #, php-format
 msgid "Revised offer sent to customer: %1$s → %2$s"
-msgstr ""
+msgstr "Herzien bod naar klant verzonden: %1$s → %2$s"
 
-#: includes/requote.php:168
+#: includes/requote.php:226
 msgid "Gyta Re-Quote: awaiting customer approval of revised offer."
 msgstr ""
+"Gyta Re-Quote: in afwachting van goedkeuring van het herziene bod door de "
+"klant."
 
 #. translators: 1: revised amount with currency symbol, 2: merchant's reason
-#: includes/requote.php:176
+#: includes/requote.php:241
 #, php-format
 msgid ""
 "We have revised your offer to %1$s. %2$s Please review and approve or "
 "decline it on your order page."
 msgstr ""
+"Wij hebben uw bod herzien naar %1$s. %2$s Bekijk het op uw bestelpagina en "
+"keur het goed of wijs het af."
 
 #. translators: %s: revised amount with currency symbol
-#: includes/requote.php:182
+#: includes/requote.php:247
 #, php-format
 msgid ""
 "We have revised your offer to %s. Please review and approve or decline it on "
 "your order page."
 msgstr ""
+"Wij hebben uw bod herzien naar %s. Bekijk het op uw bestelpagina en keur het "
+"goed of wijs het af."
 
-#: includes/settings.php:96
+#: includes/requote.php:336
+msgid "Inspection photos"
+msgstr "Inspectiefoto's"
+
+#: includes/requote.php:337
+msgid ""
+"Here's what we found when inspecting your device — the revised offer below "
+"reflects it."
+msgstr ""
+"Dit is wat we aantroffen bij de inspectie van je apparaat — het herziene bod "
+"hieronder is daarop gebaseerd."
+
+#: includes/requote.php:366 includes/requote.php:375
+msgid "Inspection photos:"
+msgstr "Inspectiefoto's:"
+
+#: includes/resale.php:156
+msgid "* Convert trade-in to resale stock"
+msgstr "* Inruil omzetten naar doorverkoopvoorraad"
+
+#: includes/resale.php:171
+msgid "Resale conversion: no received devices found on this order."
+msgstr ""
+"Doorverkoopconversie: geen ontvangen apparaten gevonden op deze bestelling."
+
+#. translators: 1: product name, 2: quantity, 3: new stock level
+#: includes/resale.php:205
+#, php-format
+msgid "restocked \"%1$s\" +%2$d (now %3$d)"
+msgstr "voorraad aangevuld van \"%1$s\" +%2$d (nu %3$d)"
+
+#. translators: %s: product name
+#: includes/resale.php:234
+#, php-format
+msgid "created draft \"%s\""
+msgstr "concept \"%s\" aangemaakt"
+
+#. translators: %s: comma-separated list of created/restocked products
+#: includes/resale.php:249
+#, php-format
+msgid ""
+"Converted to resale stock: %s. Draft products need a price before publishing."
+msgstr ""
+"Omgezet naar doorverkoopvoorraad: %s. Conceptproducten hebben een prijs "
+"nodig vóór publicatie."
+
+#: includes/return-labels.php:52
+msgid "Offer declined before the device was received — no return label needed."
+msgstr ""
+"Bod afgewezen voordat het apparaat was ontvangen — geen retourlabel nodig."
+
+#. translators: %s: error detail
+#: includes/return-labels.php:72
+#, php-format
+msgid ""
+"Automatic return label failed: %s — create it manually or refund via "
+"EasyPost."
+msgstr ""
+"Automatisch retourlabel mislukt: %s — maak het handmatig aan of stort terug "
+"via EasyPost."
+
+#: includes/return-labels.php:77
+msgid "Your trade-in is on its way back to you."
+msgstr "Je inruilapparaat is onderweg terug naar jou."
+
+#. translators: %s: tracking URL
+#: includes/return-labels.php:80
+#, php-format
+msgid "Track the return here: %s"
+msgstr "Volg de retourzending hier: %s"
+
+#: includes/settings.php:132
+msgid "Gyta BuyBack Settings"
+msgstr "Gyta BuyBack-instellingen"
+
+#: includes/settings.php:134
 msgid "Please carefully utilize all of the settings below"
 msgstr "Gebruik alle onderstaande instellingen zorgvuldig"
 
-#: includes/settings.php:107
+#: includes/settings.php:145
 msgid "Mailing Address"
 msgstr "Postadres"
 
-#: includes/settings.php:109
+#: includes/settings.php:147
 msgid "Where do you want the products you're buying to be mailed to?"
 msgstr "Naar welk adres wilt u dat de producten die u koopt worden verstuurd?"
 
-#: includes/settings.php:114
+#: includes/settings.php:152
 msgid "Company Name"
 msgstr "Bedrijfsnaam"
 
-#: includes/settings.php:121
+#: includes/settings.php:159
 msgid "Name"
 msgstr "Naam"
 
-#: includes/settings.php:123 includes/settings.php:137
+#: includes/settings.php:161 includes/settings.php:174
 msgid "Optional"
 msgstr "Optioneel"
 
-#: includes/settings.php:128
+#: includes/settings.php:166
 msgid "Address Line 1"
 msgstr "Adresregel 1"
 
-#: includes/settings.php:135
+#: includes/settings.php:172
 msgid "Address Line 2"
 msgstr "Adresregel 2"
 
-#: includes/settings.php:142
+#: includes/settings.php:179
 msgid "Town/City"
 msgstr "Plaats/Stad"
 
-#: includes/settings.php:149
+#: includes/settings.php:186
 msgid "State or Province Abbreviation, or County if in the UK"
 msgstr "Afkorting van staat of provincie, of county in het Verenigd Koninkrijk"
 
-#: includes/settings.php:156
+#: includes/settings.php:193
 msgid "Postal Code"
 msgstr "Postcode"
 
-#: includes/settings.php:163
+#: includes/settings.php:200
 msgid "Country"
 msgstr "Land"
 
-#: includes/settings.php:165
+#: includes/settings.php:202
 msgid "United States"
 msgstr "Verenigde Staten"
 
-#: includes/settings.php:166
+#: includes/settings.php:203
 msgid "Australia"
 msgstr "Australië"
 
-#: includes/settings.php:167
+#: includes/settings.php:204
 msgid "Austria"
 msgstr "Oostenrijk"
 
-#: includes/settings.php:168
+#: includes/settings.php:205
 msgid "Canada"
 msgstr "Canada"
 
-#: includes/settings.php:169
+#: includes/settings.php:206
 msgid "Germany"
 msgstr "Duitsland"
 
-#: includes/settings.php:170
+#: includes/settings.php:207
 msgid "Spain"
 msgstr "Spanje"
 
-#: includes/settings.php:171
+#: includes/settings.php:208
 msgid "Mexico"
 msgstr "Mexico"
 
-#: includes/settings.php:172
+#: includes/settings.php:209
 msgid "United Kingdom"
 msgstr "Verenigd Koninkrijk"
 
-#: includes/settings.php:179
+#: includes/settings.php:216
 msgid "Phone Number"
 msgstr "Telefoonnummer"
 
-#: includes/settings.php:191
+#: includes/settings.php:228
 msgid "Checkout Options"
 msgstr "Afrekenopties"
 
-#: includes/settings.php:193
+#: includes/settings.php:230
 msgid ""
 "Clean up and modify the WooCommerce default checkout options to make it more "
 "buyback friendly"
@@ -1556,113 +3604,144 @@ msgstr ""
 "Schoon de standaard afrekenopties van WooCommerce op en pas ze aan om ze "
 "geschikter te maken voor terugkoop"
 
-#: includes/settings.php:205
+#: includes/settings.php:242
 msgid "Buyback only — the entire store is a trade-in site (default)"
-msgstr ""
+msgstr "Alleen terugkoop — de hele winkel is een inruilsite (standaard)"
 
-#: includes/settings.php:207
+#: includes/settings.php:244
 msgid "Dual — customers can buy OR trade in (separate flows)"
-msgstr ""
+msgstr "Dual — klanten kunnen kopen OF inruilen (gescheiden stromen)"
 
-#: includes/settings.php:208
+#: includes/settings.php:245
 msgid "Dual — buy OR trade in (Pro)"
-msgstr ""
+msgstr "Dual — kopen OF inruilen (Pro)"
 
-#: includes/settings.php:210
+#: includes/settings.php:247
 msgid "Net settlement — trade in toward a purchase (pay the difference)"
-msgstr ""
+msgstr "Nettoverrekening — inruilen bij een aankoop (betaal het verschil)"
 
-#: includes/settings.php:211
+#: includes/settings.php:248
 msgid "Net — trade in toward a purchase (Pro)"
-msgstr ""
+msgstr "Net — inruilen bij een aankoop (Pro)"
 
 #. translators: %s: docs link
-#: includes/settings.php:215
+#: includes/settings.php:252
 #, php-format
 msgid ""
 "How your store behaves: Buyback only, Dual (buy + trade-in), or Net (trade "
 "in toward a purchase). %s"
 msgstr ""
+"Hoe uw winkel zich gedraagt: alleen terugkoop, Dual (kopen + inruilen) of "
+"Net (inruilen bij een aankoop). %s"
 
-#: includes/settings.php:216
+#: includes/settings.php:253
 msgid "Learn about store modes →"
-msgstr ""
+msgstr "Meer over winkelmodi →"
 
-#: includes/settings.php:223
+#: includes/settings.php:255
+msgid ""
+"This is the global switch. Below, each flow-specific setting is tagged with "
+"its flow — and only the selected flow's settings are shown."
+msgstr ""
+"Dit is de globale schakelaar. Hieronder is elke stroomspecifieke instelling "
+"gemarkeerd met de bijbehorende stroom — en alleen de instellingen van de "
+"geselecteerde stroom worden getoond."
+
+#: includes/settings.php:257
+msgid "Dual and Net modes are Pro features."
+msgstr "De Dual- en Net-modus zijn Pro-functies."
+
+#: includes/settings.php:261
 msgid "Store Mode"
-msgstr ""
+msgstr "Winkelmodus"
 
-#: includes/settings.php:227
+#: includes/settings.php:265
 msgid ""
 "Dual: a cart is either a purchase or a trade-in (never mixed). Net: the "
 "customer buys and applies trade-in credit, paying the difference."
 msgstr ""
+"Dual: een winkelwagen is óf een aankoop óf een inruil (nooit gemengd). Net: "
+"de klant koopt en past inruiltegoed toe, en betaalt het verschil."
 
-#: includes/settings.php:236
+#: includes/settings.php:274
 msgid "Trade-in categories"
-msgstr ""
+msgstr "Inruilcategorieën"
 
-#: includes/settings.php:240
+#: includes/settings.php:278
 msgid ""
 "Products in these categories are offered for trade-in (Dual &amp; Net modes) "
 "— no need to tag each product. A per-product role still overrides this."
 msgstr ""
+"Producten in deze categorieën worden aangeboden voor inruil (Dual- &amp; Net-"
+"modus) — u hoeft niet elk product te taggen. Een rol per product "
+"overschrijft dit nog steeds."
 
-#: includes/settings.php:241
+#: includes/settings.php:279
 msgid ""
 "Set your trade-in catalog once. Switching between Dual and Net needs no re-"
 "tagging. Sub-categories of a selected category are included."
 msgstr ""
+"Stel uw inruilcatalogus één keer in. Wisselen tussen Dual en Net vereist "
+"geen nieuwe tags. Subcategorieën van een geselecteerde categorie worden "
+"meegenomen."
 
-#: includes/settings.php:246
+#: includes/settings.php:284
 msgid "Trade-in devices are also for sale"
-msgstr ""
+msgstr "Inruilapparaten zijn ook te koop"
 
-#: includes/settings.php:248
+#: includes/settings.php:286
 msgid ""
 "Also sell the devices in your trade-in categories (for refurbishers who both "
 "sell and accept the same models)."
 msgstr ""
+"Verkoop ook de apparaten in uw inruilcategorieën (voor refurbishers die "
+"dezelfde modellen zowel verkopen als innemen)."
 
-#: includes/settings.php:249
+#: includes/settings.php:287
 msgid ""
 "Off by default: trade-in-category devices are accepted for trade-in but not "
 "sold."
 msgstr ""
+"Standaard uit: apparaten in inruilcategorieën worden ingenomen voor inruil, "
+"maar niet verkocht."
 
-#: includes/settings.php:254
+#: includes/settings.php:292
 msgid "Trade-in button label"
-msgstr ""
+msgstr "Label inruilknop"
 
-#: includes/settings.php:256
+#: includes/settings.php:294
 msgid "Text for the trade-in button shown in Dual mode."
-msgstr ""
+msgstr "Tekst voor de inruilknop die in de Dual-modus wordt getoond."
 
-#: includes/settings.php:265
+#: includes/settings.php:303
 msgid "Buyback button label"
-msgstr ""
+msgstr "Label terugkoopknop"
 
-#: includes/settings.php:267
+#: includes/settings.php:305
 msgid ""
 "Label for the product \"Add to cart\" button in Buyback mode. Your customers "
 "sell to you, so it defaults to \"Trade in / Sell to us\"."
 msgstr ""
+"Label voor de productknop \"In winkelwagen\" in de Buyback-modus. Uw klanten "
+"verkopen aan u, dus standaard is dit \"Inruilen / Verkoop aan ons\"."
 
-#: includes/settings.php:273
+#: includes/settings.php:311
 msgid "Buyback checkout button label"
-msgstr ""
+msgstr "Label terugkoop-afrekenknop"
 
-#: includes/settings.php:275
+#: includes/settings.php:313
 msgid ""
 "Label for the checkout \"Place order\" button in Buyback mode. Defaults to "
 "\"Get my offer\"."
 msgstr ""
+"Label voor de afrekenknop \"Bestelling plaatsen\" in de Buyback-modus. "
+"Standaard \"Ontvang mijn bod\"."
 
-#: includes/settings.php:282
+#: includes/settings.php:320
 msgid "Billing details replacement"
 msgstr "Vervanging van factuurgegevens"
 
-#: includes/settings.php:285
+#: includes/settings.php:323
 msgid ""
 "Change \"Billing details\" and \"Billing & Shipping\" to \"Contact "
 "Information\""
@@ -1670,7 +3749,7 @@ msgstr ""
 "Wijzig \"Factuurgegevens\" en \"Facturering & verzending\" in "
 "\"Contactgegevens\""
 
-#: includes/settings.php:286
+#: includes/settings.php:324
 msgid ""
 "WooCommerce assumes you are selling a product instead of buying one.  This "
 "fixes a visual issue in the checkout process."
@@ -1678,26 +3757,26 @@ msgstr ""
 "WooCommerce gaat ervan uit dat u een product verkoopt in plaats van koopt.  "
 "Dit lost een visueel probleem in het afrekenproces op."
 
-#: includes/settings.php:292
+#: includes/settings.php:330
 msgid "Remove Company Name"
 msgstr "Bedrijfsnaam verwijderen"
 
-#: includes/settings.php:295
+#: includes/settings.php:333
 msgid ""
 "Remove the \"Company Name\" input from Contact Information when checking out"
 msgstr ""
 "Verwijder het invoerveld \"Bedrijfsnaam\" uit de contactgegevens tijdens het "
 "afrekenen"
 
-#: includes/settings.php:296
+#: includes/settings.php:334
 msgid "One less field helps smooth out the checkout process."
 msgstr "Eén veld minder maakt het afrekenproces vlotter."
 
-#: includes/settings.php:302
+#: includes/settings.php:340
 msgid "Customer Order Approval"
 msgstr "Goedkeuring van bestelling door klant"
 
-#: includes/settings.php:305
+#: includes/settings.php:343
 msgid ""
 "Require customers to approve received order changes before payment is "
 "processed"
@@ -1705,7 +3784,7 @@ msgstr ""
 "Vereis dat klanten ontvangen wijzigingen in de bestelling goedkeuren voordat "
 "de betaling wordt verwerkt"
 
-#: includes/settings.php:306
+#: includes/settings.php:344
 msgid ""
 "Best for businesses doing bulk or PO-based buybacks where changes to the "
 "order after receiving are common."
@@ -1714,163 +3793,313 @@ msgstr ""
 "inkooporders, waar wijzigingen aan de bestelling na ontvangst gebruikelijk "
 "zijn."
 
-#: includes/settings.php:336
+#: includes/settings.php:374
 msgid "Collect trade-in device details"
-msgstr ""
+msgstr "Apparaatgegevens bij inruil verzamelen"
 
-#: includes/settings.php:338
+#: includes/settings.php:376
 msgid ""
 "Ask for each traded-in item's condition, IMEI / serial, and notes (Buyback "
 "&amp; Dual modes)."
 msgstr ""
+"Vraag per ingeruild artikel naar conditie, IMEI/serienummer en opmerkingen "
+"(Buyback- &amp; Dual-modus)."
 
-#: includes/settings.php:339
+#: includes/settings.php:377
 msgid ""
 "Captured per line item and shown on the order, emails, and the customer "
 "order view. For the Net \"trade in toward a purchase\" picker, see the Net "
 "settings below."
 msgstr ""
+"Wordt per orderregel vastgelegd en getoond op de bestelling, in e-mails en "
+"in de bestelweergave van de klant. Voor de Net-kiezer \"inruilen bij een "
+"aankoop\" zie de Net-instellingen hieronder."
 
-#: includes/settings.php:344
+#: includes/settings.php:382
 msgid "Collect device details on"
-msgstr ""
+msgstr "Apparaatgegevens verzamelen op"
 
-#: includes/settings.php:348
+#: includes/settings.php:386
 msgid "Cart"
-msgstr ""
+msgstr "Winkelwagen"
 
-#: includes/settings.php:349
+#: includes/settings.php:387
 msgid "Single product page"
-msgstr ""
+msgstr "Productpagina"
 
-#: includes/settings.php:350
+#: includes/settings.php:388
 msgid "All (product page, cart & checkout)"
-msgstr ""
+msgstr "Alles (productpagina, winkelwagen & afrekenen)"
 
-#: includes/settings.php:352
+#: includes/settings.php:390
 msgid "Where the condition / IMEI / notes fields appear for trade-in items."
 msgstr ""
+"Waar de velden voor conditie/IMEI/opmerkingen verschijnen voor "
+"inruilartikelen."
 
-#: includes/settings.php:357
+#: includes/settings.php:395
 msgid "Condition options"
-msgstr ""
+msgstr "Conditieopties"
 
-#: includes/settings.php:359
+#: includes/settings.php:397
 msgid ""
 "One condition per line. Shown as a dropdown when collecting device details."
 msgstr ""
+"Eén conditie per regel. Wordt getoond als dropdown bij het verzamelen van "
+"apparaatgegevens."
 
-#: includes/settings.php:365
+#: includes/settings.php:403
 msgid "Require IMEI / serial number"
-msgstr ""
+msgstr "IMEI-/serienummer verplicht"
 
-#: includes/settings.php:367
+#: includes/settings.php:405
 msgid "Make the IMEI / serial number a required field for each device."
-msgstr ""
+msgstr "Maak het IMEI-/serienummer een verplicht veld voor elk apparaat."
 
-#: includes/settings.php:373
+#: includes/settings.php:411
+msgid "Condition quiz pricing"
+msgstr "Conditiequiz-prijsbepaling"
+
+#: includes/settings.php:413
+msgid ""
+"Ask assessment questions and price from your base price with % adjustments — "
+"instead of one variation per condition."
+msgstr ""
+"Stel beoordelingsvragen en bepaal de prijs vanaf je basisprijs met %-"
+"aanpassingen — in plaats van één variatie per conditie."
+
+#: includes/settings.php:414
+msgid ""
+"The product (or variation) price becomes the \"perfect condition\" base; "
+"each answer adjusts it by a percentage. Existing variation-priced stores are "
+"untouched until you enable this."
+msgstr ""
+"De prijs van het product (of de variatie) wordt de basis voor \"perfecte "
+"conditie\"; elk antwoord past die met een percentage aan. Bestaande winkels "
+"met variatieprijzen blijven onaangetast totdat je dit inschakelt."
+
+#: includes/settings.php:419
+msgid "Quiz questions"
+msgstr "Quizvragen"
+
+#: includes/settings.php:421
+msgid ""
+"One question per line: Question | Answer: percent | Answer: percent. "
+"Negative percentages reduce the offer."
+msgstr ""
+"Eén vraag per regel: Vraag | Antwoord: percentage | Antwoord: percentage. "
+"Negatieve percentages verlagen het bod."
+
+#: includes/settings.php:428
+msgid "Quote lock (days)"
+msgstr "Offertevergrendeling (dagen)"
+
+#: includes/settings.php:430
+msgid ""
+"Honor the quoted price for this many days — shown to the customer and "
+"enforced at approval. 0 disables."
+msgstr ""
+"Houd de geoffreerde prijs dit aantal dagen aan — getoond aan de klant en "
+"afgedwongen bij goedkeuring. 0 schakelt dit uit."
+
+#: includes/settings.php:437
 msgid "Store credit bonus (%)"
-msgstr ""
+msgstr "Winkeltegoedbonus (%)"
 
-#: includes/settings.php:375
+#: includes/settings.php:439
 msgid ""
 "Extra percentage when the customer is paid via Store Credit (e.g. 10 pays "
 "110% of the offer as a coupon). Leave 0 for no bonus."
 msgstr ""
+"Extra percentage wanneer de klant via winkeltegoed wordt betaald (bijv. 10 "
+"betaalt 110% van het bod uit als coupon). Laat 0 staan voor geen bonus."
 
-#: includes/settings.php:381
+#: includes/settings.php:445
 msgid "Store credit bonus badge color"
-msgstr ""
+msgstr "Kleur bonusbadge winkeltegoed"
 
-#: includes/settings.php:383
+#: includes/settings.php:447
 msgid ""
 "Color of the \"+X% bonus\" badge shown on the Store Credit payment method "
 "(used only when the bonus is above 0)."
 msgstr ""
+"Kleur van de badge \"+X% bonus\" op de betaalmethode Winkeltegoed (alleen "
+"gebruikt wanneer de bonus hoger is dan 0)."
 
-#: includes/settings.php:390
+#: includes/settings.php:454
 msgid "Net: return shipping label"
-msgstr ""
+msgstr "Net: retourverzendlabel"
 
-#: includes/settings.php:393
+#: includes/settings.php:457
 msgid "Apple-style — include the return label with the new item"
-msgstr ""
+msgstr "Apple-stijl — lever het retourlabel mee met het nieuwe artikel"
 
-#: includes/settings.php:394
+#: includes/settings.php:458
 msgid "Samsung-style — email the return label at checkout"
-msgstr ""
+msgstr "Samsung-stijl — mail het retourlabel bij het afrekenen"
 
-#: includes/settings.php:395
+#: includes/settings.php:459
 msgid "Manual — no automatic return label"
-msgstr ""
+msgstr "Handmatig — geen automatisch retourlabel"
 
-#: includes/settings.php:397
+#: includes/settings.php:461
 msgid ""
 "How the customer gets the prepaid label to mail back their traded-in device "
 "(Net store mode only)."
 msgstr ""
+"Hoe de klant het vooruitbetaalde label ontvangt om het ingeruilde apparaat "
+"terug te sturen (alleen Net-winkelmodus)."
 
-#: includes/settings.php:402
+#: includes/settings.php:466
 msgid "Net: days to return device"
-msgstr ""
+msgstr "Net: dagen om apparaat te retourneren"
 
-#: includes/settings.php:404
+#: includes/settings.php:468
 msgid ""
 "Deadline shown to the customer to mail their trade-in after receiving the "
 "new item."
 msgstr ""
+"Deadline die aan de klant wordt getoond om de inruil op te sturen na "
+"ontvangst van het nieuwe artikel."
 
-#: includes/settings.php:410
+#: includes/settings.php:474
 msgid "Net: show trade-in selector on"
-msgstr ""
+msgstr "Net: inruilkiezer tonen op"
 
-#: includes/settings.php:413
+#: includes/settings.php:477
 msgid "Cart and Checkout"
-msgstr ""
+msgstr "Winkelwagen en afrekenen"
 
-#: includes/settings.php:414
+#: includes/settings.php:478
 msgid "Cart only"
-msgstr ""
+msgstr "Alleen winkelwagen"
 
-#: includes/settings.php:415
+#: includes/settings.php:479
 msgid "Checkout only"
-msgstr ""
+msgstr "Alleen afrekenen"
 
-#: includes/settings.php:417
+#: includes/settings.php:481
 msgid "Where the \"trade in for credit\" selector appears during the purchase."
-msgstr ""
+msgstr "Waar de kiezer \"inruilen voor tegoed\" verschijnt tijdens de aankoop."
 
-#: includes/settings.php:422
+#: includes/settings.php:486
+msgid "Net: show selector on product pages"
+msgstr "Net: kiezer tonen op productpagina's"
+
+#: includes/settings.php:488
+msgid ""
+"Also show the trade-in picker on single product pages — the customer picks "
+"their old device while viewing the new one, and the credit follows them to "
+"the cart."
+msgstr ""
+"Toon de inruilkiezer ook op productpagina's — de klant kiest het oude "
+"apparaat terwijl deze het nieuwe bekijkt, en het tegoed gaat mee naar de "
+"winkelwagen."
+
+#: includes/settings.php:493
 msgid "Net: trade-in selector label"
-msgstr ""
+msgstr "Net: label inruilkiezer"
 
-#: includes/settings.php:424
+#: includes/settings.php:495
 msgid "Headline for the trade-in selector."
-msgstr ""
+msgstr "Kop voor de inruilkiezer."
 
-#: includes/settings.php:430
+#: includes/settings.php:501
 msgid "Net: when trade-in value exceeds cart total"
-msgstr ""
+msgstr "Net: wanneer de inruilwaarde het winkelwagentotaal overschrijdt"
 
-#: includes/settings.php:433
+#: includes/settings.php:504
 msgid "Coupon for the difference — issue a coupon for the leftover credit"
 msgstr ""
+"Coupon voor het verschil — geef een coupon uit voor het resterende tegoed"
 
-#: includes/settings.php:434
+#: includes/settings.php:505
 msgid "Balance to zero — cap credit at the cart total (forfeit the rest)"
 msgstr ""
+"Saldo naar nul — beperk het tegoed tot het winkelwagentotaal (rest vervalt)"
 
-#: includes/settings.php:436
+#: includes/settings.php:507
 msgid ""
 "If a customer trades in a device worth more than their purchase (e.g. a $400 "
 "device toward a $300 order), what happens to the extra credit."
 msgstr ""
+"Wat er met het extra tegoed gebeurt als een klant een apparaat inruilt dat "
+"meer waard is dan de aankoop (bijv. een apparaat van $400 bij een bestelling "
+"van $300)."
 
-#: includes/settings.php:447
+#: includes/settings.php:512
+msgid "Net: when the device grades HIGHER at inspection"
+msgstr "Netto: wanneer het apparaat bij inspectie HOGER wordt beoordeeld"
+
+#: includes/settings.php:515
+msgid "Store-credit coupon for the difference (emailed automatically)"
+msgstr "Winkeltegoedcoupon voor het verschil (automatisch gemaild)"
+
+#: includes/settings.php:516
+msgid "Just note it on the order — I'll settle it manually"
+msgstr "Alleen noteren op de bestelling — ik verreken het handmatig"
+
+#: includes/settings.php:518
+msgid ""
+"Used by the Reconcile panel on the order screen. A LOWER grade always "
+"creates a payment-link invoice for the difference."
+msgstr ""
+"Gebruikt door het Verrekenen-paneel op het bestelscherm. Een LAGERE "
+"beoordeling maakt altijd een betaallinkfactuur voor het verschil aan."
+
+#: includes/settings.php:523 includes/vat_margin.php:90
+msgid "VAT margin scheme"
+msgstr "Btw-margeregeling"
+
+#: includes/settings.php:525
+msgid ""
+"Flag second-hand goods sold under the VAT margin scheme (adds a note to "
+"checkout, emails, and exports — tax calculation is untouched)"
+msgstr ""
+"Markeer tweedehands goederen die onder de btw-margeregeling worden verkocht "
+"(voegt een opmerking toe aan afrekenen, e-mails en exports — de btw-"
+"berekening blijft onaangetast)"
+
+#: includes/settings.php:530
+msgid "Margin-scheme categories"
+msgstr "Margeregeling-categorieën"
+
+#: includes/settings.php:535
+msgid ""
+"Every product in these categories is treated as margin-scheme (per-product "
+"checkbox also available on the product edit screen)."
+msgstr ""
+"Elk product in deze categorieën wordt behandeld als margeregeling-product "
+"(per product is ook een selectievakje beschikbaar op het "
+"productbewerkingsscherm)."
+
+#: includes/settings.php:539
+msgid "Margin-scheme note"
+msgstr "Margeregeling-opmerking"
+
+#: includes/settings.php:541
+msgid ""
+"Shown to customers on margin-scheme orders. Leave empty for the default "
+"wording."
+msgstr ""
+"Getoond aan klanten bij margeregeling-bestellingen. Laat leeg voor de "
+"standaardtekst."
+
+#: includes/settings.php:543 includes/vat_margin.php:38
+msgid ""
+"Margin scheme — used goods. VAT is not shown separately and cannot be "
+"deducted (Art. 313 ff. EU VAT Directive / VAT margin scheme for second-hand "
+"goods)."
+msgstr ""
+"Margeregeling — gebruikte goederen. Btw wordt niet apart vermeld en is niet "
+"aftrekbaar (art. 313 e.v. EU-btw-richtlijn / margeregeling voor tweedehands "
+"goederen)."
+
+#: includes/settings.php:552
 msgid "Variable Product Fields"
 msgstr "Velden voor variabele producten"
 
-#: includes/settings.php:449
+#: includes/settings.php:554
 msgid ""
 "Hide various fields in the product-variations administration screen to make "
 "it easier to set up and change prices."
@@ -1878,55 +4107,55 @@ msgstr ""
 "Verberg verschillende velden in het beheerscherm voor productvariaties om "
 "het instellen en wijzigen van prijzen te vergemakkelijken."
 
-#: includes/settings.php:456 includes/settings.php:537
+#: includes/settings.php:561 includes/settings.php:641
 msgid "Image"
 msgstr "Afbeelding"
 
-#: includes/settings.php:459 includes/settings.php:537
+#: includes/settings.php:564 includes/settings.php:641
 msgid "Hide Image display"
 msgstr "Weergave van afbeelding verbergen"
 
-#: includes/settings.php:466 includes/settings.php:538
+#: includes/settings.php:571 includes/settings.php:642
 msgid "SKU"
 msgstr "SKU"
 
-#: includes/settings.php:469 includes/settings.php:538
+#: includes/settings.php:574 includes/settings.php:642
 msgid "Hide SKU display"
 msgstr "Weergave van SKU verbergen"
 
-#: includes/settings.php:476 includes/settings.php:539
+#: includes/settings.php:581 includes/settings.php:643
 msgid "Stock Status"
 msgstr "Voorraadstatus"
 
-#: includes/settings.php:479 includes/settings.php:539
+#: includes/settings.php:584 includes/settings.php:643
 msgid "Hide Stock Status display"
 msgstr "Weergave van voorraadstatus verbergen"
 
-#: includes/settings.php:510 includes/settings.php:540
+#: includes/settings.php:615 includes/settings.php:644
 msgid "Hide Description display"
 msgstr "Weergave van beschrijving verbergen"
 
-#: includes/settings.php:518 includes/settings.php:541
+#: includes/settings.php:623 includes/settings.php:645
 msgid "Use EasyPost"
 msgstr "EasyPost gebruiken"
 
-#: includes/settings.php:521 includes/settings.php:541
+#: includes/settings.php:626 includes/settings.php:645
 msgid "Use EasyPost to generate shipping labels"
 msgstr "EasyPost gebruiken om verzendlabels te genereren"
 
-#: includes/settings.php:532
+#: includes/settings.php:636
 msgid "Simplify your product editing workflow."
 msgstr "Vereenvoudig uw workflow voor het bewerken van producten."
 
-#: includes/settings.php:568
+#: includes/settings.php:677
 msgid "Use EasyPost to handle shipping label generation"
 msgstr "EasyPost gebruiken om het genereren van verzendlabels af te handelen"
 
-#: includes/settings.php:584
+#: includes/settings.php:693
 msgid "API Key"
 msgstr "API-sleutel"
 
-#: includes/settings.php:586
+#: includes/settings.php:698
 msgid ""
 "In your EasyPost account, click on your account name in the left navigation "
 "and go to \"API Keys\""
@@ -1934,11 +4163,12 @@ msgstr ""
 "Klik in uw EasyPost-account op uw accountnaam in de linkernavigatie en ga "
 "naar \"API Keys\""
 
-#: includes/settings.php:596
+#: includes/settings.php:708
 msgid "Webhooks"
 msgstr "Webhooks"
 
-#: includes/settings.php:600
+#. translators: %s: the plugin's EasyPost webhook URL
+#: includes/settings.php:713
 #, php-format
 msgid ""
 "Receive real-time tracking updates from EasyPost. Add this URL as a webhook "
@@ -1949,23 +4179,37 @@ msgstr ""
 "in uw <a href=\"https://www.easypost.com/account/webhooks\" "
 "target=\"_blank\">EasyPost Dashboard</a>: <code>%s</code>"
 
-#: includes/settings.php:606
-msgid "Webhook Secret"
-msgstr "Webhook-geheim"
+#: includes/settings.php:719
+msgid "Webhook Secret (required)"
+msgstr "Webhook-secret (verplicht)"
 
-#: includes/settings.php:608
+#: includes/settings.php:721
 msgid ""
-"HMAC secret from your EasyPost webhook configuration. Leave blank to skip "
-"signature validation (not recommended for production)."
+"Paste this exact value into the \"Secret\" field of your EasyPost webhook. "
+"Generated automatically — you should not need to change it."
 msgstr ""
-"HMAC-geheim uit uw EasyPost-webhookconfiguratie. Laat leeg om "
-"handtekeningvalidatie over te slaan (niet aanbevolen voor productie)."
+"Plak precies deze waarde in het veld ‘Secret’ van je EasyPost-webhook. De "
+"sleutel wordt automatisch aangemaakt — je hoeft hem normaal gesproken niet "
+"te wijzigen."
 
-#: includes/settings.php:612
+#: includes/settings.php:722
+msgid ""
+"Every webhook request must be signed with this secret. Tracking updates can "
+"complete an order and release a payout, so unsigned requests are rejected. "
+"If you clear this field a new secret is generated on the next page load and "
+"tracking updates stop arriving until EasyPost is updated to match."
+msgstr ""
+"Elk webhookverzoek moet met deze sleutel zijn ondertekend. Trackingupdates "
+"kunnen een bestelling afronden en een uitbetaling vrijgeven, daarom worden "
+"niet-ondertekende verzoeken geweigerd. Als je dit veld leegmaakt, wordt bij "
+"de volgende paginalading een nieuwe sleutel aangemaakt en komen er geen "
+"trackingupdates meer binnen totdat EasyPost daarop is bijgewerkt."
+
+#: includes/settings.php:726
 msgid "Auto-Complete on Delivery"
 msgstr "Automatisch voltooien bij levering"
 
-#: includes/settings.php:614
+#: includes/settings.php:728
 msgid ""
 "Automatically mark orders as \"Completed\" when EasyPost reports the package "
 "as delivered."
@@ -1973,21 +4217,21 @@ msgstr ""
 "Markeer bestellingen automatisch als \"Voltooid\" wanneer EasyPost het "
 "pakket als geleverd meldt."
 
-#: includes/settings.php:625
+#: includes/settings.php:739
 msgid "EasyPost Advanced"
 msgstr "EasyPost geavanceerd"
 
-#: includes/settings.php:627
+#: includes/settings.php:741
 msgid ""
 "Shipping service, label format, insurance, and carrier-specific options."
 msgstr ""
 "Verzendservice, labelformaat, verzekering en vervoerderspecifieke opties."
 
-#: includes/settings.php:633
+#: includes/settings.php:747
 msgid "Preferred Shipping Service"
 msgstr "Voorkeursverzendservice"
 
-#: includes/settings.php:636
+#: includes/settings.php:750
 msgid ""
 "Selected your preferred shipping service.  If it is unavailable, the system "
 "will choose the least expensive available rate for you."
@@ -1995,16 +4239,96 @@ msgstr ""
 "Uw voorkeursverzendservice geselecteerd.  Als deze niet beschikbaar is, "
 "kiest het systeem het goedkoopste beschikbare tarief voor u."
 
-#: includes/settings.php:640
+#: includes/settings.php:754
+msgid "Return label on decline"
+msgstr "Retourlabel bij afwijzing"
+
+#: includes/settings.php:756
+msgid ""
+"When a customer declines an offer for a device you already received, "
+"automatically buy a store-to-customer return label and email them the "
+"tracking."
+msgstr ""
+"Wanneer een klant een bod afwijst voor een apparaat dat je al hebt "
+"ontvangen, wordt automatisch een retourlabel (winkel → klant) gekocht en "
+"krijgt de klant de tracking per e-mail."
+
+#: includes/settings.php:761
+msgid "Shipping kits"
+msgstr "Verzendkits"
+
+#: includes/settings.php:763
+msgid ""
+"Send customers an empty prepaid shipping kit first (box + label), instead of "
+"asking them to pack and print. The device label is bought when you mark the "
+"kit sent."
+msgstr ""
+"Stuur klanten eerst een lege, vooruitbetaalde verzendkit (doos + label), in "
+"plaats van ze te vragen zelf in te pakken en te printen. Het apparaatlabel "
+"wordt gekocht wanneer je de kit als verstuurd markeert."
+
+#: includes/settings.php:768
+msgid "Kit: return label delivery"
+msgstr "Kit: bezorging retourlabel"
+
+#: includes/settings.php:771
+msgid "Printed in the box — I print it and pack it with the kit"
+msgstr "Geprint in de doos — ik print het en stop het bij de kit"
+
+#: includes/settings.php:772
+msgid "Emailed — the customer gets the label link when the kit ships"
+msgstr "Gemaild — de klant krijgt de labellink zodra de kit wordt verzonden"
+
+#: includes/settings.php:778
+msgid "Kit weight (oz)"
+msgstr "Kitgewicht (oz)"
+
+#: includes/settings.php:780
+msgid ""
+"Weight of the empty kit box for the outbound label. Kits are never insured."
+msgstr ""
+"Gewicht van de lege kitdoos voor het uitgaande label. Kits worden nooit "
+"verzekerd."
+
+#: includes/settings.php:786
+msgid "QR drop-off codes"
+msgstr "QR-afgiftecodes"
+
+#: includes/settings.php:788
+msgid ""
+"Also generate a QR code with each inbound label — customers show it at the "
+"carrier counter instead of printing."
+msgstr ""
+"Genereer ook een QR-code bij elk inkomend label — klanten tonen die aan de "
+"balie van de vervoerder in plaats van te printen."
+
+#: includes/settings.php:789
+msgid ""
+"EasyPost issues QR codes for USPS, CanadaPost, Evri and UPS only. If you "
+"have not pinned a Carrier/Service above, the cheapest QR-capable carrier is "
+"chosen automatically so customers always get a code — otherwise the cheapest "
+"rate is often one that cannot produce one. The printed label always remains "
+"available, and if a QR code cannot be issued the reason is added to the "
+"order notes."
+msgstr ""
+"EasyPost geeft alleen QR-codes uit voor USPS, CanadaPost, Evri en UPS. Als u "
+"hierboven geen Vervoerder/Dienst hebt vastgezet, wordt automatisch de "
+"goedkoopste vervoerder met QR-ondersteuning gekozen zodat klanten altijd een "
+"code krijgen — anders is het goedkoopste tarief vaak een tarief dat er geen "
+"kan aanmaken. Het geprinte label blijft altijd beschikbaar, en als er geen "
+"QR-code kan worden uitgegeven, wordt de reden toegevoegd aan de "
+"ordernotities."
+
+#: includes/settings.php:794
 msgid "Skip Easypost Address Validation"
 msgstr "Easypost-adresvalidatie overslaan"
 
-#: includes/settings.php:642
+#: includes/settings.php:796
 msgid "Disable Easypost Address Validation before creating shipping labels"
 msgstr ""
 "Easypost-adresvalidatie uitschakelen voordat verzendlabels worden aangemaakt"
 
-#: includes/settings.php:643
+#: includes/settings.php:797
 msgid ""
 "Enable this option only if you are having repeated problems with EasyPost "
 "failing address verification. Using unvalidated addresses may cause shipping "
@@ -2014,15 +4338,15 @@ msgstr ""
 "mislukte adresverificatie door EasyPost. Het gebruik van niet-gevalideerde "
 "adressen kan fouten in verzendlabels veroorzaken."
 
-#: includes/settings.php:649
+#: includes/settings.php:803
 msgid "Royal Mail Predefined Package"
 msgstr "Royal Mail vooraf gedefinieerd pakket"
 
-#: includes/settings.php:651
+#: includes/settings.php:805
 msgid "Please Select"
 msgstr "Selecteer een optie"
 
-#: includes/settings.php:658
+#: includes/settings.php:812
 msgid ""
 "For Royal Mail ONLY - Select a default package size for shipping label "
 "generation"
@@ -2030,31 +4354,31 @@ msgstr ""
 "ALLEEN voor Royal Mail - Selecteer een standaardpakketformaat voor het "
 "genereren van verzendlabels"
 
-#: includes/settings.php:662
+#: includes/settings.php:816
 msgid "Label Format"
 msgstr "Labelformaat"
 
-#: includes/settings.php:665
+#: includes/settings.php:819
 msgid "Default (carrier default)"
 msgstr "Standaard (standaard van vervoerder)"
 
-#: includes/settings.php:666
+#: includes/settings.php:820
 msgid "PNG (Image)"
 msgstr "PNG (afbeelding)"
 
-#: includes/settings.php:667
+#: includes/settings.php:821
 msgid "PDF (Document)"
 msgstr "PDF (document)"
 
-#: includes/settings.php:668
+#: includes/settings.php:822
 msgid "ZPL (Thermal Printer)"
 msgstr "ZPL (thermische printer)"
 
-#: includes/settings.php:669
+#: includes/settings.php:823
 msgid "EPL2 (Thermal Printer)"
 msgstr "EPL2 (thermische printer)"
 
-#: includes/settings.php:671
+#: includes/settings.php:825
 msgid ""
 "Preferred format for shipping labels. Leave at default to use the carrier's "
 "standard format."
@@ -2062,53 +4386,53 @@ msgstr ""
 "Voorkeursformaat voor verzendlabels. Laat op standaard staan om het "
 "standaardformaat van de vervoerder te gebruiken."
 
-#: includes/settings.php:676
+#: includes/settings.php:830
 msgid "Enable Shipping Insurance"
 msgstr "Verzendverzekering inschakelen"
 
-#: includes/settings.php:678
+#: includes/settings.php:832
 msgid "Automatically add shipping insurance to labels."
 msgstr "Voeg automatisch verzendverzekering toe aan labels."
 
-#: includes/settings.php:683
+#: includes/settings.php:837
 msgid "Insurance Amount"
 msgstr "Verzekeringsbedrag"
 
-#: includes/settings.php:686
+#: includes/settings.php:840
 msgid "Use Order Total"
 msgstr "Bestellingstotaal gebruiken"
 
-#: includes/settings.php:687
+#: includes/settings.php:841
 msgid "Custom Amount (enter below)"
 msgstr "Aangepast bedrag (hieronder invoeren)"
 
-#: includes/settings.php:689
+#: includes/settings.php:843
 msgid "How to calculate the insurance value."
 msgstr "Hoe de verzekeringswaarde wordt berekend."
 
-#: includes/settings.php:694
+#: includes/settings.php:848
 msgid "Custom Insurance Amount ($)"
 msgstr "Aangepast verzekeringsbedrag ($)"
 
-#: includes/settings.php:696
+#: includes/settings.php:850
 msgid "Fixed insurance amount when \"Custom Amount\" is selected above."
 msgstr ""
 "Vast verzekeringsbedrag wanneer hierboven \"Aangepast bedrag\" is "
 "geselecteerd."
 
-#: includes/settings.php:708
+#: includes/settings.php:862
 msgid "Email Content"
 msgstr "E-mailinhoud"
 
-#: includes/settings.php:710
+#: includes/settings.php:864
 msgid "Additional customization to emails."
 msgstr "Aanvullende aanpassingen aan e-mails."
 
-#: includes/settings.php:715
+#: includes/settings.php:869
 msgid "Local Drop Off Instructions"
 msgstr "Instructies voor lokale inlevering"
 
-#: includes/settings.php:717
+#: includes/settings.php:871
 msgid ""
 "Custom information for local drop-off customers. Default is \"Thanks for "
 "your order.  Please drop off your item(s) during our normal business hours.\""
@@ -2117,11 +4441,11 @@ msgstr ""
 "\"Bedankt voor uw bestelling.  Lever uw artikel(en) in tijdens onze normale "
 "openingstijden.\""
 
-#: includes/settings.php:722
+#: includes/settings.php:876
 msgid "Order Completed"
 msgstr "Bestelling voltooid"
 
-#: includes/settings.php:724
+#: includes/settings.php:878
 msgid ""
 "Email sent when status is changed to \"Completed\".  Default is \"We have "
 "finished processing your order and your payment has been sent.\""
@@ -2130,49 +4454,248 @@ msgstr ""
 "\"Voltooid\".  Standaard is \"Wij hebben uw bestelling verwerkt en uw "
 "betaling is verzonden.\""
 
-#: includes/status_timeline.php:67
+#: includes/settings.php:889
+msgid "Notifications"
+msgstr "Meldingen"
+
+#: includes/settings.php:891
+msgid ""
+"Automatic follow-ups and SMS updates. The email content itself is edited "
+"under WooCommerce → Settings → Emails."
+msgstr ""
+"Automatische opvolgmails en sms-updates. De inhoud van de e-mails zelf "
+"bewerk je onder WooCommerce → Instellingen → E-mails."
+
+#: includes/settings.php:895
+msgid "Abandoned-quote email"
+msgstr "E-mail bij verlaten offerte"
+
+#: includes/settings.php:897
+msgid ""
+"Send ONE follow-up when someone gets a trade-in quote but doesn't check out "
+"(logged-in customers, or guests who typed their email at checkout)"
+msgstr ""
+"Stuur ÉÉN opvolgmail wanneer iemand een inruilofferte krijgt maar niet "
+"afrekent (ingelogde klanten, of gasten die hun e-mailadres bij het afrekenen "
+"hebben ingevuld)"
+
+#: includes/settings.php:902
+msgid "Send after (hours)"
+msgstr "Versturen na (uren)"
+
+#: includes/settings.php:909
+msgid "Kit reminder after (days)"
+msgstr "Kitherinnering na (dagen)"
+
+#: includes/settings.php:911
+msgid ""
+"Days after the shipping kit is delivered before reminding the customer to "
+"send their device."
+msgstr ""
+"Aantal dagen na bezorging van de verzendkit voordat de klant wordt herinnerd "
+"om het apparaat op te sturen."
+
+#: includes/settings.php:917
+msgid "Twilio Account SID"
+msgstr "Twilio Account SID"
+
+#: includes/settings.php:919
+msgid "From your Twilio console. Leave empty to disable SMS."
+msgstr "Uit je Twilio-console. Laat leeg om sms uit te schakelen."
+
+#: includes/settings.php:923
+msgid "Twilio Auth Token"
+msgstr "Twilio Auth Token"
+
+#: includes/settings.php:928
+msgid "Twilio From number"
+msgstr "Twilio-afzendernummer"
+
+#: includes/settings.php:934
+msgid "SMS: label / kit ready"
+msgstr "Sms: label / kit klaar"
+
+#: includes/settings.php:936
+msgid "Text the customer when their prepaid label (or shipping kit) is ready"
+msgstr ""
+"Sms de klant wanneer het vooruitbetaalde label (of de verzendkit) klaar is"
+
+#: includes/settings.php:941
+msgid "SMS: device received"
+msgstr "Sms: apparaat ontvangen"
+
+#: includes/settings.php:943
+msgid "Text the customer when their device arrives at your store"
+msgstr "Sms de klant wanneer het apparaat bij je winkel aankomt"
+
+#: includes/settings.php:948
+msgid "SMS: payment sent"
+msgstr "Sms: betaling verstuurd"
+
+#: includes/settings.php:950
+msgid "Text the customer when their payout goes out"
+msgstr "Sms de klant wanneer de uitbetaling wordt verstuurd"
+
+#: includes/settings.php:963
+msgid ""
+"How Gyta Buyback looks to your customers. Pick a template and an accent "
+"color — that's it."
+msgstr ""
+"Hoe Gyta Buyback eruitziet voor uw klanten. Kies een sjabloon en een "
+"accentkleur — dat is alles."
+
+#: includes/settings.php:967
+msgid "Style template"
+msgstr "Stijlsjabloon"
+
+#: includes/settings.php:972
+msgid "Accent color"
+msgstr "Accentkleur"
+
+#: includes/settings.php:975
+msgid "Used for buttons, credit amounts, and progress dots."
+msgstr "Gebruikt voor knoppen, tegoedbedragen en voortgangsstippen."
+
+#: includes/settings.php:986
+msgid "Payout providers"
+msgstr "Uitbetalingsproviders"
+
+#: includes/settings.php:988
+msgid ""
+"Send trade-in payouts automatically. PayPal pays orders whose customers "
+"chose PayPal at checkout; Wise pays UK Bank Transfer orders from your Wise "
+"balance."
+msgstr ""
+"Verstuur inruiluitbetalingen automatisch. PayPal betaalt bestellingen "
+"waarvan de klant bij het afrekenen PayPal koos; Wise betaalt bestellingen "
+"met Britse bankoverschrijving vanaf je Wise-saldo."
+
+#: includes/settings.php:992
+msgid "PayPal Payouts"
+msgstr "PayPal Payouts"
+
+#: includes/settings.php:994
+msgid "Enable sending payouts through the PayPal Payouts API"
+msgstr "Uitbetalingen versturen via de PayPal Payouts API inschakelen"
+
+#: includes/settings.php:999
+msgid "PayPal Client ID"
+msgstr "PayPal Client-ID"
+
+#: includes/settings.php:1001
+msgid ""
+"From your REST app on developer.paypal.com (the app needs \"Payouts\" "
+"enabled)."
+msgstr ""
+"Uit je REST-app op developer.paypal.com (voor de app moet \"Payouts\" zijn "
+"ingeschakeld)."
+
+#: includes/settings.php:1005
+msgid "PayPal Client Secret"
+msgstr "PayPal Client Secret"
+
+#: includes/settings.php:1010
+msgid "PayPal sandbox mode"
+msgstr "PayPal-sandboxmodus"
+
+#: includes/settings.php:1012 includes/settings.php:1038
+msgid "Use the sandbox (test) environment. Turn off to send real money."
+msgstr "Gebruik de sandbox-(test)omgeving. Zet uit om echt geld te versturen."
+
+#: includes/settings.php:1019
+msgid "Enable sending UK Bank Transfer payouts from your Wise balance"
+msgstr ""
+"Uitbetalingen via Britse bankoverschrijving vanaf je Wise-saldo inschakelen"
+
+#: includes/settings.php:1024
+msgid "Wise API token"
+msgstr "Wise API-token"
+
+#: includes/settings.php:1026
+msgid "A full-access personal API token from your Wise business account."
+msgstr ""
+"Een persoonlijk API-token met volledige toegang uit je zakelijke Wise-"
+"account."
+
+#: includes/settings.php:1030
+msgid "Wise profile ID"
+msgstr "Wise-profiel-ID"
+
+#: includes/settings.php:1032
+msgid "Your Wise business profile ID (Settings → Business profile in Wise)."
+msgstr ""
+"Je zakelijke Wise-profiel-ID (Instellingen → Zakelijk profiel in Wise)."
+
+#: includes/settings.php:1036
+msgid "Wise sandbox mode"
+msgstr "Wise-sandboxmodus"
+
+#: includes/settings.php:1043
+msgid "Send automatically on completion"
+msgstr "Automatisch versturen bij afronding"
+
+#: includes/settings.php:1045
+msgid ""
+"Queue the payout as soon as an order is marked Completed. Off = you send "
+"from the queue below or the order screen."
+msgstr ""
+"Zet de uitbetaling in de wachtrij zodra een bestelling als Afgerond wordt "
+"gemarkeerd. Uit = je verstuurt vanuit de wachtrij hieronder of vanaf het "
+"bestelscherm."
+
+#: includes/settings.php:1050
+msgid "Complete order when paid"
+msgstr "Bestelling afronden wanneer betaald"
+
+#: includes/settings.php:1052
+msgid "Mark the order Completed once the provider confirms the money was sent."
+msgstr ""
+"Markeer de bestelling als Afgerond zodra de provider bevestigt dat het geld "
+"is verstuurd."
+
+#: includes/status_timeline.php:78 includes/upsell.php:94
 msgid "Order placed"
-msgstr ""
+msgstr "Bestelling geplaatst"
 
-#: includes/status_timeline.php:68
+#: includes/status_timeline.php:79
+msgid "Shipping kit sent"
+msgstr "Verzendkit verstuurd"
+
+#: includes/status_timeline.php:79 includes/upsell.php:95
 msgid "Prepaid label sent"
-msgstr ""
+msgstr "Vooruitbetaald label verzonden"
 
-#: includes/status_timeline.php:69
+#: includes/status_timeline.php:80
+msgid "Device on its way to us"
+msgstr "Apparaat onderweg naar ons"
+
+#: includes/status_timeline.php:80 includes/upsell.php:96
 msgid "On its way to us"
-msgstr ""
+msgstr "Onderweg naar ons"
 
-#: includes/status_timeline.php:70
+#: includes/status_timeline.php:81 includes/upsell.php:97
 msgid "Received & inspected"
-msgstr ""
+msgstr "Ontvangen & geïnspecteerd"
 
-#: includes/status_timeline.php:75
-msgid "Offer declined"
-msgstr ""
-
-#: includes/status_timeline.php:75
-msgid "Offer approved"
-msgstr ""
-
-#: includes/status_timeline.php:78
+#: includes/status_timeline.php:89 includes/upsell.php:99
 msgid "Payment sent"
-msgstr ""
+msgstr "Betaling verzonden"
 
-#: includes/status_timeline.php:81
+#: includes/status_timeline.php:92
 msgid "Your trade-in status"
-msgstr ""
+msgstr "Uw inruilstatus"
 
 #. translators: %d: order ID
 #: includes/store_credit.php:55
 #, php-format
 msgid "Trade-in store credit for order #%d"
-msgstr ""
+msgstr "Inruil-winkeltegoed voor bestelling #%d"
 
 #. translators: 1: coupon code, 2: amount with currency symbol
 #: includes/store_credit.php:70
 #, php-format
 msgid "Store credit issued: code %1$s worth %2$s"
-msgstr ""
+msgstr "Winkeltegoed uitgegeven: code %1$s ter waarde van %2$s"
 
 #. translators: 1: amount with currency symbol, 2: coupon code
 #: includes/store_credit.php:80
@@ -2181,33 +4704,78 @@ msgid ""
 "Your store credit is ready: %1$s. Use code %2$s at checkout on your next "
 "purchase. (Single use; tied to your email address.)"
 msgstr ""
+"Uw winkeltegoed staat klaar: %1$s. Gebruik code %2$s bij het afrekenen van "
+"uw volgende aankoop. (Eenmalig te gebruiken; gekoppeld aan uw e-mailadres.)"
 
 #. translators: %s: bonus percentage
 #: includes/store_credit.php:141
 #, php-format
 msgid "+%s%% bonus"
-msgstr ""
+msgstr "+%s%% bonus"
 
 #. translators: 1: amount, 2: bonus percentage
 #: includes/store_credit.php:179
 #, php-format
 msgid "You will receive %1$s in store credit (incl. %2$s%% bonus)."
-msgstr ""
+msgstr "U ontvangt %1$s aan winkeltegoed (incl. %2$s%% bonus)."
 
-#: templates/emails/customer-completed-order.php:31
+#: includes/upsell.php:66
+msgid "Start your free 30-day trial →"
+msgstr "Start uw gratis proefperiode van 30 dagen →"
+
+#: includes/upsell.php:67
+msgid "Upgrade to Pro →"
+msgstr "Upgrade naar Pro →"
+
+#: includes/upsell.php:103
+msgid "Trade-In Tracking & Device Details"
+msgstr "Inruiltracering & apparaatgegevens"
+
+#: includes/upsell.php:123
+msgid ""
+"Preview — your customers see this live tracker on their order page with Pro."
+msgstr ""
+"Voorbeeld — met Pro zien uw klanten deze live tracker op hun bestelpagina."
+
+#: includes/upsell.php:126
+msgid "Condition:"
+msgstr "Conditie:"
+
+#: includes/upsell.php:126
+msgid "IMEI / Serial:"
+msgstr "IMEI/serienummer:"
+
+#: includes/upsell.php:126
+msgid "Notes:"
+msgstr "Opmerkingen:"
+
+#: includes/upsell.php:128
+msgid "Collect condition, IMEI / serial and notes per device with Pro."
+msgstr ""
+"Verzamel conditie, IMEI/serienummer en opmerkingen per apparaat met Pro."
+
+#: includes/vat_margin.php:91
+msgid ""
+"Sold as second-hand goods under the margin scheme (adds the note to "
+"checkout, emails, and exports)."
+msgstr ""
+"Verkocht als tweedehands goederen onder de margeregeling (voegt de opmerking "
+"toe aan afrekenen, e-mails en exports)."
+
+#: includes/vat_margin.php:122
+msgid "Margin scheme (used goods)"
+msgstr "Margeregeling (gebruikte goederen)"
+
+#: includes/vat_margin.php:158
+msgid "Margin-scheme lines on this order (used goods)."
+msgstr "Margeregeling-regels op deze bestelling (gebruikte goederen)."
+
+#: templates/emails/customer-completed-order.php:48
 msgid "We have finished processing your order and your payment has been sent."
 msgstr "Wij hebben uw bestelling verwerkt en uw betaling is verzonden."
 
-#: templates/emails/customer-on-hold-order.php:28
-msgid ""
-"Thanks for your order. Please drop off your item(s) during our normal "
-"business hours."
-msgstr ""
-"Bedankt voor uw bestelling. Lever uw artikel(en) in tijdens onze normale "
-"openingstijden."
-
-#. translators: %1$s: opening <a> tag linking to the shipping label, %2$s: closing </a> tag
-#: templates/emails/customer-on-hold-order.php:44
+#. translators: 1: opening link tag to the shipping label, 2: closing link tag
+#: templates/emails/customer-on-hold-order.php:48
 #, php-format
 msgid ""
 "Thanks for your order. Please %1$sprint your shipping label%2$s and package "
@@ -2216,40 +4784,122 @@ msgstr ""
 "Bedankt voor uw bestelling. %1$sDruk uw verzendlabel af%2$s en verpak uw "
 "onderstaande artikel(en) zorgvuldig!"
 
-#: templates/emails/customer-on-hold-order.php:56
+#: templates/emails/customer-on-hold-order.php:55
+msgid ""
+"Thanks for your order. Please drop off your item(s) during our normal "
+"business hours."
+msgstr ""
+"Bedankt voor uw bestelling. Lever uw artikel(en) in tijdens onze normale "
+"openingstijden."
+
+#: templates/emails/customer-on-hold-order.php:60
 msgid "Thanks for your order. Something went wrong with your shipping label."
 msgstr "Bedankt voor uw bestelling. Er is iets misgegaan met uw verzendlabel."
 
 #. translators: %s: error message from the shipping provider
-#: templates/emails/customer-on-hold-order.php:59
+#: templates/emails/customer-on-hold-order.php:63
 #, php-format
 msgid "The error was: %s"
 msgstr "De fout was: %s"
 
-#: templates/emails/customer-on-hold-order.php:61
+#: templates/emails/customer-on-hold-order.php:65
 msgid "Please contact us to get a copy of your shipping label."
 msgstr "Neem contact met ons op om een kopie van uw verzendlabel te ontvangen."
 
-#~ msgid "Features you're missing out on:"
-#~ msgstr "Functies die u mist:"
+#. translators: %s: customer first name
+#: templates/emails/plain/wcpti-abandoned-quote.php:20
+#: templates/emails/plain/wcpti-kit-reminder.php:19
+#: templates/emails/wcpti-abandoned-quote.php:21
+#: templates/emails/wcpti-kit-reminder.php:20
+#, php-format
+msgid "Hi %s,"
+msgstr "Hoi %s,"
 
-#~ msgid "Premium Support"
-#~ msgstr "Premiumondersteuning"
+#: templates/emails/plain/wcpti-abandoned-quote.php:22
+#: templates/emails/wcpti-abandoned-quote.php:23
+msgid "Hi,"
+msgstr "Hoi,"
 
-#~ msgid "Venmo Payment Method"
-#~ msgstr "Betaalmethode Venmo"
+#: templates/emails/plain/wcpti-abandoned-quote.php:25
+#: templates/emails/wcpti-abandoned-quote.php:27
+msgid ""
+"You checked what your device is worth — and your quote is still good. Finish "
+"your trade-in whenever you're ready:"
+msgstr ""
+"Je hebt gecheckt wat je apparaat waard is — en je offerte is nog steeds "
+"geldig. Rond je inruil af wanneer het jou uitkomt:"
 
-#~ msgid "Zelle Payment Method"
-#~ msgstr "Betaalmethode Zelle"
+#: templates/emails/plain/wcpti-abandoned-quote.php:38
+msgid "Finish my trade-in:"
+msgstr "Mijn inruil afronden:"
 
-#~ msgid "Interac eTransfer Payment Method"
-#~ msgstr "Betaalmethode Interac eTransfer"
+#: templates/emails/plain/wcpti-abandoned-quote.php:39
+#: templates/emails/wcpti-abandoned-quote.php:48
+msgid ""
+"Prices for used devices change over time, so quotes can move — locking yours "
+"in only takes a minute."
+msgstr ""
+"Prijzen van gebruikte apparaten veranderen in de loop van de tijd, dus "
+"offertes kunnen verschuiven — de jouwe vastleggen duurt maar een minuutje."
 
-#~ msgid "Tracking Number in admin order-view"
-#~ msgstr "Traceringsnummer in de beheerdersweergave van de bestelling"
+#: templates/emails/plain/wcpti-kit-reminder.php:21
+#: templates/emails/wcpti-kit-reminder.php:23
+msgid ""
+"Your trade-in shipping kit arrived a few days ago, but we haven't seen your "
+"device start its journey to us yet. No rush — just a friendly reminder that "
+"everything you need is already in your hands:"
+msgstr ""
+"Je inruilverzendkit is een paar dagen geleden aangekomen, maar we hebben je "
+"apparaat nog niet onze kant op zien komen. Geen haast — gewoon een "
+"vriendelijke herinnering dat je alles al in huis hebt:"
 
-#~ msgid "Link to Shipping Label in admin order-view"
-#~ msgstr "Link naar verzendlabel in de beheerdersweergave van de bestelling"
+#: templates/emails/plain/wcpti-kit-reminder.php:22
+#: templates/emails/wcpti-kit-reminder.php:26
+msgid "Put your device in the kit box."
+msgstr "Stop je apparaat in de kitdoos."
 
-#~ msgid "General"
-#~ msgstr "Algemeen"
+#: templates/emails/plain/wcpti-kit-reminder.php:23
+#: templates/emails/wcpti-kit-reminder.php:27
+msgid "Attach the prepaid return label (in the box or in your email)."
+msgstr ""
+"Plak het vooruitbetaalde retourlabel erop (in de doos of in je e-mail)."
+
+#: templates/emails/plain/wcpti-kit-reminder.php:24
+#: templates/emails/wcpti-kit-reminder.php:28
+msgid "Drop it off — you're done."
+msgstr "Geef het af — klaar!"
+
+#: templates/emails/plain/wcpti-kit-reminder.php:28
+msgid "Need the label again? Download it here:"
+msgstr "Label opnieuw nodig? Download het hier:"
+
+#. translators: %s: order number
+#: templates/emails/plain/wcpti-kit-reminder.php:32
+#: templates/emails/wcpti-kit-reminder.php:38
+#, php-format
+msgid ""
+"Your trade-in reference is order %s. The sooner it ships, the sooner you get "
+"paid."
+msgstr ""
+"Je inruilreferentie is bestelling %s. Hoe eerder je verstuurt, hoe eerder je "
+"betaald krijgt."
+
+#: templates/emails/wcpti-abandoned-quote.php:44
+msgid "Finish my trade-in"
+msgstr "Mijn inruil afronden"
+
+#: templates/emails/wcpti-kit-reminder.php:33
+msgid "Need the label again? Download it here."
+msgstr "Label opnieuw nodig? Download het hier."
+
+#: assets/js/block-payment-methods.js:98
+msgid "Please fill in: "
+msgstr "Vul in: "
+
+#: assets/js/net-tradein-block.js:65
+msgid "Trade-in applied: "
+msgstr "Inruil toegepast: "
+
+#: assets/js/net-tradein-block.js:107
+msgid "Have a device to trade in?"
+msgstr "Heeft u een apparaat om in te ruilen?"

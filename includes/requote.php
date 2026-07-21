@@ -64,21 +64,12 @@ function wcpti_render_requote_panel(  $order  ) {
         return;
     }
     ?>
-	<form method="post" action="<?php 
-    echo esc_url( admin_url( 'admin-post.php' ) );
-    ?>">
-		<input type="hidden" name="action" value="wcpti_send_revised_offer">
-		<input type="hidden" name="order_id" value="<?php 
-    echo esc_attr( $order->get_id() );
-    ?>">
-		<?php 
-    wp_nonce_field( 'wcpti_send_revised_offer_' . $order->get_id(), 'wcpti_requote_nonce' );
-    ?>
+	<div class="wcpti-requote-form">
 		<p style="margin:8px 0 4px;">
 			<label for="wcpti_revised_amount"><strong><?php 
     esc_html_e( 'Revised payout amount', 'gyta-buyback' );
     ?></strong></label><br>
-			<input type="number" step="0.01" min="0" name="wcpti_revised_amount" id="wcpti_revised_amount" value="<?php 
+			<input type="number" step="0.01" min="0" id="wcpti_revised_amount" value="<?php 
     echo esc_attr( $current );
     ?>" style="width:140px;">
 		</p>
@@ -86,12 +77,75 @@ function wcpti_render_requote_panel(  $order  ) {
 			<label for="wcpti_revised_reason"><?php 
     esc_html_e( 'Reason / note to customer (optional)', 'gyta-buyback' );
     ?></label><br>
-			<textarea name="wcpti_revised_reason" id="wcpti_revised_reason" rows="2" style="width:100%;"></textarea>
+			<textarea id="wcpti_revised_reason" rows="2" style="width:100%;"></textarea>
 		</p>
-		<button type="submit" class="button button-primary"><?php 
+		<p style="margin:8px 0 4px;">
+			<label for="wcpti_requote_photos"><?php 
+    esc_html_e( 'Inspection photos (optional, up to 6)', 'gyta-buyback' );
+    ?></label><br>
+			<?php 
+    // NO name attribute: this input must never ride the order-save #post form — JS reads .files.
+    ?>
+			<input type="file" id="wcpti_requote_photos" accept="image/jpeg,image/png,image/webp" multiple>
+			<span style="display:block;color:#646970;font-size:12px;"><?php 
+    esc_html_e( 'Shown to the customer with the revised offer. Note: uploaded images get public media URLs.', 'gyta-buyback' );
+    ?></span>
+		</p>
+		<button type="button" class="button button-primary" id="wcpti_send_revised_offer_btn"
+			data-order="<?php 
+    echo esc_attr( $order->get_id() );
+    ?>"
+			data-nonce="<?php 
+    echo esc_attr( wp_create_nonce( 'wcpti_send_revised_offer_' . $order->get_id() ) );
+    ?>"
+			data-url="<?php 
+    echo esc_url( admin_url( 'admin-post.php' ) );
+    ?>">
+			<?php 
     esc_html_e( 'Send revised offer to customer', 'gyta-buyback' );
-    ?></button>
-	</form>
+    ?>
+		</button>
+	</div>
+	<script>
+	/*
+	 * The order-edit screen is one big form (id="post"). A nested form element
+	 * here is dropped by the HTML parser, and a hidden name="action" input would
+	 * override WordPress's action=editpost — silently breaking EVERY order save.
+	 * So we never touch the DOM's form structure at all: the payload (including
+	 * the photo files) goes out via FormData + fetch to admin-post, and we follow
+	 * the redirect by reloading.
+	 */
+	( function () {
+		var btn = document.getElementById( 'wcpti_send_revised_offer_btn' );
+		if ( ! btn ) { return; }
+		btn.addEventListener( 'click', function () {
+			var data = new FormData();
+			data.append( 'action', 'wcpti_send_revised_offer' );
+			data.append( 'order_id', btn.getAttribute( 'data-order' ) );
+			data.append( 'wcpti_requote_nonce', btn.getAttribute( 'data-nonce' ) );
+			data.append( 'wcpti_revised_amount', document.getElementById( 'wcpti_revised_amount' ).value );
+			data.append( 'wcpti_revised_reason', document.getElementById( 'wcpti_revised_reason' ).value );
+			var files = document.getElementById( 'wcpti_requote_photos' );
+			if ( files && files.files ) {
+				if ( files.files.length > 6 ) {
+					window.alert( '<?php 
+    echo esc_js( __( 'Please choose at most 6 photos.', 'gyta-buyback' ) );
+    ?>' );
+					return;
+				}
+				for ( var i = 0; i < files.files.length; i++ ) {
+					data.append( 'wcpti_photos[]', files.files[ i ] );
+				}
+			}
+			btn.disabled = true;
+			window.fetch( btn.getAttribute( 'data-url' ), { method: 'POST', body: data, credentials: 'same-origin' } )
+				.then( function () { window.location.reload(); } )
+				.catch( function () { btn.disabled = false; window.alert( '<?php 
+    echo esc_js( __( 'Could not send the revised offer. Please try again.', 'gyta-buyback' ) );
+    ?>' ); } );
+		} );
+	} )();
+	</script>
 	<?php 
     echo '</div>';
 }
@@ -110,11 +164,10 @@ function wcpti_render_requote_panel_locked(  $order  ) {
     if ( !wcpti_order_is_tradein( $order ) ) {
         return;
     }
-    $upgrade_url = admin_url( 'admin.php?page=wcpti-menu-pricing' );
     echo '<div class="wcpti-requote wcpti-locked" style="clear:both;margin-top:12px;padding:12px;border:1px solid #dcdcde;border-radius:4px;opacity:.85;">';
     echo '<h3 style="margin-top:0;">' . esc_html__( 'Trade-In Re-Quote', 'gyta-buyback' ) . ' <span class="wcpti-pro-badge">PRO</span></h3>';
     echo '<p style="margin:4px 0;color:#646970;">' . esc_html__( 'Revise the payout after inspection and send the customer a new offer they can approve or decline — right from the order screen.', 'gyta-buyback' ) . '</p>';
-    echo '<p style="margin:8px 0 0;"><a href="' . esc_url( $upgrade_url ) . '" class="button">' . esc_html__( 'Upgrade to Pro →', 'gyta-buyback' ) . '</a></p>';
+    echo '<p style="margin:8px 0 0;"><a href="' . esc_url( wcpti_upgrade_url() ) . '" class="button">' . esc_html( wcpti_upgrade_cta_text() ) . '</a></p>';
     echo '</div>';
 }
 
@@ -149,6 +202,23 @@ function wcpti_handle_send_revised_offer() {
     }
     $order->update_meta_data( '_wcpti_revised_payout', $amount );
     $order->set_total( (float) $amount );
+    // Inspection photos (optional): each revision REPLACES the current set,
+    // the old set rolls into history. Media-library URLs are public — the
+    // panel says so next to the file input.
+    $photo_ids = wcpti_requote_handle_photo_uploads( $order );
+    if ( !empty( $photo_ids ) ) {
+        $previous = $order->get_meta( '_wcpti_requote_photos' );
+        if ( is_array( $previous ) && !empty( $previous ) ) {
+            $history = $order->get_meta( '_wcpti_requote_photos_history' );
+            $history = ( is_array( $history ) ? $history : array() );
+            $history[] = array(
+                'ids'  => $previous,
+                'time' => time(),
+            );
+            $order->update_meta_data( '_wcpti_requote_photos_history', $history );
+        }
+        $order->update_meta_data( '_wcpti_requote_photos', $photo_ids );
+    }
     // Internal audit note.
     $order->add_order_note( sprintf( 
         /* translators: 1: previous amount, 2: revised amount (both already include the currency symbol) */
@@ -159,6 +229,12 @@ function wcpti_handle_send_revised_offer() {
     // Persist total + status (update_status saves the order, including the new
     // total and meta) so the customer's approve button shows the revised amount.
     $order->update_status( 'wc-wait-cust-app', __( 'Gyta Re-Quote: awaiting customer approval of revised offer.', 'gyta-buyback' ) );
+    /**
+     * A revised offer was sent. Quote expiry re-locks the price window here.
+     *
+     * @param WC_Order $order The re-quoted order.
+     */
+    do_action( 'wcpti_revised_offer_sent', $order );
     // Customer-facing note. Adding a customer note fires WooCommerce's
     // "Customer note" email automatically (woocommerce_new_customer_note), so we
     // do not trigger it a second time.
@@ -175,4 +251,154 @@ function wcpti_handle_send_revised_offer() {
     $order->add_order_note( $customer_msg, true );
     wp_safe_redirect( $redirect_url );
     exit;
+}
+
+/**
+ * Sideload the inspection photos posted with a revised offer.
+ *
+ * Limits: ≤6 files, each ≤ min(8MB, server upload cap); jpeg/png/webp only,
+ * verified via wp_check_filetype_and_ext (never trust the client MIME).
+ * Attachments are unattached (parent 0 — HPOS-safe; order posts may not
+ * exist as attachment parents).
+ *
+ * @param WC_Order $order Order (for logging only — linkage is by the caller).
+ * @return int[] Attachment ids (empty when nothing valid was uploaded).
+ */
+function wcpti_requote_handle_photo_uploads(  $order  ) {
+    // phpcs:disable WordPress.Security.NonceVerification.Missing -- caller already ran check_admin_referer().
+    if ( empty( $_FILES['wcpti_photos'] ) || !is_array( $_FILES['wcpti_photos']['name'] ) ) {
+        return array();
+    }
+    require_once ABSPATH . 'wp-admin/includes/file.php';
+    require_once ABSPATH . 'wp-admin/includes/image.php';
+    require_once ABSPATH . 'wp-admin/includes/media.php';
+    $files = $_FILES['wcpti_photos'];
+    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- validated file-by-file below.
+    $count = min( 6, count( $files['name'] ) );
+    $max_size = min( 8 * MB_IN_BYTES, wp_max_upload_size() );
+    $allowed = array(
+        'jpg',
+        'jpeg',
+        'png',
+        'webp'
+    );
+    $ids = array();
+    for ($i = 0; $i < $count; $i++) {
+        if ( !isset( $files['error'][$i] ) || UPLOAD_ERR_OK !== (int) $files['error'][$i] ) {
+            continue;
+        }
+        if ( (int) $files['size'][$i] > $max_size ) {
+            continue;
+        }
+        $check = wp_check_filetype_and_ext( $files['tmp_name'][$i], $files['name'][$i] );
+        if ( empty( $check['ext'] ) || !in_array( strtolower( $check['ext'] ), $allowed, true ) ) {
+            continue;
+        }
+        // media_handle_sideload: same media pipeline, but keyed off a readable
+        // tmp file instead of is_uploaded_file() — the nonce + capability
+        // checks above already authenticated this request, and tmp_name comes
+        // from PHP's own $_FILES, never from request data.
+        $attachment_id = media_handle_sideload( array(
+            'name'     => sanitize_file_name( $files['name'][$i] ),
+            'type'     => $check['type'],
+            'tmp_name' => $files['tmp_name'][$i],
+            'error'    => $files['error'][$i],
+            'size'     => $files['size'][$i],
+        ), 0 );
+        if ( !is_wp_error( $attachment_id ) ) {
+            $ids[] = (int) $attachment_id;
+        }
+    }
+    // phpcs:enable WordPress.Security.NonceVerification.Missing
+    if ( !empty( $ids ) ) {
+        WCPTI_Logger::info( count( $ids ) . ' inspection photo(s) attached to order #' . $order->get_id() );
+    }
+    return $ids;
+}
+
+/* ───────────────── Customer-facing photo gallery ───────────────── */
+/**
+ * Inspection-photo gallery on the approval page (thank-you / view-order),
+ * shown while the revised offer awaits the customer's decision.
+ */
+add_action( 'woocommerce_thankyou', 'wcpti_requote_photo_gallery', 9 );
+add_action( 'woocommerce_view_order', 'wcpti_requote_photo_gallery', 9 );
+function wcpti_requote_photo_gallery(  $order_id  ) {
+    $order = wc_get_order( $order_id );
+    if ( !$order || !wcpti_fs()->can_use_premium_code__premium_only() ) {
+        return;
+    }
+    if ( !$order->has_status( 'wait-cust-app' ) || '' === (string) $order->get_meta( '_wcpti_revised_payout' ) ) {
+        return;
+    }
+    $ids = $order->get_meta( '_wcpti_requote_photos' );
+    if ( !is_array( $ids ) || empty( $ids ) ) {
+        return;
+    }
+    echo '<div class="wcpti-requote-photos wcpti-box ' . esc_attr( ( function_exists( 'wcpti_style_class' ) ? wcpti_style_class() : '' ) ) . '">';
+    echo '<h3 style="margin:0 0 8px;">' . esc_html__( 'Inspection photos', 'gyta-buyback' ) . '</h3>';
+    echo '<p style="margin:0 0 10px;color:#646970;font-size:13px;">' . esc_html__( 'Here\'s what we found when inspecting your device — the revised offer below reflects it.', 'gyta-buyback' ) . '</p>';
+    echo '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
+    foreach ( $ids as $attachment_id ) {
+        $full = wp_get_attachment_image_url( (int) $attachment_id, 'full' );
+        $thumb = wp_get_attachment_image(
+            (int) $attachment_id,
+            'medium',
+            false,
+            array(
+                'style' => 'max-width:150px;height:auto;border-radius:6px;',
+            )
+        );
+        if ( $full && $thumb ) {
+            echo '<a href="' . esc_url( $full ) . '" target="_blank" rel="noopener">' . wp_kses_post( $thumb ) . '</a>';
+        }
+    }
+    echo '</div></div>';
+}
+
+/**
+ * Same gallery in the revised-offer email — prio 23 (between net 22 / VAT 24),
+ * guarded to the awaiting-approval window.
+ */
+add_action(
+    'woocommerce_email_after_order_table',
+    'wcpti_requote_photos_email',
+    23,
+    4
+);
+function wcpti_requote_photos_email(
+    $order,
+    $sent_to_admin,
+    $plain_text,
+    $email = null
+) {
+    if ( $sent_to_admin || !$order instanceof WC_Order ) {
+        return;
+    }
+    if ( !$order->has_status( 'wait-cust-app' ) || '' === (string) $order->get_meta( '_wcpti_revised_payout' ) ) {
+        return;
+    }
+    $ids = $order->get_meta( '_wcpti_requote_photos' );
+    if ( !is_array( $ids ) || empty( $ids ) ) {
+        return;
+    }
+    if ( $plain_text ) {
+        echo "\n" . esc_html__( 'Inspection photos:', 'gyta-buyback' ) . "\n";
+        foreach ( $ids as $attachment_id ) {
+            $full = wp_get_attachment_image_url( (int) $attachment_id, 'full' );
+            if ( $full ) {
+                echo esc_url( $full ) . "\n";
+            }
+        }
+        return;
+    }
+    echo '<p style="margin:8px 0 4px;"><strong>' . esc_html__( 'Inspection photos:', 'gyta-buyback' ) . '</strong></p><p style="margin:0 0 8px;">';
+    foreach ( $ids as $attachment_id ) {
+        $full = wp_get_attachment_image_url( (int) $attachment_id, 'full' );
+        $thumb = wp_get_attachment_image_url( (int) $attachment_id, 'medium' );
+        if ( $full && $thumb ) {
+            echo '<a href="' . esc_url( $full ) . '"><img src="' . esc_url( $thumb ) . '" alt="" style="max-width:140px;height:auto;margin:0 6px 6px 0;border-radius:4px;"></a>';
+        }
+    }
+    echo '</p>';
 }

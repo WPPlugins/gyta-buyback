@@ -3,9 +3,9 @@
 # This file is distributed under the same license as the Gyta BuyBack (Premium) plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gyta BuyBack (Premium) 1.5.4\n"
+"Project-Id-Version: Gyta BuyBack (Premium) 1.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gyta-buyback\n"
-"POT-Creation-Date: 2026-07-01T06:19:50+00:00\n"
+"POT-Creation-Date: 2026-07-21T03:01:58+00:00\n"
 "PO-Revision-Date: 2026-06-09T21:40:41+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -48,64 +48,84 @@ msgstr "Gaucho Plugins"
 msgid "https://gauchoplugins.com"
 msgstr "https://gauchoplugins.com"
 
-#: admin/dashboard.php:10 includes/settings.php:347
+#: admin/dashboard.php:10 includes/settings.php:385
 msgid "Checkout"
 msgstr "チェックアウト"
 
-#: admin/dashboard.php:11
-msgid "Address"
-msgstr ""
+#: admin/dashboard.php:11 includes/settings.php:961
+msgid "Design"
+msgstr "デザイン"
 
-#: admin/dashboard.php:12 includes/settings.php:566
+#: admin/dashboard.php:12
+msgid "Address"
+msgstr "住所"
+
+#: admin/dashboard.php:13 includes/settings.php:675
 msgid "EasyPost"
 msgstr "EasyPost"
 
-#: admin/dashboard.php:13
+#: admin/dashboard.php:14 includes/comms/comms.php:530
 msgid "Email"
 msgstr "メール"
 
-#: admin/dashboard.php:14 includes/class-wcpti-batch-shipping.php:221
+#: admin/dashboard.php:15 includes/class-wcpti-batch-shipping.php:316
 msgid "Batch Labels"
 msgstr "一括ラベル"
 
-#: admin/dashboard.php:15
-msgid "Reports"
-msgstr ""
+#: admin/dashboard.php:16
+msgid "Import"
+msgstr "インポート"
 
-#: admin/dashboard.php:62 admin/settings-page.php:19
+#: admin/dashboard.php:17
+msgid "Payouts"
+msgstr "ペイアウト"
+
+#: admin/dashboard.php:18
+msgid "Reports"
+msgstr "レポート"
+
+#: admin/dashboard.php:75
 msgid "Settings saved."
 msgstr "設定を保存しました。"
 
-#: admin/dashboard.php:82 admin/settings-page.php:33
+#: admin/dashboard.php:80
+msgid "Dual / Net store modes are Pro features"
+msgstr "デュアル / 差額精算ストアモードは Pro 機能です"
+
+#: admin/dashboard.php:81
+msgid "your store stays in Buyback mode."
+msgstr "ストアは買取モードのままになります。"
+
+#: admin/dashboard.php:103
 msgid "EasyPost Test Mode"
 msgstr "EasyPost テストモード"
 
-#: admin/dashboard.php:82
+#: admin/dashboard.php:103
 msgid "Test API key active. Labels use test endpoints."
 msgstr ""
 "テスト API キーが有効です。ラベルはテスト用エンドポイントを使用します。"
 
-#: admin/dashboard.php:84 admin/settings-page.php:37
+#: admin/dashboard.php:105
 msgid "EasyPost Production Mode"
 msgstr "EasyPost 本番モード"
 
-#: admin/dashboard.php:84
+#: admin/dashboard.php:105
 msgid "Live shipments and charges."
 msgstr "実際の発送と課金が行われます。"
 
-#: admin/dashboard.php:97
+#: admin/dashboard.php:120
 msgid "WooCommerce must be installed and activated"
 msgstr "WooCommerce をインストールして有効化する必要があります"
 
-#: admin/dashboard.php:97
+#: admin/dashboard.php:120
 msgid "to configure Gyta BuyBack settings."
 msgstr "Gyta BuyBack の設定を行うために。"
 
-#: admin/dashboard.php:108
+#: admin/dashboard.php:131
 msgid "Batch Labels is a Premium Feature"
 msgstr "一括ラベルはプレミアム機能です"
 
-#: admin/dashboard.php:109
+#: admin/dashboard.php:132
 msgid ""
 "Create shipping labels in bulk, generate scan forms for carrier pickup, and "
 "manage high-volume orders with ease."
@@ -113,251 +133,392 @@ msgstr ""
 "配送ラベルを一括で作成し、配送業者の集荷用スキャンフォームを生成して、大量の"
 "注文を簡単に管理できます。"
 
-#: admin/dashboard.php:111 admin/dashboard.php:161 gyta-buyback.php:354
-#: includes/cart_to_order_conversion.php:56 includes/product_meta.php:235
-#: includes/requote.php:112 includes/settings.php:23 includes/settings.php:219
-#: includes/settings.php:534
-msgid "Upgrade to Pro →"
-msgstr "Pro にアップグレード →"
-
-#: admin/dashboard.php:117
+#: admin/dashboard.php:140
 msgid "Orders Without Shipping Labels"
 msgstr "配送ラベルのない注文"
 
-#: admin/dashboard.php:121 admin/dashboard.php:136
-#: includes/class-wcpti-batch-shipping.php:252
-#: includes/class-wcpti-batch-shipping.php:294
+#: admin/dashboard.php:144 admin/dashboard.php:159 admin/dashboard.php:239
+#: includes/class-wcpti-batch-shipping.php:398
+#: includes/class-wcpti-batch-shipping.php:440
+#: includes/class-wcpti-payouts-queue.php:218
+#: includes/class-wcpti-payouts-queue.php:277
 msgid "Order"
 msgstr "注文"
 
-#: admin/dashboard.php:122 admin/dashboard.php:137
-#: includes/class-wcpti-batch-shipping.php:253
-#: includes/class-wcpti-batch-shipping.php:295
+#: admin/dashboard.php:145 admin/dashboard.php:160
+#: includes/class-wcpti-batch-shipping.php:399
+#: includes/class-wcpti-batch-shipping.php:441
+#: includes/class-wcpti-payouts-queue.php:219
 msgid "Date"
 msgstr "日付"
 
-#: admin/dashboard.php:123 includes/class-wcpti-batch-shipping.php:255
-#: includes/reports.php:127
+#: admin/dashboard.php:146 includes/class-wcpti-batch-shipping.php:401
+#: includes/class-wcpti-payouts-queue.php:220
+#: includes/class-wcpti-payouts-queue.php:281 includes/reports.php:298
 msgid "Status"
 msgstr "ステータス"
 
-#: admin/dashboard.php:124 includes/class-wcpti-batch-shipping.php:254
+#: admin/dashboard.php:147 admin/dashboard.php:240
+#: includes/class-wcpti-batch-shipping.php:400
+#: includes/class-wcpti-payouts-queue.php:221
 msgid "Customer"
 msgstr "お客様"
 
-#: admin/dashboard.php:125 includes/class-wcpti-batch-shipping.php:256
-#: includes/reports.php:127
+#: admin/dashboard.php:148 includes/class-wcpti-batch-shipping.php:402
+#: includes/reports.php:298
 msgid "Total"
 msgstr "合計"
 
-#: admin/dashboard.php:128
+#: admin/dashboard.php:151
 msgid "Upgrade to view and manage orders here"
 msgstr "アップグレードすると、ここで注文を表示・管理できます"
 
-#: admin/dashboard.php:132 includes/class-wcpti-batch-shipping.php:284
+#: admin/dashboard.php:155 includes/class-wcpti-batch-shipping.php:430
 msgid "Recent Orders with Labels"
 msgstr "ラベル付きの最近の注文"
 
-#: admin/dashboard.php:138 includes/class-wcpti-batch-shipping.php:298
+#: admin/dashboard.php:161 includes/class-wcpti-batch-shipping.php:444
 msgid "Label"
 msgstr "ラベル"
 
-#: admin/dashboard.php:139 includes/class-wcpti-batch-shipping.php:296
+#: admin/dashboard.php:162 includes/class-wcpti-batch-shipping.php:442
 msgid "Tracking"
 msgstr "追跡"
 
-#: admin/dashboard.php:140 includes/class-wcpti-batch-shipping.php:297
+#: admin/dashboard.php:163 includes/class-wcpti-batch-shipping.php:443
 msgid "Carrier"
 msgstr "配送業者"
 
-#: admin/dashboard.php:143
+#: admin/dashboard.php:166
 msgid "Upgrade to view label history here"
 msgstr "アップグレードすると、ここでラベル履歴を表示できます"
 
-#: admin/dashboard.php:158
-msgid "Buyback Reports is a Premium Feature"
-msgstr ""
+#: admin/dashboard.php:181
+msgid "Catalog Import is a Premium Feature"
+msgstr "カタログインポートはプレミアム機能です"
 
-#: admin/dashboard.php:159
+#: admin/dashboard.php:182
+msgid ""
+"Load your whole trade-in price list from a CSV — devices, conditions, "
+"prices, and categories in one upload, with a safe dry-run preview."
+msgstr ""
+"CSV から下取り価格表をまとめて読み込めます。デバイス・状態・価格・カテゴリー"
+"を一度のアップロードで登録でき、安全なドライランで事前にプレビューできます。"
+
+#: admin/dashboard.php:190 includes/class-wcpti-catalog-import.php:433
+msgid "Catalog import"
+msgstr "カタログインポート"
+
+#: admin/dashboard.php:198
+msgid "Upgrade to import your price list here"
+msgstr "アップグレードすると、ここで価格表をインポートできます"
+
+#: admin/dashboard.php:215 admin/dashboard.php:343
+msgid "Save changes"
+msgstr "変更を保存"
+
+#: admin/dashboard.php:226
+msgid "Automatic Payouts is a Premium Feature"
+msgstr "自動ペイアウトはプレミアム機能です"
+
+#: admin/dashboard.php:227
+msgid ""
+"Send trade-in payouts through PayPal Payouts or Wise in one click — with "
+"batch sending, automatic status tracking, and a QuickBooks-friendly "
+"accounting export."
+msgstr ""
+"PayPal Payouts または Wise で下取りの買取代金をワンクリックで送金。一括送金、"
+"自動ステータス追跡、QuickBooks 対応の会計エクスポートにも対応しています。"
+
+#: admin/dashboard.php:235 includes/class-wcpti-payouts-queue.php:204
+msgid "Ready to pay"
+msgstr "支払い待ち"
+
+#: admin/dashboard.php:241 includes/class-wcpti-payouts-queue.php:222
+#: includes/class-wcpti-payouts-queue.php:278
+msgid "Provider"
+msgstr "プロバイダー"
+
+#: admin/dashboard.php:242 includes/class-wcpti-payouts-queue.php:223
+#: includes/class-wcpti-payouts-queue.php:279
+msgid "Destination"
+msgstr "送金先"
+
+#: admin/dashboard.php:243 includes/class-wcpti-payouts-queue.php:224
+#: includes/class-wcpti-payouts.php:738
+msgid "Payout"
+msgstr "ペイアウト"
+
+#: admin/dashboard.php:246
+msgid "Upgrade to send payouts from here"
+msgstr "アップグレードすると、ここからペイアウトを送金できます"
+
+#: admin/dashboard.php:261
+msgid "Buyback Reports is a Premium Feature"
+msgstr "買取レポートはプレミアム機能です"
+
+#: admin/dashboard.php:262
 msgid ""
 "See total paid out, pending payouts, and devices awaiting action at a glance "
 "— without WooCommerce sales reports miscounting payouts as revenue."
 msgstr ""
+"支払総額、支払い待ちの金額、対応待ちのデバイスを一目で確認できます — "
+"WooCommerce の売上レポートが支払いを売上として誤集計する心配はありません。"
 
-#: admin/dashboard.php:169 includes/reports.php:94
+#: admin/dashboard.php:272 includes/reports.php:266
 msgid "Total paid out"
-msgstr ""
+msgstr "支払総額"
 
-#: admin/dashboard.php:170
+#: admin/dashboard.php:273
 msgid "Pending payouts"
-msgstr ""
+msgstr "支払い待ち"
 
-#: admin/dashboard.php:171 includes/reports.php:106
+#: admin/dashboard.php:274 includes/reports.php:277
 msgid "Devices awaiting action"
-msgstr ""
+msgstr "対応待ちのデバイス"
 
-#: admin/dashboard.php:172
+#: admin/dashboard.php:275
 msgid "Completed this month"
-msgstr ""
+msgstr "今月の完了件数"
 
-#: admin/dashboard.php:227
+#: admin/dashboard.php:330
 msgid ""
 "Your store address is not set yet. Add it below so shipping labels can be "
 "generated."
 msgstr ""
+"ストアの住所がまだ設定されていません。配送ラベルを生成できるよう、下記に入力"
+"してください。"
 
-#: admin/dashboard.php:229
+#: admin/dashboard.php:332
 msgid ""
 "Grayed values are prefilled from your WooCommerce store address — fill in "
 "and Save changes to use them on shipping labels."
 msgstr ""
+"グレー表示の値は WooCommerce のストア住所から自動入力されています。入力して"
+"「変更を保存」を押すと、配送ラベルに使用されます。"
 
-#: admin/dashboard.php:240 admin/settings-page.php:54
-msgid "Save changes"
-msgstr "変更を保存"
-
-#: admin/dashboard.php:248
+#: admin/dashboard.php:353
 msgid "Upgrade"
 msgstr "アップグレード"
 
-#: admin/dashboard.php:251
+#: admin/dashboard.php:356
 msgid "Store Modes"
-msgstr ""
+msgstr "ストアモード"
 
-#: admin/dashboard.php:251
+#: admin/dashboard.php:356
 msgid "Dual (buy + trade-in) and Net settlement (trade in toward a purchase)"
-msgstr ""
+msgstr "デュアル (販売 + 下取り) と差額精算 (購入時の下取り)"
 
-#: admin/dashboard.php:252
+#: admin/dashboard.php:357
 msgid "More payout methods"
-msgstr ""
+msgstr "その他の支払い方法"
 
-#: admin/dashboard.php:252
+#: admin/dashboard.php:357
 msgid ""
 "Store Credit (with bonus %), Venmo, Zelle, Interac, ACH, UK Bank Transfer, "
 "Crypto / Stablecoin"
 msgstr ""
+"ストアクレジット (ボーナス % 付き)、Venmo、Zelle、Interac、ACH、英国銀行振"
+"込、暗号資産 / ステーブルコイン"
 
-#: admin/dashboard.php:253
+#: admin/dashboard.php:358
 msgid "Trade-in device details"
-msgstr ""
+msgstr "下取りデバイスの詳細"
 
-#: admin/dashboard.php:253
+#: admin/dashboard.php:358
 msgid "capture condition, IMEI / serial and notes"
-msgstr ""
+msgstr "状態、IMEI / シリアル、メモを記録"
 
-#: admin/dashboard.php:254
+#: admin/dashboard.php:359
 msgid "Re-quote &amp; counter-offer"
-msgstr ""
+msgstr "再見積もり &amp; カウンターオファー"
 
-#: admin/dashboard.php:254
-msgid "adjust the offer after inspection, with customer approval"
-msgstr ""
+#: admin/dashboard.php:359
+msgid "adjust the offer after inspection, with photos and customer approval"
+msgstr "検品後に写真付きで提示額を調整し、お客様の承認を得られます"
 
-#: admin/dashboard.php:255
+#: admin/dashboard.php:360
+msgid "Automatic payouts"
+msgstr "自動ペイアウト"
+
+#: admin/dashboard.php:360
+msgid ""
+"send real money via PayPal Payouts or Wise in one click, with an accounting "
+"CSV export"
+msgstr ""
+"PayPal Payouts または Wise でワンクリックで実際に送金でき、会計用 CSV エクス"
+"ポートも利用できます"
+
+#: admin/dashboard.php:361
+msgid "Condition quiz"
+msgstr "状態診断"
+
+#: admin/dashboard.php:361
+msgid ""
+"Apple-style instant quotes: customers answer a few questions, the price "
+"adjusts automatically"
+msgstr ""
+"Apple スタイルの即時見積もり。お客様がいくつかの質問に答えると、価格が自動的"
+"に調整されます"
+
+#: admin/dashboard.php:362
+msgid "Shipping kits &amp; QR drop-off"
+msgstr "発送キットと QR 持ち込み"
+
+#: admin/dashboard.php:362
+msgid ""
+"mail an empty prepaid box first, or let customers ship with a QR code — no "
+"printer needed"
+msgstr ""
+"送料前払いの空箱を先にお届けするか、QR コードで発送してもらえます。プリンター"
+"は不要です"
+
+#: admin/dashboard.php:363
+msgid "Catalog CSV import"
+msgstr "カタログ CSV インポート"
+
+#: admin/dashboard.php:363
+msgid "load your whole device price list in one upload"
+msgstr "デバイス価格表を一度のアップロードでまとめて読み込めます"
+
+#: admin/dashboard.php:364
+msgid "SMS &amp; follow-up emails"
+msgstr "SMS とフォローアップメール"
+
+#: admin/dashboard.php:364
+msgid ""
+"Twilio texts at every milestone, kit reminders, and abandoned-quote recovery"
+msgstr ""
+"各ステップで Twilio の SMS を送信。キットのリマインダーや見積もり放棄のフォ"
+"ローにも対応します"
+
+#: admin/dashboard.php:365
+msgid "Resale &amp; margin tracking"
+msgstr "再販とマージン管理"
+
+#: admin/dashboard.php:365
+msgid ""
+"convert received devices to stock with cost tracking, margin reports, and "
+"VAT margin-scheme flags"
+msgstr ""
+"受け取ったデバイスを在庫に変換し、原価管理・マージンレポート・VAT マージン課"
+"税フラグを利用できます"
+
+#: admin/dashboard.php:366
+msgid "My Trade-ins portal"
+msgstr "マイ下取りポータル"
+
+#: admin/dashboard.php:366
+msgid ""
+"a dedicated account tab with live status, labels, and one-click offer "
+"approval"
+msgstr ""
+"ライブステータス・ラベル・ワンクリックでの提示額承認を備えた専用のアカウント"
+"タブ"
+
+#: admin/dashboard.php:367
 msgid "Customer status timeline"
-msgstr ""
+msgstr "お客様向けステータスタイムライン"
 
-#: admin/dashboard.php:255
+#: admin/dashboard.php:367
 msgid "a live progress tracker on the order page"
-msgstr ""
+msgstr "注文ページのライブ進捗トラッカー"
 
-#: admin/dashboard.php:256 includes/reports.php:112
+#: admin/dashboard.php:368 includes/reports.php:283
 msgid "Buyback Reports"
-msgstr ""
+msgstr "買取レポート"
 
-#: admin/dashboard.php:256
+#: admin/dashboard.php:368
 msgid "total paid out, pending payouts and devices awaiting action"
-msgstr ""
+msgstr "支払総額、支払い待ちの金額、対応待ちのデバイス"
 
-#: admin/dashboard.php:257
+#: admin/dashboard.php:369
 msgid "Shipping labels &amp; tracking"
-msgstr ""
+msgstr "配送ラベル &amp; 追跡"
 
-#: admin/dashboard.php:257
+#: admin/dashboard.php:369
 msgid "view / download labels and real-time tracking in the admin order view"
 msgstr ""
+"管理画面の注文表示でラベルの表示 / ダウンロードとリアルタイム追跡が可能"
 
-#: admin/dashboard.php:258
+#: admin/dashboard.php:370
 msgid "Batch Labels &amp; Scan Forms"
 msgstr "一括ラベル &amp; スキャンフォーム"
 
-#: admin/dashboard.php:258
+#: admin/dashboard.php:370
 msgid "create shipping labels in bulk for high-volume days"
-msgstr ""
+msgstr "注文の多い日に配送ラベルを一括作成"
 
-#: admin/dashboard.php:259
+#: admin/dashboard.php:371
 msgid "Hide unneeded product variation fields"
 msgstr "不要な商品バリエーション項目を非表示にする"
 
-#: admin/dashboard.php:260
+#: admin/dashboard.php:372
 msgid "Premium support"
-msgstr ""
+msgstr "プレミアムサポート"
 
-#: admin/dashboard.php:262
-msgid "Upgrade now"
-msgstr "今すぐアップグレード"
+#: admin/dashboard.php:376
+msgid "See pricing"
+msgstr "料金を見る"
 
-#: admin/settings-page.php:29 includes/settings.php:94
-msgid "Gyta BuyBack Settings"
-msgstr "Gyta BuyBack 設定"
-
-#: admin/settings-page.php:33
-msgid ""
-"You are using a test API key. Labels and tracking will use test endpoints."
-msgstr ""
-"テスト API キーを使用しています。ラベルと追跡はテスト用エンドポイントを使用し"
-"ます。"
-
-#: admin/settings-page.php:37
-msgid "API calls will create real shipments and charges."
-msgstr "API 呼び出しにより実際の発送と課金が行われます。"
-
-#: admin/settings-page.php:43
-msgid "EasyPost SDK Active"
-msgstr "EasyPost SDK が有効です"
-
-#. translators: %s: EasyPost SDK version
-#: admin/settings-page.php:43
+#. translators: 1: required PHP version, 2: PHP version running on this server
+#: gyta-buyback.php:55
 #, php-format
-msgid "Using the official EasyPost PHP SDK v%s for enhanced reliability."
-msgstr "信頼性向上のため、公式の EasyPost PHP SDK v%s を使用しています。"
+msgid ""
+"requires PHP %1$s or newer. This server is running PHP %2$s, so the plugin "
+"has stopped itself to avoid breaking your site. Ask your host to upgrade PHP."
+msgstr ""
+"は PHP %1$s 以降が必要です。このサーバーでは PHP %2$s が動作しているため、サ"
+"イトが壊れないようプラグインは自動的に停止しました。ホスティング事業者に PHP "
+"のアップグレードを依頼してください。"
 
-#: gyta-buyback.php:108 includes/class-wcpti-admin-notices.php:130
+#: gyta-buyback.php:153 includes/class-wcpti-admin-notices.php:279
+#: includes/class-wcpti-catalog-import.php:322
+#: includes/class-wcpti-catalog-import.php:379
+#: includes/class-wcpti-payouts-queue.php:355
+#: includes/class-wcpti-payouts-queue.php:389
+#: includes/class-wcpti-payouts-queue.php:427
 msgid "Unauthorized"
 msgstr "権限がありません"
 
-#: gyta-buyback.php:305 gyta-buyback.php:447
+#: gyta-buyback.php:336 gyta-buyback.php:377
 msgid "Waiting for customer approval"
 msgstr "お客様の承認待ち"
 
-#: gyta-buyback.php:310
+#. translators: %s: number of orders with this status
+#: gyta-buyback.php:342
 #, php-format
 msgid "Waiting for customer approval (%s)"
 msgid_plural "Waiting for customer approval (%s)"
 msgstr[0] "お客様の承認待ち (%s)"
 
-#: gyta-buyback.php:313 includes/cart_to_order_conversion.php:79
+#: gyta-buyback.php:345 includes/cart_to_order_conversion.php:82
 msgid "Customer Approved"
 msgstr "お客様が承認済み"
 
-#: gyta-buyback.php:318
+#. translators: %s: number of orders with this status
+#: gyta-buyback.php:351
 #, php-format
 msgid "Customer approved (%s)"
 msgid_plural "Customer approved (%s)"
 msgstr[0] "お客様が承認しました (%s)"
 
-#: gyta-buyback.php:321 gyta-buyback.php:449
+#: gyta-buyback.php:354 gyta-buyback.php:379
 msgid "Customer disapproved"
 msgstr "お客様が承認しませんでした"
 
-#: gyta-buyback.php:326
+#. translators: %s: number of orders with this status
+#: gyta-buyback.php:360
 #, php-format
 msgid "Customer disapproved (%s)"
 msgid_plural "Customer disapproved (%s)"
 msgstr[0] "お客様が承認しませんでした (%s)"
 
-#: gyta-buyback.php:418
+#: gyta-buyback.php:378
+msgid "Customer approved"
+msgstr "お客様が承認しました"
+
+#: gyta-buyback.php:483
 msgid ""
 "This approval link has expired. Please use the buttons below to approve or "
 "decline your order."
@@ -366,13 +527,13 @@ msgstr ""
 "辞退してください。"
 
 #. translators: %d: order ID
-#: gyta-buyback.php:431
+#: gyta-buyback.php:508
 #, php-format
 msgid "Order %d Approved by Customer"
 msgstr "注文 %d がお客様によって承認されました"
 
 #. translators: 1: order ID, 2: order edit URL
-#: gyta-buyback.php:431
+#: gyta-buyback.php:508
 #, php-format
 msgid ""
 "Congrats!  Order %1$d has been APPROVED and should now be paid and closed "
@@ -392,13 +553,13 @@ msgstr ""
 "Gyta BuyBack Plugin"
 
 #. translators: %d: order ID
-#: gyta-buyback.php:434
+#: gyta-buyback.php:511
 #, php-format
 msgid "Order %d Disapproved by Customer"
 msgstr "注文 %d がお客様によって却下されました"
 
 #. translators: 1: order ID, 2: order edit URL
-#: gyta-buyback.php:434
+#: gyta-buyback.php:511
 #, php-format
 msgid ""
 "Sorry!  Order %1$d has been DISAPPROVED and should now be sent back to the "
@@ -416,9 +577,94 @@ msgstr ""
 "--\n"
 "Gyta BuyBack Plugin"
 
-#: gyta-buyback.php:448
-msgid "Customer approved"
-msgstr "お客様が承認しました"
+#: includes/account-tab.php:53 includes/account-tab.php:57
+#: includes/account-tab.php:237
+msgid "My Trade-ins"
+msgstr "マイ下取り"
+
+#: includes/account-tab.php:73
+msgid "Awaiting device"
+msgstr "デバイス到着待ち"
+
+#: includes/account-tab.php:74
+msgid "Kit on the way"
+msgstr "キット配送中"
+
+#: includes/account-tab.php:75
+msgid "Action needed: review offer"
+msgstr "要対応：提示額をご確認ください"
+
+#: includes/account-tab.php:76 includes/status_timeline.php:86
+#: includes/upsell.php:98
+msgid "Offer approved"
+msgstr "査定額承認済み"
+
+#: includes/account-tab.php:77 includes/status_timeline.php:86
+msgid "Offer declined"
+msgstr "査定額辞退"
+
+#: includes/account-tab.php:78 includes/class-wcpti-payouts-queue.php:269
+#: includes/class-wcpti-payouts.php:724
+msgid "Processing"
+msgstr "処理中"
+
+#: includes/account-tab.php:79 includes/class-wcpti-payouts-queue.php:270
+#: includes/class-wcpti-payouts.php:725
+msgid "Paid"
+msgstr "支払い済み"
+
+#: includes/account-tab.php:80
+msgid "Cancelled"
+msgstr "キャンセル済み"
+
+#: includes/account-tab.php:95
+msgid "Print label"
+msgstr "ラベルを印刷"
+
+#: includes/account-tab.php:102
+msgid "Track"
+msgstr "追跡"
+
+#: includes/account-tab.php:106
+msgid "QR code"
+msgstr "QR コード"
+
+#. translators: %s: order total with currency symbol
+#: includes/account-tab.php:132
+#, php-format
+msgid "Approve %s"
+msgstr "%s で承認"
+
+#: includes/account-tab.php:139
+msgid "Decline"
+msgstr "辞退する"
+
+#: includes/account-tab.php:151
+msgid "My Trade-ins is a Pro feature"
+msgstr "マイ下取りは Pro 機能です"
+
+#: includes/account-tab.php:152
+msgid ""
+"Give customers a dedicated trade-in dashboard: live status, labels, "
+"tracking, and one-click offer approval."
+msgstr ""
+"お客様専用の下取りダッシュボードを提供します。ライブステータス、ラベル、追"
+"跡、ワンクリックでの提示額承認が利用できます。"
+
+#: includes/account-tab.php:184
+msgid ""
+"No trade-ins yet. When you send us a device, you'll see its progress here."
+msgstr ""
+"まだ下取りはありません。デバイスをお送りいただくと、ここで進捗をご確認いただ"
+"けます。"
+
+#: includes/account-tab.php:226 includes/class-wcpti-payouts-queue.php:189
+msgid "Newer"
+msgstr "新しい"
+
+#: includes/account-tab.php:229 includes/class-wcpti-payouts-queue.php:192
+msgid "Older"
+msgstr "古い"
 
 #: includes/admin_order_modifications.php:32
 msgid "Zelle Address:"
@@ -436,197 +682,217 @@ msgstr "Interac e-Transfer:"
 msgid "Bank Transfer:"
 msgstr "銀行振込:"
 
-#: includes/admin_order_modifications.php:53
+#: includes/admin_order_modifications.php:54
 msgid "Crypto Wallet Address:"
 msgstr "暗号資産ウォレットアドレス:"
 
-#: includes/admin_order_modifications.php:55
+#: includes/admin_order_modifications.php:56
 msgid "Crypto Network:"
 msgstr "暗号資産ネットワーク:"
 
-#: includes/admin_order_modifications.php:61
+#: includes/admin_order_modifications.php:62
 msgid "PayPal Address:"
 msgstr "PayPal アドレス:"
 
-#: includes/admin_order_modifications.php:66
+#: includes/admin_order_modifications.php:67
 msgid "Amazon Gift Card Address:"
 msgstr "Amazon Gift Card アドレス:"
 
-#: includes/admin_order_modifications.php:75
-#: includes/admin_order_modifications.php:87
+#: includes/admin_order_modifications.php:76
+#: includes/admin_order_modifications.php:88
 #: includes/email-shipping-info.php:60 includes/email-shipping-info.php:80
 msgid "Shipping Label:"
 msgstr "配送ラベル:"
 
-#: includes/admin_order_modifications.php:76
+#: includes/admin_order_modifications.php:77
 msgid "No Label Needed:"
 msgstr "ラベル不要:"
 
-#: includes/admin_order_modifications.php:89
+#: includes/admin_order_modifications.php:90
 msgid "View / Download"
 msgstr "表示 / ダウンロード"
 
-#: includes/admin_order_modifications.php:92
-msgid "View and download shipping labels with Pro."
-msgstr "Pro では配送ラベルの表示とダウンロードができます。"
-
 #: includes/admin_order_modifications.php:96
+msgid ""
+"Created — your customer already has their prepaid label (order page + email)."
+msgstr ""
+"作成済み — お客様はすでに前払いラベルを受け取っています (注文ページ + メー"
+"ル)。"
+
+#: includes/admin_order_modifications.php:97
+msgid "View, download and batch-print labels here with Pro."
+msgstr "Pro ならここでラベルの表示、ダウンロード、一括印刷ができます。"
+
+#: includes/admin_order_modifications.php:101
 #: includes/email-shipping-info.php:63 includes/email-shipping-info.php:88
 msgid "Tracking Number:"
 msgstr "追跡番号:"
 
-#: includes/admin_order_modifications.php:105
-msgid "See tracking numbers and links with Pro."
-msgstr "Pro では追跡番号とリンクを確認できます。"
+#: includes/admin_order_modifications.php:110
+msgid "Active for this shipment."
+msgstr "この発送で有効です。"
 
-#: includes/admin_order_modifications.php:109
+#: includes/admin_order_modifications.php:111
+msgid "See the tracking number and live status here with Pro."
+msgstr "Pro ならここで追跡番号とライブステータスを確認できます。"
+
+#: includes/admin_order_modifications.php:115
 msgid "Shipment ID:"
 msgstr "発送 ID:"
 
-#: includes/admin_order_modifications.php:115
+#: includes/admin_order_modifications.php:121
 msgid "Shipping Label Error"
 msgstr "配送ラベルエラー"
 
-#: includes/admin_order_modifications.php:121
+#: includes/admin_order_modifications.php:127
 msgid "Order Weight:"
 msgstr "注文の重量:"
 
-#: includes/admin_order_modifications.php:139
+#: includes/admin_order_modifications.php:145
 msgid "* Send \"Order Created\" Email"
 msgstr "* 「注文作成」メールを送信"
 
-#: includes/admin_order_modifications.php:140
+#: includes/admin_order_modifications.php:146
 msgid "* Send \"Order Received\" Email"
 msgstr "* 「注文受領」メールを送信"
 
-#: includes/admin_order_modifications.php:141
+#: includes/admin_order_modifications.php:147
 msgid "* Send \"Order Completed\" Email"
 msgstr "* 「注文完了」メールを送信"
 
-#: includes/admin_order_modifications.php:144
+#: includes/admin_order_modifications.php:150
 msgid "* Send \"Payment Pending Customer Approval\" Email"
 msgstr "* 「お客様の承認待ちの支払い」メールを送信"
 
-#: includes/admin_order_modifications.php:146
+#: includes/admin_order_modifications.php:152
 msgid "* Refund Shipping Label (EasyPost)"
 msgstr "* 配送ラベルを返金 (EasyPost)"
 
-#: includes/admin_order_modifications.php:162
+#: includes/admin_order_modifications.php:168
 msgid "\"Order Processing\" Email Sent"
 msgstr "「注文処理中」メールを送信しました"
 
-#: includes/admin_order_modifications.php:170
+#: includes/admin_order_modifications.php:176
 msgid "\"Order Created\" Email Resent"
 msgstr "「注文作成」メールを再送信しました"
 
-#: includes/admin_order_modifications.php:178
+#: includes/admin_order_modifications.php:184
 msgid "\"Order Completed\" Email Sent"
 msgstr "「注文完了」メールを送信しました"
 
-#: includes/admin_order_modifications.php:185
+#: includes/admin_order_modifications.php:191
 msgid "Your order is ready for review.  Please click the order number below."
 msgstr ""
 "ご注文の確認の準備が整いました。 下記の注文番号をクリックしてください。"
 
-#: includes/admin_order_modifications.php:188
+#: includes/admin_order_modifications.php:194
 msgid "\"Order Pending Review Approval\" Email Sent"
 msgstr "「確認・承認待ちの注文」メールを送信しました"
 
-#: includes/admin_order_modifications.php:196
+#: includes/admin_order_modifications.php:202
 msgid "Shipping label refund failed: No shipment ID found."
 msgstr "配送ラベルの返金に失敗しました: 発送 ID が見つかりません。"
 
 #. translators: 1: refund status, 2: EasyPost shipment ID
-#: includes/admin_order_modifications.php:205
+#: includes/admin_order_modifications.php:211
 #, php-format
 msgid "Shipping label refund requested. Status: %1$s (Shipment: %2$s)"
 msgstr "配送ラベルの返金を要求しました。ステータス: %1$s (発送: %2$s)"
 
 #. translators: %s: refund error detail
-#: includes/admin_order_modifications.php:208
+#: includes/admin_order_modifications.php:214
 #, php-format
 msgid "Shipping label refund failed: %s"
 msgstr "配送ラベルの返金に失敗しました: %s"
 
-#: includes/cart.php:74
+#: includes/cart.php:72
+msgid "This item is available for trade-in only and cannot be purchased."
+msgstr "この商品は下取り専用のため、購入できません。"
+
+#: includes/cart.php:107
 msgid ""
 "Your cart contains items to buy. Please check out or empty your cart before "
 "starting a trade-in."
 msgstr ""
+"カートに購入商品が入っています。下取りを開始する前に、チェックアウトするか"
+"カートを空にしてください。"
 
-#: includes/cart.php:78
+#: includes/cart.php:111
 msgid ""
 "Your cart contains a trade-in. Please complete or empty it before adding "
 "items to buy."
 msgstr ""
+"カートに下取りが入っています。購入商品を追加する前に、完了するかカートを空に"
+"してください。"
 
-#: includes/cart.php:96
+#: includes/cart.php:129
 msgid "Type"
-msgstr ""
+msgstr "種類"
 
-#: includes/cart.php:97
+#: includes/cart.php:130
 msgid "Trade-in"
-msgstr ""
+msgstr "下取り"
 
-#: includes/cart.php:184
+#: includes/cart.php:220 includes/cart.php:231
 msgid ""
 "You are selling these items to us — you will be paid after we receive and "
 "inspect them."
 msgstr ""
+"これらの商品を当店に売却いただきます。受領・検品後にお支払いいたします。"
 
 #: includes/cart_to_order_conversion.php:24
 msgid "Error obtaining shipping label:"
 msgstr "配送ラベルの取得中にエラーが発生しました:"
 
-#: includes/cart_to_order_conversion.php:31
+#: includes/cart_to_order_conversion.php:32
 msgid "Print Shipping Label"
 msgstr "配送ラベルを印刷"
 
-#: includes/cart_to_order_conversion.php:36
+#: includes/cart_to_order_conversion.php:37
 msgid "Download Shipping Label"
 msgstr "配送ラベルをダウンロード"
 
-#: includes/cart_to_order_conversion.php:47
+#: includes/cart_to_order_conversion.php:51
 msgid "Track Shipment"
 msgstr "発送を追跡"
 
-#: includes/cart_to_order_conversion.php:55
+#: includes/cart_to_order_conversion.php:60
 msgid "Track your shipment in real-time with Pro."
 msgstr "Pro では発送をリアルタイムで追跡できます。"
 
 #. translators: %s: shipping method name (e.g. Local pickup)
-#: includes/cart_to_order_conversion.php:67
+#: includes/cart_to_order_conversion.php:70
 #, php-format
 msgid "%s instructions"
 msgstr "%s の手順"
 
-#: includes/cart_to_order_conversion.php:82
+#: includes/cart_to_order_conversion.php:85
 msgid "Customer Disapproved"
 msgstr "お客様が承認しませんでした"
 
 #. translators: %s: current order status
-#: includes/cart_to_order_conversion.php:88
+#: includes/cart_to_order_conversion.php:91
 #, php-format
 msgid "Your Current Status is: %s"
 msgstr "現在のステータス: %s"
 
 #. translators: %s: order total with currency symbol
-#: includes/cart_to_order_conversion.php:115
+#: includes/cart_to_order_conversion.php:119
 #, php-format
 msgid "I approve this order for %s"
 msgstr "%s でこの注文を承認します"
 
-#: includes/cart_to_order_conversion.php:123
+#: includes/cart_to_order_conversion.php:127
 msgid "I DO NOT approve this order"
 msgstr "この注文を承認しません"
 
 #. translators: %s: address validation error detail
-#: includes/cart_to_order_conversion.php:230
+#: includes/cart_to_order_conversion.php:236
 #, php-format
 msgid "Shipping Validation Error: %s"
 msgstr "配送先の検証エラー: %s"
 
-#: includes/class-wcpti-admin-notices.php:39
+#: includes/class-wcpti-admin-notices.php:67
 msgid ""
 "<strong>Gyta BuyBack</strong> requires WooCommerce to be installed and "
 "activated."
@@ -635,7 +901,7 @@ msgstr ""
 "効化が必要です。"
 
 #. translators: 1: required WooCommerce version, 2: current WooCommerce version
-#: includes/class-wcpti-admin-notices.php:52
+#: includes/class-wcpti-admin-notices.php:80
 #, php-format
 msgid ""
 "<strong>Gyta BuyBack</strong> requires WooCommerce %1$s or later. You are "
@@ -644,8 +910,37 @@ msgstr ""
 "<strong>Gyta BuyBack</strong> を使用するには WooCommerce %1$s 以降が必要で"
 "す。現在 %2$s を使用しています。"
 
+#. translators: 1: number of days remaining, 2: settings page URL
+#: includes/class-wcpti-admin-notices.php:120
+#, php-format
+msgid ""
+"<strong>Gyta BuyBack</strong> — EasyPost webhooks now need a signing secret. "
+"Tracking updates keep working for %1$d more day. <a href=\"%2$s\">Copy your "
+"secret</a> into your EasyPost webhook settings."
+msgid_plural ""
+"<strong>Gyta BuyBack</strong> — EasyPost webhooks now need a signing secret. "
+"Tracking updates keep working for %1$d more days. <a href=\"%2$s\">Copy your "
+"secret</a> into your EasyPost webhook settings."
+msgstr[0] ""
+"<strong>Gyta BuyBack</strong> — EasyPost の Webhook に署名シークレットが必要"
+"になりました。追跡情報の更新はあと %1$d 日間は動作します。<a href=\"%2$s\">"
+"シークレットをコピー</a>して EasyPost の Webhook 設定に貼り付けてください。"
+
+#: includes/class-wcpti-admin-notices.php:144
+msgid "the order total"
+msgstr "注文合計額"
+
+#. translators: 1: insured value, 2: settings page URL
+#: includes/class-wcpti-admin-notices.php:150
+#, php-format
+msgid ""
+"<strong>Gyta BuyBack</strong> — shipping insurance now works (it never "
+"applied before this update). New labels are insured for %1$s and EasyPost "
+"bills the premium. <a href=\"%2$s\">Change or switch it off</a>."
+msgstr "<strong>Gyta BuyBack</strong> — 配送保険が機能するようになりました（この更新前は適用されていませんでした）。新しいラベルは %1$s で保険され、EasyPost から保険料が請求されます。<a href=\"%2$s\">変更または無効化</a>。"
+
 #. translators: %s: Gyta BuyBack settings page URL
-#: includes/class-wcpti-admin-notices.php:68
+#: includes/class-wcpti-admin-notices.php:165
 #, php-format
 msgid ""
 "<strong>Gyta BuyBack</strong> — No EasyPost API key configured. <a "
@@ -654,149 +949,1048 @@ msgstr ""
 "<strong>Gyta BuyBack</strong> — EasyPost API キーが設定されていません。配送ラ"
 "ベルを有効にするには <a href=\"%s\">API キーを追加</a>してください。"
 
-#: includes/class-wcpti-admin-notices.php:126
+#. translators: 1: Gyta dashboard URL (sample-product button), 2: new-product URL
+#: includes/class-wcpti-admin-notices.php:186
+#, php-format
+msgid ""
+"<strong>Gyta BuyBack</strong> — No buyback products yet, so there is nothing "
+"customers can trade in. <a href=\"%1$s\">Create a sample product in one "
+"click</a> or <a href=\"%2$s\">add your own</a> — the product price is what "
+"you pay the customer."
+msgstr ""
+"<strong>Gyta BuyBack</strong> — 買取商品がまだないため、お客様が下取りできる"
+"ものがありません。<a href=\"%1$s\">ワンクリックでサンプル商品を作成</a>する"
+"か、<a href=\"%2$s\">独自の商品を追加</a>してください。商品価格がお客様への支"
+"払額になります。"
+
+#. translators: %s: WooCommerce payments settings URL
+#: includes/class-wcpti-admin-notices.php:198
+#, php-format
+msgid ""
+"<strong>Gyta BuyBack</strong> — No payout method is enabled, so customers "
+"can't choose how to get paid. <a href=\"%s\">Enable Check or PayPal</a> to "
+"start accepting trade-ins."
+msgstr ""
+"<strong>Gyta BuyBack</strong> — 支払い方法が有効になっていないため、お客様が"
+"受け取り方法を選べません。<a href=\"%s\">小切手または PayPal を有効化</a>して"
+"下取りの受付を開始してください。"
+
+#. translators: 1: upgrade/trial URL, 2: upgrade/trial CTA text
+#: includes/class-wcpti-admin-notices.php:219
+#, php-format
+msgid ""
+"<strong>First shipping label created 🎉</strong> — your customer already has "
+"their prepaid label. See what Pro adds: live tracking, re-quotes, and batch "
+"labels. <a href=\"%1$s\">%2$s</a>"
+msgstr ""
+"<strong>最初の配送ラベルを作成しました 🎉</strong> — お客様はすでに前払いラベ"
+"ルを受け取っています。Pro の追加機能をご覧ください: ライブ追跡、再見積もり、"
+"一括ラベル。<a href=\"%1$s\">%2$s</a>"
+
+#: includes/class-wcpti-admin-notices.php:275
 msgid "Invalid nonce"
 msgstr "ノンスが無効です"
 
-#: includes/class-wcpti-batch-shipping.php:145
+#: includes/class-wcpti-batch-shipping.php:156
+msgid ""
+"Batch shipping: the label could not be created. Try again from the Batch "
+"labels screen."
+msgstr ""
+"一括発送: ラベルを作成できませんでした。一括ラベル画面からもう一度お試しくだ"
+"さい。"
+
+#: includes/class-wcpti-batch-shipping.php:201
 msgid "No shipment IDs provided"
 msgstr "発送 ID が指定されていません"
 
-#: includes/class-wcpti-batch-shipping.php:150
+#: includes/class-wcpti-batch-shipping.php:206
 msgid "EasyPost SDK not available"
 msgstr "EasyPost SDK を利用できません"
 
-#. translators: 1: opening link tag, 2: closing link tag
-#: includes/class-wcpti-batch-shipping.php:226
-#, php-format
-msgid "Scan form created! %1$sDownload Scan Form (PDF)%2$s"
+#: includes/class-wcpti-batch-shipping.php:324
+msgid ""
+"Your selection spans multiple carriers, so one scan form was created per "
+"carrier:"
 msgstr ""
-"スキャンフォームを作成しました！ %1$sスキャンフォームをダウンロード (PDF)%2$s"
+"選択した注文が複数の配送業者にまたがるため、配送業者ごとにスキャンフォームを"
+"作成しました:"
 
-#: includes/class-wcpti-batch-shipping.php:230
+#. translators: 1: carrier name + shipment count, 2: opening link tag, 3: closing link tag
+#: includes/class-wcpti-batch-shipping.php:332
+#, php-format
+msgid "Scan form created%1$s — %2$sDownload Scan Form (PDF)%3$s"
+msgstr ""
+"スキャンフォームを作成しました%1$s — %2$sスキャンフォームをダウンロード (PDF)"
+"%3$s"
+
+#: includes/class-wcpti-batch-shipping.php:341
+msgid "Some carriers could not be processed:"
+msgstr "一部の配送業者は処理できませんでした:"
+
+#: includes/class-wcpti-batch-shipping.php:346
 msgid "Scan form error:"
 msgstr "スキャンフォームのエラー:"
 
-#. translators: 1: created count, 2: failed count, 3: skipped count
-#: includes/class-wcpti-batch-shipping.php:237
+#. translators: 1: queued count, 2: skipped count
+#: includes/class-wcpti-batch-shipping.php:362
 #, php-format
-msgid "Batch complete: %1$d labels created, %2$d failed, %3$d skipped."
-msgstr ""
-"一括処理が完了しました: %1$d 件のラベルを作成、%2$d 件失敗、%3$d 件スキップ。"
+msgid "%1$d label(s) queued, %2$d skipped."
+msgstr "%1$d 件をキューに追加、%2$d 件をスキップしました。"
+
+#. translators: %d: estimated minutes
+#: includes/class-wcpti-batch-shipping.php:364
+#, php-format
+msgid ""
+"They are bought in the background — this usually takes about %d minute. "
+"Reload this page to see them arrive; any failure is written to the order as "
+"a note."
+msgid_plural ""
+"They are bought in the background — this usually takes about %d minutes. "
+"Reload this page to see them arrive; any failure is written to the order as "
+"a note."
+msgstr[0] "バックグラウンドで購入されます。通常 %d 分ほどかかります。このページを再読み込みすると到着を確認できます。失敗は注文メモに記録されます。"
+
+#. translators: %d: number of labels still queued
+#: includes/class-wcpti-batch-shipping.php:382
+#, php-format
+msgid "%d label is still being bought in the background."
+msgid_plural "%d labels are still being bought in the background."
+msgstr[0] "%d 件のラベルをバックグラウンドで購入中です。"
+
+#. translators: %d: number of labels still queued
+#: includes/class-wcpti-batch-shipping.php:383
+msgid "Reload"
+msgstr "再読み込み"
 
 #. translators: %d: number of orders
-#: includes/class-wcpti-batch-shipping.php:241
+#: includes/class-wcpti-batch-shipping.php:387
 #, php-format
 msgid "Orders Needing Labels (%d)"
 msgstr "ラベルが必要な注文 (%d)"
 
-#: includes/class-wcpti-batch-shipping.php:243
+#: includes/class-wcpti-batch-shipping.php:389
 msgid "No pending orders need shipping labels."
 msgstr "配送ラベルが必要な保留中の注文はありません。"
 
-#: includes/class-wcpti-batch-shipping.php:273
+#: includes/class-wcpti-batch-shipping.php:419
 msgid "Create Labels for Selected Orders"
 msgstr "選択した注文のラベルを作成"
 
-#: includes/class-wcpti-batch-shipping.php:286
+#: includes/class-wcpti-batch-shipping.php:432
 msgid "No orders with shipping labels yet."
 msgstr "配送ラベル付きの注文はまだありません。"
 
-#: includes/class-wcpti-batch-shipping.php:315
+#: includes/class-wcpti-batch-shipping.php:461
 msgid "View"
 msgstr "表示"
 
-#: includes/class-wcpti-batch-shipping.php:321
+#: includes/class-wcpti-batch-shipping.php:467
 msgid "Generate Scan Form for Selected"
 msgstr "選択した項目のスキャンフォームを生成"
 
+#: includes/class-wcpti-catalog-import.php:50
+msgid "Could not read the uploaded file."
+msgstr "アップロードされたファイルを読み込めませんでした。"
+
+#: includes/class-wcpti-catalog-import.php:55
+msgid "The file is empty."
+msgstr "ファイルが空です。"
+
+#. translators: %s: column name
+#: includes/class-wcpti-catalog-import.php:68
+#, php-format
+msgid ""
+"Missing required column \"%s\". Download the sample CSV for the expected "
+"format."
+msgstr ""
+"必須列「%s」がありません。正しい形式はサンプル CSV をダウンロードしてご確認く"
+"ださい。"
+
+#. translators: %d: CSV line number
+#: includes/class-wcpti-catalog-import.php:152
+#, php-format
+msgid "Line %d: missing model."
+msgstr "%d 行目：モデルがありません。"
+
+#. translators: 1: CSV line number, 2: model
+#: includes/class-wcpti-catalog-import.php:157
+#, php-format
+msgid "Line %1$d (%2$s): invalid price."
+msgstr "%1$d 行目（%2$s）：価格が無効です。"
+
+#. translators: 1: CSV line number, 2: capability value
+#: includes/class-wcpti-catalog-import.php:162
+#, php-format
+msgid ""
+"Line %1$d: unknown capability \"%2$s\" (use sell, buyback, both, or leave "
+"empty)."
+msgstr ""
+"%1$d 行目：不明な capability「%2$s」です（sell、buyback、both のいずれかを指"
+"定するか、空欄にしてください）。"
+
+#. translators: %s: model name
+#: includes/class-wcpti-catalog-import.php:193
+#, php-format
+msgid ""
+"\"%s\": multiple products share this exact title — add a sku column to "
+"disambiguate. Skipped."
+msgstr ""
+"「%s」：まったく同じタイトルの商品が複数あります。sku 列を追加して区別してく"
+"ださい。スキップしました。"
+
+#. translators: %s: model name
+#: includes/class-wcpti-catalog-import.php:202
+#, php-format
+msgid ""
+"\"%s\": the CSV has conditions but the existing product is simple — convert "
+"it manually or drop the condition column. Skipped."
+msgstr ""
+"「%s」：CSV に状態が指定されていますが、既存の商品は基本商品です。手動でバリ"
+"エーション商品に変換するか、状態列を削除してください。スキップしました。"
+
+#. translators: %s: model name
+#: includes/class-wcpti-catalog-import.php:207
+#, php-format
+msgid ""
+"\"%s\": the existing product has condition variations but the CSV row has "
+"none — add condition values. Skipped."
+msgstr ""
+"「%s」：既存の商品には状態バリエーションがありますが、CSV 行にはありません。"
+"状態の値を追加してください。スキップしました。"
+
+#. translators: 1: CSV line number, 2: model
+#: includes/class-wcpti-catalog-import.php:281
+#, php-format
+msgid ""
+"Line %1$d (%2$s): mixed rows — this device has conditions, so every row "
+"needs one."
+msgstr ""
+"%1$d 行目（%2$s）：行が混在しています。このデバイスには状態があるため、すべて"
+"の行に状態が必要です。"
+
+#: includes/class-wcpti-catalog-import.php:325
+msgid "Catalog import is a Pro feature."
+msgstr "カタログインポートは Pro 機能です。"
+
+#. translators: 1: cap, 2: number of skipped rows
+#: includes/class-wcpti-catalog-import.php:362
+#, php-format
+msgid ""
+"File exceeds the %1$d-row cap — %2$d row(s) were not processed. Split the "
+"file and import again."
+msgstr ""
+"ファイルが上限の %1$d 行を超えています。%2$d 行が処理されませんでした。ファイ"
+"ルを分割して再度インポートしてください。"
+
+#: includes/class-wcpti-catalog-import.php:401
+msgid "Dry run complete (nothing was saved):"
+msgstr "ドライラン完了（何も保存されていません）："
+
+#. translators: 1: created count, 2: updated count, 3: error count
+#: includes/class-wcpti-catalog-import.php:404
+#, php-format
+msgid "%1$d device(s) would be created, %2$d updated, %3$d error(s)."
+msgstr "作成予定 %1$d 件、更新予定 %2$d 件、エラー %3$d 件。"
+
+#: includes/class-wcpti-catalog-import.php:411
+msgid "Changes are live."
+msgstr "変更が反映されました。"
+
+#: includes/class-wcpti-catalog-import.php:416
+msgid "No file was uploaded — choose a CSV and try again."
+msgstr ""
+"ファイルがアップロードされていません。CSV を選択して再度お試しください。"
+
+#: includes/class-wcpti-catalog-import.php:421
+msgid "Rows that need attention:"
+msgstr "確認が必要な行："
+
+#. translators: %d: number of additional errors
+#: includes/class-wcpti-catalog-import.php:427
+#, php-format
+msgid "… and %d more."
+msgstr "…ほか %d 件。"
+
+#: includes/class-wcpti-catalog-import.php:435
+msgid ""
+"Load your whole trade-in price list from a CSV: one row per device + "
+"condition. Matching products (by sku, or exact title) are updated, new ones "
+"are created, and nothing is ever deleted. Start with a dry run — it shows "
+"exactly what would happen."
+msgstr ""
+"CSV から下取り価格表をまとめて読み込みます。1 行につき 1 デバイス＋状態です。"
+"一致する商品（sku またはタイトル完全一致）は更新され、新しい商品は作成されま"
+"す。削除は一切行われません。まずはドライランで、実行結果を事前にご確認くださ"
+"い。"
+
+#: includes/class-wcpti-catalog-import.php:439
+msgid "Download sample CSV"
+msgstr "サンプル CSV をダウンロード"
+
+#: includes/class-wcpti-catalog-import.php:446
+msgid "Dry run"
+msgstr "ドライラン"
+
+#: includes/class-wcpti-catalog-import.php:446
+msgid "preview the result without saving anything"
+msgstr "何も保存せずに結果をプレビュー"
+
+#: includes/class-wcpti-catalog-import.php:448
+msgid "Import catalog"
+msgstr "カタログをインポート"
+
 #. translators: %s: refund status
-#: includes/class-wcpti-cli.php:269
+#: includes/class-wcpti-cli.php:274
 #, php-format
 msgid "Label refund via WP-CLI. Status: %s"
 msgstr "WP-CLI 経由でのラベル返金。ステータス: %s"
 
-#: includes/class-wcpti-easypost-client.php:325
+#: includes/class-wcpti-easypost-client.php:494
+msgid "Return label (store → customer) created via EasyPost."
+msgstr "返送ラベル（ストア→お客様）を EasyPost で作成しました。"
+
+#: includes/class-wcpti-easypost-client.php:496
+msgid "Trade-in kit label (store → customer) created via EasyPost."
+msgstr "下取りキットのラベル（ストア→お客様）を EasyPost で作成しました。"
+
+#: includes/class-wcpti-easypost-client.php:498
 msgid "Shipping label created via EasyPost SDK."
 msgstr "EasyPost SDK 経由で配送ラベルを作成しました。"
 
 #. translators: 1: opening link tag, 2: closing link tag
-#: includes/class-wcpti-easypost-client.php:329
+#: includes/class-wcpti-easypost-client.php:503
 #, php-format
 msgid "Label: %1$sDownload / Print Label%2$s"
 msgstr "ラベル: %1$sラベルをダウンロード / 印刷%2$s"
 
 #. translators: %s: tracking code
-#: includes/class-wcpti-easypost-client.php:333
+#: includes/class-wcpti-easypost-client.php:507
 #, php-format
 msgid "Tracking: %s"
 msgstr "追跡: %s"
 
 #. translators: 1: rate amount, 2: carrier name, 3: service level
-#: includes/class-wcpti-easypost-client.php:337
+#: includes/class-wcpti-easypost-client.php:511
 #, php-format
 msgid "Rate: $%1$s (%2$s %3$s)"
 msgstr "料金: $%1$s (%2$s %3$s)"
 
-#: includes/device_details.php:59
-msgid "Like New"
-msgstr ""
+#. translators: 1: queued count, 2: skipped count
+#: includes/class-wcpti-payouts-queue.php:150
+#, php-format
+msgid "%1$d payout(s) queued, %2$d skipped."
+msgstr "%1$d 件のペイアウトをキューに追加し、%2$d 件をスキップしました。"
 
-#: includes/device_details.php:60
-msgid "Good"
+#: includes/class-wcpti-payouts-queue.php:154
+msgid "Queued payouts are sent by the background scheduler within a minute."
 msgstr ""
+"キューに追加されたペイアウトは、バックグラウンドスケジューラーにより 1 分以内"
+"に送金されます。"
 
-#: includes/device_details.php:61
-msgid "Fair"
+#: includes/class-wcpti-payouts-queue.php:160
+msgid "PayPal SANDBOX mode"
+msgstr "PayPal サンドボックスモード"
+
+#: includes/class-wcpti-payouts-queue.php:160
+#: includes/class-wcpti-payouts-queue.php:163
+msgid "payouts are test transactions. Switch off Sandbox below for real money."
 msgstr ""
+"ペイアウトはテスト取引です。実際に送金するには、下でサンドボックスをオフにし"
+"てください。"
 
-#: includes/device_details.php:62
-msgid "Broken / For Parts"
+#: includes/class-wcpti-payouts-queue.php:163
+msgid "Wise SANDBOX mode"
+msgstr "Wise サンドボックスモード"
+
+#: includes/class-wcpti-payouts-queue.php:166
+msgid ""
+"Connect PayPal Payouts or Wise in the settings above, and eligible orders "
+"will appear here ready to pay in one click."
 msgstr ""
+"上の設定で PayPal Payouts または Wise を接続すると、対象の注文がここに表示さ"
+"れ、ワンクリックで送金できます。"
 
-#: includes/device_details.php:99 includes/device_details.php:246
+#: includes/class-wcpti-payouts-queue.php:206
+msgid "No orders are waiting for a payout right now."
+msgstr "現在、ペイアウト待ちの注文はありません。"
+
+#: includes/class-wcpti-payouts-queue.php:212
+msgid "Select at least one order."
+msgstr "注文を 1 件以上選択してください。"
+
+#: includes/class-wcpti-payouts-queue.php:212
+msgid "Send REAL money for the selected orders?"
+msgstr "選択した注文に対して実際に送金しますか？"
+
+#: includes/class-wcpti-payouts-queue.php:212
+msgid "payout(s), total"
+msgstr "件のペイアウト、合計"
+
+#: includes/class-wcpti-payouts-queue.php:235
+msgid "FAILED — resending re-keys"
+msgstr "失敗 — 再送信すると新しいキーが発行されます"
+
+#: includes/class-wcpti-payouts-queue.php:249
+msgid "Send selected payouts"
+msgstr "選択したペイアウトを送金"
+
+#: includes/class-wcpti-payouts-queue.php:266
+msgid "Recent payouts"
+msgstr "最近のペイアウト"
+
+#: includes/class-wcpti-payouts-queue.php:268
+#: includes/class-wcpti-payouts.php:723
+msgid "Queued"
+msgstr "キュー済み"
+
+#: includes/class-wcpti-payouts-queue.php:271
+#: includes/class-wcpti-payouts.php:726
+msgid "Unclaimed"
+msgstr "未受領"
+
+#: includes/class-wcpti-payouts-queue.php:272
+#: includes/class-wcpti-payouts.php:727
+msgid "Failed"
+msgstr "失敗"
+
+#: includes/class-wcpti-payouts-queue.php:280
+msgid "Amount"
+msgstr "金額"
+
+#: includes/class-wcpti-payouts-queue.php:282
+#: includes/class-wcpti-payouts.php:747
+msgid "Transaction"
+msgstr "取引"
+
+#: includes/class-wcpti-payouts-queue.php:309
+msgid ""
+"This money is CLAIMABLE at PayPal. It will be CANCELLED there first, then "
+"resent — continue?"
+msgstr ""
+"この送金は PayPal で受領可能な状態です。先に PayPal 側でキャンセルされたうえ"
+"で再送信されます。続行しますか？"
+
+#: includes/class-wcpti-payouts-queue.php:310
+msgid "Cancel & resend"
+msgstr "キャンセルして再送信"
+
+#. translators: %s: last recorded payout error
+#: includes/class-wcpti-payouts-queue.php:313
+#, php-format
+msgid ""
+"This payout MAY ALREADY HAVE BEEN SENT: \"%s\". Only continue if you have "
+"verified in the provider dashboard that the money did NOT go out. Resend "
+"under a new key?"
+msgstr ""
+"このペイアウトはすでに送金済みの可能性があります：「%s」。プロバイダーの管理"
+"画面で送金されていないことを確認した場合のみ続行してください。新しいキーで再"
+"送信しますか？"
+
+#: includes/class-wcpti-payouts-queue.php:314
+msgid "Verify & retry"
+msgstr "確認して再試行"
+
+#: includes/class-wcpti-payouts-queue.php:316
+msgid "Retry this payout under a NEW idempotency key?"
+msgstr "新しい冪等性キーでこのペイアウトを再試行しますか？"
+
+#: includes/class-wcpti-payouts-queue.php:317
+msgid "Retry"
+msgstr "再試行"
+
+#: includes/class-wcpti-payouts-queue.php:337
+msgid "Accounting export"
+msgstr "会計エクスポート"
+
+#: includes/class-wcpti-payouts-queue.php:338
+msgid ""
+"Download payout history as a QuickBooks-friendly CSV for your bookkeeper."
+msgstr ""
+"ペイアウト履歴を QuickBooks 対応の CSV でダウンロードできます（経理担当者向"
+"け）。"
+
+#: includes/class-wcpti-payouts-queue.php:342
+msgid "From"
+msgstr "開始日"
+
+#: includes/class-wcpti-payouts-queue.php:343
+msgid "To"
+msgstr "終了日"
+
+#: includes/class-wcpti-payouts-queue.php:344
+msgid "Paid only"
+msgstr "支払い済みのみ"
+
+#: includes/class-wcpti-payouts-queue.php:345
+msgid "Download CSV"
+msgstr "CSV をダウンロード"
+
+#: includes/class-wcpti-payouts-queue.php:358
+#: includes/class-wcpti-payouts-queue.php:392
+#: includes/class-wcpti-payouts-queue.php:430
+#: includes/class-wcpti-payouts.php:202
+msgid "Payouts are a Pro feature."
+msgstr "ペイアウトは Pro 機能です。"
+
+#: includes/class-wcpti-payouts-queue.php:468 includes/quiz.php:394
+#: includes/resale.php:84
+msgid "Condition assessment"
+msgstr "状態査定"
+
+#: includes/class-wcpti-payouts.php:107
+msgid ""
+"Payout had no pending background job — automatically rescheduled for a "
+"status check."
+msgstr ""
+"この支払いには保留中のバックグラウンド処理がありませんでした。ステータス確認"
+"を自動的に再スケジュールしました。"
+
+#: includes/class-wcpti-payouts.php:206
+msgid "A payout for this order is already queued, in flight, or paid."
+msgstr ""
+"この注文のペイアウトは、すでにキュー済み・送金中・支払い済みのいずれかです。"
+
+#: includes/class-wcpti-payouts.php:211
+msgid ""
+"This payout is UNCLAIMED at the provider — use Retry on the Payouts tab, "
+"which cancels it before resending."
+msgstr ""
+"このペイアウトはプロバイダー側で未受領です。ペイアウトタブの「再試行」を使用"
+"してください。再送信前に自動でキャンセルされます。"
+
+#: includes/class-wcpti-payouts.php:214
+msgid ""
+"This payout may already have been sent — verify it in the provider "
+"dashboard, then use \"Verify & retry\" on the Payouts tab."
+msgstr ""
+"このペイアウトはすでに送金済みの可能性があります。プロバイダーの管理画面で確"
+"認のうえ、ペイアウトタブの「確認して再試行」を使用してください。"
+
+#: includes/class-wcpti-payouts.php:218
+msgid "The payout amount is zero."
+msgstr "ペイアウト金額がゼロです。"
+
+#: includes/class-wcpti-payouts.php:222
+msgid ""
+"No payout provider can pay this order — check the Payouts settings and the "
+"order's payout details."
+msgstr ""
+"この注文を送金できるペイアウトプロバイダーがありません。ペイアウト設定と注文"
+"の支払い情報をご確認ください。"
+
+#. translators: 1: amount, 2: provider name, 3: trigger source
+#: includes/class-wcpti-payouts.php:238
+#, php-format
+msgid "Payout queued: %1$s via %2$s (%3$s)."
+msgstr "ペイアウトをキューに追加しました：%1$s（%2$s 経由、%3$s）。"
+
+#: includes/class-wcpti-payouts.php:269
+msgid "Only failed or unclaimed payouts can be retried."
+msgstr "再試行できるのは、失敗または未受領のペイアウトのみです。"
+
+#: includes/class-wcpti-payouts.php:272
+msgid ""
+"This payout may already have been sent — verify it in the provider dashboard "
+"first, then use \"Verify & retry\"."
+msgstr ""
+"このペイアウトはすでに送金済みの可能性があります。まずプロバイダーの管理画面"
+"で確認し、「確認して再試行」を使用してください。"
+
+#: includes/class-wcpti-payouts.php:280
+msgid ""
+"No PayPal payout item id is on file to cancel — cancel the unclaimed payout "
+"in your PayPal account, then use \"Verify & retry\"."
+msgstr ""
+"キャンセルに必要な PayPal ペイアウトアイテム ID が記録されていません。PayPal "
+"アカウントで未受領のペイアウトをキャンセルしてから、「確認して再試行」を使用"
+"してください。"
+
+#. translators: %s: error message
+#: includes/class-wcpti-payouts.php:287
+#, php-format
+msgid "Could not cancel the unclaimed payout: %s — nothing was resent."
+msgstr ""
+"未受領のペイアウトをキャンセルできませんでした：%s。再送信は行われていませ"
+"ん。"
+
+#: includes/class-wcpti-payouts.php:291
+msgid ""
+"Unclaimed PayPal payout cancelled — the money returns to your account before "
+"the resend."
+msgstr ""
+"未受領の PayPal ペイアウトをキャンセルしました。再送信の前に資金がアカウント"
+"に戻ります。"
+
+#. translators: %s: error message
+#: includes/class-wcpti-payouts.php:334
+#, php-format
+msgid "Automatic payout not queued: %s"
+msgstr "自動ペイアウトはキューに追加されませんでした：%s"
+
+#: includes/class-wcpti-payouts.php:383
+msgid ""
+"PayPal reports this payout was already sent, but no batch id is on file. "
+"Verify it in your PayPal account before retrying."
+msgstr ""
+"PayPal はこのペイアウトを送金済みと報告していますが、バッチ ID が記録されてい"
+"ません。再試行する前に PayPal アカウントでご確認ください。"
+
+#: includes/class-wcpti-payouts.php:413
+msgid "Unknown payout provider."
+msgstr "不明なペイアウトプロバイダーです。"
+
+#: includes/class-wcpti-payouts.php:418
+msgid "Unknown error."
+msgstr "不明なエラーです。"
+
+#. translators: %s: error message
+#: includes/class-wcpti-payouts.php:422
+#, php-format
+msgid ""
+"Payout attempt hit a network error (%s) — checking with the provider before "
+"anything is resent."
+msgstr ""
+"ペイアウト送信時にネットワークエラーが発生しました（%s）。再送信の前にプロバ"
+"イダーに状況を確認しています。"
+
+#: includes/class-wcpti-payouts.php:449
+msgid "Queued payout had no pending job — rescheduled automatically."
+msgstr ""
+"キュー済みのペイアウトに保留中のジョブがなかったため、自動的に再スケジュール"
+"しました。"
+
+#: includes/class-wcpti-payouts.php:467
+msgid ""
+"The payout attempt did not return a PayPal batch id. Verify in your PayPal "
+"account whether it was sent before retrying."
+msgstr ""
+"ペイアウト送信で PayPal のバッチ ID が返されませんでした。再試行する前に、"
+"PayPal アカウントで送金されたかどうかをご確認ください。"
+
+#: includes/class-wcpti-payouts.php:480
+msgid ""
+"The payout attempt did not return a Wise transfer id. Verify in your Wise "
+"account whether it was sent before retrying."
+msgstr ""
+"ペイアウト送信で Wise の送金 ID が返されませんでした。再試行する前に、Wise ア"
+"カウントで送金されたかどうかをご確認ください。"
+
+#: includes/class-wcpti-payouts.php:499
+msgid ""
+"Gave up checking after 30 days — verify this payout in the provider "
+"dashboard before retrying."
+msgstr ""
+"30 日間確認を続けましたが完了しませんでした。再試行する前に、プロバイダーの管"
+"理画面でこのペイアウトをご確認ください。"
+
+#: includes/class-wcpti-payouts.php:515
+msgid ""
+"PayPal payout is UNCLAIMED — the customer has no PayPal account for that "
+"email. PayPal holds it for 30 days, then returns the money automatically. We "
+"keep checking daily."
+msgstr ""
+"PayPal ペイアウトが未受領です。そのメールアドレスに対応する PayPal アカウント"
+"がありません。PayPal は 30 日間保留した後、資金を自動的に返金します。毎日状況"
+"を確認しています。"
+
+#. translators: %s: provider status code
+#: includes/class-wcpti-payouts.php:522
+#, php-format
+msgid ""
+"The provider reported a final failure state (%s). The money was not "
+"delivered."
+msgstr ""
+"プロバイダーが最終的な失敗ステータス（%s）を報告しました。資金は送金されてい"
+"ません。"
+
+#: includes/class-wcpti-payouts.php:528
+msgid ""
+"Still not final after 30 days — verify this payout in the provider dashboard "
+"before retrying."
+msgstr ""
+"30 日経過しても確定していません。再試行する前に、プロバイダーの管理画面でこの"
+"ペイアウトをご確認ください。"
+
+#. translators: 1: amount, 2: provider name
+#: includes/class-wcpti-payouts.php:552
+#, php-format
+msgid "Your payout of %1$s has been sent via %2$s. 🎉"
+msgstr "%1$s の買取代金を %2$s 経由でお送りしました。🎉"
+
+#: includes/class-wcpti-payouts.php:567
+msgid "Payout confirmed sent — order completed automatically."
+msgstr "ペイアウトの送金が確認されたため、注文を自動的に完了しました。"
+
+#. translators: %s: error message
+#: includes/class-wcpti-payouts.php:587
+#, php-format
+msgid "Payout FAILED: %s"
+msgstr "ペイアウト失敗：%s"
+
+#: includes/class-wcpti-payouts.php:687
+msgid "* Send payout now"
+msgstr "* 今すぐペイアウトを送金"
+
+#. translators: %s: error message
+#: includes/class-wcpti-payouts.php:706
+#, php-format
+msgid "Payout not queued: %s"
+msgstr "ペイアウトはキューに追加されませんでした：%s"
+
+#: includes/class-wcpti-payouts.php:722
+msgid "Ready to send"
+msgstr "送金待ち"
+
+#: includes/class-wcpti-payouts.php:759 includes/onboarding.php:286
+#: includes/payment_methods.php:20
+msgid "PayPal"
+msgstr "PayPal"
+
+#: includes/class-wcpti-payouts.php:760 includes/settings.php:1017
+msgid "Wise"
+msgstr "Wise"
+
+#: includes/class-wcpti-paypal-payouts-client.php:94
+#: includes/class-wcpti-paypal-payouts-client.php:140
+msgid ""
+"PayPal authentication failed — check the Client ID and Secret in Payouts "
+"settings."
+msgstr ""
+"PayPal の認証に失敗しました。ペイアウト設定のクライアント ID とシークレットを"
+"ご確認ください。"
+
+#: includes/class-wcpti-paypal-payouts-client.php:156
+msgid "No valid PayPal email address on this order."
+msgstr "この注文に有効な PayPal メールアドレスがありません。"
+
+#: includes/class-wcpti-paypal-payouts-client.php:168
+msgid "You have received your trade-in payout"
+msgstr "下取りの買取代金をお送りしました"
+
+#. translators: %s: order number
+#: includes/class-wcpti-paypal-payouts-client.php:180
+#, php-format
+msgid "Trade-in payout for order %s"
+msgstr "注文 %s の下取り買取代金"
+
+#: includes/class-wcpti-paypal-payouts-client.php:223
+msgid ""
+"PayPal refused the payout (403). Enable \"Payouts\" for this app on "
+"developer.paypal.com and make sure your PayPal business account is approved "
+"for Payouts."
+msgstr ""
+"PayPal がペイアウトを拒否しました（403）。developer.paypal.com でこのアプリの"
+"「Payouts」を有効にし、PayPal ビジネスアカウントが Payouts の利用を承認されて"
+"いることをご確認ください。"
+
+#. translators: %d: HTTP status code
+#: includes/class-wcpti-paypal-payouts-client.php:265
+#, php-format
+msgid "PayPal status lookup failed (HTTP %d)."
+msgstr "PayPal のステータス取得に失敗しました（HTTP %d）。"
+
+#. translators: %d: HTTP status code
+#: includes/class-wcpti-paypal-payouts-client.php:321
+#, php-format
+msgid "PayPal did not confirm the cancellation (HTTP %d)."
+msgstr "PayPal がキャンセルを確認しませんでした（HTTP %d）。"
+
+#: includes/class-wcpti-wise-client.php:138
+msgid "No bank details found on this order."
+msgstr "この注文に銀行口座情報がありません。"
+
+#: includes/class-wcpti-wise-client.php:143
+msgid ""
+"Bank details on this order are not a valid UK sort code + account number (or "
+"IBAN)."
+msgstr ""
+"この注文の銀行口座情報は、有効な英国のソートコード＋口座番号（または IBAN）で"
+"はありません。"
+
+#: includes/class-wcpti-wise-client.php:188
+msgid "Wise rejected the recipient bank details."
+msgstr "Wise が受取人の銀行口座情報を拒否しました。"
+
+#: includes/class-wcpti-wise-client.php:228
+msgid "Wise quote failed."
+msgstr "Wise の見積もり取得に失敗しました。"
+
+#: includes/class-wcpti-wise-client.php:252
+msgid "Wise transfer failed."
+msgstr "Wise の送金に失敗しました。"
+
+#. translators: %s: currency code
+#: includes/class-wcpti-wise-client.php:270
+#, php-format
+msgid ""
+"Wise could not fund the transfer — top up your %s Wise balance and use Retry "
+"payout."
+msgstr ""
+"Wise が送金資金を確保できませんでした。Wise の %s 残高をチャージしてから、ペ"
+"イアウトを再試行してください。"
+
+#. translators: %d: HTTP status code
+#: includes/class-wcpti-wise-client.php:298
+#, php-format
+msgid "Wise status lookup failed (HTTP %d)."
+msgstr "Wise のステータス取得に失敗しました（HTTP %d）。"
+
+#: includes/class-wcpti-wise-client.php:312
+msgid ""
+"Wise reports the payment bounced back — it will retry or refund; keep an eye "
+"on this transfer in Wise."
+msgstr ""
+"Wise から送金が差し戻されたと報告がありました。再試行または返金が行われます。"
+"Wise でこの送金の状況をご確認ください。"
+
+#: includes/comms/class-wcpti-email-abandoned-quote.php:26
+msgid "Abandoned trade-in quote"
+msgstr "下取り見積もりの放棄"
+
+#: includes/comms/class-wcpti-email-abandoned-quote.php:27
+msgid ""
+"A single follow-up when a customer gets a trade-in quote but does not finish "
+"checking out."
+msgstr ""
+"お客様が下取り見積もりを取得したまま購入手続きを完了しなかった場合に、1 回だ"
+"け送信されるフォローアップです。"
+
+#: includes/comms/class-wcpti-email-abandoned-quote.php:35
+msgid "Your trade-in quote is still waiting"
+msgstr "下取りのお見積もりがお待ちしています"
+
+#: includes/comms/class-wcpti-email-abandoned-quote.php:39
+msgid "Still thinking it over?"
+msgstr "まだご検討中ですか？"
+
+#: includes/comms/class-wcpti-email-kit-reminder.php:24
+msgid "Trade-in kit reminder"
+msgstr "下取りキットのリマインダー"
+
+#: includes/comms/class-wcpti-email-kit-reminder.php:25
+msgid ""
+"Nudges the customer a few days after their shipping kit arrived if the "
+"device has not been sent back yet."
+msgstr ""
+"発送キットの到着から数日たってもデバイスが返送されていない場合に、お客様へリ"
+"マインダーを送信します。"
+
+#: includes/comms/class-wcpti-email-kit-reminder.php:36
+msgid "Ready to send your device? Your prepaid label is waiting"
+msgstr "デバイスの発送準備はできましたか？送料前払いラベルをご用意しています"
+
+#: includes/comms/class-wcpti-email-kit-reminder.php:40
+msgid "Your trade-in kit arrived — here's your next step"
+msgstr "下取りキットが届きました — 次のステップのご案内です"
+
+#: includes/comms/class-wcpti-twilio-client.php:51
+msgid "Twilio is not configured."
+msgstr "Twilio が設定されていません。"
+
+#. translators: %s: store name
+#: includes/comms/comms.php:143
+#, php-format
+msgid ""
+"%s: your trade-in shipping kit is on its way — everything you need is in the "
+"box."
+msgstr ""
+"%s：下取り用の発送キットを発送しました。必要なものはすべて箱の中に入っていま"
+"す。"
+
+#. translators: %s: store name
+#: includes/comms/comms.php:145
+#, php-format
+msgid ""
+"%s: your prepaid shipping label is ready — check your email to send in your "
+"device."
+msgstr ""
+"%s：送料前払いの発送ラベルの準備ができました。メールをご確認のうえ、デバイス"
+"をお送りください。"
+
+#. translators: %s: store name
+#: includes/comms/comms.php:149
+#, php-format
+msgid "%s: we received your device! We'll inspect it and be in touch shortly."
+msgstr "%s：デバイスを受け取りました。検品のうえ、まもなくご連絡いたします。"
+
+#. translators: 1: store name, 2: order number
+#: includes/comms/comms.php:153
+#, php-format
+msgid ""
+"%1$s: your trade-in payout for order %2$s has been sent. Thanks for trading "
+"with us!"
+msgstr ""
+"%1$s：注文 %2$s の下取り買取代金をお送りしました。ご利用ありがとうございまし"
+"た！"
+
+#. translators: 1: SMS event name, 2: provider error
+#: includes/comms/comms.php:196
+#, php-format
+msgid "SMS notification (%1$s) could not be sent: %2$s"
+msgstr "SMS 通知 (%1$s) を送信できませんでした: %2$s"
+
+#: includes/comms/comms.php:198 includes/kits.php:133
+msgid "unknown error"
+msgstr "不明なエラー"
+
+#: includes/comms/comms.php:272
+msgid "Kit reminder email sent (device not shipped yet)."
+msgstr "キットのリマインダーメールを送信しました（デバイスは未発送）。"
+
+#: includes/comms/comms.php:511 includes/comms/comms.php:541
+msgid "Gyta BuyBack — saved trade-in quote"
+msgstr "Gyta BuyBack — 保存された下取り見積もり"
+
+#: includes/comms/comms.php:527
+msgid "Saved trade-in quote"
+msgstr "保存された下取り見積もり"
+
+#: includes/comms/comms.php:531
+msgid "Devices"
+msgstr "デバイス"
+
+#: includes/design.php:64
+msgid "Classic"
+msgstr "クラシック"
+
+#: includes/design.php:65
+msgid "Soft boxed panels — the familiar look."
+msgstr "やわらかな枠付きパネル — おなじみの見た目です。"
+
+#: includes/design.php:68
+msgid "Card"
+msgstr "カード"
+
+#: includes/design.php:69
+msgid "Elevated cards with rounded corners and pill buttons."
+msgstr "角丸とピル型ボタンを備えた立体的なカードです。"
+
+#: includes/design.php:72
+msgid "Minimal"
+msgstr "ミニマル"
+
+#: includes/design.php:73
+msgid "No boxes — a slim accent line and your theme's typography."
+msgstr ""
+"枠なし — 細いアクセントラインと、お使いのテーマのタイポグラフィを使用します。"
+
+#: includes/design.php:94
+msgid ""
+"Applies to what your customers see: the trade-in picker, order actions, and "
+"status timeline."
+msgstr ""
+"お客様に表示される部分に適用されます: 下取りセレクター、注文アクション、ス"
+"テータスタイムライン。"
+
+#: includes/device_details.php:47 includes/device_details.php:78
+#: includes/device_details.php:170 includes/onboarding.php:237
+#: includes/onboarding.php:254 includes/reports.php:362
+#: assets/js/device-details-block.js:48
 msgid "Condition"
-msgstr ""
+msgstr "状態"
 
-#: includes/device_details.php:101
-msgid "Select condition…"
-msgstr ""
-
-#: includes/device_details.php:106 includes/device_details.php:249
+#: includes/device_details.php:48 includes/device_details.php:79
+#: includes/device_details.php:178 assets/js/device-details-block.js:53
 msgid "IMEI / Serial"
-msgstr ""
+msgstr "IMEI / シリアル"
 
-#: includes/device_details.php:108
-msgid "Notes (optional)"
-msgstr ""
-
-#: includes/device_details.php:132
-msgid "Tell us about your device"
-msgstr ""
-
-#: includes/device_details.php:160
-msgid "Click “Update cart” to save."
-msgstr ""
-
-#: includes/device_details.php:195
-msgid "Device Details"
-msgstr ""
-
-#: includes/device_details.php:196
-msgid "Tell us about the item(s) you are sending in."
-msgstr ""
-
-#: includes/device_details.php:199 includes/device_details.php:291
-msgid "Item"
-msgstr ""
-
-#: includes/device_details.php:222
-msgid "Please provide the IMEI / serial number for each device."
-msgstr ""
-
-#: includes/device_details.php:252
+#: includes/device_details.php:49 includes/device_details.php:80
 msgid "Customer Notes"
+msgstr "お客様のメモ"
+
+#: includes/device_details.php:127 includes/onboarding.php:231
+msgid "Like New"
+msgstr "ほぼ新品"
+
+#: includes/device_details.php:128 includes/onboarding.php:232
+#: includes/upsell.php:126
+msgid "Good"
+msgstr "良好"
+
+#: includes/device_details.php:129 includes/onboarding.php:233
+msgid "Fair"
+msgstr "可"
+
+#: includes/device_details.php:130
+msgid "Broken / For Parts"
+msgstr "故障 / 部品取り用"
+
+#: includes/device_details.php:172 assets/js/device-details-block.js:41
+msgid "Select condition…"
+msgstr "状態を選択…"
+
+#: includes/device_details.php:180 assets/js/device-details-block.js:59
+msgid "Notes (optional)"
+msgstr "メモ (任意)"
+
+#: includes/device_details.php:204 includes/quiz.php:256
+msgid "Tell us about your device"
+msgstr "デバイスについて教えてください"
+
+#: includes/device_details.php:232
+msgid "Click “Update cart” to save."
+msgstr "「カートを更新」をクリックして保存してください。"
+
+#: includes/device_details.php:267 assets/js/device-details-block.js:78
+msgid "Device Details"
+msgstr "デバイスの詳細"
+
+#: includes/device_details.php:268
+msgid "Tell us about the item(s) you are sending in."
+msgstr "お送りいただく商品について教えてください。"
+
+#: includes/device_details.php:271 includes/device_details.php:401
+msgid "Item"
+msgstr "商品"
+
+#: includes/device_details.php:313
+msgid "Please provide the IMEI / serial number for each device."
+msgstr "各デバイスの IMEI / シリアル番号を入力してください。"
+
+#: includes/easypost.php:296
+msgid "this carrier"
+msgstr "この配送業者"
+
+#. translators: 1: carrier used for the label, 2: comma-separated list of QR-capable carriers
+#: includes/easypost.php:299
+#, php-format
+msgid ""
+"QR drop-off unavailable: EasyPost only issues QR codes for %2$s, and this "
+"label shipped via %1$s. The printed label still works. To offer QR codes, "
+"pick a supported carrier under Gyta Buyback → EasyPost → Carrier/Service."
 msgstr ""
+"QR 持ち込みコードを利用できません: EasyPost が QR コードを発行できるのは "
+"%2$s のみですが、このラベルは %1$s で発送されました。印刷したラベルは引き続き"
+"使用できます。QR コードを提供するには、Gyta Buyback → EasyPost → 配送業者 / "
+"サービスで対応する配送業者を選択してください。"
+
+#: includes/easypost.php:349
+msgid ""
+"Shipping label could not be created at checkout — a retry has been "
+"scheduled. The customer is emailed automatically once the label exists."
+msgstr ""
+"チェックアウト時に配送ラベルを作成できませんでした。再試行を予約しました。ラ"
+"ベルが作成され次第、お客様に自動でメールが送信されます。"
+
+#: includes/easypost.php:394
+msgid ""
+"Shipping label recovered — the original purchase had gone through at "
+"EasyPost despite the timeout, so no second label was bought."
+msgstr "配送ラベルを復元しました — タイムアウトしましたが EasyPost 側では最初の購入が完了していたため、2 枚目は購入していません。"
+
+#: includes/easypost.php:420
+msgid "Shipping label created on retry."
+msgstr "再試行で配送ラベルを作成しました。"
+
+#. translators: %d: number of attempts
+#: includes/easypost.php:432
+#, php-format
+msgid ""
+"Shipping label still could not be created after %d attempts. Create it "
+"manually from this order, or check your EasyPost settings."
+msgstr ""
+"%d 回試行しましたが、配送ラベルを作成できませんでした。この注文から手動で作成"
+"するか、EasyPost の設定をご確認ください。"
 
 #: includes/email-shipping-info.php:57 includes/email-shipping-info.php:76
 msgid "Shipping Information"
@@ -810,250 +2004,687 @@ msgstr "荷物を追跡:"
 msgid "Download / Print Label"
 msgstr "ラベルをダウンロード / 印刷"
 
+#: includes/kits.php:55 includes/kits.php:74 includes/kits.php:78
+msgid "Kit sent"
+msgstr "キット発送済み"
+
+#. translators: %s: count
+#: includes/kits.php:61
+#, php-format
+msgid "Kit sent (%s)"
+msgid_plural "Kit sent (%s)"
+msgstr[0] "キット発送済み（%s）"
+
+#: includes/kits.php:93
+msgid "* Mark kit sent (buys the return label)"
+msgstr "* キットを発送済みにする（返送ラベルを購入）"
+
+#: includes/kits.php:103
+msgid "Shipping kit handed to the carrier."
+msgstr "発送キットを配送業者に引き渡しました。"
+
+#. translators: %s: error message
+#: includes/kits.php:132
+#, php-format
+msgid "Kit sent, but the inbound return label could not be created: %s"
+msgstr "キットは発送済みですが、返送用ラベルを作成できませんでした：%s"
+
+#. translators: %s: label URL
+#: includes/kits.php:143
+#, php-format
+msgid "Return label created — PRINT IT AND PUT IT IN THE KIT BOX: %s"
+msgstr "返送ラベルを作成しました — 印刷してキットの箱に同梱してください：%s"
+
+#. translators: %s: label URL
+#: includes/kits.php:150
+#, php-format
+msgid ""
+"Your shipping kit is on the way! When your device is packed, use this "
+"prepaid return label: %s"
+msgstr ""
+"発送キットをお送りしました！デバイスの梱包が済みましたら、こちらの送料前払い"
+"返送ラベルをご利用ください：%s"
+
+#. translators: %s: tracking URL
+#: includes/kits.php:160
+#, php-format
+msgid "Track your shipping kit here: %s"
+msgstr "発送キットの追跡はこちら：%s"
+
+#: includes/kits.php:188
+msgid "Your shipping kit"
+msgstr "お客様の発送キット"
+
+#: includes/kits.php:190
+msgid ""
+"Your prepaid shipping kit is on the way. Pack your device when it arrives."
+msgstr ""
+"送料前払いの発送キットを発送しました。到着しましたら、デバイスを梱包してくだ"
+"さい。"
+
+#: includes/kits.php:192
+msgid ""
+"We'll send you a prepaid shipping kit — a box with everything you need. No "
+"printer, no packaging, no cost."
+msgstr ""
+"送料前払いの発送キット（必要なものがすべて入った箱）をお送りします。プリン"
+"ターも梱包材も費用も不要です。"
+
+#: includes/kits.php:195
+msgid ""
+"The prepaid return label is inside the box — attach it and drop the package "
+"off."
+msgstr ""
+"送料前払いの返送ラベルは箱の中に入っています。貼り付けて、荷物をお出しくださ"
+"い。"
+
+#: includes/kits.php:197
+msgid "We'll email your prepaid return label when the kit ships."
+msgstr "キットの発送時に、送料前払いの返送ラベルをメールでお送りします。"
+
+#: includes/kits.php:201
+msgid "Track your kit"
+msgstr "キットを追跡"
+
 #: includes/label_changes.php:34 includes/label_changes.php:107
 msgid "Contact Information"
 msgstr "連絡先情報"
 
-#: includes/net-blocks.php:72
-msgid "Applied trade-in credit."
-msgstr ""
+#: includes/net-blocks.php:87
+msgid "Applied trade-in items."
+msgstr "適用された下取り商品。"
 
-#: includes/net_settlement.php:68 includes/settings.php:426
+#: includes/net-blocks.php:94
+msgid "Total trade-in credit."
+msgstr "下取りクレジットの合計。"
+
+#: includes/net-blocks.php:100
+msgid "Applied trade-in credit (aggregate, back-compat)."
+msgstr "適用された下取りクレジット（合計、後方互換用）。"
+
+#: includes/net-blocks.php:178 includes/net_settlement.php:875
+#: assets/js/net-tradein-block.js:58
+msgid "Could not apply the trade-in credit. Please try again."
+msgstr "下取りクレジットを適用できませんでした。もう一度お試しください。"
+
+#: includes/net_reconciliation.php:69 includes/net_reconciliation.php:109
+msgid "Trade-in reconciliation"
+msgstr "下取りの精算"
+
+#: includes/net_reconciliation.php:70
+msgid ""
+"Record the inspected value and settle the difference automatically — pay-"
+"link invoice or store credit."
+msgstr ""
+"検品後の査定額を記録すると、差額が自動的に精算されます（支払いリンク請求書ま"
+"たはストアクレジット）。"
+
+#: includes/net_reconciliation.php:84
+msgid "Trade-in reconciled"
+msgstr "下取り精算済み"
+
+#: includes/net_reconciliation.php:85
+msgid "Credited"
+msgstr "付与額"
+
+#: includes/net_reconciliation.php:86
+msgid "Actual"
+msgstr "実査定額"
+
+#: includes/net_reconciliation.php:91
+msgid "Difference order"
+msgstr "差額注文"
+
+#: includes/net_reconciliation.php:96
+msgid "Extra credit issued"
+msgstr "追加クレジット発行済み"
+
+#. translators: %s: amount credited at checkout
+#: includes/net_reconciliation.php:114
+#, php-format
+msgid ""
+"Credit given at checkout: %s. After inspecting the device(s), enter what the "
+"trade-in bundle is actually worth — the difference settles automatically."
+msgstr ""
+"購入手続き時に付与したクレジット：%s。デバイスの検品後、下取り全体の実際の価"
+"値を入力してください。差額は自動的に精算されます。"
+
+#: includes/net_reconciliation.php:120
+msgid "Actual value (whole trade-in bundle)"
+msgstr "実際の査定額（下取り全体）"
+
+#: includes/net_reconciliation.php:124
+msgid "Reason (shared with the customer)"
+msgstr "理由（お客様に共有されます）"
+
+#: includes/net_reconciliation.php:131
+msgid "Reconcile"
+msgstr "精算"
+
+#: includes/net_reconciliation.php:176 includes/onboarding.php:220
+#: includes/requote.php:168
+msgid "You are not allowed to do this."
+msgstr "この操作を行う権限がありません。"
+
+#: includes/net_reconciliation.php:194
+msgid "Reconciliation not saved: invalid actual value."
+msgstr "精算は保存されませんでした：実際の査定額が無効です。"
+
+#. translators: %s: merchant-entered reason
+#: includes/net_reconciliation.php:211
+#, php-format
+msgid "Reconciliation reason: %s"
+msgstr "精算理由：%s"
+
+#: includes/net_reconciliation.php:217
+msgid ""
+"Trade-in reconciled: the inspected value matches the credit given. Nothing "
+"to settle."
+msgstr ""
+"下取りを精算しました：検品後の査定額は付与済みクレジットと一致しています。精"
+"算の必要はありません。"
+
+#. translators: 1: coupon code, 2: amount
+#: includes/net_reconciliation.php:257
+#, php-format
+msgid "Reconciliation: unused excess-credit coupon %1$s (%2$s) cancelled."
+msgstr ""
+"精算：未使用の超過クレジットクーポン %1$s（%2$s）をキャンセルしました。"
+
+#. translators: 1: coupon code, 2: clawed-back amount, 3: remaining coupon amount
+#: includes/net_reconciliation.php:266
+#, php-format
+msgid "Reconciliation: excess-credit coupon %1$s reduced by %2$s (now %3$s)."
+msgstr "精算：超過クレジットクーポン %1$s を %2$s 減額しました（現在 %3$s）。"
+
+#: includes/net_reconciliation.php:281
+msgid ""
+"Trade-in reconciled: the difference was fully covered by cancelling unused "
+"excess credit. Nothing further to collect."
+msgstr ""
+"下取りを精算しました：未使用の超過クレジットのキャンセルで差額を全額カバーし"
+"ました。追加の請求はありません。"
+
+#: includes/net_reconciliation.php:291
+msgid ""
+"Reconciliation: could not create the difference order — collect the "
+"remainder manually."
+msgstr "精算：差額注文を作成できませんでした。残額は手動で回収してください。"
+
+#. translators: %s: parent order number
+#: includes/net_reconciliation.php:297
+#, php-format
+msgid "Trade-in adjustment (order #%s)"
+msgstr "下取り調整（注文 #%s）"
+
+#. translators: 1: amount owed, 2: difference-order number
+#: includes/net_reconciliation.php:314
+#, php-format
+msgid ""
+"Reconciliation: device graded lower — customer owes %1$s. Difference order "
+"#%2$s created."
+msgstr ""
+"精算：デバイスの査定が下がったため、お客様のお支払い額は %1$s です。差額注文 "
+"#%2$s を作成しました。"
+
+#. translators: %s: difference-order number
+#: includes/net_reconciliation.php:344
+#, php-format
+msgid ""
+"Difference order #%s was paid automatically with the saved payment method."
+msgstr "差額注文 #%s は、保存済みの支払い方法で自動的に支払われました。"
+
+#: includes/net_reconciliation.php:355
+msgid "Payment-link invoice emailed to the customer for the difference."
+msgstr "差額分の支払いリンク付き請求書をお客様にメールで送信しました。"
+
+#. translators: %s: order number
+#: includes/net_reconciliation.php:419
+#, php-format
+msgid "Trade-in reconciliation credit for order #%s (device graded higher)."
+msgstr "注文 #%s の下取り精算クレジット（デバイスの査定が上がりました）。"
+
+#. translators: 1: amount, 2: coupon code
+#: includes/net_reconciliation.php:431
+#, php-format
+msgid ""
+"Good news — your device inspected better than quoted! We added %1$s extra "
+"credit: use code %2$s on your next order."
+msgstr ""
+"朗報です。デバイスの検品結果がお見積もりを上回りました！追加クレジット %1$s "
+"を付与しましたので、次回のご注文でクーポンコード %2$s をご利用ください。"
+
+#. translators: %s: amount
+#: includes/net_reconciliation.php:440
+#, php-format
+msgid ""
+"Reconciliation: device graded HIGHER — customer is owed %s. Settle it "
+"manually (refund, transfer, or coupon)."
+msgstr ""
+"精算：デバイスの査定が上がったため、お客様へ %s をお支払いする必要がありま"
+"す。手動で精算してください（返金・送金・クーポン）。"
+
+#. translators: 1: difference-order number, 2: amount
+#: includes/net_reconciliation.php:465
+#, php-format
+msgid ""
+"Trade-in difference order #%1$s has been paid (%2$s). Reconciliation settled."
+msgstr "下取りの差額注文 #%1$s が支払われました（%2$s）。精算が完了しました。"
+
+#: includes/net_settlement.php:73 includes/settings.php:497
 msgid "Have a device to trade in? Get instant credit"
-msgstr ""
+msgstr "下取りするデバイスをお持ちですか？今すぐクレジットを獲得"
 
-#: includes/net_settlement.php:143
+#: includes/net_settlement.php:287
 msgid "Trade-in credit is not available."
-msgstr ""
+msgstr "下取りクレジットはご利用いただけません。"
 
-#: includes/net_settlement.php:146
-msgid "Add the item you want to buy before applying a trade-in."
-msgstr ""
+#. translators: %d: maximum number of trade-in devices
+#: includes/net_settlement.php:300
+#, php-format
+msgid "You can trade in up to %d devices per order."
+msgstr "1 回の注文で下取りに出せるデバイスは最大 %d 台です。"
 
-#: includes/net_settlement.php:150
+#: includes/net_settlement.php:306 includes/quiz.php:334 includes/quiz.php:355
+msgid "Please answer the device-condition questions to get your quote."
+msgstr "お見積もりを取得するには、デバイスの状態に関する質問にお答えください。"
+
+#: includes/net_settlement.php:311 includes/net_settlement.php:318
 msgid "That item is not eligible for trade-in credit."
-msgstr ""
+msgstr "この商品は下取りクレジットの対象外です。"
+
+#: includes/net_settlement.php:404
+msgid "Trade-in credit applied."
+msgstr "下取りクレジットを適用しました。"
 
 #. translators: %s: traded device name
-#: includes/net_settlement.php:240
+#: includes/net_settlement.php:505
 #, php-format
 msgid "Trade-in credit — %s"
-msgstr ""
+msgstr "下取りクレジット — %s"
 
-#: includes/net_settlement.php:242
+#. translators: %d: number of traded devices
+#: includes/net_settlement.php:509
+#, php-format
+msgid "Trade-in credit — %d device"
+msgid_plural "Trade-in credit — %d devices"
+msgstr[0] "下取りクレジット — デバイス %d 台"
+
+#: includes/net_settlement.php:511
 msgid "Trade-in credit"
-msgstr ""
+msgstr "下取りクレジット"
 
-#: includes/net_settlement.php:364
+#. translators: %s: maximum quote with currency symbol
+#: includes/net_settlement.php:670
+#, php-format
+msgid "up to %s"
+msgstr "最大 %s"
+
+#: includes/net_settlement.php:718
 msgid "Trade-in applied"
-msgstr ""
+msgstr "下取り適用済み"
 
-#: includes/net_settlement.php:368
+#: includes/net_settlement.php:722 assets/js/net-tradein-block.js:67
 msgid "Remove"
-msgstr ""
+msgstr "削除"
 
-#: includes/net_settlement.php:377
+#: includes/net_settlement.php:726
+msgid "Total credit"
+msgstr "クレジット合計"
+
+#: includes/net_settlement.php:730
+msgid ""
+"Trade-in saved — your credit applies as soon as you add this to your cart."
+msgstr ""
+"下取りを保存しました — この商品をカートに追加すると、すぐにクレジットが適用さ"
+"れます。"
+
+#: includes/net_settlement.php:745
 msgid "No trade-in devices are available right now."
-msgstr ""
+msgstr "現在、下取り可能なデバイスはありません。"
 
-#: includes/net_settlement.php:382
+#: includes/net_settlement.php:755
+msgid "Select your old device — its value comes off this purchase."
+msgstr ""
+"お手持ちのデバイスを選択してください。その査定額が今回の購入金額から差し引か"
+"れます。"
+
+#: includes/net_settlement.php:756
 msgid "Select your old device to instantly knock its value off your order."
 msgstr ""
+"お手持ちのデバイスを選択すると、その査定額がすぐに注文金額から差し引かれま"
+"す。"
 
-#: includes/net_settlement.php:384
+#: includes/net_settlement.php:759 assets/js/net-tradein-block.js:107
+msgid "Add another device"
+msgstr "デバイスを追加"
+
+#: includes/net_settlement.php:762
 msgid "Your device"
-msgstr ""
+msgstr "お手持ちのデバイス"
 
-#: includes/net_settlement.php:385
+#: includes/net_settlement.php:763 assets/js/net-tradein-block.js:77
 msgid "Select a device & condition…"
-msgstr ""
+msgstr "デバイスと状態を選択…"
 
-#: includes/net_settlement.php:395
+#: includes/net_settlement.php:773 assets/js/net-tradein-block.js:110
 msgid "IMEI / Serial (optional)"
-msgstr ""
+msgstr "IMEI / シリアル (任意)"
 
-#: includes/net_settlement.php:398
+#: includes/net_settlement.php:784 assets/js/net-tradein-block.js:111
 msgid "Apply trade-in credit"
-msgstr ""
+msgstr "下取りクレジットを適用"
 
 #. translators: %d: number of days
-#: includes/net_settlement.php:409
+#: includes/net_settlement.php:795
 #, php-format
 msgid ""
 "A prepaid return label will be emailed to you. Mail your trade-in within %d "
 "days of receiving your new item."
 msgstr ""
+"前払いの返送ラベルをメールでお送りします。新しい商品の受け取りから %d 日以内"
+"に下取り品を発送してください。"
 
-#: includes/net_settlement.php:411
+#: includes/net_settlement.php:797
 msgid ""
 "We will send return instructions for your trade-in after your order is "
 "placed."
-msgstr ""
+msgstr "ご注文確定後に、下取り品の返送手順をお送りします。"
 
 #. translators: %d: number of days
-#: includes/net_settlement.php:415
+#: includes/net_settlement.php:801
 #, php-format
 msgid ""
 "A prepaid return label will be included with your new item. Mail your trade-"
 "in within %d days of receiving it."
 msgstr ""
+"前払いの返送ラベルは新しい商品に同梱されます。商品受け取りから %d 日以内に下"
+"取り品を発送してください。"
 
-#: includes/net_settlement.php:468
+#: includes/net_settlement.php:874
 msgid "Please select a device first."
-msgstr ""
+msgstr "先にデバイスを選択してください。"
 
-#: includes/net_settlement.php:469
-msgid "Could not apply the trade-in credit. Please try again."
-msgstr ""
-
-#. translators: 1: device, 2: credit amount with symbol
-#: includes/net_settlement.php:527
+#. translators: 1: device list, 2: total credit with symbol
+#: includes/net_settlement.php:942
 #, php-format
-msgid "Trade-in credit applied: %1$s (−%2$s). Customer returns this device."
-msgstr ""
+msgid "Trade-in credit applied (%2$s): %1$s. Customer returns this device."
+msgid_plural ""
+"Trade-in credit applied (total −%2$s): %1$s. Customer returns these devices."
+msgstr[0] ""
+"下取り価格を適用しました (%2$s): %1$s。お客様はこの端末を返送します。"
 
 #. translators: %d: order ID
-#: includes/net_settlement.php:543
+#: includes/net_settlement.php:963
 #, php-format
 msgid ""
 "Trade-in excess credit for order #%d (trade-in value exceeded the purchase)."
-msgstr ""
+msgstr "注文 #%d の下取り超過クレジット (下取り額が購入額を上回りました)。"
 
 #. translators: 1: coupon code, 2: amount with symbol
-#: includes/net_settlement.php:552
+#: includes/net_settlement.php:972
 #, php-format
 msgid ""
 "Trade-in exceeded the purchase — issued excess-credit coupon %1$s worth %2$s."
 msgstr ""
+"下取り額が購入額を上回ったため、超過分のクーポン %1$s (%2$s 分) を発行しまし"
+"た。"
 
 #. translators: 1: amount with symbol, 2: coupon code
-#: includes/net_settlement.php:560
+#: includes/net_settlement.php:980
 #, php-format
 msgid ""
 "Your trade-in was worth more than your purchase. Here is a coupon for the "
 "difference: %1$s — use code %2$s on your next order (single use; tied to "
 "your email)."
 msgstr ""
+"下取り額が購入額を上回りました。差額分のクーポンをお送りします: %1$s — 次回の"
+"ご注文でコード %2$s をご利用ください (1 回限り、ご登録のメールアドレスに紐付"
+"け)。"
 
-#: includes/net_settlement.php:580
+#: includes/net_settlement.php:1000
 msgid ""
 "ACTION: include the prepaid trade-in RETURN label in the box with the new "
 "item."
 msgstr ""
+"対応が必要: 前払いの下取り返送ラベルを新しい商品の箱に同梱してください。"
 
-#: includes/net_settlement.php:605 includes/net_settlement.php:651
+#: includes/net_settlement.php:1028 includes/net_settlement.php:1095
 msgid "Your trade-in"
-msgstr ""
+msgid_plural "Your trade-ins"
+msgstr[0] "お客様の下取り"
 
 #. translators: %d days
-#: includes/net_settlement.php:611
+#: includes/net_settlement.php:1042
 #, php-format
 msgid ""
 "Your prepaid return label is ready. Mail %1$s within %2$d days of receiving "
 "your new item."
 msgstr ""
+"前払いの返送ラベルの準備ができました。新しい商品の受け取りから %2$d 日以内に "
+"%1$s を発送してください。"
 
 #. translators: %d days
-#: includes/net_settlement.php:614
+#: includes/net_settlement.php:1045
 #, php-format
 msgid ""
 "A prepaid return label is included with your new item. Mail %1$s within %2$d "
 "days of receiving it."
 msgstr ""
+"前払いの返送ラベルは新しい商品に同梱されています。商品受け取りから %2$d 日以"
+"内に %1$s を発送してください。"
 
-#: includes/net_settlement.php:616
+#: includes/net_settlement.php:1047
 msgid "We will send return instructions shortly."
-msgstr ""
+msgstr "返送手順を近日中にお送りします。"
 
-#: includes/net_settlement.php:624
+#: includes/net_settlement.php:1056 includes/net_settlement.php:1072
+#: includes/net_settlement.php:1105
+msgid "Total credit:"
+msgstr "クレジット合計："
+
+#: includes/net_settlement.php:1060
 msgid "Return label:"
-msgstr ""
+msgstr "返送ラベル:"
 
-#: includes/net_settlement.php:632 includes/net_settlement.php:654
-msgid "credit"
-msgstr ""
-
-#: includes/net_settlement.php:635
+#: includes/net_settlement.php:1076
 msgid "Download / print return label"
-msgstr ""
+msgstr "返送ラベルをダウンロード / 印刷"
 
-#: includes/net_settlement.php:673
+#: includes/net_settlement.php:1101
+msgid "credit"
+msgstr "クレジット"
+
+#: includes/net_settlement.php:1127
 msgid "Trade-In Credit Applied"
-msgstr ""
+msgstr "下取りクレジット適用済み"
 
-#: includes/net_settlement.php:675
-msgid "Device:"
-msgstr ""
+#: includes/net_settlement.php:1133
+msgid "IMEI:"
+msgstr "IMEI："
 
-#: includes/net_settlement.php:678
-msgid "Condition:"
-msgstr ""
-
-#: includes/net_settlement.php:681
-msgid "IMEI / Serial:"
-msgstr ""
-
-#: includes/net_settlement.php:684
+#: includes/net_settlement.php:1137
 msgid "Credit given:"
-msgstr ""
+msgstr "付与クレジット:"
 
-#: includes/net_settlement.php:687
+#: includes/net_settlement.php:1139
 msgid "Include the prepaid RETURN label in the box with the new item."
-msgstr ""
+msgstr "前払いの返送ラベルを新しい商品の箱に同梱してください。"
 
-#: includes/net_settlement.php:689
+#: includes/net_settlement.php:1141
 msgid "Return label emailed to the customer."
-msgstr ""
+msgstr "返送ラベルをお客様にメールで送信しました。"
 
-#: includes/net_settlement.php:692
+#: includes/net_settlement.php:1144
 msgid "View / print return label"
-msgstr ""
+msgstr "返送ラベルを表示 / 印刷"
 
-#: includes/net_settlement.php:694
+#: includes/net_settlement.php:1146
 msgid ""
 "Inspect the device on arrival; adjust manually (refund/charge) if it differs "
 "from what was declared."
 msgstr ""
+"到着時にデバイスを検品し、申告内容と異なる場合は手動で調整 (返金/請求) してく"
+"ださい。"
 
-#: includes/payment_methods.php:20
-msgid "PayPal"
-msgstr "PayPal"
+#: includes/onboarding.php:112
+msgid "Sample trade-in product created!"
+msgstr "サンプル下取り商品を作成しました！"
 
-#: includes/payment_methods.php:21
+#: includes/onboarding.php:112
+msgid "View it on your storefront, or edit its conditions and payout prices."
+msgstr "ストアフロントで確認するか、状態と支払い価格を編集してください。"
+
+#: includes/onboarding.php:136
+msgid "Set your mailing address (where trade-ins are shipped)"
+msgstr "郵送先住所を設定 (下取り品の送付先)"
+
+#: includes/onboarding.php:138
+msgid "Set address"
+msgstr "住所を設定"
+
+#: includes/onboarding.php:141
+msgid "Connect EasyPost for prepaid shipping labels"
+msgstr "EasyPost に接続して前払い配送ラベルを利用"
+
+#: includes/onboarding.php:143
+msgid "Add API key"
+msgstr "API キーを追加"
+
+#: includes/onboarding.php:146
+msgid ""
+"Create your first buyback product (the price is what you pay the customer)"
+msgstr "最初の買取商品を作成 (価格はお客様への支払額です)"
+
+#: includes/onboarding.php:148
+msgid "View sample product"
+msgstr "サンプル商品を表示"
+
+#: includes/onboarding.php:148
+msgid "Create a sample product"
+msgstr "サンプル商品を作成"
+
+#: includes/onboarding.php:151
+msgid "Enable a payout method (how customers get paid)"
+msgstr "支払い方法を有効化 (お客様の受け取り方法)"
+
+#: includes/onboarding.php:153
+msgid "Manage payments"
+msgstr "支払いを管理"
+
+#: includes/onboarding.php:156
+msgid "Receive your first trade-in order"
+msgstr "最初の下取り注文を受け取る"
+
+#: includes/onboarding.php:158
+msgid "Visit your store"
+msgstr "ストアを表示"
+
+#: includes/onboarding.php:165
+msgid "Welcome to Gyta Buyback — let's get your first trade-in"
+msgstr "Gyta Buyback へようこそ — 最初の下取りを受け付けましょう"
+
+#: includes/onboarding.php:166
+msgid "Getting started"
+msgstr "はじめに"
+
+#. translators: 1: completed step count, 2: total step count
+#: includes/onboarding.php:168
+#, php-format
+msgid "(%1$d of %2$d done)"
+msgstr "(%2$d 件中 %1$d 件完了)"
+
+#: includes/onboarding.php:187
+msgid ""
+"Pro adds Zelle/Venmo payouts, re-quotes, live tracking, batch labels and "
+"more."
+msgstr ""
+"Pro では Zelle/Venmo での支払い、再見積もり、ライブ追跡、一括ラベルなどが追加"
+"されます。"
+
+#: includes/onboarding.php:189
+msgid "Hide this checklist"
+msgstr "このチェックリストを非表示"
+
+#: includes/onboarding.php:243
+msgid "Sample Trade-In — Smartphone"
+msgstr "サンプル下取り — スマートフォン"
+
+#: includes/onboarding.php:245
+msgid ""
+"Sample device created by Gyta Buyback. The price is what you pay the "
+"customer for each condition. Edit or delete freely."
+msgstr ""
+"Gyta Buyback が作成したサンプルデバイスです。価格は状態ごとのお客様への支払額"
+"です。自由に編集・削除してください。"
+
+#: includes/onboarding.php:285 includes/payment_methods.php:21
 msgid "Check"
 msgstr "小切手"
 
-#: includes/payment_methods.php:22
+#: includes/onboarding.php:287 includes/payment_methods.php:22
 msgid "Amazon Gift Card"
 msgstr "Amazon Gift Card"
 
-#: includes/payment_methods.php:23
-msgid "Store Credit"
-msgstr ""
+#: includes/onboarding.php:290
+msgid "Store Credit (with bonus %)"
+msgstr "ストアクレジット (ボーナス % 付き)"
 
-#: includes/payment_methods.php:24
+#: includes/onboarding.php:291 includes/payment_methods.php:24
 msgid "Zelle"
 msgstr "Zelle"
 
-#: includes/payment_methods.php:25
+#: includes/onboarding.php:292 includes/payment_methods.php:25
 msgid "Venmo"
 msgstr "Venmo"
 
-#: includes/payment_methods.php:26
+#: includes/onboarding.php:293 includes/payment_methods.php:26
 msgid "Interac e-Transfer"
 msgstr "Interac e-Transfer"
+
+#: includes/onboarding.php:294
+msgid "UK Bank Transfer"
+msgstr "英国銀行振込"
+
+#: includes/onboarding.php:295 includes/payment_methods.php:28
+msgid "ACH Transfer"
+msgstr "ACH 振込"
+
+#: includes/onboarding.php:296 includes/payment_methods.php:29
+msgid "Crypto / Stablecoin"
+msgstr "暗号資産 / ステーブルコイン"
+
+#: includes/onboarding.php:300
+msgid "Payout methods"
+msgstr "支払い方法"
+
+#: includes/onboarding.php:306
+msgid "Enabled"
+msgstr "有効"
+
+#: includes/onboarding.php:306
+msgid "Disabled"
+msgstr "無効"
+
+#: includes/onboarding.php:307
+msgid "Manage"
+msgstr "管理"
+
+#: includes/onboarding.php:315
+msgid ""
+"Give customers their favorite way to get paid — more payout choices convert "
+"more trade-ins."
+msgstr ""
+"お客様に希望の受け取り方法を提供しましょう。支払い方法の選択肢が多いほど、下"
+"取りの成約率が高まります。"
+
+#: includes/payment_methods.php:23
+msgid "Store Credit"
+msgstr "ストアクレジット"
 
 #: includes/payment_methods.php:27
 msgid "Bank Transfer"
 msgstr "銀行振込"
-
-#: includes/payment_methods.php:28
-msgid "ACH Transfer"
-msgstr "ACH 振込"
-
-#: includes/payment_methods.php:29
-msgid "Crypto / Stablecoin"
-msgstr "暗号資産 / ステーブルコイン"
 
 #: includes/payment_methods.php:32
 msgid "Get Paid via PayPal after we receive your package."
@@ -1070,6 +2701,7 @@ msgstr "お荷物の受領後に Amazon Gift Card を受け取れます。"
 #: includes/payment_methods.php:35
 msgid "Receive store credit (a coupon code) after we receive your item."
 msgstr ""
+"商品受領後にストアクレジット (クーポンコード) をお受け取りいただけます。"
 
 #: includes/payment_methods.php:36
 msgid "Receive a payment via Zelle after we receive your package."
@@ -1155,114 +2787,114 @@ msgstr "タイトル"
 msgid "This controls the title which the user sees during checkout."
 msgstr "チェックアウト時にユーザーに表示されるタイトルを設定します。"
 
-#: includes/payment_methods.php:142 includes/settings.php:507
-#: includes/settings.php:540
+#: includes/payment_methods.php:143 includes/settings.php:612
+#: includes/settings.php:644
 msgid "Description"
 msgstr "説明"
 
-#: includes/payment_methods.php:144
+#: includes/payment_methods.php:145
 msgid "This controls the description which the user sees during checkout."
 msgstr "チェックアウト時にユーザーに表示される説明を設定します。"
 
-#: includes/payment_methods.php:209
+#: includes/payment_methods.php:235
 msgid "\"Order Created\" email sent. Gyta Automatic Status Handling:"
 msgstr "「注文作成」メールを送信しました。Gyta による自動ステータス処理:"
 
 #. translators: %s: the required checkout field's label
-#: includes/payment_methods.php:228
+#: includes/payment_methods.php:255
 #, php-format
 msgid "%s is required"
 msgstr "%s は必須です"
 
-#: includes/payment_methods.php:288
+#: includes/payment_methods.php:319
 msgctxt "PayPal payment method"
 msgid "PayPal TradeIn Payments"
 msgstr "PayPal 下取り支払い"
 
-#: includes/payment_methods.php:289
+#: includes/payment_methods.php:320
 msgid "Pay via PayPal after the order is received from the customer."
 msgstr "お客様から注文を受領した後に PayPal でお支払いします。"
 
-#: includes/payment_methods.php:304
+#: includes/payment_methods.php:335
 msgctxt "Check payment method"
 msgid "Check TradeIn Payments"
 msgstr "小切手 下取り支払い"
 
-#: includes/payment_methods.php:305
+#: includes/payment_methods.php:336
 msgid "Mail a check after the order is received."
 msgstr "注文を受領した後に小切手を郵送します。"
 
-#: includes/payment_methods.php:329
+#: includes/payment_methods.php:360
 msgctxt "Amazon Gift Card payment method"
 msgid "Amazon Gift Card TradeIn Payment"
 msgstr "Amazon Gift Card 下取り支払い"
 
-#: includes/payment_methods.php:330
+#: includes/payment_methods.php:361
 msgid "Send payment via Amazon Gift Card after the order is received."
 msgstr "注文を受領した後に Amazon Gift Card でお支払いします。"
 
-#: includes/payment_methods.php:345
+#: includes/payment_methods.php:376
 msgctxt "Store credit payment method"
 msgid "Store Credit TradeIn Payments"
-msgstr ""
+msgstr "ストアクレジット 下取り支払い"
 
-#: includes/payment_methods.php:346
+#: includes/payment_methods.php:377
 msgid ""
 "Issue store credit (an automatically generated coupon) after the order is "
 "received."
-msgstr ""
+msgstr "注文受領後にストアクレジット (自動生成されたクーポン) を発行します。"
 
-#: includes/payment_methods.php:373
+#: includes/payment_methods.php:404
 msgctxt "Zelle payment method"
 msgid "Zelle TradeIn Payments"
 msgstr "Zelle 下取り支払い"
 
-#: includes/payment_methods.php:374
+#: includes/payment_methods.php:405
 msgid "Send payment via Zelle after the order is received."
 msgstr "注文を受領した後に Zelle でお支払いします。"
 
-#: includes/payment_methods.php:400
+#: includes/payment_methods.php:431
 msgctxt "Venmo payment method"
 msgid "Venmo TradeIn Payments"
 msgstr "Venmo 下取り支払い"
 
-#: includes/payment_methods.php:401
+#: includes/payment_methods.php:432
 msgid "Send payment via Venmo after the order is received."
 msgstr "注文を受領した後に Venmo でお支払いします。"
 
-#: includes/payment_methods.php:427
+#: includes/payment_methods.php:458
 msgctxt "Interac e-Transfer payment method"
 msgid "Interac e-Transfer TradeIn Payments"
 msgstr "Interac e-Transfer 下取り支払い"
 
-#: includes/payment_methods.php:428
+#: includes/payment_methods.php:459
 msgid "Send payment via Interac e-Transfer after the order is received."
 msgstr "注文を受領した後に Interac e-Transfer でお支払いします。"
 
-#: includes/payment_methods.php:456
+#: includes/payment_methods.php:487
 msgctxt "UK Bank Transfer payment method"
 msgid "UK Bank Transfer TradeIn Payments"
 msgstr "英国銀行振込 下取り支払い"
 
-#: includes/payment_methods.php:457
+#: includes/payment_methods.php:488
 msgid "Send payment via UK Bank Transfer after the order is received."
 msgstr "注文を受領した後に英国銀行振込でお支払いします。"
 
-#: includes/payment_methods.php:485
+#: includes/payment_methods.php:516
 msgctxt "ACH for established customers"
 msgid "ACH TradeIn Payments"
 msgstr "ACH 下取り支払い"
 
-#: includes/payment_methods.php:486
+#: includes/payment_methods.php:517
 msgid "ACH transfers for established customers with account numbers on file."
 msgstr "口座番号を登録済みの既存のお客様向けの ACH 振込です。"
 
-#: includes/payment_methods.php:514
+#: includes/payment_methods.php:545
 msgctxt "Crypto payment method"
 msgid "Crypto / Stablecoin TradeIn Payments"
 msgstr "暗号資産 / ステーブルコイン下取り支払い"
 
-#: includes/payment_methods.php:515
+#: includes/payment_methods.php:546
 msgid ""
 "Send a crypto or stablecoin payment to the customer's wallet after the order "
 "is received."
@@ -1270,262 +2902,622 @@ msgstr ""
 "注文を受領した後に暗号資産またはステーブルコインをお客様のウォレットに送金し"
 "ます。"
 
-#: includes/product_meta.php:181 includes/product_meta.php:195
-#: includes/settings.php:258 includes/settings.php:269
+#: includes/privacy.php:26
+msgid "Customer (Public) Privacy Information"
+msgstr "お客様向け（公開）プライバシー情報"
+
+#: includes/privacy.php:27
+msgid ""
+"This information is for your public privacy page and concerns customer data."
+msgstr ""
+"この情報は公開用のプライバシーポリシーページ向けで、お客様のデータに関するも"
+"のです。"
+
+#. translators: %s: EasyPost privacy policy URL
+#: includes/privacy.php:30
+#, php-format
+msgid ""
+"Your mailing address is used by EasyPost to create shipping labels. We also "
+"use EasyPost to validate the deliverability of your address. Their privacy "
+"policy is <a href=\"%s\" target=\"_blank\">here</a>."
+msgstr ""
+"お客様の住所は、配送ラベルの作成のために EasyPost が使用します。また、住所に"
+"配達可能かどうかの確認にも EasyPost を利用します。同社のプライバシーポリシー"
+"は<a href=\"%s\" target=\"_blank\">こちら</a>です。"
+
+#: includes/privacy.php:34
+msgid ""
+"You may wish to edit the statement below to more clearly identify where your "
+"order data privacy policy exists in your document."
+msgstr ""
+"注文データのプライバシーポリシーが文書内のどこにあるかをより明確に示すため、"
+"以下の記載を編集することをおすすめします。"
+
+#: includes/privacy.php:35
+msgid ""
+"Your payment address information (such as PayPal, Venmo, Interac, or Zelle "
+"contact information) is stored in your order data. This data is used "
+"according to the WooCommerce policy sections in this document."
+msgstr ""
+"お支払い先の情報（PayPal、Venmo、Interac、Zelle の連絡先など）は注文データに"
+"保存され、本文書の WooCommerce に関する項目に従って利用されます。"
+
+#: includes/privacy.php:37
+msgid "WordPress Administrator (Private) Privacy Information"
+msgstr "WordPress 管理者向け（非公開）プライバシー情報"
+
+#: includes/privacy.php:38
+msgid ""
+"This information is for your internal use and may not be necessary for your "
+"public privacy page."
+msgstr ""
+"この情報は社内利用向けで、公開用のプライバシーポリシーページには必ずしも必要"
+"ありません。"
+
+#. translators: %s: Gyta BuyBack privacy policy URL
+#: includes/privacy.php:42
+#, php-format
+msgid ""
+"Gyta BuyBack documentation and version history is stored on an external "
+"website. Their privacy policy is <a href=\"%s\" target=\"_blank\">here</a>."
+msgstr ""
+"Gyta BuyBack のドキュメントとバージョン履歴は外部サイトに保存されています。同"
+"サイトのプライバシーポリシーは<a href=\"%s\" target=\"_blank\">こちら</a>で"
+"す。"
+
+#. translators: %s: Freemius privacy policy URL
+#: includes/privacy.php:47
+#, php-format
+msgid ""
+"Gyta BuyBack uses Freemius to track basic plugin usage statistics and to "
+"handle premium plugin accounts and account management. Their privacy policy "
+"is <a href=\"%s\" target=\"_blank\">here</a>."
+msgstr ""
+"Gyta BuyBack は、プラグインの基本的な利用状況の把握と、プレミアムアカウントお"
+"よびアカウント管理のために Freemius を使用しています。同社のプライバシーポリ"
+"シーは<a href=\"%s\" target=\"_blank\">こちら</a>です。"
+
+#. translators: %s: EasyPost privacy policy URL
+#: includes/privacy.php:52
+#, php-format
+msgid ""
+"Gyta BuyBack uses EasyPost to create shipping labels and verify addresses. "
+"Your account with their system is subject to their privacy policy. Their "
+"privacy policy is <a href=\"%s\" target=\"_blank\">here</a>."
+msgstr ""
+"Gyta BuyBack は、配送ラベルの作成と住所の確認に EasyPost を使用しています。同"
+"社のアカウントは同社のプライバシーポリシーの対象となります。ポリシーは<a "
+"href=\"%s\" target=\"_blank\">こちら</a>です。"
+
+#: includes/product_meta.php:188 includes/product_meta.php:202
+#: includes/settings.php:296 includes/settings.php:307
 msgid "Trade in / Sell to us"
-msgstr ""
+msgstr "下取り / 売却する"
 
-#: includes/product_meta.php:206 includes/settings.php:277
+#: includes/product_meta.php:213 includes/settings.php:315
 msgid "Get my offer"
-msgstr ""
+msgstr "査定額を見る"
 
-#: includes/product_meta.php:223 includes/product_meta.php:239
-#: includes/product_meta.php:319 includes/product_meta.php:339
+#: includes/product_meta.php:230 includes/product_meta.php:246
+#: includes/product_meta.php:326 includes/product_meta.php:346
 msgid "Gyta: Buy / Trade-in"
-msgstr ""
+msgstr "Gyta: 購入 / 下取り"
 
-#: includes/product_meta.php:224
+#: includes/product_meta.php:231
 msgid ""
 "Override this product's role in Dual / Net store mode. Leave as \"Store "
 "default\" to follow your Trade-in categories (Gyta Buyback → Checkout)."
 msgstr ""
+"デュアル / 差額精算ストアモードでのこの商品の役割を上書きします。「ストアのデ"
+"フォルト」のままにすると、下取りカテゴリー (Gyta Buyback → チェックアウト) に"
+"従います。"
 
-#: includes/product_meta.php:240
+#: includes/product_meta.php:247
 msgid ""
 "Set a product's role for Dual / Net store modes (buy, trade-in, or both)."
 msgstr ""
+"デュアル / 差額精算ストアモードでの商品の役割 (購入、下取り、または両方) を設"
+"定します。"
 
-#: includes/product_meta.php:259
+#: includes/product_meta.php:266
 msgid "— No change —"
-msgstr ""
-
-#: includes/product_meta.php:260
-msgid "Store default"
-msgstr ""
-
-#: includes/product_meta.php:261
-msgid "Sell only"
-msgstr ""
-
-#: includes/product_meta.php:262 includes/product_meta.php:269
-msgid "Trade-in only"
-msgstr ""
-
-#: includes/product_meta.php:263 includes/product_meta.php:270
-msgid "Both buy & trade-in"
-msgstr ""
+msgstr "— 変更なし —"
 
 #: includes/product_meta.php:267
-msgid "Store default (by mode / trade-in category)"
-msgstr ""
+msgid "Store default"
+msgstr "ストアのデフォルト"
 
 #: includes/product_meta.php:268
-msgid "Sell only (Add to Cart)"
-msgstr ""
+msgid "Sell only"
+msgstr "販売のみ"
 
-#: includes/product_meta.php:299
+#: includes/product_meta.php:269 includes/product_meta.php:276
+msgid "Trade-in only"
+msgstr "下取りのみ"
+
+#: includes/product_meta.php:270 includes/product_meta.php:277
+msgid "Both buy & trade-in"
+msgstr "購入と下取りの両方"
+
+#: includes/product_meta.php:274
+msgid "Store default (by mode / trade-in category)"
+msgstr "ストアのデフォルト (モード / 下取りカテゴリーによる)"
+
+#: includes/product_meta.php:275
+msgid "Sell only (Add to Cart)"
+msgstr "販売のみ (カートに追加)"
+
+#: includes/product_meta.php:306
 msgid "Gyta role"
+msgstr "Gyta の役割"
+
+#: includes/qr_dropoff.php:37 includes/qr_dropoff.php:57
+msgid "No printer? No problem."
+msgstr "プリンターがなくても大丈夫。"
+
+#: includes/qr_dropoff.php:38
+msgid ""
+"Show this code at the carrier counter and they'll print the label for you."
+msgstr "このコードを配送業者の窓口で提示すると、ラベルを印刷してもらえます。"
+
+#: includes/qr_dropoff.php:39 includes/qr_dropoff.php:59
+msgid "Shipping QR code"
+msgstr "発送用 QR コード"
+
+#: includes/qr_dropoff.php:54
+msgid "No printer? Show this QR code at the carrier counter:"
 msgstr ""
+"プリンターがない場合は、この QR コードを配送業者の窓口で提示してください："
+
+#: includes/qr_dropoff.php:58
+msgid "Show this QR code at the carrier counter:"
+msgstr "この QR コードを配送業者の窓口で提示してください："
+
+#: includes/quiz.php:34
+msgid ""
+"Does it power on? | Yes: 0 | No: -40\n"
+"Screen condition | Perfect: 0 | Scratched: -15 | Cracked: -35"
+msgstr ""
+"電源は入りますか？ | はい: 0 | いいえ: -40\n"
+"画面の状態 | 完璧: 0 | 傷あり: -15 | 割れあり: -35"
+
+#: includes/quiz.php:258
+msgid "Your quote:"
+msgstr "お見積もり："
+
+#. translators: %s: expiry date
+#: includes/quote_expiry.php:86
+#, php-format
+msgid "This offer expired on %s — we will send you an updated offer."
+msgstr ""
+"この提示額は %s に期限切れとなりました。更新した提示額をお送りいたします。"
+
+#. translators: 1: offer amount with currency symbol, 2: expiry date
+#: includes/quote_expiry.php:91
+#, php-format
+msgid "Your offer of %1$s is locked until %2$s."
+msgstr "%1$s の提示額は %2$s まで保証されます。"
+
+#. translators: %s: expiry date/time
+#: includes/quote_expiry.php:144
+#, php-format
+msgid ""
+"Quote expired %s — customer approval is blocked until you send a revised "
+"offer."
+msgstr ""
+"見積もりは %s に期限切れになりました。修正した提示額を送信するまで、お客様の"
+"承認はブロックされます。"
+
+#. translators: %s: lock-until date/time
+#: includes/quote_expiry.php:147
+#, php-format
+msgid "Quote locked until %s."
+msgstr "見積もりは %s までロックされています。"
+
+#: includes/quote_expiry.php:164
+msgid ""
+"Customer tried to approve after the quote expired — approval blocked. Send a "
+"revised offer to unlock."
+msgstr ""
+"見積もりの期限切れ後にお客様が承認を試みたため、承認をブロックしました。ロッ"
+"クを解除するには、修正した提示額を送信してください。"
+
+#. translators: %d: order ID
+#: includes/quote_expiry.php:168
+#, php-format
+msgid "Order %d: approval blocked — quote expired"
+msgstr "注文 %d：承認をブロックしました — 見積もり期限切れ"
+
+#. translators: 1: order ID, 2: order edit URL
+#: includes/quote_expiry.php:170
+#, php-format
+msgid ""
+"The customer tried to approve order %1$d but the quote lock has lapsed. Send "
+"a revised offer to re-lock the price.\n"
+"\n"
+"Order link: %2$s\n"
+"\n"
+"--\n"
+"Gyta BuyBack Plugin"
+msgstr ""
+"お客様が注文 %1$d の承認を試みましたが、見積もりのロック期限が切れています。"
+"価格を再ロックするには、修正した提示額を送信してください。\n"
+"\n"
+"注文リンク: %2$s\n"
+"\n"
+"--\n"
+"Gyta BuyBack プラグイン"
 
 #. translators: %d: number of completed orders
-#: includes/reports.php:97
+#: includes/reports.php:254
 #, php-format
 msgid "%d completed order"
 msgid_plural "%d completed orders"
-msgstr[0] ""
+msgstr[0] "%d 件の完了済み注文"
 
-#: includes/reports.php:100
+#. translators: %d: number of payouts sent by the payout engine
+#: includes/reports.php:260
+#, php-format
+msgid "%d sent automatically"
+msgid_plural "%d sent automatically"
+msgstr[0] "%d 件が自動送金されました"
+
+#: includes/reports.php:271
 msgid "Pending payouts (owed)"
-msgstr ""
+msgstr "支払い待ち (未払い額)"
 
 #. translators: %d: number of open orders
-#: includes/reports.php:103
+#: includes/reports.php:274
 #, php-format
 msgid "%d open order"
 msgid_plural "%d open orders"
-msgstr[0] ""
+msgstr[0] "%d 件の進行中の注文"
 
-#: includes/reports.php:108
+#: includes/reports.php:279
 msgid "received / awaiting approval"
-msgstr ""
+msgstr "受領済み / 承認待ち"
 
-#: includes/reports.php:113
+#: includes/reports.php:284
 msgid ""
 "Trade-in payouts are not sales — native WooCommerce reports count them as "
 "revenue. Use these figures instead."
 msgstr ""
+"下取りの支払いは売上ではありません。WooCommerce 標準のレポートではこれらが売"
+"上として集計されます。代わりにこちらの数値をご利用ください。"
 
-#: includes/reports.php:125
+#: includes/reports.php:296
 msgid "By status"
-msgstr ""
+msgstr "ステータス別"
 
-#: includes/reports.php:127
+#: includes/reports.php:298
 msgid "Orders"
-msgstr ""
+msgstr "注文"
 
-#: includes/reports.php:130
+#: includes/reports.php:301
 msgid "No trade-in orders yet."
-msgstr ""
+msgstr "下取り注文はまだありません。"
 
-#: includes/requote.php:61 includes/requote.php:110
-msgid "Trade-In Re-Quote"
+#: includes/reports.php:321
+msgid "Resale margin"
+msgstr "再販マージン"
+
+#: includes/reports.php:325
+msgid ""
+"No resale stock yet. Open a received trade-in order and run the \"Convert "
+"trade-in to resale stock\" order action — cost, stock, and margins show up "
+"here."
 msgstr ""
+"再販在庫はまだありません。受領済みの下取り注文を開き、注文アクション「下取り"
+"を再販在庫に変換」を実行すると、原価・在庫・マージンがここに表示されます。"
+
+#: includes/reports.php:333
+msgid "Resale inventory (at cost)"
+msgstr "再販在庫（原価ベース）"
+
+#. translators: %d: number of devices in stock
+#: includes/reports.php:336
+#, php-format
+msgid "%d device in stock"
+msgid_plural "%d devices in stock"
+msgstr[0] "在庫 %d 台"
+
+#: includes/reports.php:339
+msgid "Realized resale margin"
+msgstr "確定済み再販マージン"
+
+#. translators: 1: revenue, 2: cost
+#: includes/reports.php:343
+#, php-format
+msgid "%1$s revenue − %2$s cost"
+msgstr "売上 %1$s − 原価 %2$s"
+
+#: includes/reports.php:361
+msgid "Device"
+msgstr "デバイス"
+
+#: includes/reports.php:363
+msgid "Unit cost"
+msgstr "単価（原価）"
+
+#: includes/reports.php:364
+msgid "In stock"
+msgstr "在庫"
+
+#: includes/reports.php:365
+msgid "Sold"
+msgstr "販売済み"
+
+#: includes/reports.php:366
+msgid "Revenue"
+msgstr "売上"
+
+#: includes/reports.php:367
+msgid "Margin"
+msgstr "マージン"
+
+#: includes/reports.php:368 includes/vat_margin.php:121
+#: includes/vat_margin.php:158
+msgid "VAT"
+msgstr "VAT"
+
+#: includes/reports.php:379
+msgid "Margin scheme"
+msgstr "マージン課税"
+
+#: includes/requote.php:61 includes/requote.php:153
+msgid "Trade-In Re-Quote"
+msgstr "下取り再見積もり"
 
 #: includes/requote.php:64
 msgid "Original payout:"
-msgstr ""
+msgstr "当初の支払額:"
 
 #: includes/requote.php:67
 msgid "Last revised offer:"
-msgstr ""
+msgstr "最新の修正査定額:"
 
 #: includes/requote.php:71
 msgid ""
 "Enable \"Customer Order Approval\" (Gyta Buyback → Checkout) to send a "
 "revised offer the customer can approve or decline."
 msgstr ""
+"「お客様による注文承認」(Gyta Buyback → チェックアウト) を有効にすると、お客"
+"様が承認または辞退できる修正査定額を送信できます。"
 
-#: includes/requote.php:81
+#: includes/requote.php:78
 msgid "Revised payout amount"
-msgstr ""
+msgstr "修正後の支払額"
 
-#: includes/requote.php:85
+#: includes/requote.php:82
 msgid "Reason / note to customer (optional)"
-msgstr ""
+msgstr "理由 / お客様へのメモ (任意)"
 
-#: includes/requote.php:88
+#: includes/requote.php:86
+msgid "Inspection photos (optional, up to 6)"
+msgstr "検品写真（任意、最大 6 枚）"
+
+#: includes/requote.php:89
+msgid ""
+"Shown to the customer with the revised offer. Note: uploaded images get "
+"public media URLs."
+msgstr ""
+"修正した提示額とともにお客様に表示されます。注意：アップロードした画像には公"
+"開メディア URL が付与されます。"
+
+#: includes/requote.php:95
 msgid "Send revised offer to customer"
-msgstr ""
+msgstr "修正査定額をお客様に送信"
 
-#: includes/requote.php:111
+#: includes/requote.php:120
+msgid "Please choose at most 6 photos."
+msgstr "写真は 6 枚までにしてください。"
+
+#: includes/requote.php:130
+msgid "Could not send the revised offer. Please try again."
+msgstr "修正した提示額を送信できませんでした。もう一度お試しください。"
+
+#: includes/requote.php:154
 msgid ""
 "Revise the payout after inspection and send the customer a new offer they "
 "can approve or decline — right from the order screen."
 msgstr ""
+"検品後に支払額を修正し、お客様が承認または辞退できる新しい査定額を注文画面か"
+"ら直接送信できます。"
 
-#: includes/requote.php:125
-msgid "You are not allowed to do this."
-msgstr ""
-
-#: includes/requote.php:141
+#: includes/requote.php:184
 msgid "Revised offer not sent: invalid amount."
-msgstr ""
+msgstr "修正査定額は送信されませんでした: 金額が無効です。"
 
 #. translators: 1: previous amount, 2: revised amount (both already include the currency symbol)
-#: includes/requote.php:160
+#: includes/requote.php:218
 #, php-format
 msgid "Revised offer sent to customer: %1$s → %2$s"
-msgstr ""
+msgstr "修正査定額をお客様に送信しました: %1$s → %2$s"
 
-#: includes/requote.php:168
+#: includes/requote.php:226
 msgid "Gyta Re-Quote: awaiting customer approval of revised offer."
-msgstr ""
+msgstr "Gyta 再見積もり: 修正査定額のお客様の承認待ちです。"
 
 #. translators: 1: revised amount with currency symbol, 2: merchant's reason
-#: includes/requote.php:176
+#: includes/requote.php:241
 #, php-format
 msgid ""
 "We have revised your offer to %1$s. %2$s Please review and approve or "
 "decline it on your order page."
 msgstr ""
+"査定額を %1$s に修正いたしました。%2$s 注文ページでご確認のうえ、承認または辞"
+"退してください。"
 
 #. translators: %s: revised amount with currency symbol
-#: includes/requote.php:182
+#: includes/requote.php:247
 #, php-format
 msgid ""
 "We have revised your offer to %s. Please review and approve or decline it on "
 "your order page."
 msgstr ""
+"査定額を %s に修正いたしました。注文ページでご確認のうえ、承認または辞退して"
+"ください。"
 
-#: includes/settings.php:96
+#: includes/requote.php:336
+msgid "Inspection photos"
+msgstr "検品写真"
+
+#: includes/requote.php:337
+msgid ""
+"Here's what we found when inspecting your device — the revised offer below "
+"reflects it."
+msgstr ""
+"デバイスを検品した結果をご報告します。以下の修正後の提示額は、その結果を反映"
+"したものです。"
+
+#: includes/requote.php:366 includes/requote.php:375
+msgid "Inspection photos:"
+msgstr "検品写真："
+
+#: includes/resale.php:156
+msgid "* Convert trade-in to resale stock"
+msgstr "* 下取りを再販在庫に変換"
+
+#: includes/resale.php:171
+msgid "Resale conversion: no received devices found on this order."
+msgstr "再販変換：この注文に受領済みのデバイスが見つかりませんでした。"
+
+#. translators: 1: product name, 2: quantity, 3: new stock level
+#: includes/resale.php:205
+#, php-format
+msgid "restocked \"%1$s\" +%2$d (now %3$d)"
+msgstr "「%1$s」の在庫を +%2$d 補充しました（現在 %3$d）"
+
+#. translators: %s: product name
+#: includes/resale.php:234
+#, php-format
+msgid "created draft \"%s\""
+msgstr "下書き「%s」を作成しました"
+
+#. translators: %s: comma-separated list of created/restocked products
+#: includes/resale.php:249
+#, php-format
+msgid ""
+"Converted to resale stock: %s. Draft products need a price before publishing."
+msgstr "再販在庫に変換しました：%s。下書き商品は公開前に価格の設定が必要です。"
+
+#: includes/return-labels.php:52
+msgid "Offer declined before the device was received — no return label needed."
+msgstr "デバイスの受領前に提示額が辞退されたため、返送ラベルは不要です。"
+
+#. translators: %s: error detail
+#: includes/return-labels.php:72
+#, php-format
+msgid ""
+"Automatic return label failed: %s — create it manually or refund via "
+"EasyPost."
+msgstr ""
+"自動返送ラベルの作成に失敗しました：%s。手動で作成するか、EasyPost で返金して"
+"ください。"
+
+#: includes/return-labels.php:77
+msgid "Your trade-in is on its way back to you."
+msgstr "お客様の下取り品を返送しました。"
+
+#. translators: %s: tracking URL
+#: includes/return-labels.php:80
+#, php-format
+msgid "Track the return here: %s"
+msgstr "返送の追跡はこちら：%s"
+
+#: includes/settings.php:132
+msgid "Gyta BuyBack Settings"
+msgstr "Gyta BuyBack 設定"
+
+#: includes/settings.php:134
 msgid "Please carefully utilize all of the settings below"
 msgstr "以下のすべての設定を慎重にご利用ください"
 
-#: includes/settings.php:107
+#: includes/settings.php:145
 msgid "Mailing Address"
 msgstr "郵送先住所"
 
-#: includes/settings.php:109
+#: includes/settings.php:147
 msgid "Where do you want the products you're buying to be mailed to?"
 msgstr "買い取る商品の郵送先をどこにしますか？"
 
-#: includes/settings.php:114
+#: includes/settings.php:152
 msgid "Company Name"
 msgstr "会社名"
 
-#: includes/settings.php:121
+#: includes/settings.php:159
 msgid "Name"
 msgstr "名前"
 
-#: includes/settings.php:123 includes/settings.php:137
+#: includes/settings.php:161 includes/settings.php:174
 msgid "Optional"
 msgstr "任意"
 
-#: includes/settings.php:128
+#: includes/settings.php:166
 msgid "Address Line 1"
 msgstr "住所 1"
 
-#: includes/settings.php:135
+#: includes/settings.php:172
 msgid "Address Line 2"
 msgstr "住所 2"
 
-#: includes/settings.php:142
+#: includes/settings.php:179
 msgid "Town/City"
 msgstr "市区町村"
 
-#: includes/settings.php:149
+#: includes/settings.php:186
 msgid "State or Province Abbreviation, or County if in the UK"
 msgstr "州・県の略称、または英国の場合は州 (County)"
 
-#: includes/settings.php:156
+#: includes/settings.php:193
 msgid "Postal Code"
 msgstr "郵便番号"
 
-#: includes/settings.php:163
+#: includes/settings.php:200
 msgid "Country"
 msgstr "国"
 
-#: includes/settings.php:165
+#: includes/settings.php:202
 msgid "United States"
 msgstr "アメリカ合衆国"
 
-#: includes/settings.php:166
+#: includes/settings.php:203
 msgid "Australia"
 msgstr "オーストラリア"
 
-#: includes/settings.php:167
+#: includes/settings.php:204
 msgid "Austria"
 msgstr "オーストリア"
 
-#: includes/settings.php:168
+#: includes/settings.php:205
 msgid "Canada"
 msgstr "カナダ"
 
-#: includes/settings.php:169
+#: includes/settings.php:206
 msgid "Germany"
 msgstr "ドイツ"
 
-#: includes/settings.php:170
+#: includes/settings.php:207
 msgid "Spain"
 msgstr "スペイン"
 
-#: includes/settings.php:171
+#: includes/settings.php:208
 msgid "Mexico"
 msgstr "メキシコ"
 
-#: includes/settings.php:172
+#: includes/settings.php:209
 msgid "United Kingdom"
 msgstr "イギリス"
 
-#: includes/settings.php:179
+#: includes/settings.php:216
 msgid "Phone Number"
 msgstr "電話番号"
 
-#: includes/settings.php:191
+#: includes/settings.php:228
 msgid "Checkout Options"
 msgstr "チェックアウトオプション"
 
-#: includes/settings.php:193
+#: includes/settings.php:230
 msgid ""
 "Clean up and modify the WooCommerce default checkout options to make it more "
 "buyback friendly"
@@ -1533,119 +3525,148 @@ msgstr ""
 "WooCommerce の標準チェックアウトオプションを整理・変更し、買取により適したも"
 "のにします"
 
-#: includes/settings.php:205
+#: includes/settings.php:242
 msgid "Buyback only — the entire store is a trade-in site (default)"
-msgstr ""
+msgstr "買取専用 — ストア全体が下取りサイト (デフォルト)"
 
-#: includes/settings.php:207
+#: includes/settings.php:244
 msgid "Dual — customers can buy OR trade in (separate flows)"
-msgstr ""
+msgstr "デュアル — お客様は購入または下取りが可能 (別々のフロー)"
 
-#: includes/settings.php:208
+#: includes/settings.php:245
 msgid "Dual — buy OR trade in (Pro)"
-msgstr ""
+msgstr "デュアル — 購入または下取り (Pro)"
 
-#: includes/settings.php:210
+#: includes/settings.php:247
 msgid "Net settlement — trade in toward a purchase (pay the difference)"
-msgstr ""
+msgstr "差額精算 — 購入時の下取り (差額を支払い)"
 
-#: includes/settings.php:211
+#: includes/settings.php:248
 msgid "Net — trade in toward a purchase (Pro)"
-msgstr ""
+msgstr "差額精算 — 購入時の下取り (Pro)"
 
 #. translators: %s: docs link
-#: includes/settings.php:215
+#: includes/settings.php:252
 #, php-format
 msgid ""
 "How your store behaves: Buyback only, Dual (buy + trade-in), or Net (trade "
 "in toward a purchase). %s"
 msgstr ""
+"ストアの動作を設定します: 買取専用、デュアル (販売 + 下取り)、または差額精算 "
+"(購入時の下取り)。%s"
 
-#: includes/settings.php:216
+#: includes/settings.php:253
 msgid "Learn about store modes →"
-msgstr ""
+msgstr "ストアモードについて詳しく →"
 
-#: includes/settings.php:223
+#: includes/settings.php:255
+msgid ""
+"This is the global switch. Below, each flow-specific setting is tagged with "
+"its flow — and only the selected flow's settings are shown."
+msgstr ""
+"これは全体のスイッチです。以下では、各フロー固有の設定にそのフローのタグが付"
+"いており、選択したフローの設定のみが表示されます。"
+
+#: includes/settings.php:257
+msgid "Dual and Net modes are Pro features."
+msgstr "デュアルモードと差額精算モードは Pro 機能です。"
+
+#: includes/settings.php:261
 msgid "Store Mode"
-msgstr ""
+msgstr "ストアモード"
 
-#: includes/settings.php:227
+#: includes/settings.php:265
 msgid ""
 "Dual: a cart is either a purchase or a trade-in (never mixed). Net: the "
 "customer buys and applies trade-in credit, paying the difference."
 msgstr ""
+"デュアル: カートは購入または下取りのいずれかになります (混在しません)。差額精"
+"算: お客様は購入時に下取りクレジットを適用し、差額を支払います。"
 
-#: includes/settings.php:236
+#: includes/settings.php:274
 msgid "Trade-in categories"
-msgstr ""
+msgstr "下取りカテゴリー"
 
-#: includes/settings.php:240
+#: includes/settings.php:278
 msgid ""
 "Products in these categories are offered for trade-in (Dual &amp; Net modes) "
 "— no need to tag each product. A per-product role still overrides this."
 msgstr ""
+"これらのカテゴリーの商品は下取り対象になります (デュアル &amp; 差額精算モー"
+"ド) — 商品ごとにタグ付けする必要はありません。商品ごとの役割設定はこれより優"
+"先されます。"
 
-#: includes/settings.php:241
+#: includes/settings.php:279
 msgid ""
 "Set your trade-in catalog once. Switching between Dual and Net needs no re-"
 "tagging. Sub-categories of a selected category are included."
 msgstr ""
+"下取りカタログは一度設定するだけです。デュアルと差額精算の切り替えに再タグ付"
+"けは不要です。選択したカテゴリーのサブカテゴリーも含まれます。"
 
-#: includes/settings.php:246
+#: includes/settings.php:284
 msgid "Trade-in devices are also for sale"
-msgstr ""
+msgstr "下取りデバイスを販売もする"
 
-#: includes/settings.php:248
+#: includes/settings.php:286
 msgid ""
 "Also sell the devices in your trade-in categories (for refurbishers who both "
 "sell and accept the same models)."
 msgstr ""
+"下取りカテゴリーのデバイスを販売もします (同じモデルを販売と買取の両方で扱う"
+"リファービッシュ業者向け)。"
 
-#: includes/settings.php:249
+#: includes/settings.php:287
 msgid ""
 "Off by default: trade-in-category devices are accepted for trade-in but not "
 "sold."
 msgstr ""
+"デフォルトはオフ: 下取りカテゴリーのデバイスは下取りのみ受け付け、販売されま"
+"せん。"
 
-#: includes/settings.php:254
+#: includes/settings.php:292
 msgid "Trade-in button label"
-msgstr ""
+msgstr "下取りボタンのラベル"
 
-#: includes/settings.php:256
+#: includes/settings.php:294
 msgid "Text for the trade-in button shown in Dual mode."
-msgstr ""
+msgstr "デュアルモードで表示される下取りボタンのテキストです。"
 
-#: includes/settings.php:265
+#: includes/settings.php:303
 msgid "Buyback button label"
-msgstr ""
+msgstr "買取ボタンのラベル"
 
-#: includes/settings.php:267
+#: includes/settings.php:305
 msgid ""
 "Label for the product \"Add to cart\" button in Buyback mode. Your customers "
 "sell to you, so it defaults to \"Trade in / Sell to us\"."
 msgstr ""
+"買取モードでの商品の「カートに追加」ボタンのラベルです。お客様が販売する側の"
+"ため、デフォルトは「下取り / 売却する」です。"
 
-#: includes/settings.php:273
+#: includes/settings.php:311
 msgid "Buyback checkout button label"
-msgstr ""
+msgstr "買取チェックアウトボタンのラベル"
 
-#: includes/settings.php:275
+#: includes/settings.php:313
 msgid ""
 "Label for the checkout \"Place order\" button in Buyback mode. Defaults to "
 "\"Get my offer\"."
 msgstr ""
+"買取モードでのチェックアウトの「注文する」ボタンのラベルです。デフォルトは"
+"「査定額を見る」です。"
 
-#: includes/settings.php:282
+#: includes/settings.php:320
 msgid "Billing details replacement"
 msgstr "請求先情報の置き換え"
 
-#: includes/settings.php:285
+#: includes/settings.php:323
 msgid ""
 "Change \"Billing details\" and \"Billing & Shipping\" to \"Contact "
 "Information\""
 msgstr "「請求先情報」および「請求先と配送先」を「連絡先情報」に変更します"
 
-#: includes/settings.php:286
+#: includes/settings.php:324
 msgid ""
 "WooCommerce assumes you are selling a product instead of buying one.  This "
 "fixes a visual issue in the checkout process."
@@ -1653,30 +3674,30 @@ msgstr ""
 "WooCommerce は商品を買うのではなく売ることを前提としています。 これにより、"
 "チェックアウト処理における表示上の問題を修正します。"
 
-#: includes/settings.php:292
+#: includes/settings.php:330
 msgid "Remove Company Name"
 msgstr "会社名を削除"
 
-#: includes/settings.php:295
+#: includes/settings.php:333
 msgid ""
 "Remove the \"Company Name\" input from Contact Information when checking out"
 msgstr "チェックアウト時に連絡先情報から「会社名」入力欄を削除します"
 
-#: includes/settings.php:296
+#: includes/settings.php:334
 msgid "One less field helps smooth out the checkout process."
 msgstr "入力欄を 1 つ減らすことで、チェックアウト処理がスムーズになります。"
 
-#: includes/settings.php:302
+#: includes/settings.php:340
 msgid "Customer Order Approval"
 msgstr "お客様による注文承認"
 
-#: includes/settings.php:305
+#: includes/settings.php:343
 msgid ""
 "Require customers to approve received order changes before payment is "
 "processed"
 msgstr "支払い処理の前に、受領後の注文変更についてお客様の承認を必須とします"
 
-#: includes/settings.php:306
+#: includes/settings.php:344
 msgid ""
 "Best for businesses doing bulk or PO-based buybacks where changes to the "
 "order after receiving are common."
@@ -1684,163 +3705,303 @@ msgstr ""
 "受領後の注文変更が頻繁に発生する、大量買取や発注書 (PO) ベースの買取を行う事"
 "業者に最適です。"
 
-#: includes/settings.php:336
+#: includes/settings.php:374
 msgid "Collect trade-in device details"
-msgstr ""
+msgstr "下取りデバイスの詳細を収集"
 
-#: includes/settings.php:338
+#: includes/settings.php:376
 msgid ""
 "Ask for each traded-in item's condition, IMEI / serial, and notes (Buyback "
 "&amp; Dual modes)."
 msgstr ""
+"下取り品ごとに状態、IMEI / シリアル、メモを入力してもらいます (買取 &amp; "
+"デュアルモード)。"
 
-#: includes/settings.php:339
+#: includes/settings.php:377
 msgid ""
 "Captured per line item and shown on the order, emails, and the customer "
 "order view. For the Net \"trade in toward a purchase\" picker, see the Net "
 "settings below."
 msgstr ""
+"明細行ごとに記録され、注文、メール、お客様の注文表示に表示されます。差額精算"
+"の「購入時の下取り」セレクターについては、下の差額精算設定をご覧ください。"
 
-#: includes/settings.php:344
+#: includes/settings.php:382
 msgid "Collect device details on"
-msgstr ""
+msgstr "デバイス詳細の収集場所"
 
-#: includes/settings.php:348
+#: includes/settings.php:386
 msgid "Cart"
-msgstr ""
+msgstr "カート"
 
-#: includes/settings.php:349
+#: includes/settings.php:387
 msgid "Single product page"
-msgstr ""
+msgstr "商品詳細ページ"
 
-#: includes/settings.php:350
+#: includes/settings.php:388
 msgid "All (product page, cart & checkout)"
-msgstr ""
+msgstr "すべて (商品ページ、カート、チェックアウト)"
 
-#: includes/settings.php:352
+#: includes/settings.php:390
 msgid "Where the condition / IMEI / notes fields appear for trade-in items."
-msgstr ""
+msgstr "下取り品の状態 / IMEI / メモの入力欄を表示する場所です。"
 
-#: includes/settings.php:357
+#: includes/settings.php:395
 msgid "Condition options"
-msgstr ""
+msgstr "状態の選択肢"
 
-#: includes/settings.php:359
+#: includes/settings.php:397
 msgid ""
 "One condition per line. Shown as a dropdown when collecting device details."
 msgstr ""
+"1 行に 1 つの状態を入力します。デバイス詳細の収集時にドロップダウンとして表示"
+"されます。"
 
-#: includes/settings.php:365
+#: includes/settings.php:403
 msgid "Require IMEI / serial number"
-msgstr ""
+msgstr "IMEI / シリアル番号を必須にする"
 
-#: includes/settings.php:367
+#: includes/settings.php:405
 msgid "Make the IMEI / serial number a required field for each device."
-msgstr ""
+msgstr "各デバイスで IMEI / シリアル番号を必須項目にします。"
 
-#: includes/settings.php:373
+#: includes/settings.php:411
+msgid "Condition quiz pricing"
+msgstr "状態診断による価格設定"
+
+#: includes/settings.php:413
+msgid ""
+"Ask assessment questions and price from your base price with % adjustments — "
+"instead of one variation per condition."
+msgstr ""
+"状態ごとにバリエーションを作る代わりに、査定の質問に答えてもらい、基準価格か"
+"らの % 調整で価格を算出します。"
+
+#: includes/settings.php:414
+msgid ""
+"The product (or variation) price becomes the \"perfect condition\" base; "
+"each answer adjusts it by a percentage. Existing variation-priced stores are "
+"untouched until you enable this."
+msgstr ""
+"商品（またはバリエーション）の価格が「完璧な状態」の基準価格となり、各回答が"
+"パーセンテージで価格を調整します。この機能を有効にするまで、バリエーション価"
+"格を使用している既存ストアには影響しません。"
+
+#: includes/settings.php:419
+msgid "Quiz questions"
+msgstr "診断の質問"
+
+#: includes/settings.php:421
+msgid ""
+"One question per line: Question | Answer: percent | Answer: percent. "
+"Negative percentages reduce the offer."
+msgstr ""
+"1 行につき 1 つの質問：質問 | 回答: パーセント | 回答: パーセント。マイナスの"
+"パーセンテージは提示額を減額します。"
+
+#: includes/settings.php:428
+msgid "Quote lock (days)"
+msgstr "見積もりロック（日数）"
+
+#: includes/settings.php:430
+msgid ""
+"Honor the quoted price for this many days — shown to the customer and "
+"enforced at approval. 0 disables."
+msgstr ""
+"見積もり価格をこの日数だけ保証します。お客様に表示され、承認時に適用されま"
+"す。0 で無効になります。"
+
+#: includes/settings.php:437
 msgid "Store credit bonus (%)"
-msgstr ""
+msgstr "ストアクレジットボーナス (%)"
 
-#: includes/settings.php:375
+#: includes/settings.php:439
 msgid ""
 "Extra percentage when the customer is paid via Store Credit (e.g. 10 pays "
 "110% of the offer as a coupon). Leave 0 for no bonus."
 msgstr ""
+"ストアクレジットで支払う場合の上乗せ率です (例: 10 なら査定額の 110% をクーポ"
+"ンとして支払い)。ボーナスなしの場合は 0 のままにしてください。"
 
-#: includes/settings.php:381
+#: includes/settings.php:445
 msgid "Store credit bonus badge color"
-msgstr ""
+msgstr "ストアクレジットボーナスバッジの色"
 
-#: includes/settings.php:383
+#: includes/settings.php:447
 msgid ""
 "Color of the \"+X% bonus\" badge shown on the Store Credit payment method "
 "(used only when the bonus is above 0)."
 msgstr ""
+"ストアクレジット支払い方法に表示される「+X% ボーナス」バッジの色です (ボーナ"
+"スが 0 より大きい場合のみ使用)。"
 
-#: includes/settings.php:390
+#: includes/settings.php:454
 msgid "Net: return shipping label"
-msgstr ""
+msgstr "差額精算: 返送用配送ラベル"
 
-#: includes/settings.php:393
+#: includes/settings.php:457
 msgid "Apple-style — include the return label with the new item"
-msgstr ""
+msgstr "Apple 方式 — 返送ラベルを新しい商品に同梱"
 
-#: includes/settings.php:394
+#: includes/settings.php:458
 msgid "Samsung-style — email the return label at checkout"
-msgstr ""
+msgstr "Samsung 方式 — チェックアウト時に返送ラベルをメール送信"
 
-#: includes/settings.php:395
+#: includes/settings.php:459
 msgid "Manual — no automatic return label"
-msgstr ""
+msgstr "手動 — 自動返送ラベルなし"
 
-#: includes/settings.php:397
+#: includes/settings.php:461
 msgid ""
 "How the customer gets the prepaid label to mail back their traded-in device "
 "(Net store mode only)."
 msgstr ""
+"お客様が下取りデバイスを返送するための前払いラベルの受け取り方法です (差額精"
+"算モードのみ)。"
 
-#: includes/settings.php:402
+#: includes/settings.php:466
 msgid "Net: days to return device"
-msgstr ""
+msgstr "差額精算: デバイス返送までの日数"
 
-#: includes/settings.php:404
+#: includes/settings.php:468
 msgid ""
 "Deadline shown to the customer to mail their trade-in after receiving the "
 "new item."
 msgstr ""
+"新しい商品の受け取り後、下取り品を発送するまでの期限としてお客様に表示されま"
+"す。"
 
-#: includes/settings.php:410
+#: includes/settings.php:474
 msgid "Net: show trade-in selector on"
-msgstr ""
+msgstr "差額精算: 下取りセレクターの表示場所"
 
-#: includes/settings.php:413
+#: includes/settings.php:477
 msgid "Cart and Checkout"
-msgstr ""
+msgstr "カートとチェックアウト"
 
-#: includes/settings.php:414
+#: includes/settings.php:478
 msgid "Cart only"
-msgstr ""
+msgstr "カートのみ"
 
-#: includes/settings.php:415
+#: includes/settings.php:479
 msgid "Checkout only"
-msgstr ""
+msgstr "チェックアウトのみ"
 
-#: includes/settings.php:417
+#: includes/settings.php:481
 msgid "Where the \"trade in for credit\" selector appears during the purchase."
-msgstr ""
+msgstr "購入時に「下取りでクレジット獲得」セレクターを表示する場所です。"
 
-#: includes/settings.php:422
+#: includes/settings.php:486
+msgid "Net: show selector on product pages"
+msgstr "差額精算: 商品ページにセレクターを表示"
+
+#: includes/settings.php:488
+msgid ""
+"Also show the trade-in picker on single product pages — the customer picks "
+"their old device while viewing the new one, and the credit follows them to "
+"the cart."
+msgstr ""
+"商品詳細ページにも下取りセレクターを表示します。お客様は新しい商品を見ながら"
+"手持ちのデバイスを選択でき、クレジットはカートまで引き継がれます。"
+
+#: includes/settings.php:493
 msgid "Net: trade-in selector label"
-msgstr ""
+msgstr "差額精算: 下取りセレクターのラベル"
 
-#: includes/settings.php:424
+#: includes/settings.php:495
 msgid "Headline for the trade-in selector."
-msgstr ""
+msgstr "下取りセレクターの見出しです。"
 
-#: includes/settings.php:430
+#: includes/settings.php:501
 msgid "Net: when trade-in value exceeds cart total"
-msgstr ""
+msgstr "差額精算: 下取り額がカート合計を上回る場合"
 
-#: includes/settings.php:433
+#: includes/settings.php:504
 msgid "Coupon for the difference — issue a coupon for the leftover credit"
-msgstr ""
+msgstr "差額分のクーポン — 残ったクレジット分のクーポンを発行"
 
-#: includes/settings.php:434
+#: includes/settings.php:505
 msgid "Balance to zero — cap credit at the cart total (forfeit the rest)"
-msgstr ""
+msgstr "ゼロ精算 — クレジットをカート合計までに制限 (残りは失効)"
 
-#: includes/settings.php:436
+#: includes/settings.php:507
 msgid ""
 "If a customer trades in a device worth more than their purchase (e.g. a $400 "
 "device toward a $300 order), what happens to the extra credit."
 msgstr ""
+"お客様の下取り額が購入額を上回った場合 (例: $300 の注文に $400 のデバイス) "
+"の、超過クレジットの扱いです。"
 
-#: includes/settings.php:447
+#: includes/settings.php:512
+msgid "Net: when the device grades HIGHER at inspection"
+msgstr "相殺：検品でデバイスの査定が上がった場合"
+
+#: includes/settings.php:515
+msgid "Store-credit coupon for the difference (emailed automatically)"
+msgstr "差額分のストアクレジットクーポン（自動でメール送信）"
+
+#: includes/settings.php:516
+msgid "Just note it on the order — I'll settle it manually"
+msgstr "注文にメモを残すだけ — 手動で精算します"
+
+#: includes/settings.php:518
+msgid ""
+"Used by the Reconcile panel on the order screen. A LOWER grade always "
+"creates a payment-link invoice for the difference."
+msgstr ""
+"注文画面の精算パネルで使用されます。査定が下がった場合は、常に差額分の支払い"
+"リンク請求書が作成されます。"
+
+#: includes/settings.php:523 includes/vat_margin.php:90
+msgid "VAT margin scheme"
+msgstr "VAT マージン課税制度"
+
+#: includes/settings.php:525
+msgid ""
+"Flag second-hand goods sold under the VAT margin scheme (adds a note to "
+"checkout, emails, and exports — tax calculation is untouched)"
+msgstr ""
+"VAT マージン課税制度の下で販売される中古品にフラグを付けます（購入手続き・"
+"メール・エクスポートに注記を追加します。税計算には影響しません）"
+
+#: includes/settings.php:530
+msgid "Margin-scheme categories"
+msgstr "マージン課税カテゴリー"
+
+#: includes/settings.php:535
+msgid ""
+"Every product in these categories is treated as margin-scheme (per-product "
+"checkbox also available on the product edit screen)."
+msgstr ""
+"これらのカテゴリーのすべての商品がマージン課税対象として扱われます（商品編集"
+"画面で商品ごとのチェックボックスも利用できます）。"
+
+#: includes/settings.php:539
+msgid "Margin-scheme note"
+msgstr "マージン課税の注記"
+
+#: includes/settings.php:541
+msgid ""
+"Shown to customers on margin-scheme orders. Leave empty for the default "
+"wording."
+msgstr ""
+"マージン課税対象の注文でお客様に表示されます。空欄の場合は既定の文言が使用さ"
+"れます。"
+
+#: includes/settings.php:543 includes/vat_margin.php:38
+msgid ""
+"Margin scheme — used goods. VAT is not shown separately and cannot be "
+"deducted (Art. 313 ff. EU VAT Directive / VAT margin scheme for second-hand "
+"goods)."
+msgstr ""
+"マージン課税 — 中古品。VAT は個別に表示されず、控除もできません（EU VAT 指令"
+"第 313 条以下／中古品に対する VAT マージン課税制度）。"
+
+#: includes/settings.php:552
 msgid "Variable Product Fields"
 msgstr "バリエーション商品の項目"
 
-#: includes/settings.php:449
+#: includes/settings.php:554
 msgid ""
 "Hide various fields in the product-variations administration screen to make "
 "it easier to set up and change prices."
@@ -1848,55 +4009,55 @@ msgstr ""
 "商品バリエーションの管理画面でさまざまな項目を非表示にし、価格の設定・変更を"
 "容易にします。"
 
-#: includes/settings.php:456 includes/settings.php:537
+#: includes/settings.php:561 includes/settings.php:641
 msgid "Image"
 msgstr "画像"
 
-#: includes/settings.php:459 includes/settings.php:537
+#: includes/settings.php:564 includes/settings.php:641
 msgid "Hide Image display"
 msgstr "画像の表示を非表示にする"
 
-#: includes/settings.php:466 includes/settings.php:538
+#: includes/settings.php:571 includes/settings.php:642
 msgid "SKU"
 msgstr "SKU"
 
-#: includes/settings.php:469 includes/settings.php:538
+#: includes/settings.php:574 includes/settings.php:642
 msgid "Hide SKU display"
 msgstr "SKU の表示を非表示にする"
 
-#: includes/settings.php:476 includes/settings.php:539
+#: includes/settings.php:581 includes/settings.php:643
 msgid "Stock Status"
 msgstr "在庫ステータス"
 
-#: includes/settings.php:479 includes/settings.php:539
+#: includes/settings.php:584 includes/settings.php:643
 msgid "Hide Stock Status display"
 msgstr "在庫ステータスの表示を非表示にする"
 
-#: includes/settings.php:510 includes/settings.php:540
+#: includes/settings.php:615 includes/settings.php:644
 msgid "Hide Description display"
 msgstr "説明の表示を非表示にする"
 
-#: includes/settings.php:518 includes/settings.php:541
+#: includes/settings.php:623 includes/settings.php:645
 msgid "Use EasyPost"
 msgstr "EasyPost を使用"
 
-#: includes/settings.php:521 includes/settings.php:541
+#: includes/settings.php:626 includes/settings.php:645
 msgid "Use EasyPost to generate shipping labels"
 msgstr "EasyPost を使用して配送ラベルを生成する"
 
-#: includes/settings.php:532
+#: includes/settings.php:636
 msgid "Simplify your product editing workflow."
 msgstr "商品編集のワークフローを簡素化します。"
 
-#: includes/settings.php:568
+#: includes/settings.php:677
 msgid "Use EasyPost to handle shipping label generation"
 msgstr "EasyPost を使用して配送ラベルの生成を処理する"
 
-#: includes/settings.php:584
+#: includes/settings.php:693
 msgid "API Key"
 msgstr "API キー"
 
-#: includes/settings.php:586
+#: includes/settings.php:698
 msgid ""
 "In your EasyPost account, click on your account name in the left navigation "
 "and go to \"API Keys\""
@@ -1904,11 +4065,12 @@ msgstr ""
 "EasyPost アカウントで、左側のナビゲーションにあるアカウント名をクリックし、"
 "「API Keys」に移動してください"
 
-#: includes/settings.php:596
+#: includes/settings.php:708
 msgid "Webhooks"
 msgstr "Webhook"
 
-#: includes/settings.php:600
+#. translators: %s: the plugin's EasyPost webhook URL
+#: includes/settings.php:713
 #, php-format
 msgid ""
 "Receive real-time tracking updates from EasyPost. Add this URL as a webhook "
@@ -1919,23 +4081,36 @@ msgstr ""
 "www.easypost.com/account/webhooks\" target=\"_blank\">EasyPost ダッシュボード"
 "</a>で、この URL を webhook として追加してください: <code>%s</code>"
 
-#: includes/settings.php:606
-msgid "Webhook Secret"
-msgstr "Webhook シークレット"
+#: includes/settings.php:719
+msgid "Webhook Secret (required)"
+msgstr "Webhook シークレット (必須)"
 
-#: includes/settings.php:608
+#: includes/settings.php:721
 msgid ""
-"HMAC secret from your EasyPost webhook configuration. Leave blank to skip "
-"signature validation (not recommended for production)."
+"Paste this exact value into the \"Secret\" field of your EasyPost webhook. "
+"Generated automatically — you should not need to change it."
 msgstr ""
-"EasyPost の webhook 設定の HMAC シークレットです。署名の検証をスキップするに"
-"は空欄のままにしてください (本番環境では非推奨)。"
+"この値をそのまま EasyPost Webhook の「Secret」フィールドに貼り付けてくださ"
+"い。自動生成されるため、通常は変更する必要はありません。"
 
-#: includes/settings.php:612
+#: includes/settings.php:722
+msgid ""
+"Every webhook request must be signed with this secret. Tracking updates can "
+"complete an order and release a payout, so unsigned requests are rejected. "
+"If you clear this field a new secret is generated on the next page load and "
+"tracking updates stop arriving until EasyPost is updated to match."
+msgstr ""
+"Webhook のリクエストはすべてこのシークレットで署名されている必要があります。"
+"追跡情報の更新は注文を完了し、支払いを実行することがあるため、署名のないリク"
+"エストは拒否されます。このフィールドを空にすると次回のページ読み込み時に新し"
+"いシークレットが生成され、EasyPost 側を同じ値に更新するまで追跡情報の更新は届"
+"かなくなります。"
+
+#: includes/settings.php:726
 msgid "Auto-Complete on Delivery"
 msgstr "配達時に自動完了"
 
-#: includes/settings.php:614
+#: includes/settings.php:728
 msgid ""
 "Automatically mark orders as \"Completed\" when EasyPost reports the package "
 "as delivered."
@@ -1943,20 +4118,20 @@ msgstr ""
 "EasyPost が荷物の配達を報告した際に、注文を自動的に「完了」としてマークしま"
 "す。"
 
-#: includes/settings.php:625
+#: includes/settings.php:739
 msgid "EasyPost Advanced"
 msgstr "EasyPost 詳細設定"
 
-#: includes/settings.php:627
+#: includes/settings.php:741
 msgid ""
 "Shipping service, label format, insurance, and carrier-specific options."
 msgstr "配送サービス、ラベル形式、保険、および配送業者固有のオプション。"
 
-#: includes/settings.php:633
+#: includes/settings.php:747
 msgid "Preferred Shipping Service"
 msgstr "優先する配送サービス"
 
-#: includes/settings.php:636
+#: includes/settings.php:750
 msgid ""
 "Selected your preferred shipping service.  If it is unavailable, the system "
 "will choose the least expensive available rate for you."
@@ -1964,15 +4139,92 @@ msgstr ""
 "優先する配送サービスを選択してください。 利用できない場合、システムが利用可能"
 "な中で最も安い料金を自動的に選択します。"
 
-#: includes/settings.php:640
+#: includes/settings.php:754
+msgid "Return label on decline"
+msgstr "辞退時の返送ラベル"
+
+#: includes/settings.php:756
+msgid ""
+"When a customer declines an offer for a device you already received, "
+"automatically buy a store-to-customer return label and email them the "
+"tracking."
+msgstr ""
+"受領済みのデバイスについてお客様が提示額を辞退した場合、ストアからお客様への"
+"返送ラベルを自動的に購入し、追跡情報をメールで送信します。"
+
+#: includes/settings.php:761
+msgid "Shipping kits"
+msgstr "発送キット"
+
+#: includes/settings.php:763
+msgid ""
+"Send customers an empty prepaid shipping kit first (box + label), instead of "
+"asking them to pack and print. The device label is bought when you mark the "
+"kit sent."
+msgstr ""
+"梱包や印刷をお願いする代わりに、送料前払いの空の発送キット（箱＋ラベル）を先"
+"にお客様へお送りします。デバイス用のラベルは、キットを発送済みにした時点で購"
+"入されます。"
+
+#: includes/settings.php:768
+msgid "Kit: return label delivery"
+msgstr "キット：返送ラベルの提供方法"
+
+#: includes/settings.php:771
+msgid "Printed in the box — I print it and pack it with the kit"
+msgstr "箱に同梱 — 自分で印刷してキットに同梱する"
+
+#: includes/settings.php:772
+msgid "Emailed — the customer gets the label link when the kit ships"
+msgstr "メール送信 — キット発送時にお客様にラベルのリンクが届く"
+
+#: includes/settings.php:778
+msgid "Kit weight (oz)"
+msgstr "キットの重量（オンス）"
+
+#: includes/settings.php:780
+msgid ""
+"Weight of the empty kit box for the outbound label. Kits are never insured."
+msgstr ""
+"発送ラベル用の空のキット箱の重量です。キットに保険が付くことはありません。"
+
+#: includes/settings.php:786
+msgid "QR drop-off codes"
+msgstr "QR 持ち込みコード"
+
+#: includes/settings.php:788
+msgid ""
+"Also generate a QR code with each inbound label — customers show it at the "
+"carrier counter instead of printing."
+msgstr ""
+"返送用ラベルごとに QR コードも生成します — お客様は印刷する代わりに配送業者の"
+"カウンターで提示できます。"
+
+#: includes/settings.php:789
+msgid ""
+"EasyPost issues QR codes for USPS, CanadaPost, Evri and UPS only. If you "
+"have not pinned a Carrier/Service above, the cheapest QR-capable carrier is "
+"chosen automatically so customers always get a code — otherwise the cheapest "
+"rate is often one that cannot produce one. The printed label always remains "
+"available, and if a QR code cannot be issued the reason is added to the "
+"order notes."
+msgstr ""
+"EasyPost が QR コードを発行するのは USPS、CanadaPost、Evri、UPS のみです。上"
+"で配送業者 / サービスを指定していない場合は、お客様が必ずコードを受け取れるよ"
+"う、QR コードに対応した最安の配送業者が自動的に選択されます — そうしないと、"
+"最安の料金は QR コードを発行できない配送業者になることがよくあります。印刷し"
+"たラベルは常に利用でき、QR コードを発行できない場合はその理由が注文メモに追加"
+"されます。"
+
+#: includes/settings.php:794
 msgid "Skip Easypost Address Validation"
 msgstr "EasyPost の住所検証をスキップ"
 
-#: includes/settings.php:642
+#: includes/settings.php:796
 msgid "Disable Easypost Address Validation before creating shipping labels"
 msgstr "配送ラベルの作成前に EasyPost の住所検証を無効にする"
 
-#: includes/settings.php:643
+#: includes/settings.php:797
 msgid ""
 "Enable this option only if you are having repeated problems with EasyPost "
 "failing address verification. Using unvalidated addresses may cause shipping "
@@ -1982,46 +4234,46 @@ msgstr ""
 "ションを有効にしてください。検証されていない住所を使用すると、配送ラベルのエ"
 "ラーが発生する可能性があります。"
 
-#: includes/settings.php:649
+#: includes/settings.php:803
 msgid "Royal Mail Predefined Package"
 msgstr "Royal Mail 定義済みパッケージ"
 
-#: includes/settings.php:651
+#: includes/settings.php:805
 msgid "Please Select"
 msgstr "選択してください"
 
-#: includes/settings.php:658
+#: includes/settings.php:812
 msgid ""
 "For Royal Mail ONLY - Select a default package size for shipping label "
 "generation"
 msgstr ""
 "Royal Mail 専用 - 配送ラベル生成用の既定のパッケージサイズを選択してください"
 
-#: includes/settings.php:662
+#: includes/settings.php:816
 msgid "Label Format"
 msgstr "ラベル形式"
 
-#: includes/settings.php:665
+#: includes/settings.php:819
 msgid "Default (carrier default)"
 msgstr "既定 (配送業者の既定)"
 
-#: includes/settings.php:666
+#: includes/settings.php:820
 msgid "PNG (Image)"
 msgstr "PNG (画像)"
 
-#: includes/settings.php:667
+#: includes/settings.php:821
 msgid "PDF (Document)"
 msgstr "PDF (ドキュメント)"
 
-#: includes/settings.php:668
+#: includes/settings.php:822
 msgid "ZPL (Thermal Printer)"
 msgstr "ZPL (サーマルプリンター)"
 
-#: includes/settings.php:669
+#: includes/settings.php:823
 msgid "EPL2 (Thermal Printer)"
 msgstr "EPL2 (サーマルプリンター)"
 
-#: includes/settings.php:671
+#: includes/settings.php:825
 msgid ""
 "Preferred format for shipping labels. Leave at default to use the carrier's "
 "standard format."
@@ -2029,51 +4281,51 @@ msgstr ""
 "配送ラベルの優先形式です。配送業者の標準形式を使用するには既定のままにしてく"
 "ださい。"
 
-#: includes/settings.php:676
+#: includes/settings.php:830
 msgid "Enable Shipping Insurance"
 msgstr "配送保険を有効にする"
 
-#: includes/settings.php:678
+#: includes/settings.php:832
 msgid "Automatically add shipping insurance to labels."
 msgstr "ラベルに配送保険を自動的に追加します。"
 
-#: includes/settings.php:683
+#: includes/settings.php:837
 msgid "Insurance Amount"
 msgstr "保険金額"
 
-#: includes/settings.php:686
+#: includes/settings.php:840
 msgid "Use Order Total"
 msgstr "注文合計を使用"
 
-#: includes/settings.php:687
+#: includes/settings.php:841
 msgid "Custom Amount (enter below)"
 msgstr "カスタム金額 (下に入力)"
 
-#: includes/settings.php:689
+#: includes/settings.php:843
 msgid "How to calculate the insurance value."
 msgstr "保険金額の計算方法。"
 
-#: includes/settings.php:694
+#: includes/settings.php:848
 msgid "Custom Insurance Amount ($)"
 msgstr "カスタム保険金額 ($)"
 
-#: includes/settings.php:696
+#: includes/settings.php:850
 msgid "Fixed insurance amount when \"Custom Amount\" is selected above."
 msgstr "上で「カスタム金額」を選択した場合の固定保険金額です。"
 
-#: includes/settings.php:708
+#: includes/settings.php:862
 msgid "Email Content"
 msgstr "メール内容"
 
-#: includes/settings.php:710
+#: includes/settings.php:864
 msgid "Additional customization to emails."
 msgstr "メールの追加カスタマイズ。"
 
-#: includes/settings.php:715
+#: includes/settings.php:869
 msgid "Local Drop Off Instructions"
 msgstr "店頭持ち込みの案内"
 
-#: includes/settings.php:717
+#: includes/settings.php:871
 msgid ""
 "Custom information for local drop-off customers. Default is \"Thanks for "
 "your order.  Please drop off your item(s) during our normal business hours.\""
@@ -2081,11 +4333,11 @@ msgstr ""
 "店頭持ち込みのお客様向けのカスタム情報です。既定値は「ご注文ありがとうござい"
 "ます。 通常の営業時間内に商品をお持ち込みください。」です。"
 
-#: includes/settings.php:722
+#: includes/settings.php:876
 msgid "Order Completed"
 msgstr "注文完了"
 
-#: includes/settings.php:724
+#: includes/settings.php:878
 msgid ""
 "Email sent when status is changed to \"Completed\".  Default is \"We have "
 "finished processing your order and your payment has been sent.\""
@@ -2093,49 +4345,243 @@ msgstr ""
 "ステータスが「完了」に変更されたときに送信されるメールです。 既定値は「ご注文"
 "の処理が完了し、お支払いを送金いたしました。」です。"
 
-#: includes/status_timeline.php:67
+#: includes/settings.php:889
+msgid "Notifications"
+msgstr "通知"
+
+#: includes/settings.php:891
+msgid ""
+"Automatic follow-ups and SMS updates. The email content itself is edited "
+"under WooCommerce → Settings → Emails."
+msgstr ""
+"自動フォローアップと SMS 通知です。メールの内容は WooCommerce → 設定 → メール"
+"で編集できます。"
+
+#: includes/settings.php:895
+msgid "Abandoned-quote email"
+msgstr "見積もり放棄メール"
+
+#: includes/settings.php:897
+msgid ""
+"Send ONE follow-up when someone gets a trade-in quote but doesn't check out "
+"(logged-in customers, or guests who typed their email at checkout)"
+msgstr ""
+"下取り見積もりを取得したまま購入手続きを完了しなかった場合に、フォローアップ"
+"を 1 回だけ送信します（ログイン済みのお客様、または購入手続きでメールアドレス"
+"を入力したゲスト）"
+
+#: includes/settings.php:902
+msgid "Send after (hours)"
+msgstr "送信までの時間（時間）"
+
+#: includes/settings.php:909
+msgid "Kit reminder after (days)"
+msgstr "キットリマインダーまでの日数（日）"
+
+#: includes/settings.php:911
+msgid ""
+"Days after the shipping kit is delivered before reminding the customer to "
+"send their device."
+msgstr ""
+"発送キットの配達後、お客様にデバイスの発送をリマインドするまでの日数です。"
+
+#: includes/settings.php:917
+msgid "Twilio Account SID"
+msgstr "Twilio アカウント SID"
+
+#: includes/settings.php:919
+msgid "From your Twilio console. Leave empty to disable SMS."
+msgstr "Twilio コンソールで確認できます。空欄にすると SMS は無効になります。"
+
+#: includes/settings.php:923
+msgid "Twilio Auth Token"
+msgstr "Twilio 認証トークン"
+
+#: includes/settings.php:928
+msgid "Twilio From number"
+msgstr "Twilio 送信元番号"
+
+#: includes/settings.php:934
+msgid "SMS: label / kit ready"
+msgstr "SMS：ラベル／キット準備完了"
+
+#: includes/settings.php:936
+msgid "Text the customer when their prepaid label (or shipping kit) is ready"
+msgstr ""
+"送料前払いラベル（または発送キット）の準備ができたときに、お客様へ SMS を送信"
+"します"
+
+#: includes/settings.php:941
+msgid "SMS: device received"
+msgstr "SMS：デバイス受領"
+
+#: includes/settings.php:943
+msgid "Text the customer when their device arrives at your store"
+msgstr "デバイスがストアに到着したときに、お客様へ SMS を送信します"
+
+#: includes/settings.php:948
+msgid "SMS: payment sent"
+msgstr "SMS：支払い送金"
+
+#: includes/settings.php:950
+msgid "Text the customer when their payout goes out"
+msgstr "買取代金を送金したときに、お客様へ SMS を送信します"
+
+#: includes/settings.php:963
+msgid ""
+"How Gyta Buyback looks to your customers. Pick a template and an accent "
+"color — that's it."
+msgstr ""
+"お客様に表示される Gyta Buyback の見た目です。テンプレートとアクセントカラー"
+"を選ぶだけです。"
+
+#: includes/settings.php:967
+msgid "Style template"
+msgstr "スタイルテンプレート"
+
+#: includes/settings.php:972
+msgid "Accent color"
+msgstr "アクセントカラー"
+
+#: includes/settings.php:975
+msgid "Used for buttons, credit amounts, and progress dots."
+msgstr "ボタン、クレジット金額、進行状況のドットに使用されます。"
+
+#: includes/settings.php:986
+msgid "Payout providers"
+msgstr "ペイアウトプロバイダー"
+
+#: includes/settings.php:988
+msgid ""
+"Send trade-in payouts automatically. PayPal pays orders whose customers "
+"chose PayPal at checkout; Wise pays UK Bank Transfer orders from your Wise "
+"balance."
+msgstr ""
+"下取りの買取代金を自動で送金します。PayPal は購入手続きで PayPal を選択したお"
+"客様の注文に支払い、Wise は英国銀行振込の注文に Wise 残高から支払います。"
+
+#: includes/settings.php:992
+msgid "PayPal Payouts"
+msgstr "PayPal Payouts"
+
+#: includes/settings.php:994
+msgid "Enable sending payouts through the PayPal Payouts API"
+msgstr "PayPal Payouts API によるペイアウト送金を有効にする"
+
+#: includes/settings.php:999
+msgid "PayPal Client ID"
+msgstr "PayPal クライアント ID"
+
+#: includes/settings.php:1001
+msgid ""
+"From your REST app on developer.paypal.com (the app needs \"Payouts\" "
+"enabled)."
+msgstr ""
+"developer.paypal.com の REST アプリで確認できます（アプリで「Payouts」を有効"
+"にする必要があります）。"
+
+#: includes/settings.php:1005
+msgid "PayPal Client Secret"
+msgstr "PayPal クライアントシークレット"
+
+#: includes/settings.php:1010
+msgid "PayPal sandbox mode"
+msgstr "PayPal サンドボックスモード"
+
+#: includes/settings.php:1012 includes/settings.php:1038
+msgid "Use the sandbox (test) environment. Turn off to send real money."
+msgstr ""
+"サンドボックス（テスト）環境を使用します。実際に送金するにはオフにしてくださ"
+"い。"
+
+#: includes/settings.php:1019
+msgid "Enable sending UK Bank Transfer payouts from your Wise balance"
+msgstr "Wise 残高からの英国銀行振込によるペイアウトを有効にする"
+
+#: includes/settings.php:1024
+msgid "Wise API token"
+msgstr "Wise API トークン"
+
+#: includes/settings.php:1026
+msgid "A full-access personal API token from your Wise business account."
+msgstr "Wise ビジネスアカウントのフルアクセス個人 API トークンです。"
+
+#: includes/settings.php:1030
+msgid "Wise profile ID"
+msgstr "Wise プロファイル ID"
+
+#: includes/settings.php:1032
+msgid "Your Wise business profile ID (Settings → Business profile in Wise)."
+msgstr ""
+"Wise のビジネスプロファイル ID です（Wise の設定 → ビジネスプロファイル）。"
+
+#: includes/settings.php:1036
+msgid "Wise sandbox mode"
+msgstr "Wise サンドボックスモード"
+
+#: includes/settings.php:1043
+msgid "Send automatically on completion"
+msgstr "完了時に自動送金"
+
+#: includes/settings.php:1045
+msgid ""
+"Queue the payout as soon as an order is marked Completed. Off = you send "
+"from the queue below or the order screen."
+msgstr ""
+"注文が完了になった時点で、ペイアウトをキューに追加します。オフの場合は、下の"
+"キューまたは注文画面から送金します。"
+
+#: includes/settings.php:1050
+msgid "Complete order when paid"
+msgstr "支払い完了時に注文を完了にする"
+
+#: includes/settings.php:1052
+msgid "Mark the order Completed once the provider confirms the money was sent."
+msgstr "プロバイダーが送金を確認した時点で、注文を完了にします。"
+
+#: includes/status_timeline.php:78 includes/upsell.php:94
 msgid "Order placed"
-msgstr ""
+msgstr "注文完了"
 
-#: includes/status_timeline.php:68
+#: includes/status_timeline.php:79
+msgid "Shipping kit sent"
+msgstr "発送キット発送済み"
+
+#: includes/status_timeline.php:79 includes/upsell.php:95
 msgid "Prepaid label sent"
-msgstr ""
+msgstr "前払いラベル送付済み"
 
-#: includes/status_timeline.php:69
+#: includes/status_timeline.php:80
+msgid "Device on its way to us"
+msgstr "デバイス配送中（当店へ）"
+
+#: includes/status_timeline.php:80 includes/upsell.php:96
 msgid "On its way to us"
-msgstr ""
+msgstr "当店へ配送中"
 
-#: includes/status_timeline.php:70
+#: includes/status_timeline.php:81 includes/upsell.php:97
 msgid "Received & inspected"
-msgstr ""
+msgstr "受領・検品済み"
 
-#: includes/status_timeline.php:75
-msgid "Offer declined"
-msgstr ""
-
-#: includes/status_timeline.php:75
-msgid "Offer approved"
-msgstr ""
-
-#: includes/status_timeline.php:78
+#: includes/status_timeline.php:89 includes/upsell.php:99
 msgid "Payment sent"
-msgstr ""
+msgstr "支払い送金済み"
 
-#: includes/status_timeline.php:81
+#: includes/status_timeline.php:92
 msgid "Your trade-in status"
-msgstr ""
+msgstr "下取りステータス"
 
 #. translators: %d: order ID
 #: includes/store_credit.php:55
 #, php-format
 msgid "Trade-in store credit for order #%d"
-msgstr ""
+msgstr "注文 #%d の下取りストアクレジット"
 
 #. translators: 1: coupon code, 2: amount with currency symbol
 #: includes/store_credit.php:70
 #, php-format
 msgid "Store credit issued: code %1$s worth %2$s"
-msgstr ""
+msgstr "ストアクレジットを発行しました: コード %1$s (%2$s 分)"
 
 #. translators: 1: amount with currency symbol, 2: coupon code
 #: includes/store_credit.php:80
@@ -2144,32 +4590,78 @@ msgid ""
 "Your store credit is ready: %1$s. Use code %2$s at checkout on your next "
 "purchase. (Single use; tied to your email address.)"
 msgstr ""
+"ストアクレジットの準備ができました: %1$s。次回のご購入時にチェックアウトで"
+"コード %2$s をご利用ください。(1 回限り、ご登録のメールアドレスに紐付け)"
 
 #. translators: %s: bonus percentage
 #: includes/store_credit.php:141
 #, php-format
 msgid "+%s%% bonus"
-msgstr ""
+msgstr "+%s%% ボーナス"
 
 #. translators: 1: amount, 2: bonus percentage
 #: includes/store_credit.php:179
 #, php-format
 msgid "You will receive %1$s in store credit (incl. %2$s%% bonus)."
 msgstr ""
+"ストアクレジットとして %1$s をお受け取りいただけます (%2$s%% ボーナス込み)。"
 
-#: templates/emails/customer-completed-order.php:31
+#: includes/upsell.php:66
+msgid "Start your free 30-day trial →"
+msgstr "30 日間の無料トライアルを開始 →"
+
+#: includes/upsell.php:67
+msgid "Upgrade to Pro →"
+msgstr "Pro にアップグレード →"
+
+#: includes/upsell.php:103
+msgid "Trade-In Tracking & Device Details"
+msgstr "下取りの追跡とデバイス詳細"
+
+#: includes/upsell.php:123
+msgid ""
+"Preview — your customers see this live tracker on their order page with Pro."
+msgstr ""
+"プレビュー — Pro ならお客様は注文ページでこのライブトラッカーを確認できます。"
+
+#: includes/upsell.php:126
+msgid "Condition:"
+msgstr "状態:"
+
+#: includes/upsell.php:126
+msgid "IMEI / Serial:"
+msgstr "IMEI / シリアル:"
+
+#: includes/upsell.php:126
+msgid "Notes:"
+msgstr "メモ:"
+
+#: includes/upsell.php:128
+msgid "Collect condition, IMEI / serial and notes per device with Pro."
+msgstr "Pro ならデバイスごとに状態、IMEI / シリアル、メモを収集できます。"
+
+#: includes/vat_margin.php:91
+msgid ""
+"Sold as second-hand goods under the margin scheme (adds the note to "
+"checkout, emails, and exports)."
+msgstr ""
+"マージン課税制度の下で中古品として販売します（購入手続き・メール・エクスポー"
+"トに注記を追加します）。"
+
+#: includes/vat_margin.php:122
+msgid "Margin scheme (used goods)"
+msgstr "マージン課税（中古品）"
+
+#: includes/vat_margin.php:158
+msgid "Margin-scheme lines on this order (used goods)."
+msgstr "この注文のマージン課税対象の明細（中古品）。"
+
+#: templates/emails/customer-completed-order.php:48
 msgid "We have finished processing your order and your payment has been sent."
 msgstr "ご注文の処理が完了し、お支払いを送金いたしました。"
 
-#: templates/emails/customer-on-hold-order.php:28
-msgid ""
-"Thanks for your order. Please drop off your item(s) during our normal "
-"business hours."
-msgstr ""
-"ご注文ありがとうございます。通常の営業時間内に商品をお持ち込みください。"
-
-#. translators: %1$s: opening <a> tag linking to the shipping label, %2$s: closing </a> tag
-#: templates/emails/customer-on-hold-order.php:44
+#. translators: 1: opening link tag to the shipping label, 2: closing link tag
+#: templates/emails/customer-on-hold-order.php:48
 #, php-format
 msgid ""
 "Thanks for your order. Please %1$sprint your shipping label%2$s and package "
@@ -2178,40 +4670,120 @@ msgstr ""
 "ご注文ありがとうございます。%1$s配送ラベルを印刷%2$sし、下記の商品を丁寧に梱"
 "包してください！"
 
-#: templates/emails/customer-on-hold-order.php:56
+#: templates/emails/customer-on-hold-order.php:55
+msgid ""
+"Thanks for your order. Please drop off your item(s) during our normal "
+"business hours."
+msgstr ""
+"ご注文ありがとうございます。通常の営業時間内に商品をお持ち込みください。"
+
+#: templates/emails/customer-on-hold-order.php:60
 msgid "Thanks for your order. Something went wrong with your shipping label."
 msgstr "ご注文ありがとうございます。配送ラベルで問題が発生しました。"
 
 #. translators: %s: error message from the shipping provider
-#: templates/emails/customer-on-hold-order.php:59
+#: templates/emails/customer-on-hold-order.php:63
 #, php-format
 msgid "The error was: %s"
 msgstr "エラー内容: %s"
 
-#: templates/emails/customer-on-hold-order.php:61
+#: templates/emails/customer-on-hold-order.php:65
 msgid "Please contact us to get a copy of your shipping label."
 msgstr "配送ラベルの控えを入手するには、当社までお問い合わせください。"
 
-#~ msgid "Features you're missing out on:"
-#~ msgstr "ご利用いただけない機能:"
+#. translators: %s: customer first name
+#: templates/emails/plain/wcpti-abandoned-quote.php:20
+#: templates/emails/plain/wcpti-kit-reminder.php:19
+#: templates/emails/wcpti-abandoned-quote.php:21
+#: templates/emails/wcpti-kit-reminder.php:20
+#, php-format
+msgid "Hi %s,"
+msgstr "%s 様"
 
-#~ msgid "Premium Support"
-#~ msgstr "プレミアムサポート"
+#: templates/emails/plain/wcpti-abandoned-quote.php:22
+#: templates/emails/wcpti-abandoned-quote.php:23
+msgid "Hi,"
+msgstr "こんにちは。"
 
-#~ msgid "Venmo Payment Method"
-#~ msgstr "Venmo 支払い方法"
+#: templates/emails/plain/wcpti-abandoned-quote.php:25
+#: templates/emails/wcpti-abandoned-quote.php:27
+msgid ""
+"You checked what your device is worth — and your quote is still good. Finish "
+"your trade-in whenever you're ready:"
+msgstr ""
+"デバイスの査定額をご確認いただきましたが、お見積もりはまだ有効です。ご準備が"
+"できましたら、いつでも下取りをお進めください："
 
-#~ msgid "Zelle Payment Method"
-#~ msgstr "Zelle 支払い方法"
+#: templates/emails/plain/wcpti-abandoned-quote.php:38
+msgid "Finish my trade-in:"
+msgstr "下取りを完了する："
 
-#~ msgid "Interac eTransfer Payment Method"
-#~ msgstr "Interac eTransfer 支払い方法"
+#: templates/emails/plain/wcpti-abandoned-quote.php:39
+#: templates/emails/wcpti-abandoned-quote.php:48
+msgid ""
+"Prices for used devices change over time, so quotes can move — locking yours "
+"in only takes a minute."
+msgstr ""
+"中古デバイスの価格は時間とともに変動するため、お見積もり額も変わることがあり"
+"ます。確定はわずか 1 分で完了します。"
 
-#~ msgid "Tracking Number in admin order-view"
-#~ msgstr "管理画面の注文表示での追跡番号"
+#: templates/emails/plain/wcpti-kit-reminder.php:21
+#: templates/emails/wcpti-kit-reminder.php:23
+msgid ""
+"Your trade-in shipping kit arrived a few days ago, but we haven't seen your "
+"device start its journey to us yet. No rush — just a friendly reminder that "
+"everything you need is already in your hands:"
+msgstr ""
+"下取り用の発送キットが数日前に到着しましたが、まだデバイスの発送が確認できて"
+"おりません。お急ぎいただく必要はありませんが、必要なものはすべてお手元に揃っ"
+"ていますので、あらためてご案内いたします："
 
-#~ msgid "Link to Shipping Label in admin order-view"
-#~ msgstr "管理画面の注文表示での配送ラベルへのリンク"
+#: templates/emails/plain/wcpti-kit-reminder.php:22
+#: templates/emails/wcpti-kit-reminder.php:26
+msgid "Put your device in the kit box."
+msgstr "デバイスをキットの箱に入れます。"
 
-#~ msgid "General"
-#~ msgstr "一般"
+#: templates/emails/plain/wcpti-kit-reminder.php:23
+#: templates/emails/wcpti-kit-reminder.php:27
+msgid "Attach the prepaid return label (in the box or in your email)."
+msgstr "送料前払いの返送ラベル（箱の中またはメール内）を貼り付けます。"
+
+#: templates/emails/plain/wcpti-kit-reminder.php:24
+#: templates/emails/wcpti-kit-reminder.php:28
+msgid "Drop it off — you're done."
+msgstr "荷物を出せば完了です。"
+
+#: templates/emails/plain/wcpti-kit-reminder.php:28
+msgid "Need the label again? Download it here:"
+msgstr "ラベルが再度必要ですか？こちらからダウンロードできます："
+
+#. translators: %s: order number
+#: templates/emails/plain/wcpti-kit-reminder.php:32
+#: templates/emails/wcpti-kit-reminder.php:38
+#, php-format
+msgid ""
+"Your trade-in reference is order %s. The sooner it ships, the sooner you get "
+"paid."
+msgstr ""
+"お客様の下取りの照会番号は注文 %s です。発送が早いほど、お支払いも早くなりま"
+"す。"
+
+#: templates/emails/wcpti-abandoned-quote.php:44
+msgid "Finish my trade-in"
+msgstr "下取りを完了する"
+
+#: templates/emails/wcpti-kit-reminder.php:33
+msgid "Need the label again? Download it here."
+msgstr "ラベルが再度必要ですか？こちらからダウンロードできます。"
+
+#: assets/js/block-payment-methods.js:98
+msgid "Please fill in: "
+msgstr "次の項目を入力してください: "
+
+#: assets/js/net-tradein-block.js:65
+msgid "Trade-in applied: "
+msgstr "下取り適用済み: "
+
+#: assets/js/net-tradein-block.js:107
+msgid "Have a device to trade in?"
+msgstr "下取りするデバイスをお持ちですか？"

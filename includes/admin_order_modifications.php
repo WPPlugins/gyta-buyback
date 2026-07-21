@@ -64,8 +64,12 @@ if ( is_admin() ) {
                     echo '<a href="' . esc_url( $label_url ) . '" target="_blank">' . esc_html__( 'View / Download', 'gyta-buyback' ) . '</a>';
                 }
                 if ( wcpti_fs()->is_free_plan() ) {
+                    // Honest state: the free build DID generate this label and the
+                    // customer can already print/download it — only admin-side
+                    // management is Pro. Saying otherwise reads as a broken feature.
+                    echo esc_html__( 'Created — your customer already has their prepaid label (order page + email).', 'gyta-buyback' ) . ' ';
                     wcpti_show_upgrade_now_notice( array(
-                        'message' => __( 'View and download shipping labels with Pro.', 'gyta-buyback' ),
+                        'message' => __( 'View, download and batch-print labels here with Pro.', 'gyta-buyback' ),
                     ) );
                 }
                 echo '</p>';
@@ -79,8 +83,9 @@ if ( is_admin() ) {
                     }
                 }
                 if ( wcpti_fs()->is_free_plan() ) {
+                    echo esc_html__( 'Active for this shipment.', 'gyta-buyback' ) . ' ';
                     wcpti_show_upgrade_now_notice( array(
-                        'message' => __( 'See tracking numbers and links with Pro.', 'gyta-buyback' ),
+                        'message' => __( 'See the tracking number and live status here with Pro.', 'gyta-buyback' ),
                     ) );
                 }
                 echo '</p>';

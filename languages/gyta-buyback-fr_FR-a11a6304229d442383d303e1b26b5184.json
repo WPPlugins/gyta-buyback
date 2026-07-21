@@ -1,0 +1,39 @@
+{
+    "translation-revision-date": "2026-06-09T21:40:41+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/js\/net-tradein-block.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Could not apply the trade-in credit. Please try again.": [
+                "Impossible d'appliquer le cr\u00e9dit de reprise. Veuillez r\u00e9essayer."
+            ],
+            "Remove": [
+                "Supprimer"
+            ],
+            "Add another device": [
+                "Ajouter un autre appareil"
+            ],
+            "Select a device & condition\u2026": [
+                "S\u00e9lectionnez un appareil & un \u00e9tat\u2026"
+            ],
+            "IMEI \/ Serial (optional)": [
+                "IMEI \/ N\u00b0 de s\u00e9rie (facultatif)"
+            ],
+            "Apply trade-in credit": [
+                "Appliquer le cr\u00e9dit de reprise"
+            ],
+            "Trade-in applied: ": [
+                "Reprise appliqu\u00e9e : "
+            ],
+            "Have a device to trade in?": [
+                "Un appareil \u00e0 faire reprendre ?"
+            ]
+        }
+    }
+}

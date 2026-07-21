@@ -43,6 +43,39 @@ function wcpti_flag_tradein_cart_item( $cart_item_data, $product_id, $variation_
 }
 
 /**
+ * Dual mode: a trade-in-only product must not be purchasable as a normal sale.
+ * The UI already hides the buy button, but a hand-typed `?add-to-cart=ID` (or a
+ * Store API add) still slips through — wcpti_net_filter_purchasable() only
+ * guards Net mode. We deliberately do NOT filter `woocommerce_is_purchasable`
+ * here: dual trade-in adds go through the NATIVE add-to-cart machinery (flagged
+ * via `wcpti_tradein`), and WC_Cart::check_cart_items() would purge
+ * non-purchasable items already in the cart. Blocking at validation time lets
+ * the flagged trade-in path through untouched. Priority 9: before exclusivity.
+ *
+ * @param bool $passed     Whether validation passed so far.
+ * @param int  $product_id Product being added.
+ * @param int  $quantity   Quantity.
+ * @return bool
+ */
+add_filter( 'woocommerce_add_to_cart_validation', 'wcpti_dual_block_tradein_only_purchase', 9, 3 );
+
+function wcpti_dual_block_tradein_only_purchase( $passed, $product_id, $quantity ) {
+	if ( 'dual' !== wcpti_store_mode() ) {
+		return $passed;
+	}
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WooCommerce add-to-cart request; eligibility re-checked server-side.
+	if ( ! empty( $_REQUEST['wcpti_tradein'] ) && wcpti_product_allows_tradein( $product_id ) ) {
+		return $passed; // legit trade-in add — never block.
+	}
+	$roles = wcpti_product_roles( $product_id );
+	if ( empty( $roles['sellable'] ) ) {
+		wc_add_notice( __( 'This item is available for trade-in only and cannot be purchased.', 'gyta-buyback' ), 'error' );
+		return false;
+	}
+	return $passed;
+}
+
+/**
  * Keep a cart homogeneous: a cart is either all-buy or all-trade-in, never both.
  *
  * @param bool $passed     Whether validation passed so far.
@@ -172,8 +205,11 @@ function wcpti_no_tax_for_tradein( $cart ) {
 }
 
 /**
- * Make the selling intent unmistakable on the (classic) checkout for trade-in
- * carts. Block checkout banner is a follow-up.
+ * Make the selling intent unmistakable on the checkout for trade-in carts.
+ * Classic checkout: a WooCommerce notice. Block checkout: a server-rendered
+ * banner prepended to the checkout block — accurate because dual carts are
+ * homogeneous (all-buy or all-trade-in, enforced above), so the trade-in
+ * state cannot change client-side once the checkout page renders.
  */
 add_action( 'woocommerce_before_checkout_form', 'wcpti_tradein_checkout_banner', 5 );
 
@@ -182,4 +218,17 @@ function wcpti_tradein_checkout_banner() {
 		return;
 	}
 	wc_print_notice( esc_html__( 'You are selling these items to us — you will be paid after we receive and inspect them.', 'gyta-buyback' ), 'notice' );
+}
+
+add_filter( 'render_block_woocommerce/checkout', 'wcpti_tradein_block_checkout_banner', 10, 1 );
+
+function wcpti_tradein_block_checkout_banner( $content ) {
+	if ( 'dual' !== wcpti_store_mode() || ! function_exists( 'wcpti_cart_is_tradein' ) || ! wcpti_cart_is_tradein() ) {
+		return $content;
+	}
+	$notice = '<div class="wc-block-components-notice-banner is-info wcpti-tradein-banner" role="status">'
+		. '<div class="wc-block-components-notice-banner__content">'
+		. esc_html__( 'You are selling these items to us — you will be paid after we receive and inspect them.', 'gyta-buyback' )
+		. '</div></div>';
+	return $notice . $content;
 }

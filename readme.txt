@@ -4,12 +4,13 @@ Author URI: https://gauchoplugins.com/
 Plugin URI: https://gytabuyback.com/
 Donate link: https://gytabuyback.com/
 Tags: woocommerce, buyback, trade-in, tradein, easypost
-Requires at least: 5.0
+Requires at least: 5.9
 Tested up to: 7.0
-Requires PHP: 8.0
-Stable tag: 1.6.0
+Requires PHP: 8.1
+Requires Plugins: woocommerce
+Stable tag: 1.6.1
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 WooCommerce trade-in and buyback with reversed payments, prepaid EasyPost shipping labels, and automated recommerce workflows.
 
@@ -62,6 +63,8 @@ Gyta BuyBack is purpose-built for businesses that buy products from consumers:
 * **Admin Dashboard** — A dedicated Gyta BuyBack menu in wp-admin with quick links, settings, and order tools.
 * **Privacy & GDPR Ready** — Built-in privacy policy content suggestions for your site's privacy page.
 * **Multisite Compatible** — Works on WordPress multisite installations with network or local activation.
+* **Design Templates** — Pick a look for everything your customers see (Classic, Card, or Minimal) and set an accent colour to match your brand.
+* **Getting-Started Checklist** — A guided first-run checklist with a one-click sample trade-in product, so you can see the whole flow before configuring anything.
 
 📖 **[View full feature documentation →](https://gytabuyback.com/docs)**
 
@@ -80,6 +83,16 @@ Upgrade to unlock powerful tools for scaling your buyback business:
 * **Batch Labels & Scan Forms** — Generate shipping labels for many orders at once from a dedicated admin page.
 * **Shipping Label & Tracking in Admin** — View label PDFs, tracking numbers, and delivery status directly from the WooCommerce order edit screen.
 * **Hide Variation Fields** — Declutter WooCommerce product variation panels by hiding fields you don't use (image, SKU, stock status, description).
+* **Automatic Payouts** — Send real money to customers via PayPal Payouts or Wise in one click, with batch sending, status tracking, safe retries, and a QuickBooks-friendly accounting CSV export.
+* **Condition Quiz** — Apple-style instant quotes. The customer answers a few questions and the offer adjusts automatically, in every store mode.
+* **Quote Expiry** — Offers lock for a set number of days, with a clear countdown for the customer.
+* **Apple-Style Trade-In Picker** — In Net mode, customers choose their old device while viewing the new one, and the credit follows them to cart and checkout.
+* **My Trade-Ins Account Tab** — Customers get live status, labels, tracking, and one-click offer approval in their WooCommerce account; re-quotes can include inspection photos.
+* **Shipping Kits & QR Drop-Off** — Mail a prepaid empty box first, with the return label printed inside or emailed when the kit ships. QR drop-off codes mean no printer at the carrier counter.
+* **Catalog CSV Import** — Load your whole device price list (models, conditions, prices, categories) in one upload, with a dry-run preview.
+* **Net Reconciliation** — Record the inspected value and let the difference settle itself: a pay-link invoice when a device grades lower, extra store credit when it grades higher.
+* **Resale Loop & Margin Reports** — Turn received devices into sellable stock with cost tracking, margin reporting, and VAT margin-scheme flags for EU/UK second-hand dealers.
+* **SMS & Reminder Notifications** — Twilio SMS updates (label ready, device received, payment sent), a shipping-kit reminder email, and one-time abandoned-quote recovery.
 * **Priority Support** — Get faster, dedicated support for your buyback operation.
 
 🚀 **[Upgrade to Premium →](https://gytabuyback.com/)** | 🆓 **Start with a 30-day free trial**
@@ -119,10 +132,14 @@ Labels are generated right from the WooCommerce order screen, attached to the or
 
 For developers and power users, Gyta BuyBack includes a full set of WP-CLI commands:
 
-`wp wcpti create-label <order_id>` — Generate a shipping label for an order
-`wp wcpti verify-address <order_id>` — Verify a customer's shipping address
-`wp wcpti order-info <order_id>` — Display buyback metadata for an order
-`wp wcpti batch-labels` — Create labels for all eligible orders
+`wp gyta diagnose` — Run plugin diagnostics
+`wp gyta status` — Show EasyPost connection status
+`wp gyta settings` — List all settings (also `wp gyta get <key>` and `wp gyta set <key> <value>`)
+`wp gyta test-address` — Validate an address against EasyPost
+`wp gyta test-label <order_id>` — Create a shipping label for an order (this buys a real label)
+`wp gyta refund <order_id>` — Request a refund for an order's shipping label
+
+Creating labels for many orders at once is done from the **Batch Labels** admin tab rather than WP-CLI.
 
 📖 **[WP-CLI reference →](https://gytabuyback.com/docs)**
 
@@ -152,17 +169,19 @@ For developers and power users, Gyta BuyBack includes a full set of WP-CLI comma
 
 == Screenshots ==
 
-1. Dashboard page showing links to handy items.
-2. A portion of the settings page.
-3. Modified order-view page showing relevant buyback information.
+1. Automatic payouts — the Ready to pay queue: select the trade-ins you want to pay and send the money in one click (PayPal Payouts or Wise).
+2. Condition quiz — the customer answers a few questions on the product page and the offer updates instantly.
+3. The trade-in order screen — prepaid shipping label, live tracking, payout destination, and a post-inspection re-quote in one place.
+4. My Trade-ins — your customers follow every trade-in, print their label and track the parcel from their account.
+5. Store modes — run your store as Buyback only, Dual (buy + trade in), or Net settlement.
 
 == Installation ==
 
 = Minimum Requirements =
 
-* WordPress 5.0 or later
+* WordPress 5.9 or later
 * WooCommerce 7.0 or later
-* PHP 8.0 or later
+* PHP 8.1 or later
 
 = Automatic Installation =
 
@@ -247,7 +266,61 @@ This plugin includes the Freemius SDK for premium licensing and updates. Data is
 * [Freemius Terms of Service](https://freemius.com/terms/)
 * [Freemius Privacy Policy](https://freemius.com/privacy/)
 
+= Twilio (api.twilio.com) =
+Used only if you enable SMS notifications and enter your own Twilio credentials. When a status SMS is sent, the customer's phone number and the message text are sent to Twilio.
+
+* [Twilio Terms of Service](https://www.twilio.com/legal/tos)
+* [Twilio Privacy Policy](https://www.twilio.com/legal/privacy)
+
+= PayPal Payouts (api-m.paypal.com, api-m.sandbox.paypal.com) =
+Used only if you enable automatic payouts via PayPal and enter your own PayPal credentials. When a payout is issued, the payee's PayPal address, the payout amount and an order reference are sent to PayPal. The sandbox host is used only while Sandbox mode is switched on.
+
+* [PayPal Terms of Service](https://www.paypal.com/us/legalhub/useragreement-full)
+* [PayPal Privacy Policy](https://www.paypal.com/us/legalhub/privacy-full)
+
+= Wise (api.transferwise.com, api.sandbox.transferwise.tech) =
+Used only if you enable automatic payouts via Wise and enter your own Wise API token. When a payout is issued, the recipient's name and bank account details, the payout amount and an order reference are sent to Wise. The sandbox host is used only while Sandbox mode is switched on.
+
+* [Wise Terms of Service](https://wise.com/terms-and-conditions)
+* [Wise Privacy Policy](https://wise.com/gb/legal/privacy-policy)
+
 == Changelog ==
+
+= 1.6.1 =
+* Fix: Saving a trade-in order — status changes, "mark complete", order actions, and sending a revised offer — works again. A 1.6.0 re-quote panel placed a form inside the order screen that could block WooCommerce's own Save on stores using the classic (non-HPOS) order storage.
+* Fix: EasyPost shipping insurance now actually applies — it was never added to labels. If you have insurance enabled, labels now carry it (and EasyPost bills its premium).
+* Fix: Dual mode — trade-in-only products can no longer be bought via a direct add-to-cart link.
+* Fix: Block checkout now translates payout field labels; assorted PHP 8 checkout hardening; fuller uninstall cleanup.
+* New (Premium): Apple-style trade-in picker on the product page (Net mode) — customers select their old device while viewing the new one, and the credit follows them to cart and checkout.
+* New: Getting-started checklist with a one-click sample product, a payout-methods overview, and helpful first-run notices.
+* New: The 30-day free trial is now offered directly from every upgrade prompt.
+* New: Design tab — pick a style template (Classic, Card, or Minimal) and an accent color for everything your customers see: the trade-in picker, order actions, and status timeline.
+* New: Settings now tag every flow-specific option with its flow (Buyback / Dual / Net), with the Store Mode select as the clearly-marked global switch.
+* New (Premium): Automatic payouts — send real money via PayPal Payouts or Wise in one click, with batch sending, status tracking, safe retries, and a QuickBooks-friendly accounting CSV.
+* New (Premium): Condition quiz — Apple-style instant quotes. Customers answer a few questions (screen condition, does it power on…) and the price adjusts automatically, in every store mode.
+* New (Premium): Shipping kits — mail an empty prepaid box first; the return label is printed in the box or emailed when the kit ships. Plus QR drop-off codes: no printer needed at the carrier counter.
+* New (Premium): Net reconciliation — record the inspected value and the difference settles itself: a pay-link invoice when the device grades lower, extra store credit when it grades higher.
+* New (Premium): Catalog CSV import — load your whole device price list (models, conditions, prices, categories) in one upload, with a dry-run preview.
+* New (Premium): SMS updates via Twilio (label ready, device received, payment sent), a kit-reminder email, and one-time abandoned-quote recovery.
+* New (Premium): Resale loop — convert received devices to sellable stock with cost tracking, margin reports, and VAT margin-scheme flags for EU/UK second-hand dealers.
+* New (Premium): "My Trade-ins" account tab — live status, labels, tracking, and one-click offer approval; re-quotes can now include inspection photos.
+* New (Premium): Quote expiry — offers lock for a configurable number of days, with a clear countdown for the customer.
+* Fix: The "Track Shipment" button now appears again on the order-received page (and in My Trade-ins). It had silently stopped rendering even when tracking was available.
+* Fix: QR drop-off codes now work out of the box. EasyPost only issues QR codes for USPS, CanadaPost, Evri and UPS, so when you haven't picked a specific carrier we now choose the cheapest QR-capable one. If a QR code still can't be issued, the reason is written to the order notes instead of failing silently.
+* Fix: Scan forms no longer fail when your selection spans several carriers — one scan form is created per carrier, and any carrier that doesn't support them is called out by name.
+* Improved: The Net selector supports multiple devices per order, the trade-in banner shows on the block checkout, and reports scale to large stores; translations drafted for all bundled languages.
+* Improved: The Net selector no longer offers the item being purchased as its own trade-in, and simple devices show their name in the picker; clearer admin label/tracking notes on the free plan.
+* Security: The EasyPost webhook now requires a signing secret and rejects unsigned requests. Previously a forged "delivered" notification could complete an order and, with automatic payouts on, send real money for a device that never arrived. Existing stores are not interrupted: a secret is generated for you, your current webhooks keep working for 14 more days, and an admin notice tells you where to paste it. Enforcement starts as soon as you do (or when the 14 days are up).
+* Security: Trade-in credit in Net mode now verifies the selected condition really belongs to the selected device, so a tampered request can no longer claim a higher-priced device's quote.
+* Important: PHP 8.1 is now the minimum. The bundled shipping libraries already required it; on PHP 8.0 WordPress will now hold the update back instead of the site erroring after it.
+* Fix: Automatic payouts no longer risk a double payment. Timeouts and provider 5xx/429 responses are treated as "unknown", not "failed", so a retry can never send twice; a new hourly check also releases payouts that got stuck mid-send.
+* Fix: Shipping labels are no longer lost when EasyPost is slow at checkout — the purchase now times out quickly and retries in the background, so the customer's order still completes.
+* Fix: Gyta no longer replaces WooCommerce's own order emails for every order on the store. Trade-in wording is applied only to trade-in orders, and your theme's email templates now win as they should.
+* Fix: Custom order statuses (Waiting for customer approval, Customer approved, Kit sent) stay registered even when the matching feature is switched off — previously those orders vanished from the order list and quietly reset to "Pending payment".
+* Fix: The payouts queue is properly paginated, so older payable orders can't become unreachable once you have a page or more of completed payouts.
+* Fix: IMEI/serial is now enforced on block checkout too, not just the classic one; device details are stored under stable keys so exports and reports keep working after a language change.
+* Improved: Performance — buyback reports and the Net trade-in picker are cached, and bulk label creation runs in the background instead of timing out on large selections.
+* Improved: Your per-email "Additional content" text now appears in the kit-reminder and abandoned-quote emails, and block scripts load their translations.
 
 = 1.6.0 =
 * New (Premium): Store Modes — run your store as Buyback (default), Dual (buy + trade-in), or Net settlement (trade in toward a purchase). https://docs.gytabuyback.com/features/store-modes/
@@ -284,6 +357,9 @@ View the complete version history here:
 <a href="https://gytabuyback.com/version-history/" target="_blank">https://gytabuyback.com/version-history/</a>
 
 == Upgrade Notice ==
+
+= 1.6.1 =
+Security + reliability release. The EasyPost webhook now requires a signing secret (generated for you — paste it into EasyPost), Net trade-in credit is validated against the chosen device, and automatic payouts can no longer double-send after a timeout. PHP 8.1 is now required.
 
 = 1.5.4 =
 New premium Crypto / Stablecoin payout method — pay buyback customers to their crypto wallet.

@@ -1,0 +1,18 @@
+{
+    "translation-revision-date": "2026-06-09T21:40:41+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/js\/block-payment-methods.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "fr",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Please fill in: ": [
+                "Veuillez renseigner : "
+            ]
+        }
+    }
+}

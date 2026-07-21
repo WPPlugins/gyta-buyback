@@ -5,26 +5,57 @@
  * Plugin URI: https://gytabuyback.com/
  * Description: Complete Product Trade-In and BuyBack System. Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
  * Author: Gaucho Plugins
- * Version: 1.6.0
- * Requires PHP: 8.0
+ * Version: 1.6.1
+ * Requires at least: 5.9
+ * Requires PHP: 8.1
+ * Requires Plugins: woocommerce
  * Author URI: https://gauchoplugins.com
- * WC requires at least: 4.8
- * WC tested up to: 9.8
+ * WC requires at least: 7.0
+ * WC tested up to: 10.7
  * WC-HPOS: true
  * Text Domain: gyta-buyback
  * Domain Path: /languages
+ * License: GPLv2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 if ( !defined( 'ABSPATH' ) ) {
     exit;
     // Exit if accessed directly
 }
 // Plugin constants
-define( 'WCPTI_VERSION', '1.6.0' );
+define( 'WCPTI_VERSION', '1.6.1' );
 define( 'WCPTI_PLUGIN_FILE', __FILE__ );
 define( 'WCPTI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WCPTI_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'WCPTI_MINIMUM_WC_VERSION', '7.0' );
-define( 'WCPTI_MINIMUM_PHP_VERSION', '8.0' );
+// Matches the "Requires PHP" header. The bundled vendor/ autoloader runs
+// Composer's platform_check.php, which THROWS below 8.1 (a transitive
+// dependency of the EasyPost SDK requires it) — so 8.1 is a hard floor, not a
+// preference, and WordPress must be told or it will happily install and fatal.
+define( 'WCPTI_MINIMUM_PHP_VERSION', '8.1' );
+/*
+ * Hard PHP floor, checked BEFORE anything else loads.
+ *
+ * The plugin header stops WordPress installing or activating this on an older
+ * PHP, but it does not help a site that is already running the plugin and then
+ * downgrades PHP — and the very first thing below is the Composer autoloader,
+ * whose platform_check.php THROWS on PHP < 8.1 (Guzzle pulls in
+ * symfony/deprecation-contracts, which requires 8.1). That is a white screen,
+ * with no way back in through wp-admin. Bail with a notice instead.
+ */
+if ( version_compare( PHP_VERSION, WCPTI_MINIMUM_PHP_VERSION, '<' ) ) {
+    add_action( 'admin_notices', function () {
+        echo '<div class="notice notice-error"><p><strong>Gyta BuyBack</strong> ';
+        printf( 
+            /* translators: 1: required PHP version, 2: PHP version running on this server */
+            esc_html__( 'requires PHP %1$s or newer. This server is running PHP %2$s, so the plugin has stopped itself to avoid breaking your site. Ask your host to upgrade PHP.', 'gyta-buyback' ),
+            esc_html( WCPTI_MINIMUM_PHP_VERSION ),
+            esc_html( PHP_VERSION )
+         );
+        echo '</p></div>';
+    } );
+    return;
+}
 /**
  * Load the plugin text domain.
  *
@@ -95,6 +126,17 @@ WCPTI_EasyPost_Webhooks::init();
 // Load batch shipping (admin page + bulk action for multi-order label creation)
 require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-batch-shipping.php';
 WCPTI_Batch_Shipping::init();
+// Payout execution (Pro): PayPal Payouts + Wise clients, orchestrator, queue tab.
+// Loaded unconditionally — every execution path re-checks premium at runtime.
+require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-paypal-payouts-client.php';
+require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-wise-client.php';
+require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-payouts.php';
+require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-payouts-queue.php';
+WCPTI_Payouts::init();
+WCPTI_Payouts_Queue::init();
+// Catalog CSV import (Pro): bulk-load the trade-in device price list.
+require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-catalog-import.php';
+WCPTI_Catalog_Import::init();
 // Admin-post handler for batch label creation
 add_action( 'admin_post_wcpti_batch_create_labels', 'wcpti_handle_batch_create_labels' );
 function wcpti_handle_batch_create_labels() {
@@ -102,10 +144,9 @@ function wcpti_handle_batch_create_labels() {
         wp_die( esc_html__( 'Unauthorized', 'gyta-buyback' ), 403 );
     }
     $order_ids = ( isset( $_POST['order_ids'] ) ? array_map( 'intval', (array) $_POST['order_ids'] ) : array() );
-    $results = WCPTI_Batch_Shipping::create_batch_labels( $order_ids );
+    $results = WCPTI_Batch_Shipping::queue_batch_labels( $order_ids );
     wp_safe_redirect( add_query_arg( array(
-        'wcpti_batch_success' => $results['success'],
-        'wcpti_batch_failed'  => $results['failed'],
+        'wcpti_batch_queued'  => $results['queued'],
         'wcpti_batch_skipped' => $results['skipped'],
     ), admin_url( 'admin.php?page=wcpti-menu&tab=batch' ) ) );
     exit;
@@ -116,46 +157,28 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
     require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-cli.php';
 }
 /**
- * Uninstall cleanup — runs after Freemius reports the uninstall event.
- * Moved from uninstall.php so Freemius can capture user feedback first.
- * Only removes plugin settings and dismissal flags. Never removes order meta.
+ * Uninstall cleanup, via Freemius's `after_uninstall` action.
+ *
+ * There is deliberately NO uninstall.php in this plugin. WordPress core's
+ * uninstall_plugin() includes uninstall.php and RETURNS, which would stop
+ * Freemius's own registered uninstall callback from ever running — and
+ * Freemius's uploader rejects any ZIP containing one for exactly that reason.
+ * The cleanup therefore lives in an ordinary shipped include and runs from
+ * this callback. See includes/uninstall-cleanup.php for the full explanation.
+ *
+ * 1.6.0 shipped this callback pointing at a root uninstall.php that the
+ * release engine stripped from the artifact, so uninstalling fataled and left
+ * every option — API keys and payout credentials included — on the site. The
+ * file_exists guard below makes that class of failure impossible to
+ * reintroduce, whatever packaging does.
  */
 function wcpti_fs_uninstall_cleanup() {
-    $wcpti_settings = array(
-        'wcpti_settings_company_name',
-        'wcpti_settings_shipping_name',
-        'wcpti_settings_address_1',
-        'wcpti_settings_address_2',
-        'wcpti_settings_city',
-        'wcpti_settings_state',
-        'wcpti_settings_postal_code',
-        'wcpti_settings_country',
-        'wcpti_settings_shipping_phone_number',
-        'wcpti_settings_checkout_product_title',
-        'wcpti_settings_checkout_product_title_tag',
-        'wcpti_settings_show_categories_on_checkout_page',
-        'wcpti_customer_order_approval_required',
-        'wcpti_settings_vpfi_use_easypost',
-        'wcpti_settings_vpfi_field_title',
-        'wcpti_settings_vpfi_field_description',
-        'wcpti_settings_vpfi_field_type',
-        'wcpti_settings_easypost_api_key',
-        'wcpti_settings_easypost_compound_carrier_service',
-        'wcpti_settings_easypost_royal_mail_predefined_package_size',
-        'wcpti_settings_order_placed_local_drop_off',
-        'wcpti_settings_order_complete_email_content',
-        'wcpti_settings_easypost_enable_insurance',
-        'wcpti_settings_easypost_insurance_amount',
-        'wcpti_settings_easypost_label_format',
-        'wcpti_settings_easypost_webhook_secret',
-        'wcpti_settings_easypost_auto_complete_on_delivery',
-        'wcpti_db_version',
-        '_wcpti_settings_activation_date',
-        'wcpti_dismissed_wcpti_no_api_key',
-        'wcpti_dismissed_wcpti_test_mode'
-    );
-    foreach ( $wcpti_settings as $option ) {
-        delete_option( $option );
+    if ( !defined( 'WCPTI_UNINSTALLING' ) ) {
+        define( 'WCPTI_UNINSTALLING', true );
+    }
+    $wcpti_cleanup = __DIR__ . '/includes/uninstall-cleanup.php';
+    if ( file_exists( $wcpti_cleanup ) ) {
+        require $wcpti_cleanup;
     }
 }
 
@@ -166,7 +189,7 @@ register_deactivation_hook( __FILE__, array('WCPTI_Deactivator', 'deactivate') )
 add_action( 'plugins_loaded', array('WCPTI_Migrator', 'run'), 5 );
 // Init admin notices
 WCPTI_Admin_Notices::init();
-// Enqueue admin styles + the settings-page JS (dynamic per-mode visibility + color picker).
+// Enqueue admin styles + the admin-settings JS (dynamic per-mode visibility + color picker).
 add_action( 'admin_enqueue_scripts', 'wcpti_enqueue_admin_assets' );
 function wcpti_enqueue_admin_assets(  $hook = ''  ) {
     wp_enqueue_style(
@@ -207,7 +230,7 @@ function wcpti_enqueue_admin_assets(  $hook = ''  ) {
     );
     wp_localize_script( 'wcpti-admin-settings', 'wcptiAdmin', array(
         'isPremium' => ( function_exists( 'wcpti_fs' ) && wcpti_fs()->can_use_premium_code__premium_only() ? 1 : 0 ),
-        'pricing'   => esc_url_raw( admin_url( 'admin.php?page=wcpti-menu-pricing' ) ),
+        'pricing'   => esc_url_raw( ( function_exists( 'wcpti_upgrade_url' ) ? wcpti_upgrade_url() : admin_url( 'admin.php?page=wcpti-menu-pricing' ) ) ),
     ) );
 }
 
@@ -256,9 +279,13 @@ if ( function_exists( 'wcpti_fs' ) ) {
         if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
             \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
             \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
+            \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cost_of_goods_sold', __FILE__, true );
         }
     } );
     require_once __DIR__ . '/includes/privacy.php';
+    // Trial-first CTA helpers + free-plan order-screen preview. Needs only
+    // wcpti_fs(), so it loads before the WooCommerce-gated includes.
+    require_once __DIR__ . '/includes/upsell.php';
     add_action( 'admin_init', 'wcpti_plugin_add_privacy_policy_content' );
     /* Start: Top-Level menu */
     add_action( 'admin_menu', 'wcpti_admin_menu_setup' );
@@ -297,37 +324,59 @@ if ( function_exists( 'wcpti_fs' ) ) {
     /* End: Top-Level menu */
     $customer_order_approval_required = get_option( 'wcpti_customer_order_approval_required' );
     // https://jilt.com/blog/woocommerce-custom-order-status-2/
-    if ( $customer_order_approval_required == 'yes' ) {
-        // Register new status
-        function wcpti_register_customer_approval_statuses() {
-            register_post_status( 'wc-wait-cust-app', array(
-                'label'                     => __( 'Waiting for customer approval', 'gyta-buyback' ),
-                'public'                    => true,
-                'exclude_from_search'       => false,
-                'show_in_admin_all_list'    => true,
-                'show_in_admin_status_list' => true,
-                'label_count'               => _n_noop( 'Waiting for customer approval (%s)', 'Waiting for customer approval (%s)', 'gyta-buyback' ),
-            ) );
-            register_post_status( 'wc-cust-approved', array(
-                'label'                     => __( 'Customer Approved', 'gyta-buyback' ),
-                'public'                    => true,
-                'exclude_from_search'       => false,
-                'show_in_admin_all_list'    => true,
-                'show_in_admin_status_list' => true,
-                'label_count'               => _n_noop( 'Customer approved (%s)', 'Customer approved (%s)', 'gyta-buyback' ),
-            ) );
-            register_post_status( 'wc-cust-disapproved', array(
-                'label'                     => __( 'Customer disapproved', 'gyta-buyback' ),
-                'public'                    => true,
-                'exclude_from_search'       => false,
-                'show_in_admin_all_list'    => true,
-                'show_in_admin_status_list' => true,
-                'label_count'               => _n_noop( 'Customer disapproved (%s)', 'Customer disapproved (%s)', 'gyta-buyback' ),
-            ) );
-        }
-
-        add_action( 'init', 'wcpti_register_customer_approval_statuses' );
+    // Registered UNCONDITIONALLY: registration is free, but a status that stops
+    // existing takes its orders with it — they vanish from the admin list and
+    // WooCommerce silently resets them to "Pending payment" on the next save.
+    // Only the WORKFLOW (the approval UI/automation) is gated on the setting.
+    // Register new status
+    function wcpti_register_customer_approval_statuses() {
+        register_post_status( 'wc-wait-cust-app', array(
+            'label'                     => __( 'Waiting for customer approval', 'gyta-buyback' ),
+            'public'                    => true,
+            'exclude_from_search'       => false,
+            'show_in_admin_all_list'    => true,
+            'show_in_admin_status_list' => true,
+            'label_count'               => _n_noop( 'Waiting for customer approval (%s)', 'Waiting for customer approval (%s)', 'gyta-buyback' ),
+        ) );
+        register_post_status( 'wc-cust-approved', array(
+            'label'                     => __( 'Customer Approved', 'gyta-buyback' ),
+            'public'                    => true,
+            'exclude_from_search'       => false,
+            'show_in_admin_all_list'    => true,
+            'show_in_admin_status_list' => true,
+            'label_count'               => _n_noop( 'Customer approved (%s)', 'Customer approved (%s)', 'gyta-buyback' ),
+        ) );
+        register_post_status( 'wc-cust-disapproved', array(
+            'label'                     => __( 'Customer disapproved', 'gyta-buyback' ),
+            'public'                    => true,
+            'exclude_from_search'       => false,
+            'show_in_admin_all_list'    => true,
+            'show_in_admin_status_list' => true,
+            'label_count'               => _n_noop( 'Customer disapproved (%s)', 'Customer disapproved (%s)', 'gyta-buyback' ),
+        ) );
     }
+
+    add_action( 'init', 'wcpti_register_customer_approval_statuses' );
+    // Also unconditional, and for the same reason as the register_post_status
+    // calls above: wc_get_order_statuses() is what WC_Order::set_status()
+    // validates against. Leave these out and an order that is already
+    // wc-wait-cust-app silently reverts to "Pending payment" on the next save —
+    // and the admin status filter shows a raw slug.
+    function wcpti_add_customer_approval_statuses(  $order_statuses  ) {
+        $new_order_statuses = array();
+        // add new order status after processing
+        foreach ( $order_statuses as $key => $status ) {
+            $new_order_statuses[$key] = $status;
+            if ( 'wc-processing' === $key ) {
+                $new_order_statuses['wc-wait-cust-app'] = __( 'Waiting for customer approval', 'gyta-buyback' );
+                $new_order_statuses['wc-cust-approved'] = __( 'Customer approved', 'gyta-buyback' );
+                $new_order_statuses['wc-cust-disapproved'] = __( 'Customer disapproved', 'gyta-buyback' );
+            }
+        }
+        return $new_order_statuses;
+    }
+
+    add_filter( 'wc_order_statuses', 'wcpti_add_customer_approval_statuses' );
     function wcpti_isWooCommerceActivated() {
         if ( is_multisite() ) {
             // this plugin is network activated - Woo must be network activated
@@ -344,13 +393,12 @@ if ( function_exists( 'wcpti_fs' ) ) {
 
     function wcpti_show_upgrade_now_notice(  $params = array()  ) {
         $message = ( isset( $params['message'] ) ? $params['message'] : '' );
-        $upgrade_url = admin_url( 'admin.php?page=wcpti-menu-pricing' );
         echo '<span class="wcpti-upgrade-inline" style="display:inline-flex;align-items:center;gap:6px;color:#646970;font-style:italic;">';
         echo '<span class="dashicons dashicons-lock" style="font-size:14px;width:14px;height:14px;color:#a7aaad;"></span>';
         if ( $message ) {
             echo esc_html( $message ) . ' ';
         }
-        echo '<a href="' . esc_url( $upgrade_url ) . '" style="font-style:normal;">' . esc_html__( 'Upgrade to Pro →', 'gyta-buyback' ) . '</a>';
+        echo '<a href="' . esc_url( wcpti_upgrade_url() ) . '" style="font-style:normal;">' . esc_html( wcpti_upgrade_cta_text() ) . '</a>';
         echo '</span>';
     }
 
@@ -362,6 +410,7 @@ if ( function_exists( 'wcpti_fs' ) ) {
     if ( wcpti_isWooCommerceActivated() ) {
         require_once __DIR__ . '/includes/mode.php';
         require_once __DIR__ . '/includes/product_meta.php';
+        require_once __DIR__ . '/includes/quiz.php';
         require_once __DIR__ . '/includes/buttons.php';
         require_once __DIR__ . '/includes/cart.php';
         require_once __DIR__ . '/includes/payment_methods.php';
@@ -373,10 +422,21 @@ if ( function_exists( 'wcpti_fs' ) ) {
         require_once __DIR__ . '/includes/device_details.php';
         require_once __DIR__ . '/includes/requote.php';
         require_once __DIR__ . '/includes/status_timeline.php';
+        require_once __DIR__ . '/includes/quote_expiry.php';
+        require_once __DIR__ . '/includes/return-labels.php';
         require_once __DIR__ . '/includes/store_credit.php';
         require_once __DIR__ . '/includes/net_settlement.php';
         require_once __DIR__ . '/includes/net-blocks.php';
+        require_once __DIR__ . '/includes/net_reconciliation.php';
+        require_once __DIR__ . '/includes/vat_margin.php';
+        require_once __DIR__ . '/includes/resale.php';
+        require_once __DIR__ . '/includes/kits.php';
+        require_once __DIR__ . '/includes/qr_dropoff.php';
+        require_once __DIR__ . '/includes/comms/comms.php';
+        require_once __DIR__ . '/includes/account-tab.php';
         require_once __DIR__ . '/includes/reports.php';
+        require_once __DIR__ . '/includes/onboarding.php';
+        require_once __DIR__ . '/includes/design.php';
         // https://jilt.com/blog/woocommerce-custom-order-status-2/
         // Add to list of WC Order statuses
         /*
@@ -421,6 +481,18 @@ if ( function_exists( 'wcpti_fs' ) ) {
                             $admin_email = get_option( 'admin_email' );
                             $approval = ( isset( $_REQUEST['approval'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['approval'] ) ) : '' );
                             if ( $approval === 'true' ) {
+                                /**
+                                 * Last-gate veto before a customer approval is accepted.
+                                 * Quote expiry (includes/quote_expiry.php) hooks this to
+                                 * refuse approvals on lapsed offers; the callback is
+                                 * responsible for messaging (wc_add_notice / admin email).
+                                 *
+                                 * @param bool     $can_approve Whether to accept the approval.
+                                 * @param WC_Order $orderObj    The order being approved.
+                                 */
+                                if ( !apply_filters( 'wcpti_customer_can_approve', true, $orderObj ) ) {
+                                    return;
+                                }
                                 $orderObj->update_status( 'wc-cust-approved' );
                                 wp_mail( $admin_email, sprintf( 
                                     /* translators: %d: order ID */
@@ -444,28 +516,22 @@ if ( function_exists( 'wcpti_fs' ) ) {
                                     $order_id,
                                     $orderObj->get_edit_order_url()
                                  ) );
+                                /**
+                                 * The customer declined the offer (initial or re-quoted).
+                                 * Return-label automation (includes/return-labels.php)
+                                 * hooks this to mail the device back.
+                                 *
+                                 * @param WC_Order $orderObj The declined order.
+                                 */
+                                do_action( 'wcpti_offer_declined', $orderObj );
                             }
                         }
                     }
                 }
             }
 
-            function wcpti_add_customer_approval_statuses(  $order_statuses  ) {
-                $new_order_statuses = array();
-                // add new order status after processing
-                foreach ( $order_statuses as $key => $status ) {
-                    $new_order_statuses[$key] = $status;
-                    if ( 'wc-processing' === $key ) {
-                        $new_order_statuses['wc-wait-cust-app'] = __( 'Waiting for customer approval', 'gyta-buyback' );
-                        $new_order_statuses['wc-cust-approved'] = __( 'Customer approved', 'gyta-buyback' );
-                        $new_order_statuses['wc-cust-disapproved'] = __( 'Customer disapproved', 'gyta-buyback' );
-                    }
-                }
-                return $new_order_statuses;
-            }
-
-            add_filter( 'wc_order_statuses', 'wcpti_add_customer_approval_statuses' );
         }
+        // (approval workflow gate ends above; status REGISTRATION is unconditional)
         // https://stackoverflow.com/questions/46102428/get-orders-shipping-items-details-in-woocommerce-3
         function isLocalPickup(  $orderObj  ) {
             foreach ( $orderObj->get_items( 'shipping' ) as $item_id => $item ) {
@@ -490,22 +556,75 @@ if ( function_exists( 'wcpti_fs' ) ) {
          * Start: Override Templates as needed
          **/
         // https://pluginrepublic.com/override-woocommerce-template-plugin/
-        function wcpti_template_override(  $template, $template_name, $template_path  ) {
-            $basename = basename( $template );
-            if ( $basename == 'customer-on-hold-order.php' ) {
-                $template = dirname( __FILE__ ) . '/templates/emails/' . 'customer-on-hold-order.php';
+        /**
+         * Swap two CORE order emails for trade-in-aware versions.
+         *
+         * Deliberately narrow, because this filter is sitewide and the previous
+         * implementation was not:
+         *   - it matched on basename(), so ANY template with that filename was
+         *     caught, and it fired for EVERY order — including ordinary
+         *     purchases on a Dual-mode store, whose customers then received
+         *     trade-in wording;
+         *   - it ran after the theme lookup and replaced the result
+         *     unconditionally, silently destroying a theme's own override;
+         *   - it also replaced email-order-details.php with a stale WooCommerce
+         *     3.7 copy that had NO customization at all, which broke the WC 10.x
+         *     `email_improvements` layout for every email on the site. That fork
+         *     is deleted.
+         *
+         * Now: only the two emails we actually customize, only on trade-in
+         * orders, and only when the theme has not already overridden them.
+         *
+         * @param string $template      Resolved template path.
+         * @param string $template_name Relative template name.
+         * @param string $template_path Theme template dir.
+         * @return string
+         */
+        /**
+         * Swap WooCommerce's on-hold / completed order email for our trade-in
+         * wording — but only for trade-in orders, and never over a theme.
+         *
+         * Hooked to `wc_get_template`, NOT `woocommerce_locate_template`, for
+         * two reasons that both matter:
+         *
+         *  1. Only wc_get_template receives $args, which is where WooCommerce
+         *     actually puts the order. There is no global $order during email
+         *     rendering — wc_get_template extract()s the order into its own
+         *     local scope, and it does so AFTER wc_locate_template has already
+         *     run. A guard on `global $order` is therefore always false, and
+         *     every trade-in customer gets WooCommerce's stock "on hold until
+         *     we can confirm your payment" copy — the exact inversion this
+         *     override exists to prevent.
+         *  2. wc_locate_template's result is cached in the object cache per
+         *     template name. A per-ORDER decision made at that layer would be
+         *     computed once and then reused for every other order in the same
+         *     request, so a batch of emails would all inherit whatever the
+         *     first order happened to be.
+         *
+         * @param string $template      Already-located absolute path.
+         * @param string $template_name Relative template name.
+         * @param array  $args          Template args — contains 'order'.
+         * @return string
+         */
+        function wcpti_template_override(  $template, $template_name, $args = array()  ) {
+            $ours = array('emails/customer-on-hold-order.php', 'emails/customer-completed-order.php');
+            if ( !in_array( $template_name, $ours, true ) ) {
+                return $template;
             }
-            if ( $basename == 'customer-completed-order.php' ) {
-                $template = dirname( __FILE__ ) . '/templates/emails/' . 'customer-completed-order.php';
+            // A theme override already won — never stomp it.
+            if ( function_exists( 'WC' ) && $template !== WC()->plugin_path() . '/templates/' . $template_name ) {
+                return $template;
             }
-            if ( $basename == 'email-order-details.php' ) {
-                $template = dirname( __FILE__ ) . '/templates/emails/' . 'email-order-details.php';
+            $order = ( is_array( $args ) && isset( $args['order'] ) ? $args['order'] : null );
+            if ( !$order instanceof WC_Order || !function_exists( 'wcpti_order_is_tradein' ) || !wcpti_order_is_tradein( $order ) ) {
+                return $template;
             }
-            return $template;
+            $candidate = dirname( __FILE__ ) . '/templates/' . $template_name;
+            return ( file_exists( $candidate ) ? $candidate : $template );
         }
 
         add_filter(
-            'woocommerce_locate_template',
+            'wc_get_template',
             'wcpti_template_override',
             10,
             3

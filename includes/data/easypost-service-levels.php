@@ -6,7 +6,7 @@
  * Returns an array of carrier.service => Display Label mappings.
  *
  * @package GytaBuyBack
- * @since 2.0.0
+ * @since 1.5.0
  * @see https://www.easypost.com/service-levels-and-parcels
  */
 

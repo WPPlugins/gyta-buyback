@@ -42,11 +42,18 @@ function wcpti_get_product_capability(  $product  ) {
  * @return int[]
  */
 function wcpti_tradein_category_ids() {
+    // Memoized: called once per product on archive/purchasability checks; the
+    // option can't change mid-request (settings saves render from a fresh one).
+    static $memo = null;
+    if ( null !== $memo ) {
+        return $memo;
+    }
     $ids = get_option( 'wcpti_settings_tradein_categories', array() );
     if ( !is_array( $ids ) ) {
         $ids = ( '' === $ids || null === $ids ? array() : array($ids) );
     }
-    return array_values( array_filter( array_map( 'absint', $ids ) ) );
+    $memo = array_values( array_filter( array_map( 'absint', $ids ) ) );
+    return $memo;
 }
 
 /** @return bool Whether trade-in-category devices are also offered for sale. */
@@ -228,7 +235,7 @@ function wcpti_render_product_capability_field() {
     // Free plan: show the same selector disabled, with a Pro upsell, so the
     // feature is discoverable rather than silently absent. (The disabled control
     // submits nothing, and the save handler is premium-gated separately.)
-    $upgrade = ' <span class="wcpti-pro-badge">PRO</span> <a href="' . esc_url( admin_url( 'admin.php?page=wcpti-menu-pricing' ) ) . '" class="wcpti-pro-link">' . esc_html__( 'Upgrade to Pro →', 'gyta-buyback' ) . '</a>';
+    $upgrade = ' <span class="wcpti-pro-badge">PRO</span> <a href="' . esc_url( wcpti_upgrade_url() ) . '" class="wcpti-pro-link">' . esc_html( wcpti_upgrade_cta_text() ) . '</a>';
     woocommerce_wp_select( array(
         'id'                => '_wcpti_product_capability',
         'label'             => __( 'Gyta: Buy / Trade-in', 'gyta-buyback' ),

@@ -27,9 +27,20 @@
 		wcpti_settings_net_return_label_mode:      ['net'],
 		wcpti_settings_net_return_days:            ['net'],
 		wcpti_settings_net_selector_placement:     ['net'],
+		wcpti_settings_net_selector_on_product:    ['net'],
+		wcpti_settings_quiz_enabled:               ['buyback', 'dual', 'net'],
+		wcpti_settings_quiz_questions:             ['buyback', 'dual', 'net'],
 		wcpti_settings_net_tradein_label:          ['net'],
-		wcpti_settings_net_excess_handling:        ['net']
+		wcpti_settings_net_excess_handling:        ['net'],
+		wcpti_settings_net_reconcile_higher:       ['net'],
+		wcpti_settings_kit_enabled:                ['buyback', 'dual'],
+		wcpti_settings_kit_inbound_label:          ['buyback', 'dual'],
+		wcpti_settings_kit_weight_oz:              ['buyback', 'dual'],
+		wcpti_settings_kit_reminder_days:          ['buyback', 'dual']
 	};
+
+	// Human-readable flow names for the badges.
+	var FLOW_LABELS = { buyback: 'Buyback', dual: 'Dual', net: 'Net' };
 
 	$(function () {
 		if ($.fn.wpColorPicker) {
@@ -39,10 +50,28 @@
 		// Enhance the trade-in categories multiselect (WooCommerce select2), if loaded.
 		$(document.body).trigger('wc-enhanced-select-init');
 
+		// Design tab: highlight the selected style card.
+		$(document).on('change', '.wcpti-style-picker input[type="radio"]', function () {
+			$('.wcpti-style-option').removeClass('is-selected');
+			$(this).closest('.wcpti-style-option').addClass('is-selected');
+		});
+
 		var $mode = $('#wcpti_settings_store_mode');
 		if (!$mode.length) {
 			return;
 		}
+
+		// Tag every flow-scoped setting with its flow(s) so it's obvious which
+		// switch governs it. Global (untagged) settings apply to all flows.
+		$.each(FIELD_MODES, function (id, modes) {
+			var $label = $('#' + id).closest('tr').find('th label').first();
+			if (!$label.length || $label.find('.wcpti-flow-badge').length) {
+				return;
+			}
+			$.each(modes, function (i, m) {
+				$label.append(' <span class="wcpti-flow-badge wcpti-flow-' + m + '">' + (FLOW_LABELS[m] || m) + '</span>');
+			});
+		});
 
 		// Free plan: lock the premium modes in the dropdown. Note wcptiAdmin.isPremium
 		// arrives as a STRING ("0"/"1") from wp_localize_script, so a bare

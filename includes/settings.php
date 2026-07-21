@@ -20,9 +20,53 @@ function wcpti_settings_lock(  array $field  ) {
     $field['custom_attributes'] = ( isset( $field['custom_attributes'] ) ? $field['custom_attributes'] : array() );
     $field['custom_attributes']['disabled'] = 'disabled';
     $field['class'] = trim( (( isset( $field['class'] ) ? $field['class'] : '' )) . ' wcpti-locked' );
-    $link = '<a href="' . esc_url( admin_url( 'admin.php?page=wcpti-menu-pricing' ) ) . '" class="wcpti-pro-link">' . esc_html__( 'Upgrade to Pro →', 'gyta-buyback' ) . '</a>';
+    $link = '<a href="' . esc_url( wcpti_upgrade_url() ) . '" class="wcpti-pro-link">' . esc_html( wcpti_upgrade_cta_text() ) . '</a>';
     $field['desc'] = (( isset( $field['desc'] ) ? $field['desc'] : '' )) . ' <span class="wcpti-pro-badge">PRO</span> ' . $link;
     return $field;
+}
+
+/**
+ * Renderer for the custom 'info' settings field type — WooCommerce has no
+ * built-in one, so without this the row (used for the free-plan VPFI upsell
+ * notice) silently rendered nothing.
+ *
+ * @param array $field Field definition ('text' key holds the HTML).
+ */
+add_action( 'woocommerce_admin_field_info', 'wcpti_render_info_field' );
+function wcpti_render_info_field(  $field  ) {
+    ?>
+	<tr class="wcpti-info-row" valign="top">
+		<th scope="row" class="titledesc"></th>
+		<td class="forminp"><?php 
+    echo wp_kses_post( ( isset( $field['text'] ) ? $field['text'] : '' ) );
+    ?></td>
+	</tr>
+	<?php 
+}
+
+/**
+ * Server-side guard for the Store Mode option: on the free plan the premium
+ * modes must never persist (the JS disables the options; this stops form
+ * tampering). Stores 'buyback' and flags the block so the dashboard can show a
+ * trial CTA notice after save.
+ *
+ * @param mixed  $value     Sanitized value about to be saved.
+ * @param array  $option    Option definition.
+ * @param mixed  $raw_value Raw submitted value.
+ * @return mixed
+ */
+add_filter(
+    'woocommerce_admin_settings_sanitize_option_wcpti_settings_store_mode',
+    'wcpti_sanitize_store_mode',
+    10,
+    3
+);
+function wcpti_sanitize_store_mode(  $value, $option, $raw_value  ) {
+    if ( in_array( $value, array('dual', 'net'), true ) && function_exists( 'wcpti_fs' ) && wcpti_fs()->is_free_plan() ) {
+        set_transient( 'wcpti_store_mode_blocked', $value, 60 );
+        return 'buyback';
+    }
+    return $value;
 }
 
 /**
@@ -182,8 +226,9 @@ class WCPTI_Settings_Tab {
             __( 'How your store behaves: Buyback only, Dual (buy + trade-in), or Net (trade in toward a purchase). %s', 'gyta-buyback' ),
             '<a href="https://docs.gytabuyback.com/features/store-modes/" target="_blank" rel="noopener">' . esc_html__( 'Learn about store modes →', 'gyta-buyback' ) . '</a>'
          );
+        $store_mode_desc .= '<br><span class="wcpti-flow-hint">' . esc_html__( 'This is the global switch. Below, each flow-specific setting is tagged with its flow — and only the selected flow\'s settings are shown.', 'gyta-buyback' ) . '</span>';
         if ( !$is_premium ) {
-            $store_mode_desc .= ' <span class="wcpti-pro-badge">PRO</span> <a href="' . esc_url( admin_url( 'admin.php?page=wcpti-menu-pricing' ) ) . '" class="wcpti-pro-link">' . esc_html__( 'Upgrade to Pro →', 'gyta-buyback' ) . '</a>';
+            $store_mode_desc .= ' <span class="wcpti-pro-badge">PRO</span> ' . esc_html__( 'Dual and Net modes are Pro features.', 'gyta-buyback' ) . ' <a href="' . esc_url( wcpti_upgrade_url() ) . '" class="wcpti-pro-link">' . esc_html( wcpti_upgrade_cta_text() ) . '</a>';
         }
         $settings[] = array(
             'name'     => __( 'Store Mode', 'gyta-buyback' ),
@@ -328,6 +373,35 @@ class WCPTI_Settings_Tab {
             'id'      => 'wcpti_settings_device_imei_required',
             'default' => 'no',
         ) );
+        // ── Condition-quiz pricing (all modes) ──────────────
+        $settings[] = wcpti_settings_lock( array(
+            'name'     => __( 'Condition quiz pricing', 'gyta-buyback' ),
+            'type'     => 'checkbox',
+            'desc'     => __( 'Ask assessment questions and price from your base price with % adjustments — instead of one variation per condition.', 'gyta-buyback' ),
+            'desc_tip' => __( 'The product (or variation) price becomes the "perfect condition" base; each answer adjusts it by a percentage. Existing variation-priced stores are untouched until you enable this.', 'gyta-buyback' ),
+            'id'       => 'wcpti_settings_quiz_enabled',
+            'default'  => 'no',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'        => __( 'Quiz questions', 'gyta-buyback' ),
+            'type'        => 'textarea',
+            'desc'        => __( 'One question per line: Question | Answer: percent | Answer: percent. Negative percentages reduce the offer.', 'gyta-buyback' ),
+            'id'          => 'wcpti_settings_quiz_questions',
+            'css'         => 'min-height:90px;',
+            'placeholder' => "Does it power on? | Yes: 0 | No: -40\nScreen condition | Perfect: 0 | Scratched: -15 | Cracked: -35",
+            'default'     => '',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'              => __( 'Quote lock (days)', 'gyta-buyback' ),
+            'type'              => 'number',
+            'desc'              => __( 'Honor the quoted price for this many days — shown to the customer and enforced at approval. 0 disables.', 'gyta-buyback' ),
+            'id'                => 'wcpti_settings_quote_expiry_days',
+            'default'           => '0',
+            'custom_attributes' => array(
+                'min'  => '0',
+                'step' => '1',
+            ),
+        ) );
         // ── Store credit payout ──────────────
         $settings[] = wcpti_settings_lock( array(
             'name'              => __( 'Store credit bonus (%)', 'gyta-buyback' ),
@@ -385,6 +459,13 @@ class WCPTI_Settings_Tab {
             'default' => 'both',
         ) );
         $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Net: show selector on product pages', 'gyta-buyback' ),
+            'type'    => 'checkbox',
+            'desc'    => __( 'Also show the trade-in picker on single product pages — the customer picks their old device while viewing the new one, and the credit follows them to the cart.', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_net_selector_on_product',
+            'default' => 'no',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
             'name'        => __( 'Net: trade-in selector label', 'gyta-buyback' ),
             'type'        => 'text',
             'desc'        => __( 'Headline for the trade-in selector.', 'gyta-buyback' ),
@@ -403,6 +484,40 @@ class WCPTI_Settings_Tab {
             'id'      => 'wcpti_settings_net_excess_handling',
             'default' => 'coupon',
         ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Net: when the device grades HIGHER at inspection', 'gyta-buyback' ),
+            'type'    => 'select',
+            'options' => array(
+                'coupon' => __( 'Store-credit coupon for the difference (emailed automatically)', 'gyta-buyback' ),
+                'manual' => __( 'Just note it on the order — I\'ll settle it manually', 'gyta-buyback' ),
+            ),
+            'desc'    => __( 'Used by the Reconcile panel on the order screen. A LOWER grade always creates a payment-link invoice for the difference.', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_net_reconcile_higher',
+            'default' => 'coupon',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'VAT margin scheme', 'gyta-buyback' ),
+            'type'    => 'checkbox',
+            'desc'    => __( 'Flag second-hand goods sold under the VAT margin scheme (adds a note to checkout, emails, and exports — tax calculation is untouched)', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_vat_margin_enabled',
+            'default' => 'no',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Margin-scheme categories', 'gyta-buyback' ),
+            'type'    => 'multiselect',
+            'class'   => 'wc-enhanced-select',
+            'css'     => 'min-width:300px;',
+            'options' => wcpti_product_cat_options(),
+            'desc'    => __( 'Every product in these categories is treated as margin-scheme (per-product checkbox also available on the product edit screen).', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_vat_margin_categories',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'        => __( 'Margin-scheme note', 'gyta-buyback' ),
+            'type'        => 'textarea',
+            'desc'        => __( 'Shown to customers on margin-scheme orders. Leave empty for the default wording.', 'gyta-buyback' ),
+            'id'          => 'wcpti_settings_vat_margin_note',
+            'placeholder' => __( 'Margin scheme — used goods. VAT is not shown separately and cannot be deducted (Art. 313 ff. EU VAT Directive / VAT margin scheme for second-hand goods).', 'gyta-buyback' ),
+        ) );
         $settings[] = array(
             'type' => 'sectionend',
             'id'   => 'wcpti_settings_tab_section_2_end',
@@ -414,12 +529,11 @@ class WCPTI_Settings_Tab {
             'id'   => 'wcpti_settings_tab_variable_product_options',
         );
         // Free plan: show grayed-out disabled fields with upgrade prompt
-        $upgrade_url = admin_url( 'admin.php?page=wcpti-menu-pricing' );
         $upgrade_desc = sprintf(
             '<span style="color:#a7aaad;"><span class="dashicons dashicons-lock" style="font-size:14px;width:14px;height:14px;vertical-align:text-bottom;"></span> %s <a href="%s">%s</a></span>',
             esc_html__( 'Simplify your product editing workflow.', 'gyta-buyback' ),
-            esc_url( $upgrade_url ),
-            esc_html__( 'Upgrade to Pro →', 'gyta-buyback' )
+            esc_url( wcpti_upgrade_url() ),
+            esc_html( wcpti_upgrade_cta_text() )
         );
         $disabled_fields = array(
             array(
@@ -455,6 +569,7 @@ class WCPTI_Settings_Tab {
                 'desc'              => '<span style="color:#a7aaad;">' . esc_html( $field['desc'] ) . '</span>',
                 'id'                => 'wcpti_settings_vpfi_disabled_' . sanitize_key( $field['key'] ),
                 'default'           => 'no',
+                'is_option'         => false,
                 'custom_attributes' => array(
                     'disabled' => 'disabled',
                 ),
@@ -487,7 +602,7 @@ class WCPTI_Settings_Tab {
         */
         $settings[] = array(
             'name' => __( 'API Key', 'gyta-buyback' ),
-            'type' => 'text',
+            'type' => 'password',
             'desc' => __( 'In your EasyPost account, click on your account name in the left navigation and go to "API Keys"', 'gyta-buyback' ),
             'id'   => 'wcpti_settings_easypost_api_key',
         );
@@ -498,14 +613,19 @@ class WCPTI_Settings_Tab {
         $settings[] = array(
             'name' => __( 'Webhooks', 'gyta-buyback' ),
             'type' => 'title',
-            'desc' => sprintf( __( 'Receive real-time tracking updates from EasyPost. Add this URL as a webhook in your <a href="https://www.easypost.com/account/webhooks" target="_blank">EasyPost Dashboard</a>: <code>%s</code>', 'gyta-buyback' ), esc_url( rest_url( 'wcpti/v1/easypost-webhook' ) ) ),
+            'desc' => sprintf( 
+                /* translators: %s: the plugin's EasyPost webhook URL */
+                __( 'Receive real-time tracking updates from EasyPost. Add this URL as a webhook in your <a href="https://www.easypost.com/account/webhooks" target="_blank">EasyPost Dashboard</a>: <code>%s</code>', 'gyta-buyback' ),
+                esc_url( rest_url( 'wcpti/v1/easypost-webhook' ) )
+             ),
             'id'   => 'wcpti_settings_tab_section_title_webhooks',
         );
         $settings[] = array(
-            'name' => __( 'Webhook Secret', 'gyta-buyback' ),
-            'type' => 'text',
-            'desc' => __( 'HMAC secret from your EasyPost webhook configuration. Leave blank to skip signature validation (not recommended for production).', 'gyta-buyback' ),
-            'id'   => 'wcpti_settings_easypost_webhook_secret',
+            'name'     => __( 'Webhook Secret (required)', 'gyta-buyback' ),
+            'type'     => 'text',
+            'desc'     => __( 'Paste this exact value into the "Secret" field of your EasyPost webhook. Generated automatically — you should not need to change it.', 'gyta-buyback' ),
+            'desc_tip' => __( 'Every webhook request must be signed with this secret. Tracking updates can complete an order and release a payout, so unsigned requests are rejected. If you clear this field a new secret is generated on the next page load and tracking updates stop arriving until EasyPost is updated to match.', 'gyta-buyback' ),
+            'id'       => 'wcpti_settings_easypost_webhook_secret',
         );
         $settings[] = array(
             'name'    => __( 'Auto-Complete on Delivery', 'gyta-buyback' ),
@@ -531,6 +651,49 @@ class WCPTI_Settings_Tab {
             'desc'    => __( 'Selected your preferred shipping service.  If it is unavailable, the system will choose the least expensive available rate for you.', 'gyta-buyback' ),
             'id'      => 'wcpti_settings_easypost_compound_carrier_service',
         );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Return label on decline', 'gyta-buyback' ),
+            'type'    => 'checkbox',
+            'desc'    => __( 'When a customer declines an offer for a device you already received, automatically buy a store-to-customer return label and email them the tracking.', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_return_label_on_decline',
+            'default' => 'no',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Shipping kits', 'gyta-buyback' ),
+            'type'    => 'checkbox',
+            'desc'    => __( 'Send customers an empty prepaid shipping kit first (box + label), instead of asking them to pack and print. The device label is bought when you mark the kit sent.', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_kit_enabled',
+            'default' => 'no',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Kit: return label delivery', 'gyta-buyback' ),
+            'type'    => 'select',
+            'options' => array(
+                'in_box' => __( 'Printed in the box — I print it and pack it with the kit', 'gyta-buyback' ),
+                'email'  => __( 'Emailed — the customer gets the label link when the kit ships', 'gyta-buyback' ),
+            ),
+            'id'      => 'wcpti_settings_kit_inbound_label',
+            'default' => 'in_box',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'              => __( 'Kit weight (oz)', 'gyta-buyback' ),
+            'type'              => 'number',
+            'desc'              => __( 'Weight of the empty kit box for the outbound label. Kits are never insured.', 'gyta-buyback' ),
+            'id'                => 'wcpti_settings_kit_weight_oz',
+            'default'           => '16',
+            'custom_attributes' => array(
+                'min'  => '1',
+                'step' => '1',
+            ),
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'     => __( 'QR drop-off codes', 'gyta-buyback' ),
+            'type'     => 'checkbox',
+            'desc'     => __( 'Also generate a QR code with each inbound label — customers show it at the carrier counter instead of printing.', 'gyta-buyback' ),
+            'desc_tip' => __( 'EasyPost issues QR codes for USPS, CanadaPost, Evri and UPS only. If you have not pinned a Carrier/Service above, the cheapest QR-capable carrier is chosen automatically so customers always get a code — otherwise the cheapest rate is often one that cannot produce one. The printed label always remains available, and if a QR code cannot be issued the reason is added to the order notes.', 'gyta-buyback' ),
+            'id'       => 'wcpti_settings_easypost_qr_dropoff',
+            'default'  => 'no',
+        ) );
         $settings[] = array(
             'name'     => __( 'Skip Easypost Address Validation', 'gyta-buyback' ),
             'type'     => 'checkbox',
@@ -620,7 +783,184 @@ class WCPTI_Settings_Tab {
         );
         $settings[] = array(
             'type' => 'sectionend',
-            'id'   => 'wcpti_settings_tab_section_title_email_options',
+            'id'   => 'wcpti_settings_tab_section_email_options_end',
+        );
+        // ── Notifications (Pro) — SMS + follow-up automation ──
+        $settings[] = array(
+            'name' => __( 'Notifications', 'gyta-buyback' ),
+            'type' => 'title',
+            'desc' => __( 'Automatic follow-ups and SMS updates. The email content itself is edited under WooCommerce → Settings → Emails.', 'gyta-buyback' ),
+            'id'   => 'wcpti_settings_tab_section_title_notifications',
+        );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Abandoned-quote email', 'gyta-buyback' ),
+            'type'    => 'checkbox',
+            'desc'    => __( 'Send ONE follow-up when someone gets a trade-in quote but doesn\'t check out (logged-in customers, or guests who typed their email at checkout)', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_abandoned_quote_enabled',
+            'default' => 'no',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'              => __( 'Send after (hours)', 'gyta-buyback' ),
+            'type'              => 'number',
+            'id'                => 'wcpti_settings_abandoned_quote_hours',
+            'default'           => '4',
+            'custom_attributes' => array(
+                'min'  => '1',
+                'step' => '1',
+            ),
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'              => __( 'Kit reminder after (days)', 'gyta-buyback' ),
+            'type'              => 'number',
+            'desc'              => __( 'Days after the shipping kit is delivered before reminding the customer to send their device.', 'gyta-buyback' ),
+            'id'                => 'wcpti_settings_kit_reminder_days',
+            'default'           => '3',
+            'custom_attributes' => array(
+                'min'  => '1',
+                'step' => '1',
+            ),
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name' => __( 'Twilio Account SID', 'gyta-buyback' ),
+            'type' => 'text',
+            'desc' => __( 'From your Twilio console. Leave empty to disable SMS.', 'gyta-buyback' ),
+            'id'   => 'wcpti_settings_twilio_sid',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name' => __( 'Twilio Auth Token', 'gyta-buyback' ),
+            'type' => 'password',
+            'id'   => 'wcpti_settings_twilio_token',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'        => __( 'Twilio From number', 'gyta-buyback' ),
+            'type'        => 'text',
+            'placeholder' => '+15551234567',
+            'id'          => 'wcpti_settings_twilio_from',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'SMS: label / kit ready', 'gyta-buyback' ),
+            'type'    => 'checkbox',
+            'desc'    => __( 'Text the customer when their prepaid label (or shipping kit) is ready', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_sms_on_label',
+            'default' => 'no',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'SMS: device received', 'gyta-buyback' ),
+            'type'    => 'checkbox',
+            'desc'    => __( 'Text the customer when their device arrives at your store', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_sms_on_received',
+            'default' => 'no',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'SMS: payment sent', 'gyta-buyback' ),
+            'type'    => 'checkbox',
+            'desc'    => __( 'Text the customer when their payout goes out', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_sms_on_paid',
+            'default' => 'no',
+        ) );
+        $settings[] = array(
+            'type' => 'sectionend',
+            'id'   => 'wcpti_settings_tab_section_notifications_end',
+        );
+        // ── Design (customer-facing) — free; rendered on its own tab ──
+        $settings[] = array(
+            'name' => __( 'Design', 'gyta-buyback' ),
+            'type' => 'title',
+            'desc' => __( 'How Gyta Buyback looks to your customers. Pick a template and an accent color — that\'s it.', 'gyta-buyback' ),
+            'id'   => 'wcpti_settings_tab_section_title_design',
+        );
+        $settings[] = array(
+            'name' => __( 'Style template', 'gyta-buyback' ),
+            'type' => 'wcpti_style_picker',
+            'id'   => 'wcpti_settings_customer_style',
+        );
+        $settings[] = array(
+            'name'    => __( 'Accent color', 'gyta-buyback' ),
+            'type'    => 'text',
+            'class'   => 'wcpti-color-picker',
+            'desc'    => __( 'Used for buttons, credit amounts, and progress dots.', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_accent_color',
+            'default' => '#1f7a4d',
+        );
+        $settings[] = array(
+            'type' => 'sectionend',
+            'id'   => 'wcpti_settings_tab_section_design_end',
+        );
+        // ── Payouts (Pro) — rendered on the Payouts tab above the queue ──
+        $settings[] = array(
+            'name' => __( 'Payout providers', 'gyta-buyback' ),
+            'type' => 'title',
+            'desc' => __( 'Send trade-in payouts automatically. PayPal pays orders whose customers chose PayPal at checkout; Wise pays UK Bank Transfer orders from your Wise balance.', 'gyta-buyback' ),
+            'id'   => 'wcpti_settings_tab_section_title_payouts_options',
+        );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'PayPal Payouts', 'gyta-buyback' ),
+            'type'    => 'checkbox',
+            'desc'    => __( 'Enable sending payouts through the PayPal Payouts API', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_paypal_payouts_enabled',
+            'default' => 'no',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name' => __( 'PayPal Client ID', 'gyta-buyback' ),
+            'type' => 'text',
+            'desc' => __( 'From your REST app on developer.paypal.com (the app needs "Payouts" enabled).', 'gyta-buyback' ),
+            'id'   => 'wcpti_settings_paypal_client_id',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name' => __( 'PayPal Client Secret', 'gyta-buyback' ),
+            'type' => 'password',
+            'id'   => 'wcpti_settings_paypal_client_secret',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'PayPal sandbox mode', 'gyta-buyback' ),
+            'type'    => 'checkbox',
+            'desc'    => __( 'Use the sandbox (test) environment. Turn off to send real money.', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_paypal_sandbox',
+            'default' => 'yes',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Wise', 'gyta-buyback' ),
+            'type'    => 'checkbox',
+            'desc'    => __( 'Enable sending UK Bank Transfer payouts from your Wise balance', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_wise_enabled',
+            'default' => 'no',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name' => __( 'Wise API token', 'gyta-buyback' ),
+            'type' => 'password',
+            'desc' => __( 'A full-access personal API token from your Wise business account.', 'gyta-buyback' ),
+            'id'   => 'wcpti_settings_wise_api_token',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name' => __( 'Wise profile ID', 'gyta-buyback' ),
+            'type' => 'text',
+            'desc' => __( 'Your Wise business profile ID (Settings → Business profile in Wise).', 'gyta-buyback' ),
+            'id'   => 'wcpti_settings_wise_profile_id',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Wise sandbox mode', 'gyta-buyback' ),
+            'type'    => 'checkbox',
+            'desc'    => __( 'Use the sandbox (test) environment. Turn off to send real money.', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_wise_sandbox',
+            'default' => 'yes',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Send automatically on completion', 'gyta-buyback' ),
+            'type'    => 'checkbox',
+            'desc'    => __( 'Queue the payout as soon as an order is marked Completed. Off = you send from the queue below or the order screen.', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_payouts_send_on_complete',
+            'default' => 'no',
+        ) );
+        $settings[] = wcpti_settings_lock( array(
+            'name'    => __( 'Complete order when paid', 'gyta-buyback' ),
+            'type'    => 'checkbox',
+            'desc'    => __( 'Mark the order Completed once the provider confirms the money was sent.', 'gyta-buyback' ),
+            'id'      => 'wcpti_settings_payouts_complete_on_success',
+            'default' => 'yes',
+        ) );
+        $settings[] = array(
+            'type' => 'sectionend',
+            'id'   => 'wcpti_settings_tab_section_payouts_end',
         );
         return apply_filters( 'wcpti_settings_tab_settings', $settings );
     }

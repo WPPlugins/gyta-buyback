@@ -16,7 +16,12 @@
  * @since   2.0.0
  */
 
-if ( ! defined( 'ABSPATH' ) || ! defined( 'WP_CLI' ) ) {
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+// Nothing here is useful outside WP-CLI; bail rather than define the command.
+if ( ! defined( 'WP_CLI' ) ) {
     return;
 }
 

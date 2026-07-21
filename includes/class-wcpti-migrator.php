@@ -7,7 +7,7 @@
  * and never delete user data.
  *
  * @package GytaBuyBack
- * @since 2.0.0
+ * @since 1.5.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

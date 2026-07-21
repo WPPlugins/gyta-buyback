@@ -1,0 +1,18 @@
+{
+    "translation-revision-date": "2026-06-09T21:40:41+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/js\/block-payment-methods.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "ja",
+                "plural-forms": "nplurals=1; plural=0;"
+            },
+            "Please fill in: ": [
+                "\u6b21\u306e\u9805\u76ee\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044: "
+            ]
+        }
+    }
+}

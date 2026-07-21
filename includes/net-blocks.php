@@ -50,26 +50,54 @@ function wcpti_net_blocks_register() {
 	}
 }
 
-/** @return array Cart extension data: the currently applied trade-in (or null). */
+/** @return array Cart extension data: every applied trade-in item (multi-item). */
 function wcpti_net_blocks_cart_data() {
-	$applied = function_exists( 'wcpti_net_get_applied' ) ? wcpti_net_get_applied() : null;
-	if ( empty( $applied['quote'] ) ) {
-		return array( 'applied' => null );
+	$items = function_exists( 'wcpti_net_get_items' ) ? wcpti_net_get_items() : array();
+	$out   = array();
+	foreach ( $items as $it ) {
+		$out[] = array(
+			'id'        => isset( $it['id'] ) ? (string) $it['id'] : '',
+			'quote'     => (float) ( isset( $it['quote'] ) ? $it['quote'] : 0 ),
+			'label'     => isset( $it['label'] ) ? (string) $it['label'] : '',
+			'condition' => isset( $it['condition'] ) ? (string) $it['condition'] : '',
+		);
 	}
 	return array(
-		'applied' => array(
-			'quote'     => (float) $applied['quote'],
-			'label'     => isset( $applied['label'] ) ? (string) $applied['label'] : '',
-			'condition' => isset( $applied['condition'] ) ? (string) $applied['condition'] : '',
+		'items' => $out,
+		'total' => function_exists( 'wcpti_net_total_quote' ) ? (float) wcpti_net_total_quote() : 0.0,
+		// Back-compat single-item view for any cached block JS.
+		'applied' => empty( $out ) ? null : array(
+			'quote'     => function_exists( 'wcpti_net_total_quote' ) ? (float) wcpti_net_total_quote() : $out[0]['quote'],
+			'label'     => $out[0]['label'],
+			'condition' => $out[0]['condition'],
 		),
 	);
 }
 
 /** @return array Schema for the cart extension data. */
 function wcpti_net_blocks_cart_schema() {
+	$item_props = array(
+		'id'        => array( 'type' => 'string', 'context' => array( 'view', 'edit' ), 'readonly' => true ),
+		'quote'     => array( 'type' => 'number', 'context' => array( 'view', 'edit' ), 'readonly' => true ),
+		'label'     => array( 'type' => 'string', 'context' => array( 'view', 'edit' ), 'readonly' => true ),
+		'condition' => array( 'type' => 'string', 'context' => array( 'view', 'edit' ), 'readonly' => true ),
+	);
 	return array(
+		'items' => array(
+			'description' => __( 'Applied trade-in items.', 'gyta-buyback' ),
+			'type'        => 'array',
+			'readonly'    => true,
+			'context'     => array( 'view', 'edit' ),
+			'items'       => array( 'type' => 'object', 'properties' => $item_props ),
+		),
+		'total' => array(
+			'description' => __( 'Total trade-in credit.', 'gyta-buyback' ),
+			'type'        => 'number',
+			'readonly'    => true,
+			'context'     => array( 'view', 'edit' ),
+		),
 		'applied' => array(
-			'description' => __( 'Applied trade-in credit.', 'gyta-buyback' ),
+			'description' => __( 'Applied trade-in credit (aggregate, back-compat).', 'gyta-buyback' ),
 			'type'        => array( 'object', 'null' ),
 			'readonly'    => true,
 			'context'     => array( 'view', 'edit' ),
@@ -93,14 +121,20 @@ function wcpti_net_blocks_update( $data ) {
 	}
 	$action = isset( $data['action'] ) ? sanitize_text_field( $data['action'] ) : '';
 	if ( 'remove' === $action ) {
-		wcpti_net_remove_credit();
+		$item_id = isset( $data['item_id'] ) ? sanitize_text_field( $data['item_id'] ) : '';
+		wcpti_net_remove_credit( $item_id );
 		return;
 	}
 	if ( 'apply' === $action ) {
-		$item = isset( $data['item'] ) ? sanitize_text_field( $data['item'] ) : '';
-		$imei = isset( $data['imei'] ) ? sanitize_text_field( $data['imei'] ) : '';
+		$item    = isset( $data['item'] ) ? sanitize_text_field( $data['item'] ) : '';
+		$imei    = isset( $data['imei'] ) ? sanitize_text_field( $data['imei'] ) : '';
+		$answers = isset( $data['answers'] ) && is_array( $data['answers'] ) ? $data['answers'] : array();
 		list( $pid, $vid ) = array_pad( explode( ':', $item ), 2, 0 );
-		wcpti_net_apply_credit( (int) $pid, (int) $vid, $imei );
+		$res = wcpti_net_apply_credit( (int) $pid, (int) $vid, $imei, $answers );
+		if ( is_wp_error( $res ) && class_exists( '\Automattic\WooCommerce\StoreApi\Exceptions\RouteException' ) ) {
+			// Surface as a 400 so extensionCartUpdate rejects and the block shows the message.
+			throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( esc_html( $res->get_error_code() ), esc_html( $res->get_error_message() ), 400 );
+		}
 	}
 }
 
@@ -134,6 +168,22 @@ function wcpti_net_blocks_enqueue() {
 			'active'  => true,
 			'cta'     => wcpti_net_cta_label(),
 			'catalog' => wcpti_net_tradeable_groups(),
+			// Quiz pricing: labels/keys for the radios; pcts are display-only —
+			// the server recomputes the quote from the submitted keys.
+			'quiz'    => array(
+				'enabled'   => function_exists( 'wcpti_quiz_enabled' ) && wcpti_quiz_enabled(),
+				'questions' => function_exists( 'wcpti_quiz_enabled' ) && wcpti_quiz_enabled() ? wcpti_quiz_questions() : array(),
+			),
+			'i18n'    => array(
+				'error' => __( 'Could not apply the trade-in credit. Please try again.', 'gyta-buyback' ),
+			),
 		)
 	);
+
+	// Load the bundled JSON translations for this block script — without
+	// this the languages/*-<md5>.json catalogues are never fetched and every
+	// wp.i18n __() string in the block renders in English.
+	if ( function_exists( 'wp_set_script_translations' ) ) {
+		wp_set_script_translations( 'wcpti-net-block', 'gyta-buyback', WCPTI_PLUGIN_DIR . 'languages' );
+	}
 }

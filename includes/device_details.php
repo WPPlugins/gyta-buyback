@@ -23,6 +23,74 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/*
+ * Line-item meta keys.
+ *
+ * These are STABLE, language-independent keys. Until 1.6.1 the details were
+ * stored under the *translated* label ("Condition", "IMEI / Serial", …), which
+ * meant the stored key changed with the site language — so a store that
+ * switched locale (or a report/CSV/export written in English) could no longer
+ * find the value it had just written. The human label is applied at display
+ * time instead, via woocommerce_order_item_display_meta_key below.
+ *
+ * They deliberately do NOT start with an underscore: WooCommerce treats
+ * "_"-prefixed item meta as hidden and would drop it from the order screen,
+ * emails and the customer's order view — the three places these belong.
+ */
+define( 'WCPTI_ITEM_META_CONDITION', 'wcpti_condition' );
+define( 'WCPTI_ITEM_META_IMEI', 'wcpti_imei' );
+define( 'WCPTI_ITEM_META_NOTES', 'wcpti_notes' );
+
+/** @return array<string,string> Stable meta key => translated display label. */
+function wcpti_item_meta_labels() {
+	return array(
+		WCPTI_ITEM_META_CONDITION => __( 'Condition', 'gyta-buyback' ),
+		WCPTI_ITEM_META_IMEI      => __( 'IMEI / Serial', 'gyta-buyback' ),
+		WCPTI_ITEM_META_NOTES     => __( 'Customer Notes', 'gyta-buyback' ),
+	);
+}
+
+// Show the friendly, translated label wherever WooCommerce renders item meta
+// (order screen, emails, thank-you page, My Account, packing slips).
+add_filter( 'woocommerce_order_item_display_meta_key', 'wcpti_item_display_meta_key', 10, 3 );
+function wcpti_item_display_meta_key( $display_key, $meta, $item ) {
+	$labels = wcpti_item_meta_labels();
+	$key    = is_object( $meta ) ? (string) $meta->key : '';
+	return isset( $labels[ $key ] ) ? $labels[ $key ] : $display_key;
+}
+
+/**
+ * Read one device detail off an order line item.
+ *
+ * Reads the stable key first, then falls back to the pre-1.6.1 translated keys
+ * (current locale, then English) so orders placed before the upgrade still
+ * render and still export.
+ *
+ * @param WC_Order_Item $item  Line item.
+ * @param string        $which 'condition' | 'imei' | 'notes'.
+ * @return string
+ */
+function wcpti_item_device_meta( $item, $which ) {
+	if ( ! $item instanceof WC_Order_Item ) {
+		return '';
+	}
+	$map = array(
+		'condition' => array( WCPTI_ITEM_META_CONDITION, __( 'Condition', 'gyta-buyback' ), 'Condition' ),
+		'imei'      => array( WCPTI_ITEM_META_IMEI, __( 'IMEI / Serial', 'gyta-buyback' ), 'IMEI / Serial' ),
+		'notes'     => array( WCPTI_ITEM_META_NOTES, __( 'Customer Notes', 'gyta-buyback' ), 'Customer Notes' ),
+	);
+	if ( ! isset( $map[ $which ] ) ) {
+		return '';
+	}
+	foreach ( $map[ $which ] as $key ) {
+		$val = (string) $item->get_meta( $key );
+		if ( '' !== $val ) {
+			return $val;
+		}
+	}
+	return '';
+}
+
 /** @return bool Is per-device capture on (premium + opt-in)? */
 function wcpti_device_details_enabled() {
 	return wcpti_fs()->can_use_premium_code__premium_only()
@@ -96,13 +164,17 @@ function wcpti_render_device_fields( $name_base, $values = array(), $heading = '
 	if ( '' !== $heading ) {
 		echo '<div class="wcpti-device-card__title" style="font-weight:600;margin-bottom:8px;">' . esc_html( $heading ) . '</div>';
 	}
-	echo '<p style="margin:0 0 8px;"><label style="display:block;font-size:13px;margin-bottom:3px;">' . esc_html__( 'Condition', 'gyta-buyback' ) . '</label>';
-	echo '<select name="' . esc_attr( $name_base ) . '[condition]" style="width:100%;">';
-	echo '<option value="">' . esc_html__( 'Select condition…', 'gyta-buyback' ) . '</option>';
-	foreach ( $conditions as $c ) {
-		echo '<option value="' . esc_attr( $c ) . '"' . selected( $cond, $c, false ) . '>' . esc_html( $c ) . '</option>';
+	// When the condition QUIZ prices the item, its snapshot is the condition
+	// record — hide the free-text condition select to avoid double-asking.
+	if ( ! function_exists( 'wcpti_quiz_enabled' ) || ! wcpti_quiz_enabled() ) {
+		echo '<p style="margin:0 0 8px;"><label style="display:block;font-size:13px;margin-bottom:3px;">' . esc_html__( 'Condition', 'gyta-buyback' ) . '</label>';
+		echo '<select name="' . esc_attr( $name_base ) . '[condition]" style="width:100%;">';
+		echo '<option value="">' . esc_html__( 'Select condition…', 'gyta-buyback' ) . '</option>';
+		foreach ( $conditions as $c ) {
+			echo '<option value="' . esc_attr( $c ) . '"' . selected( $cond, $c, false ) . '>' . esc_html( $c ) . '</option>';
+		}
+		echo '</select></p>';
 	}
-	echo '</select></p>';
 	echo '<p style="margin:0 0 8px;"><label style="display:block;font-size:13px;margin-bottom:3px;">' . esc_html__( 'IMEI / Serial', 'gyta-buyback' ) . ( $required ? ' *' : '' ) . '</label>';
 	echo '<input type="text" name="' . esc_attr( $name_base ) . '[imei]" value="' . esc_attr( $imei ) . '" autocomplete="off"' . ( $required ? ' required' : '' ) . ' style="width:100%;"></p>';
 	echo '<p style="margin:0;"><label style="display:block;font-size:13px;margin-bottom:3px;">' . esc_html__( 'Notes (optional)', 'gyta-buyback' ) . '</label>';
@@ -203,26 +275,62 @@ function wcpti_render_device_details_fields( $checkout ) {
 	echo '</div>';
 }
 
-add_action( 'woocommerce_checkout_process', 'wcpti_validate_device_details' );
-function wcpti_validate_device_details() {
+/**
+ * Is every trade-in cart item missing its required IMEI?
+ *
+ * Shared by the classic checkout and the Store API so the rule cannot be
+ * bypassed by checking out through the block cart — the setting exists as a
+ * fraud/dispute control, and a device with no serial to match it against
+ * defeats the point.
+ *
+ * @param array $posted Optional posted wcpti_device map (classic checkout).
+ * @return bool True when at least one item has no IMEI.
+ */
+function wcpti_device_imei_missing( $posted = array() ) {
 	if ( ! wcpti_device_details_enabled() || ! wcpti_cart_is_tradein() ) {
-		return;
+		return false;
 	}
 	if ( 'yes' !== get_option( 'wcpti_settings_device_imei_required' ) ) {
-		return;
+		return false;
 	}
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- inside WooCommerce's checkout nonce flow.
-	$posted = ( isset( $_POST['wcpti_device'] ) && is_array( $_POST['wcpti_device'] ) ) ? wp_unslash( $_POST['wcpti_device'] ) : array();
+	if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
+		return false;
+	}
 	foreach ( WC()->cart->get_cart() as $key => $cart_item ) {
 		$imei = isset( $posted[ $key ]['imei'] ) ? trim( sanitize_text_field( $posted[ $key ]['imei'] ) ) : '';
 		if ( '' === $imei && ! empty( $cart_item['_wcpti_device']['imei'] ) ) {
 			$imei = $cart_item['_wcpti_device']['imei'];
 		}
 		if ( '' === $imei ) {
-			wc_add_notice( __( 'Please provide the IMEI / serial number for each device.', 'gyta-buyback' ), 'error' );
-			return;
+			return true;
 		}
 	}
+	return false;
+}
+
+/** @return string The shared error message. */
+function wcpti_device_imei_error() {
+	return __( 'Please provide the IMEI / serial number for each device.', 'gyta-buyback' );
+}
+
+add_action( 'woocommerce_checkout_process', 'wcpti_validate_device_details' );
+function wcpti_validate_device_details() {
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- inside WooCommerce's checkout nonce flow.
+	$posted = ( isset( $_POST['wcpti_device'] ) && is_array( $_POST['wcpti_device'] ) ) ? wp_unslash( $_POST['wcpti_device'] ) : array();
+	if ( wcpti_device_imei_missing( $posted ) ) {
+		wc_add_notice( wcpti_device_imei_error(), 'error' );
+	}
+}
+
+// Block checkout / Store API: the classic hook above never runs there, so the
+// same requirement is enforced on the cart-errors seam (mirrors the pattern
+// already used for the condition quiz in includes/quiz.php).
+add_action( 'woocommerce_store_api_cart_errors', 'wcpti_validate_device_details_store_api', 10, 1 );
+function wcpti_validate_device_details_store_api( $errors ) {
+	if ( wcpti_device_imei_missing() && $errors instanceof WP_Error ) {
+		$errors->add( 'wcpti_imei_required', wcpti_device_imei_error() );
+	}
+	return $errors;
 }
 
 /* ────────────────────────── Persist to the order ────────────────────────── */
@@ -242,14 +350,16 @@ function wcpti_save_device_details_line_item( $item, $cart_item_key, $values, $o
 	if ( empty( $d ) ) {
 		return;
 	}
-	if ( ! empty( $d['condition'] ) ) {
-		$item->add_meta_data( __( 'Condition', 'gyta-buyback' ), sanitize_text_field( $d['condition'] ), true );
+	// The quiz snapshot is the condition record when quiz pricing is on —
+	// skip the duplicate free-text Condition meta.
+	if ( ! empty( $d['condition'] ) && ( ! function_exists( 'wcpti_quiz_enabled' ) || ! wcpti_quiz_enabled() ) ) {
+		$item->add_meta_data( WCPTI_ITEM_META_CONDITION, sanitize_text_field( $d['condition'] ), true );
 	}
 	if ( ! empty( $d['imei'] ) ) {
-		$item->add_meta_data( __( 'IMEI / Serial', 'gyta-buyback' ), sanitize_text_field( $d['imei'] ), true );
+		$item->add_meta_data( WCPTI_ITEM_META_IMEI, sanitize_text_field( $d['imei'] ), true );
 	}
 	if ( ! empty( $d['notes'] ) ) {
-		$item->add_meta_data( __( 'Customer Notes', 'gyta-buyback' ), sanitize_textarea_field( $d['notes'] ), true );
+		$item->add_meta_data( WCPTI_ITEM_META_NOTES, sanitize_textarea_field( $d['notes'] ), true );
 	}
 }
 
@@ -348,4 +458,11 @@ function wcpti_device_blocks_enqueue() {
 		WCPTI_VERSION,
 		true
 	);
+
+	// Load the bundled JSON translations for this block script — without
+	// this the languages/*-<md5>.json catalogues are never fetched and every
+	// wp.i18n __() string in the block renders in English.
+	if ( function_exists( 'wp_set_script_translations' ) ) {
+		wp_set_script_translations( 'wcpti-device-block', 'gyta-buyback', WCPTI_PLUGIN_DIR . 'languages' );
+	}
 }

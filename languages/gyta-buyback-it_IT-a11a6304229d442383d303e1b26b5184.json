@@ -1,0 +1,39 @@
+{
+    "translation-revision-date": "2026-06-09T21:40:41+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/js\/net-tradein-block.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "it",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Could not apply the trade-in credit. Please try again.": [
+                "Impossibile applicare il credito di permuta. Riprova."
+            ],
+            "Remove": [
+                "Rimuovi"
+            ],
+            "Add another device": [
+                "Aggiungi un altro dispositivo"
+            ],
+            "Select a device & condition\u2026": [
+                "Seleziona dispositivo & condizione\u2026"
+            ],
+            "IMEI \/ Serial (optional)": [
+                "IMEI \/ Seriale (facoltativo)"
+            ],
+            "Apply trade-in credit": [
+                "Applica il credito di permuta"
+            ],
+            "Trade-in applied: ": [
+                "Permuta applicata: "
+            ],
+            "Have a device to trade in?": [
+                "Hai un dispositivo da dare in permuta?"
+            ]
+        }
+    }
+}

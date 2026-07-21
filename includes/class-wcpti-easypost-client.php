@@ -7,7 +7,7 @@
  * to legacy wp_remote_post() calls if the SDK is unavailable.
  *
  * @package GytaBuyBack
- * @since 2.0.0
+ * @since 1.5.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -39,7 +39,19 @@ class WCPTI_EasyPost_Client {
 
         if ( class_exists( '\EasyPost\EasyPostClient' ) ) {
             try {
-                $this->client  = new \EasyPost\EasyPostClient( $this->api_key );
+                /**
+                 * Filter the EasyPost SDK request timeout, in seconds.
+                 *
+                 * The SDK default (60s) is fine for background work but far too
+                 * long inside checkout: a slow EasyPost would hold the customer
+                 * on a spinner and risk the request being killed mid-purchase.
+                 * includes/payment_methods.php lowers this during checkout and
+                 * falls back to an async retry.
+                 *
+                 * @param float $timeout Seconds.
+                 */
+                $timeout       = (float) apply_filters( 'wcpti_easypost_timeout', 60.0 );
+                $this->client  = new \EasyPost\EasyPostClient( $this->api_key, $timeout );
                 $this->use_sdk = true;
                 WCPTI_Logger::debug( 'EasyPost SDK initialized successfully.' );
             } catch ( \Exception $e ) {
@@ -48,6 +60,18 @@ class WCPTI_EasyPost_Client {
             }
         } else {
             WCPTI_Logger::debug( 'EasyPost SDK not available, using legacy API.' );
+        }
+
+        /**
+         * Support escape hatch: force the raw REST fallback even when the SDK
+         * is present — `add_filter( 'wcpti_easypost_force_legacy', '__return_true' )`.
+         * Useful when a host's cURL/OpenSSL stack fights the SDK, and as the
+         * seam our test harness uses to intercept label traffic.
+         *
+         * @param bool $force Default false.
+         */
+        if ( apply_filters( 'wcpti_easypost_force_legacy', false ) ) {
+            $this->use_sdk = false;
         }
     }
 
@@ -169,6 +193,10 @@ class WCPTI_EasyPost_Client {
         $url      = 'https://api.easypost.com/v2/addresses';
         $response = wp_remote_post( $url, array(
             'method'  => 'POST',
+            // Explicit: WP defaults to 5s, which is shorter than EasyPost's
+            // label purchase routinely takes — a timeout there looks like a
+            // failure even though the postage was bought and charged.
+            'timeout' => 30,
             'body'    => wp_json_encode( array( 'address' => $params, 'verify' => 'delivery' ) ),
             'headers' => array(
                 'Authorization' => 'Basic ' . base64_encode( $this->api_key ),
@@ -218,11 +246,139 @@ class WCPTI_EasyPost_Client {
      * @param WC_Order $order          WooCommerce order object for meta storage.
      * @return array ['success' => bool, 'shipment' => array|null, 'error' => string|null]
      */
-    public function create_and_buy_shipment( $shipment_data, $order ) {
-        if ( $this->use_sdk ) {
-            return $this->create_and_buy_shipment_sdk( $shipment_data, $order );
+    /**
+     * Meta namespace for the CURRENT shipment call: '' = the legacy inbound
+     * key set (including the two historical non-underscore keys), 'return' or
+     * 'kit' = a fully private `_wcpti_easypost_{ns}_*` key set so a second
+     * shipment on the same order never collides with the inbound one.
+     *
+     * @var string
+     */
+    private $meta_ns = '';
+
+    /**
+     * Map a meta-key suffix into the active namespace.
+     *
+     * @param string $suffix Key suffix (e.g. 'tracking_code').
+     * @return string Full meta key.
+     */
+    private function mk( $suffix ) {
+        if ( '' === $this->meta_ns ) {
+            // Exact legacy keys — including the two public (no underscore)
+            // quirks that existing installs already carry.
+            if ( 'selected_rate' === $suffix || 'postage_label' === $suffix ) {
+                return 'wcpti_easypost_' . $suffix;
+            }
+            return '_wcpti_easypost_' . $suffix;
         }
-        return $this->create_and_buy_shipment_legacy( $shipment_data, $order );
+        return '_wcpti_easypost_' . $this->meta_ns . '_' . $suffix;
+    }
+
+    /**
+     * Carriers EasyPost will issue a `label_qr_code` form for.
+     *
+     * Verified live against the API — buying with any other carrier returns
+     * "Label QR codes can only be generated for USPS, CanadaPost, Evri, and UPS
+     * shipments". Note UPSDAP (UPS Digital Access Program, frequently the
+     * cheapest rate) is a DISTINCT carrier that EasyPost does NOT accept here,
+     * which is why it must be listed explicitly rather than matched by prefix.
+     *
+     * @return string[] Lowercased carrier names.
+     */
+    public static function qr_capable_carriers() {
+        /**
+         * Filter the carriers considered QR-capable.
+         *
+         * @param string[] $carriers Lowercased carrier names.
+         */
+        return array_map( 'strtolower', (array) apply_filters(
+            'wcpti_qr_capable_carriers',
+            array( 'USPS', 'CanadaPost', 'Evri', 'UPS' )
+        ) );
+    }
+
+    /**
+     * Is a carrier able to produce a QR drop-off code?
+     *
+     * @param string $carrier Carrier name from a rate.
+     * @return bool
+     */
+    public static function carrier_supports_qr( $carrier ) {
+        return in_array( strtolower( (string) $carrier ), self::qr_capable_carriers(), true );
+    }
+
+    /**
+     * Generate a QR drop-off code for the order's INBOUND shipment (Pro).
+     *
+     * Runtime self-probe: EasyPost's `label_qr_code` form type is carrier/
+     * account dependent, so this tries once per shipment and records the
+     * outcome (`_wcpti_easypost_qr_supported` yes|no). Failures are informational
+     * — never customer-facing errors, the printed label always works.
+     *
+     * @param WC_Order $order Order carrying legacy-namespace shipment meta.
+     * @return array { success: bool, url?: string }
+     */
+    public function generate_qr_form( $order ) {
+        $shipment_id = (string) $order->get_meta( '_wcpti_easypost_shipment_id' );
+        if ( '' === $shipment_id ) {
+            return array( 'success' => false );
+        }
+        try {
+            if ( $this->use_sdk && $this->client ) {
+                $shipment = $this->client->shipment->generateForm( $shipment_id, 'label_qr_code' );
+                $forms    = isset( $shipment->forms ) ? $shipment->forms : array();
+            } else {
+                $response = wp_remote_post(
+                    'https://api.easypost.com/v2/shipments/' . rawurlencode( $shipment_id ) . '/forms',
+                    array(
+                        'timeout' => 30,
+                    'body'    => wp_json_encode( array( 'form' => array( 'type' => 'label_qr_code' ) ) ),
+                        'headers' => array(
+                            // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- HTTP Basic auth.
+                            'Authorization' => 'Basic ' . base64_encode( $this->api_key ),
+                            'Content-Type'  => 'application/json',
+                        ),
+                    )
+                );
+                if ( is_wp_error( $response ) ) {
+                    return array( 'success' => false );
+                }
+                $body  = json_decode( wp_remote_retrieve_body( $response ), false );
+                $forms = isset( $body->forms ) ? $body->forms : array();
+            }
+            foreach ( (array) $forms as $form ) {
+                $type = is_object( $form ) ? ( isset( $form->form_type ) ? $form->form_type : '' ) : ( isset( $form['form_type'] ) ? $form['form_type'] : '' );
+                $url  = is_object( $form ) ? ( isset( $form->form_url ) ? $form->form_url : '' ) : ( isset( $form['form_url'] ) ? $form['form_url'] : '' );
+                $fid  = is_object( $form ) ? ( isset( $form->id ) ? $form->id : '' ) : ( isset( $form['id'] ) ? $form['id'] : '' );
+                if ( 'label_qr_code' === $type && '' !== $url ) {
+                    $order->update_meta_data( '_wcpti_easypost_qr_form_url', $url );
+                    $order->update_meta_data( '_wcpti_easypost_qr_form_id', $fid );
+                    $order->update_meta_data( '_wcpti_easypost_qr_supported', 'yes' );
+                    $order->save();
+                    WCPTI_Logger::info( 'EasyPost QR code generated for order #' . $order->get_id() );
+                    return array( 'success' => true, 'url' => $url );
+                }
+            }
+            $order->update_meta_data( '_wcpti_easypost_qr_supported', 'no' );
+            $order->save();
+            WCPTI_Logger::info( 'EasyPost QR code not available for order #' . $order->get_id() . ' (carrier/account does not support label_qr_code)' );
+        } catch ( \Exception $e ) {
+            $order->update_meta_data( '_wcpti_easypost_qr_supported', 'no' );
+            $order->save();
+            WCPTI_Logger::info( 'EasyPost QR probe failed gracefully for order #' . $order->get_id() . ': ' . $e->getMessage() );
+        }
+        return array( 'success' => false );
+    }
+
+    public function create_and_buy_shipment( $shipment_data, $order, $meta_ns = '' ) {
+        $this->meta_ns = in_array( $meta_ns, array( 'return', 'kit' ), true ) ? $meta_ns : '';
+        if ( $this->use_sdk ) {
+            $result = $this->create_and_buy_shipment_sdk( $shipment_data, $order );
+        } else {
+            $result = $this->create_and_buy_shipment_legacy( $shipment_data, $order );
+        }
+        $this->meta_ns = '';
+        return $result;
     }
 
     /**
@@ -240,7 +396,7 @@ class WCPTI_EasyPost_Client {
             );
 
             // Log the request
-            $order->update_meta_data( '_wcpti_easypost_submit_body', wp_json_encode( array( 'shipment' => $shipment_params ) ) );
+            $order->update_meta_data( $this->mk( 'submit_body' ), wp_json_encode( array( 'shipment' => $shipment_params ) ) );
             $order->save();
 
             WCPTI_Logger::debug( 'EasyPost SDK: Creating shipment for order #' . $order->get_id() );
@@ -249,7 +405,7 @@ class WCPTI_EasyPost_Client {
             $shipment = $this->client->shipment->create( $shipment_params );
 
             // Store the response
-            $order->update_meta_data( '_wcpti_easypost_response_body', json_encode( $shipment ) );
+            $order->update_meta_data( $this->mk( 'response_body' ), json_encode( $shipment ) );
             $order->save();
 
             // Check for rates
@@ -266,8 +422,8 @@ class WCPTI_EasyPost_Client {
                         $error_msg = implode( '. ', $messages );
                     }
                 }
-                $order->update_meta_data( '_wcpti_easypost_error', $error_msg );
-                $order->update_meta_data( '_wcpti_easypost_error_debug', json_encode( $shipment ) );
+                $order->update_meta_data( $this->mk( 'error' ), $error_msg );
+                $order->update_meta_data( $this->mk( 'error_debug' ), json_encode( $shipment ) );
                 $order->save();
                 return array( 'success' => false, 'error' => $error_msg );
             }
@@ -285,12 +441,24 @@ class WCPTI_EasyPost_Client {
                     WCPTI_Logger::info( 'Preferred rate not found (' . $carrier . '.' . $service . '), using lowest available.' );
                     $rate = $shipment->lowestRate();
                 }
+            } elseif ( ! empty( $data['prefer_qr_carrier'] ) ) {
+                // QR drop-off is on and the merchant pinned no carrier: take the
+                // cheapest rate AMONG QR-capable carriers so the advertised "no
+                // printer needed" flow actually works. Without this the absolute
+                // cheapest rate is often UPSDAP, which cannot produce a QR code.
+                // Disclosed in the QR setting description.
+                try {
+                    $rate = $shipment->lowestRate( self::qr_capable_carriers() );
+                } catch ( \Exception $e ) {
+                    WCPTI_Logger::info( 'No QR-capable rate available; using lowest available rate.' );
+                    $rate = $shipment->lowestRate();
+                }
             } else {
                 $rate = $shipment->lowestRate();
             }
 
             // Store shipment ID before buying
-            $order->update_meta_data( '_wcpti_easypost_shipment_id', $shipment->id );
+            $order->update_meta_data( $this->mk( 'shipment_id' ), $shipment->id );
             $order->save();
 
             // Buy the shipment
@@ -308,21 +476,27 @@ class WCPTI_EasyPost_Client {
             $selected_rate_array = $this->ep_to_array( $bought_shipment->selected_rate );
             $postage_label_array = $this->ep_to_array( $bought_shipment->postage_label );
 
-            $order->update_meta_data( 'wcpti_easypost_selected_rate', $selected_rate_array );
-            $order->update_meta_data( 'wcpti_easypost_postage_label', $postage_label_array );
-            $order->update_meta_data( '_wcpti_easypost_postage_label_png_url', $bought_shipment->postage_label->label_url );
+            $order->update_meta_data( $this->mk( 'selected_rate' ), $selected_rate_array );
+            $order->update_meta_data( $this->mk( 'postage_label' ), $postage_label_array );
+            $order->update_meta_data( $this->mk( 'postage_label_png_url' ), $bought_shipment->postage_label->label_url );
 
             if ( ! empty( $bought_shipment->tracker ) ) {
                 $tracker_array = $this->ep_to_array( $bought_shipment->tracker );
-                $order->update_meta_data( '_wcpti_easypost_tracking', $tracker_array );
-                $order->update_meta_data( '_wcpti_easypost_tracking_code', $bought_shipment->tracker->tracking_code );
+                $order->update_meta_data( $this->mk( 'tracking' ), $tracker_array );
+                $order->update_meta_data( $this->mk( 'tracking_code' ), $bought_shipment->tracker->tracking_code );
             }
 
             $order->save();
 
             // Add order note with label link and tracking
             $note_parts = array();
-            $note_parts[] = __( 'Shipping label created via EasyPost SDK.', 'gyta-buyback' );
+            if ( 'return' === $this->meta_ns ) {
+                $note_parts[] = __( 'Return label (store → customer) created via EasyPost.', 'gyta-buyback' );
+            } elseif ( 'kit' === $this->meta_ns ) {
+                $note_parts[] = __( 'Trade-in kit label (store → customer) created via EasyPost.', 'gyta-buyback' );
+            } else {
+                $note_parts[] = __( 'Shipping label created via EasyPost SDK.', 'gyta-buyback' );
+            }
             if ( $bought_shipment->postage_label->label_url ) {
                 $label_url = esc_url( $bought_shipment->postage_label->label_url );
                 /* translators: 1: opening link tag, 2: closing link tag */
@@ -345,8 +519,8 @@ class WCPTI_EasyPost_Client {
         } catch ( \EasyPost\Exception\Api\ApiException $e ) {
             $error_msg = $e->getHttpStatus() . ': ' . $e->getMessage();
             WCPTI_Logger::error( 'EasyPost SDK API error: ' . $error_msg );
-            $order->update_meta_data( '_wcpti_easypost_error', $error_msg );
-            $order->update_meta_data( '_wcpti_easypost_error_debug', array( 'code' => $e->getHttpStatus(), 'message' => $e->getMessage() ) );
+            $order->update_meta_data( $this->mk( 'error' ), $error_msg );
+            $order->update_meta_data( $this->mk( 'error_debug' ), array( 'code' => $e->getHttpStatus(), 'message' => $e->getMessage() ) );
             $order->save();
             return array( 'success' => false, 'error' => $error_msg );
         } catch ( \Exception $e ) {
@@ -370,13 +544,17 @@ class WCPTI_EasyPost_Client {
         );
 
         $body_array = array( 'shipment' => $jdata );
-        $order->update_meta_data( '_wcpti_easypost_submit_body', wp_json_encode( $body_array ) );
+        $order->update_meta_data( $this->mk( 'submit_body' ), wp_json_encode( $body_array ) );
         $order->save();
 
         // Step 1: Create shipment
         $url      = 'https://api.easypost.com/v2/shipments';
         $response = wp_remote_post( $url, array(
             'method'  => 'POST',
+            // Explicit: WP defaults to 5s, which is shorter than EasyPost's
+            // label purchase routinely takes — a timeout there looks like a
+            // failure even though the postage was bought and charged.
+            'timeout' => 30,
             'body'    => wp_json_encode( $body_array ),
             'headers' => array(
                 'Authorization' => 'Basic ' . base64_encode( $this->api_key ),
@@ -385,20 +563,20 @@ class WCPTI_EasyPost_Client {
         ) );
 
         if ( is_wp_error( $response ) ) {
-            $order->update_meta_data( '_wcpti_easypost_error', $response->get_error_message() );
+            $order->update_meta_data( $this->mk( 'error' ), $response->get_error_message() );
             $order->save();
             return array( 'success' => false, 'error' => $response->get_error_message() );
         }
 
         $body      = wp_remote_retrieve_body( $response );
         $jresponse = json_decode( $body, true );
-        $order->update_meta_data( '_wcpti_easypost_response_body', $body );
+        $order->update_meta_data( $this->mk( 'response_body' ), $body );
         $order->save();
 
         if ( isset( $jresponse['error'] ) ) {
             $error_display = $jresponse['error']['code'] . ': ' . $jresponse['error']['message'];
-            $order->update_meta_data( '_wcpti_easypost_error', $error_display );
-            $order->update_meta_data( '_wcpti_easypost_error_debug', $jresponse['error'] );
+            $order->update_meta_data( $this->mk( 'error' ), $error_display );
+            $order->update_meta_data( $this->mk( 'error_debug' ), $jresponse['error'] );
             $order->save();
             return array( 'success' => false, 'error' => $error_display );
         }
@@ -417,8 +595,8 @@ class WCPTI_EasyPost_Client {
                     $error_msg = implode( '. ', $messages );
                 }
             }
-            $order->update_meta_data( '_wcpti_easypost_error', $error_msg );
-            $order->update_meta_data( '_wcpti_easypost_error_debug', $jresponse );
+            $order->update_meta_data( $this->mk( 'error' ), $error_msg );
+            $order->update_meta_data( $this->mk( 'error_debug' ), $jresponse );
             $order->save();
             return array( 'success' => false, 'error' => $error_msg );
         }
@@ -430,6 +608,12 @@ class WCPTI_EasyPost_Client {
         $rate_id         = false;
         $cheapest_amount = false;
         $chosen_rate     = false;
+        // Mirrors the SDK path: when QR drop-off is on and no carrier is pinned,
+        // prefer the cheapest QR-CAPABLE rate so the QR flow actually works.
+        $prefer_qr       = ! empty( $data['prefer_qr_carrier'] );
+        $qr_rate_id      = false;
+        $qr_cheapest     = false;
+        $qr_chosen       = false;
 
         foreach ( $jresponse['rates'] as $rate ) {
             if ( $carrier && $service && strtolower( $rate['carrier'] ) === strtolower( $carrier ) && strtolower( $rate['service'] ) === strtolower( $service ) ) {
@@ -442,17 +626,29 @@ class WCPTI_EasyPost_Client {
                 $rate_id         = $rate['id'];
                 $chosen_rate     = $rate;
             }
+            if ( $prefer_qr && self::carrier_supports_qr( $rate['carrier'] )
+                && ( $qr_cheapest === false || $rate['rate'] < $qr_cheapest ) ) {
+                $qr_cheapest = $rate['rate'];
+                $qr_rate_id  = $rate['id'];
+                $qr_chosen   = $rate;
+            }
+        }
+
+        // No pinned carrier + a QR-capable rate exists → take it.
+        if ( $prefer_qr && ! ( $carrier && $service ) && $qr_rate_id ) {
+            $rate_id     = $qr_rate_id;
+            $chosen_rate = $qr_chosen;
         }
 
         if ( ! $rate_id ) {
-            $order->update_meta_data( '_wcpti_easypost_error', 'Error selecting rate. Error Code 214.' );
-            $order->update_meta_data( '_wcpti_easypost_error_debug', $jresponse );
+            $order->update_meta_data( $this->mk( 'error' ), 'Error selecting rate. Error Code 214.' );
+            $order->update_meta_data( $this->mk( 'error_debug' ), $jresponse );
             $order->save();
             return array( 'success' => false, 'error' => 'Error selecting rate. Error Code 214.' );
         }
 
         // Step 3: Buy shipment
-        $order->update_meta_data( '_wcpti_easypost_shipment_id', $shipment_id );
+        $order->update_meta_data( $this->mk( 'shipment_id' ), $shipment_id );
         $order->save();
 
         $buy_data = array( 'rate' => array( 'id' => $rate_id ) );
@@ -463,6 +659,10 @@ class WCPTI_EasyPost_Client {
         $url      = 'https://api.easypost.com/v2/shipments/' . $shipment_id . '/buy';
         $response = wp_remote_post( $url, array(
             'method'  => 'POST',
+            // Explicit: WP defaults to 5s, which is shorter than EasyPost's
+            // label purchase routinely takes — a timeout there looks like a
+            // failure even though the postage was bought and charged.
+            'timeout' => 30,
             'body'    => wp_json_encode( $buy_data ),
             'headers' => array(
                 'Authorization' => 'Basic ' . base64_encode( $this->api_key ),
@@ -471,7 +671,7 @@ class WCPTI_EasyPost_Client {
         ) );
 
         if ( is_wp_error( $response ) ) {
-            $order->update_meta_data( '_wcpti_easypost_error', $response->get_error_message() );
+            $order->update_meta_data( $this->mk( 'error' ), $response->get_error_message() );
             $order->save();
             return array( 'success' => false, 'error' => $response->get_error_message() );
         }
@@ -481,20 +681,20 @@ class WCPTI_EasyPost_Client {
 
         if ( isset( $jresponse['error'] ) ) {
             $error_display = $jresponse['error']['code'] . ': ' . $jresponse['error']['message'];
-            $order->update_meta_data( '_wcpti_easypost_error', $error_display );
-            $order->update_meta_data( '_wcpti_easypost_error_debug', $jresponse['error'] );
+            $order->update_meta_data( $this->mk( 'error' ), $error_display );
+            $order->update_meta_data( $this->mk( 'error_debug' ), $jresponse['error'] );
             $order->save();
             return array( 'success' => false, 'error' => $error_display );
         }
 
         // Store results — identical meta keys as original code
-        $order->update_meta_data( 'wcpti_easypost_selected_rate', $jresponse['selected_rate'] );
-        $order->update_meta_data( 'wcpti_easypost_postage_label', $jresponse['postage_label'] );
-        $order->update_meta_data( '_wcpti_easypost_postage_label_png_url', $jresponse['postage_label']['label_url'] );
+        $order->update_meta_data( $this->mk( 'selected_rate' ), $jresponse['selected_rate'] );
+        $order->update_meta_data( $this->mk( 'postage_label' ), $jresponse['postage_label'] );
+        $order->update_meta_data( $this->mk( 'postage_label_png_url' ), $jresponse['postage_label']['label_url'] );
 
         if ( isset( $jresponse['tracker'] ) && is_array( $jresponse['tracker'] ) && count( $jresponse['tracker'] ) > 0 ) {
-            $order->update_meta_data( '_wcpti_easypost_tracking', $jresponse['tracker'] );
-            $order->update_meta_data( '_wcpti_easypost_tracking_code', $jresponse['tracker']['tracking_code'] );
+            $order->update_meta_data( $this->mk( 'tracking' ), $jresponse['tracker'] );
+            $order->update_meta_data( $this->mk( 'tracking_code' ), $jresponse['tracker']['tracking_code'] );
         }
 
         $order->save();
@@ -509,6 +709,29 @@ class WCPTI_EasyPost_Client {
      * @param string $shipment_id EasyPost shipment ID.
      * @return array ['success' => bool, 'status' => string, 'error' => string|null]
      */
+    /**
+     * Re-read a shipment from EasyPost.
+     *
+     * Used to answer "did that buy actually go through?" after a client-side
+     * timeout. EasyPost may well have purchased and charged the postage before
+     * our HTTP call gave up, and the only way to know is to ask.
+     *
+     * @param string $shipment_id EasyPost shipment id (shp_...).
+     * @return object|null The shipment, or null if it cannot be retrieved.
+     */
+    public function retrieve_shipment( $shipment_id ) {
+        $shipment_id = (string) $shipment_id;
+        if ( '' === $shipment_id || ! $this->is_sdk_active() ) {
+            return null;
+        }
+        try {
+            return $this->client->shipment->retrieve( $shipment_id );
+        } catch ( \Exception $e ) {
+            WCPTI_Logger::warning( 'EasyPost: could not retrieve shipment ' . $shipment_id . ': ' . $e->getMessage() );
+            return null;
+        }
+    }
+
     public function refund_shipment( $shipment_id ) {
         if ( $this->use_sdk ) {
             try {
@@ -528,6 +751,10 @@ class WCPTI_EasyPost_Client {
         $url      = 'https://api.easypost.com/v2/shipments/' . $shipment_id . '/refund';
         $response = wp_remote_post( $url, array(
             'method'  => 'POST',
+            // Explicit: WP defaults to 5s, which is shorter than EasyPost's
+            // label purchase routinely takes — a timeout there looks like a
+            // failure even though the postage was bought and charged.
+            'timeout' => 30,
             'headers' => array(
                 'Authorization' => 'Basic ' . base64_encode( $this->api_key ),
                 'Content-Type'  => 'application/json',
@@ -544,51 +771,5 @@ class WCPTI_EasyPost_Client {
         }
 
         return array( 'success' => false, 'error' => isset( $jresponse['error'] ) ? $jresponse['error']['message'] : 'Unknown error' );
-    }
-
-    // ─── Retrieve Tracker (Phase 4A) ─────────────────────────
-
-    /**
-     * Retrieve a tracker by tracking code.
-     *
-     * @param string $tracking_code Tracking code.
-     * @param string $carrier       Carrier name.
-     * @return array|null Tracker data or null on failure.
-     */
-    public function get_tracker( $tracking_code, $carrier = '' ) {
-        if ( $this->use_sdk ) {
-            try {
-                $tracker = $this->client->tracker->create( array(
-                    'tracking_code' => $tracking_code,
-                    'carrier'       => $carrier,
-                ) );
-                return $this->ep_to_array( $tracker );
-            } catch ( \Exception $e ) {
-                WCPTI_Logger::error( 'EasyPost tracker error: ' . $e->getMessage() );
-                return null;
-            }
-        }
-
-        // Legacy fallback
-        $url      = 'https://api.easypost.com/v2/trackers';
-        $response = wp_remote_post( $url, array(
-            'method'  => 'POST',
-            'body'    => wp_json_encode( array(
-                'tracker' => array(
-                    'tracking_code' => $tracking_code,
-                    'carrier'       => $carrier,
-                ),
-            ) ),
-            'headers' => array(
-                'Authorization' => 'Basic ' . base64_encode( $this->api_key ),
-                'Content-Type'  => 'application/json',
-            ),
-        ) );
-
-        if ( is_wp_error( $response ) ) {
-            return null;
-        }
-
-        return json_decode( wp_remote_retrieve_body( $response ), true );
     }
 }

@@ -8,10 +8,13 @@ $current_tab = ( isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'checkou
 // Tab definitions — each lists the setting section IDs it contains
 $tabs = array(
     'checkout' => __( 'Checkout', 'gyta-buyback' ),
+    'design'   => __( 'Design', 'gyta-buyback' ),
     'general'  => __( 'Address', 'gyta-buyback' ),
     'shipping' => __( 'EasyPost', 'gyta-buyback' ),
     'email'    => __( 'Email', 'gyta-buyback' ),
     'batch'    => __( 'Batch Labels', 'gyta-buyback' ),
+    'import'   => __( 'Import', 'gyta-buyback' ),
+    'payouts'  => __( 'Payouts', 'gyta-buyback' ),
     'reports'  => __( 'Reports', 'gyta-buyback' ),
 );
 // Map setting section title IDs to tabs
@@ -19,7 +22,9 @@ $tab_sections = array(
     'general'  => array('wcpti_settings_tab_section_title_mailing_address'),
     'checkout' => array('wcpti_settings_tab_section_title_checkout_options', 'wcpti_settings_tab_variable_product_options'),
     'shipping' => array('wcpti_settings_tab_section_title_easypost_options', 'wcpti_settings_tab_section_title_easypost_advanced', 'wcpti_settings_tab_section_title_webhooks'),
-    'email'    => array('wcpti_settings_tab_section_title_email_options'),
+    'email'    => array('wcpti_settings_tab_section_title_email_options', 'wcpti_settings_tab_section_title_notifications'),
+    'design'   => array('wcpti_settings_tab_section_title_design'),
+    'payouts'  => array('wcpti_settings_tab_section_title_payouts_options'),
 );
 // Build the settings that belong to the current tab — used for BOTH save and
 // render, so saving one tab never blanks fields on the others.
@@ -45,7 +50,15 @@ if ( wcpti_isWooCommerceActivated() ) {
 // Handle save — only the current tab's settings.
 if ( isset( $_POST['wcpti_save_settings'] ) && check_admin_referer( 'wcpti_settings_save', 'wcpti_settings_nonce' ) ) {
     woocommerce_update_options( $tab_settings );
+    delete_transient( 'wcpti_checklist_cache' );
+    // settings affect checklist state.
     echo '<div class="notice notice-success is-dismissible"><p><strong>' . esc_html__( 'Settings saved.', 'gyta-buyback' ) . '</strong></p></div>';
+    // Free plan tried to save Dual/Net: the sanitize filter stored 'buyback'
+    // and flagged the block (see wcpti_sanitize_store_mode in settings.php).
+    if ( get_transient( 'wcpti_store_mode_blocked' ) ) {
+        delete_transient( 'wcpti_store_mode_blocked' );
+        echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Dual / Net store modes are Pro features', 'gyta-buyback' ) . '</strong> — ' . esc_html__( 'your store stays in Buyback mode.', 'gyta-buyback' ) . ' <a href="' . esc_url( wcpti_upgrade_url() ) . '">' . esc_html( wcpti_upgrade_cta_text() ) . '</a></p></div>';
+    }
 }
 // EasyPost status
 $ep_client = new WCPTI_EasyPost_Client();
@@ -82,6 +95,12 @@ if ( $key_mode === 'test' ) {
     esc_html_e( 'Live shipments and charges.', 'gyta-buyback' );
     ?></p></div>
 	<?php 
+}
+?>
+
+	<?php 
+if ( function_exists( 'wcpti_render_onboarding_checklist' ) ) {
+    wcpti_render_onboarding_checklist();
 }
 ?>
 
@@ -131,10 +150,10 @@ if ( !wcpti_isWooCommerceActivated() ) {
     esc_html_e( 'Create shipping labels in bulk, generate scan forms for carrier pickup, and manage high-volume orders with ease.', 'gyta-buyback' );
     ?></p>
 						<a href="<?php 
-    echo esc_url( admin_url( 'admin.php?page=wcpti-menu-pricing' ) );
+    echo esc_url( wcpti_upgrade_url() );
     ?>" class="button button-primary">
 							<?php 
-    esc_html_e( 'Upgrade to Pro →', 'gyta-buyback' );
+    echo esc_html( wcpti_upgrade_cta_text() );
     ?>
 						</a>
 					</div>
@@ -204,6 +223,111 @@ if ( !wcpti_isWooCommerceActivated() ) {
 		<?php 
     ?>
 	<?php 
+} elseif ( $current_tab === 'import' ) {
+    ?>
+		<?php 
+    ?>
+			<div class="wcpti-batch-upgrade-wrap">
+				<div class="wcpti-batch-upgrade-cta">
+					<span class="dashicons dashicons-lock"></span>
+					<div>
+						<h3><?php 
+    esc_html_e( 'Catalog Import is a Premium Feature', 'gyta-buyback' );
+    ?></h3>
+						<p><?php 
+    esc_html_e( 'Load your whole trade-in price list from a CSV — devices, conditions, prices, and categories in one upload, with a safe dry-run preview.', 'gyta-buyback' );
+    ?></p>
+						<a href="<?php 
+    echo esc_url( wcpti_upgrade_url() );
+    ?>" class="button button-primary">
+							<?php 
+    echo esc_html( wcpti_upgrade_cta_text() );
+    ?>
+						</a>
+					</div>
+				</div>
+				<div class="wcpti-batch-upgrade-overlay">
+					<div class="wcpti-batch-preview">
+						<h2><?php 
+    esc_html_e( 'Catalog import', 'gyta-buyback' );
+    ?></h2>
+						<table class="widefat striped">
+							<thead><tr>
+								<th>model</th><th>sku</th><th>condition</th><th>price</th><th>category</th>
+							</tr></thead>
+							<tbody>
+								<tr><td>Nova Phone 15</td><td>NOVA15</td><td>Like new</td><td>320</td><td>Phones</td></tr>
+								<tr><td>Nova Phone 15</td><td>NOVA15</td><td>Good</td><td>260</td><td>Phones</td></tr>
+								<tr><td colspan="5" style="text-align:center;padding:14px;color:#999;"><?php 
+    esc_html_e( 'Upgrade to import your price list here', 'gyta-buyback' );
+    ?></td></tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		<?php 
+    ?>
+	<?php 
+} elseif ( $current_tab === 'payouts' ) {
+    ?>
+		<?php 
+    ?>
+			<div class="wcpti-batch-upgrade-wrap">
+				<div class="wcpti-batch-upgrade-cta">
+					<span class="dashicons dashicons-lock"></span>
+					<div>
+						<h3><?php 
+    esc_html_e( 'Automatic Payouts is a Premium Feature', 'gyta-buyback' );
+    ?></h3>
+						<p><?php 
+    esc_html_e( 'Send trade-in payouts through PayPal Payouts or Wise in one click — with batch sending, automatic status tracking, and a QuickBooks-friendly accounting export.', 'gyta-buyback' );
+    ?></p>
+						<a href="<?php 
+    echo esc_url( wcpti_upgrade_url() );
+    ?>" class="button button-primary">
+							<?php 
+    echo esc_html( wcpti_upgrade_cta_text() );
+    ?>
+						</a>
+					</div>
+				</div>
+				<div class="wcpti-batch-upgrade-overlay">
+					<div class="wcpti-batch-preview">
+						<h2><?php 
+    esc_html_e( 'Ready to pay', 'gyta-buyback' );
+    ?></h2>
+						<table class="widefat striped">
+							<thead><tr>
+								<th><input type="checkbox" disabled></th>
+								<th><?php 
+    esc_html_e( 'Order', 'gyta-buyback' );
+    ?></th>
+								<th><?php 
+    esc_html_e( 'Customer', 'gyta-buyback' );
+    ?></th>
+								<th><?php 
+    esc_html_e( 'Provider', 'gyta-buyback' );
+    ?></th>
+								<th><?php 
+    esc_html_e( 'Destination', 'gyta-buyback' );
+    ?></th>
+								<th><?php 
+    esc_html_e( 'Payout', 'gyta-buyback' );
+    ?></th>
+							</tr></thead>
+							<tbody>
+								<tr><td colspan="6" style="text-align:center;padding:20px;color:#999;"><?php 
+    esc_html_e( 'Upgrade to send payouts from here', 'gyta-buyback' );
+    ?></td></tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		<?php 
+    ?>
+	<?php 
 } elseif ( $current_tab === 'reports' ) {
     ?>
 		<?php 
@@ -219,10 +343,10 @@ if ( !wcpti_isWooCommerceActivated() ) {
     esc_html_e( 'See total paid out, pending payouts, and devices awaiting action at a glance — without WooCommerce sales reports miscounting payouts as revenue.', 'gyta-buyback' );
     ?></p>
 						<a href="<?php 
-    echo esc_url( admin_url( 'admin.php?page=wcpti-menu-pricing' ) );
+    echo esc_url( wcpti_upgrade_url() );
     ?>" class="button button-primary">
 							<?php 
-    esc_html_e( 'Upgrade to Pro →', 'gyta-buyback' );
+    echo esc_html( wcpti_upgrade_cta_text() );
     ?>
 						</a>
 					</div>
@@ -337,6 +461,12 @@ if ( !wcpti_isWooCommerceActivated() ) {
 ?>
 
 	<?php 
+if ( 'checkout' === $current_tab && function_exists( 'wcpti_render_payout_methods_card' ) ) {
+    wcpti_render_payout_methods_card();
+}
+?>
+
+	<?php 
 ?>
 		<div class='postbox' style="margin-top: 20px;">
 			<div class="postbox-header"><h2 class="hndle"><?php 
@@ -362,7 +492,42 @@ esc_html_e( 'capture condition, IMEI / serial and notes', 'gyta-buyback' );
 					<li><strong><?php 
 esc_html_e( 'Re-quote &amp; counter-offer', 'gyta-buyback' );
 ?></strong> &mdash; <?php 
-esc_html_e( 'adjust the offer after inspection, with customer approval', 'gyta-buyback' );
+esc_html_e( 'adjust the offer after inspection, with photos and customer approval', 'gyta-buyback' );
+?></li>
+					<li><strong><?php 
+esc_html_e( 'Automatic payouts', 'gyta-buyback' );
+?></strong> &mdash; <?php 
+esc_html_e( 'send real money via PayPal Payouts or Wise in one click, with an accounting CSV export', 'gyta-buyback' );
+?></li>
+					<li><strong><?php 
+esc_html_e( 'Condition quiz', 'gyta-buyback' );
+?></strong> &mdash; <?php 
+esc_html_e( 'Apple-style instant quotes: customers answer a few questions, the price adjusts automatically', 'gyta-buyback' );
+?></li>
+					<li><strong><?php 
+esc_html_e( 'Shipping kits &amp; QR drop-off', 'gyta-buyback' );
+?></strong> &mdash; <?php 
+esc_html_e( 'mail an empty prepaid box first, or let customers ship with a QR code — no printer needed', 'gyta-buyback' );
+?></li>
+					<li><strong><?php 
+esc_html_e( 'Catalog CSV import', 'gyta-buyback' );
+?></strong> &mdash; <?php 
+esc_html_e( 'load your whole device price list in one upload', 'gyta-buyback' );
+?></li>
+					<li><strong><?php 
+esc_html_e( 'SMS &amp; follow-up emails', 'gyta-buyback' );
+?></strong> &mdash; <?php 
+esc_html_e( 'Twilio texts at every milestone, kit reminders, and abandoned-quote recovery', 'gyta-buyback' );
+?></li>
+					<li><strong><?php 
+esc_html_e( 'Resale &amp; margin tracking', 'gyta-buyback' );
+?></strong> &mdash; <?php 
+esc_html_e( 'convert received devices to stock with cost tracking, margin reports, and VAT margin-scheme flags', 'gyta-buyback' );
+?></li>
+					<li><strong><?php 
+esc_html_e( 'My Trade-ins portal', 'gyta-buyback' );
+?></strong> &mdash; <?php 
+esc_html_e( 'a dedicated account tab with live status, labels, and one-click offer approval', 'gyta-buyback' );
 ?></li>
 					<li><strong><?php 
 esc_html_e( 'Customer status timeline', 'gyta-buyback' );
@@ -391,9 +556,16 @@ esc_html_e( 'Hide unneeded product variation fields', 'gyta-buyback' );
 esc_html_e( 'Premium support', 'gyta-buyback' );
 ?></li>
 				</ul>
-				<p><a href="admin.php?page=wcpti-menu-pricing" class="button"><?php 
-esc_html_e( 'Upgrade now', 'gyta-buyback' );
-?></a></p>
+				<p>
+					<a href="<?php 
+echo esc_url( wcpti_upgrade_url() );
+?>" class="button button-primary"><?php 
+echo esc_html( wcpti_upgrade_cta_text() );
+?></a>
+					<a href="admin.php?page=wcpti-menu-pricing" class="button"><?php 
+esc_html_e( 'See pricing', 'gyta-buyback' );
+?></a>
+				</p>
 			</div>
 		</div>
 	<?php 

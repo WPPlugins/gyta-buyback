@@ -182,7 +182,10 @@ function wcpti_loop_add_to_cart_link( $html, $product, $args = array() ) {
 function wcpti_loop_tradein_link( $product ) {
 	$label = wcpti_tradein_button_label();
 
-	if ( $product->is_type( 'variable' ) ) {
+	// Variable products — and EVERY product when quiz pricing is on (answers
+	// must be collected before the add) — route to the product page.
+	if ( $product->is_type( 'variable' )
+		|| ( function_exists( 'wcpti_quiz_enabled' ) && wcpti_quiz_enabled() ) ) {
 		return sprintf(
 			'<a href="%s" class="button wp-element-button wcpti-tradein-button">%s</a>',
 			esc_url( get_permalink( $product->get_id() ) ),

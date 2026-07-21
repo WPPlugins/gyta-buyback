@@ -108,6 +108,26 @@ function wcpti_order_is_tradein( $order ) {
 	if ( ! $order instanceof WC_Order ) {
 		$order = wc_get_order( $order );
 	}
+	if ( ! $order ) {
+		return false;
+	}
 
-	return $order && 'yes' === $order->get_meta( '_wcpti_is_tradein' );
+	$flag = (string) $order->get_meta( '_wcpti_is_tradein' );
+	if ( '' !== $flag ) {
+		return 'yes' === $flag;
+	}
+
+	// No flag at all. Orders placed before 1.6.0 predate it, so a store that
+	// has since switched to dual/net would otherwise treat its entire order
+	// history as ordinary sales — trade-in emails and admin panels would
+	// silently fall back to WooCommerce's stock wording. Infer from the
+	// unambiguous markers a trade-in order carries.
+	if ( '' !== (string) $order->get_meta( '_wcpti_easypost_shipment_id' )
+		|| '' !== (string) $order->get_meta( '_wcpti_net_tradeins' )
+		|| '' !== (string) $order->get_meta( '_wcpti_has_net_tradein' ) ) {
+		return true;
+	}
+
+	// A Gyta payout gateway means we were paying the customer, not the reverse.
+	return 0 === strpos( (string) $order->get_payment_method(), 'wcpti_' );
 }

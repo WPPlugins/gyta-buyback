@@ -1,0 +1,39 @@
+{
+    "translation-revision-date": "2026-06-09T21:40:41+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/js\/net-tradein-block.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "es",
+                "plural-forms": "nplurals=2; plural=(n != 1);"
+            },
+            "Could not apply the trade-in credit. Please try again.": [
+                "No se pudo aplicar el cr\u00e9dito de entrega a cuenta. Int\u00e9ntelo de nuevo."
+            ],
+            "Remove": [
+                "Eliminar"
+            ],
+            "Add another device": [
+                "A\u00f1adir otro dispositivo"
+            ],
+            "Select a device & condition\u2026": [
+                "Seleccione dispositivo & estado\u2026"
+            ],
+            "IMEI \/ Serial (optional)": [
+                "IMEI \/ N.\u00ba de serie (opcional)"
+            ],
+            "Apply trade-in credit": [
+                "Aplicar cr\u00e9dito de entrega a cuenta"
+            ],
+            "Trade-in applied: ": [
+                "Entrega a cuenta aplicada: "
+            ],
+            "Have a device to trade in?": [
+                "\u00bfTiene un dispositivo para entregar a cuenta?"
+            ]
+        }
+    }
+}

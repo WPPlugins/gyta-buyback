@@ -109,6 +109,19 @@ class WCPTI_Block_Payment_Method extends AbstractPaymentMethodType {
             $fields = $reflection->getValue( $gateway );
         }
 
+        // Translate the field labels server-side, mirroring the classic path
+        // (payment_methods.php renders them through esc_html__()). Without this
+        // the block checkout showed the English literals on translated stores.
+        if ( is_array( $fields ) ) {
+            foreach ( $fields as &$field_def ) {
+                if ( isset( $field_def['label'] ) ) {
+                    // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- literals registered in wcpti_register_gateway_i18n_strings().
+                    $field_def['label'] = __( $field_def['label'], 'gyta-buyback' );
+                }
+            }
+            unset( $field_def );
+        }
+
         // Use the raw title/description (not get_title()/get_description()) so the
         // classic-checkout badge/description filters don't inject HTML that the
         // block would render as literal text. The store-credit bonus badge is

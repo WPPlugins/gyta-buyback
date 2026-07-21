@@ -42,6 +42,16 @@ function wcpti_render_status_timeline(  $order_id  ) {
     $has_label = '' !== $order->get_meta( '_wcpti_easypost_postage_label_png_url' );
     $has_tracking = '' !== $order->get_meta( '_wcpti_easypost_tracking_code' );
     $approval_enabled = 'yes' === get_option( 'wcpti_customer_order_approval_required' );
+    // Kit orders: step 2 is the KIT going out, and step 3 must key off the
+    // inbound tracking STATUS — the inbound label (and its tracker) is created
+    // when the kit ships, long before the device actually moves, so bare
+    // code-presence would show "on its way" while the box is still empty.
+    $is_kit = function_exists( 'wcpti_order_is_kit' ) && wcpti_order_is_kit( $order );
+    if ( $is_kit ) {
+        $has_label = '' !== $order->get_meta( '_wcpti_easypost_kit_postage_label_png_url' );
+        $tracking_status = (string) $order->get_meta( '_wcpti_easypost_tracking_status' );
+        $has_tracking = '' !== $tracking_status && !in_array( $tracking_status, array('pre_transit', 'unknown'), true );
+    }
     $is_completed = 'completed' === $status;
     $is_approved = 'cust-approved' === $status;
     $is_declined = 'cust-disapproved' === $status;
@@ -73,11 +83,11 @@ function wcpti_render_status_timeline(  $order_id  ) {
         ),
         array(
             'level' => 2,
-            'label' => __( 'Prepaid label sent', 'gyta-buyback' ),
+            'label' => ( $is_kit ? __( 'Shipping kit sent', 'gyta-buyback' ) : __( 'Prepaid label sent', 'gyta-buyback' ) ),
         ),
         array(
             'level' => 3,
-            'label' => __( 'On its way to us', 'gyta-buyback' ),
+            'label' => ( $is_kit ? __( 'Device on its way to us', 'gyta-buyback' ) : __( 'On its way to us', 'gyta-buyback' ) ),
         ),
         array(
             'level' => 4,
@@ -94,7 +104,7 @@ function wcpti_render_status_timeline(  $order_id  ) {
         'level' => ( $approval_enabled ? 6 : 5 ),
         'label' => __( 'Payment sent', 'gyta-buyback' ),
     );
-    echo '<div class="wcpti-timeline" style="margin:24px 0;">';
+    echo '<div class="wcpti-timeline wcpti-box ' . esc_attr( wcpti_style_class() ) . '">';
     echo '<h3 style="margin:0 0 12px;">' . esc_html__( 'Your trade-in status', 'gyta-buyback' ) . '</h3>';
     echo '<ol style="list-style:none;margin:0;padding:0;">';
     foreach ( $steps as $step ) {
@@ -110,7 +120,7 @@ function wcpti_render_status_timeline(  $order_id  ) {
         }
         switch ( $state ) {
             case 'done':
-                $dot = '#46b450';
+                $dot = 'var(--wcpti-accent, #46b450)';
                 $mark = '✓';
                 $text_color = '#1d2327';
                 $weight = '400';

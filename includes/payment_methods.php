@@ -148,7 +148,7 @@ function wcpti_init_gateway_class() {
         public function payment_fields() {
             if ( empty( $this->payment_fields_config ) ) {
                 if ( $this->description ) {
-                    echo wpautop( wp_kses_post( $this->description ) );
+                    echo wp_kses_post( wpautop( $this->description ) );
                 }
                 return;
             }
@@ -158,10 +158,12 @@ function wcpti_init_gateway_class() {
                 $key = $field_def['key'];
                 $label = $field_def['label'];
                 $required_mark = ( !empty( $field_def['required'] ) ? '&nbsp;<span class="required">*</span>' : '' );
+                // phpcs:disable WordPress.WP.I18n.NonSingularStringLiteralText -- $label is a literal from $payment_fields_config, extracted from the settings form; the lookup resolves.
                 $default_fields[$key] = '<p class="form-row form-row-first">
 					<label for="' . esc_attr( $this->id ) . '-' . $key . '">' . esc_html__( $label, 'gyta-buyback' ) . $required_mark . '</label>
 					<input id="' . esc_attr( $this->id ) . '-' . $key . '" class="input-text wcpti-form-' . $key . '" type="text" autocomplete="off" name="' . esc_attr( $this->id ) . '-' . $key . '" />
 				</p>';
+                // phpcs:enable WordPress.WP.I18n.NonSingularStringLiteralText
             }
             $filter_name = ( $this->payment_fields_filter ? $this->payment_fields_filter : 'woocommerce_wcpti_' . str_replace( 'wcpti_', '', $this->id ) . '_form_fields' );
             $fields = wp_parse_args( $fields, apply_filters( $filter_name, $default_fields, $this->id ) );
@@ -193,10 +195,35 @@ function wcpti_init_gateway_class() {
             $orderObj = new WC_Order($order_id);
             if ( !isLocalPickup( $orderObj ) ) {
                 if ( get_option( 'wcpti_settings_vpfi_use_easypost' ) != 'no' ) {
-                    WCPTI_EasyPost::createLabel( array(
-                        'orderObj' => $orderObj,
-                        'order_id' => $order_id,
-                    ) );
+                    // Buying the label inline keeps it on the thank-you page, but
+                    // checkout must never hang on a third party: cap the call, and
+                    // if it fails or times out hand off to Action Scheduler rather
+                    // than leaving the customer with no label and no recovery.
+                    $wcpti_checkout_timeout = function () {
+                        return (float) apply_filters( 'wcpti_checkout_easypost_timeout', 15.0 );
+                    };
+                    add_filter( 'wcpti_easypost_timeout', $wcpti_checkout_timeout, 99 );
+                    $wcpti_is_kit = function_exists( 'wcpti_kits_enabled' ) && wcpti_kits_enabled();
+                    if ( $wcpti_is_kit ) {
+                        // Kit flow: ship the customer an EMPTY BOX first — an
+                        // OUTBOUND label in the kit namespace. The inbound label
+                        // is bought later, at "Mark kit sent" (includes/kits.php).
+                        // Block checkout hits this same branch via gateway
+                        // delegation; the Net flow never runs these gateways.
+                        WCPTI_EasyPost::createLabel( array(
+                            'orderObj'  => $orderObj,
+                            'order_id'  => $order_id,
+                            'direction' => 'outbound',
+                            'role'      => 'kit',
+                        ) );
+                    } else {
+                        WCPTI_EasyPost::createLabel( array(
+                            'orderObj' => $orderObj,
+                            'order_id' => $order_id,
+                        ) );
+                    }
+                    remove_filter( 'wcpti_easypost_timeout', $wcpti_checkout_timeout, 99 );
+                    wcpti_maybe_schedule_label_retry( $order_id, $wcpti_is_kit );
                 }
             }
             $order = wc_get_order( $order_id );
@@ -218,8 +245,10 @@ function wcpti_init_gateway_class() {
                 }
                 $field_key = $this->id . '-' . $field_def['key'];
                 if ( !isset( $_POST[$field_key] ) || empty( sanitize_text_field( wp_unslash( $_POST[$field_key] ) ) ) ) {
+                    // phpcs:disable WordPress.WP.I18n.NonSingularStringLiteralText -- as above: a literal from $payment_fields_config.
                     /* translators: %s: the required checkout field's label */
                     wc_add_notice( sprintf( __( '%s is required', 'gyta-buyback' ), '<b>' . esc_html( __( $field_def['label'], 'gyta-buyback' ) ) . '</b>' ), 'error' );
+                    // phpcs:enable WordPress.WP.I18n.NonSingularStringLiteralText
                     return false;
                 }
             }
@@ -249,11 +278,14 @@ function wcpti_init_gateway_class() {
             ?>
 					<?php 
             if ( $this->description ) {
-                echo wpautop( wp_kses_post( $this->description ) );
+                echo wp_kses_post( wpautop( $this->description ) );
             }
             foreach ( $fields as $field ) {
+                // Each $field is a complete, already-escaped form-row built above
+                // (or supplied by the documented filter). wp_kses_post() would
+                // strip the <input> elements outright, so it cannot be used here.
                 echo $field;
-                // phpcs:ignore WordPress.XSS.EscapeOutput.OutputNotEscaped
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             }
             ?>
 					<?php 

@@ -6,7 +6,7 @@
  * Debug messages are only logged when WP_DEBUG is true.
  *
  * @package GytaBuyBack
- * @since 2.0.0
+ * @since 1.5.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

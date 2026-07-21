@@ -34,39 +34,44 @@ function wcpti_content_thankyou(  $order_id  ) {
     }
     if ( $wcpti_easypost_postage_label_png_url != '' ) {
         ?>
-		<button class='wcpti_shipping_label_print' type='button' 
+		<div class="wcpti-actions <?php 
+        echo esc_attr( wcpti_style_class() );
+        ?>">
+		<button class='wcpti_shipping_label_print wcpti-btn' type='button'
 		onclick="window.open('<?php 
         echo esc_url( $wcpti_easypost_postage_label_png_url );
         ?>')"><?php 
         esc_html_e( 'Print Shipping Label', 'gyta-buyback' );
         ?></button>
-	
+
 		<a href="<?php 
         echo esc_url( $wcpti_easypost_postage_label_png_url );
-        ?>" 
-		   download="shipping_label.png" 
+        ?>"
+		   download="shipping_label.png"
 		   class="wcpti_shipping_label_download">
-		   <button type="button"><?php 
+		   <button type="button" class="wcpti-btn-outline"><?php 
         esc_html_e( 'Download Shipping Label', 'gyta-buyback' );
         ?></button>
 		</a>
+		</div>
 		<?php 
     }
-    ?>
+    if ( current_user_can( 'manage_woocommerce' ) ) {
+        // Merchant-preview only — customers should never see admin pricing links.
+        ?>
 		<p style="color:#646970;font-style:italic;">
 			<span class="dashicons dashicons-lock" style="font-size:14px;width:14px;height:14px;color:#a7aaad;vertical-align:text-bottom;"></span>
 			<?php 
-    esc_html_e( 'Track your shipment in real-time with Pro.', 'gyta-buyback' );
-    ?>
+        esc_html_e( 'Track your shipment in real-time with Pro.', 'gyta-buyback' );
+        ?>
 			<a href="<?php 
-    echo esc_url( admin_url( 'admin.php?page=wcpti-menu-pricing' ) );
-    ?>"><?php 
-    esc_html_e( 'Upgrade to Pro →', 'gyta-buyback' );
-    ?></a>
+        echo esc_url( wcpti_upgrade_url() );
+        ?>"><?php 
+        echo esc_html( wcpti_upgrade_cta_text() );
+        ?></a>
 		</p>
 		<?php 
-    //echo '<br>wcpti_settings_easypost_pre_checkout_address_validation = '.get_option( 'wcpti_settings_easypost_pre_checkout_address_validation' );
-    //! show $text_to_display = get_option( 'wcpti_settings_order_placed_local_drop_off' ); here if it's local
+    }
     $orderObj = new WC_Order($order_id);
     if ( isLocalPickup( $orderObj ) ) {
         $text_to_display = get_option( 'wcpti_settings_order_placed_local_drop_off' );
@@ -102,6 +107,9 @@ function wcpti_content_thankyou(  $order_id  ) {
         }
         if ( $orderObj->get_status() == 'wait-cust-app' ) {
             ?>
+				<div class="wcpti-actions <?php 
+            echo esc_attr( wcpti_style_class() );
+            ?>">
 				<?php 
             // The order key MUST come from the order object, not $_REQUEST['key'].
             // On the My-Account "View Order" page (where customers land when they
@@ -127,7 +135,7 @@ function wcpti_content_thankyou(  $order_id  ) {
 					<input type='hidden' name='key' value="<?php 
             echo esc_attr( $order_key );
             ?>">
-					<input type='submit' value="<?php 
+					<input type='submit' class='wcpti-btn' value="<?php 
             echo esc_attr( sprintf( 
                 /* translators: %s: order total with currency symbol */
                 __( 'I approve this order for %s', 'gyta-buyback' ),
@@ -145,10 +153,11 @@ function wcpti_content_thankyou(  $order_id  ) {
 					<input type='hidden' name='key' value="<?php 
             echo esc_attr( $order_key );
             ?>">
-					<input type='submit' value="<?php 
+					<input type='submit' class='wcpti-btn-outline-danger' value="<?php 
             esc_attr_e( 'I DO NOT approve this order', 'gyta-buyback' );
             ?>">
 				</form>
+				</div>
 				<?php 
             remove_filter( 'nonce_life', 'wcpti_extend_approval_nonce_life' );
             ?>
@@ -200,22 +209,24 @@ function wcpti_validate_address_pre_checkout() {
         return;
     }
     // https://stackoverflow.com/questions/49535670/make-order-notes-required-if-shipping-method-is-local-pickup-in-woocommerce
-    $chosen_shipping = WC()->session->get( 'chosen_shipping_methods' )[0];
-    $chosen_shipping = explode( ':', $chosen_shipping );
+    // No chosen method (shipping disabled / stale session) must not fatal; an empty
+    // method falls through to address validation, which is the correct default.
+    $chosen_methods = ( WC()->session ? (array) WC()->session->get( 'chosen_shipping_methods' ) : array() );
+    $chosen_shipping = explode( ':', (string) ($chosen_methods[0] ?? '') );
     if ( $chosen_shipping[0] == 'local_pickup' ) {
-        //wc_add_notice( "Say what, you're gonna drop it off?", 'error' ); // apparently, by adding a 'notice', that stops the checkout process
         return;
         // no need to validate the address, they're going to drop it off
     }
-    // you can add any custom validations here
+    // phpcs:disable WordPress.Security.NonceVerification.Missing -- runs inside WooCommerce's checkout submit (its own nonce).
     $params = array();
-    $params['billing_address_1'] = sanitize_text_field( $_POST['billing_address_1'] );
-    $params['billing_address_2'] = sanitize_text_field( $_POST['billing_address_2'] );
-    $params['billing_city'] = sanitize_text_field( $_POST['billing_city'] );
-    $params['billing_state'] = sanitize_text_field( $_POST['billing_state'] );
-    $params['billing_postcode'] = sanitize_text_field( $_POST['billing_postcode'] );
-    $params['billing_phone'] = sanitize_text_field( $_POST['billing_phone'] );
-    $params['billing_country'] = sanitize_text_field( $_POST['billing_country'] );
+    $params['billing_address_1'] = ( isset( $_POST['billing_address_1'] ) ? sanitize_text_field( wp_unslash( $_POST['billing_address_1'] ) ) : '' );
+    $params['billing_address_2'] = ( isset( $_POST['billing_address_2'] ) ? sanitize_text_field( wp_unslash( $_POST['billing_address_2'] ) ) : '' );
+    $params['billing_city'] = ( isset( $_POST['billing_city'] ) ? sanitize_text_field( wp_unslash( $_POST['billing_city'] ) ) : '' );
+    $params['billing_state'] = ( isset( $_POST['billing_state'] ) ? sanitize_text_field( wp_unslash( $_POST['billing_state'] ) ) : '' );
+    $params['billing_postcode'] = ( isset( $_POST['billing_postcode'] ) ? sanitize_text_field( wp_unslash( $_POST['billing_postcode'] ) ) : '' );
+    $params['billing_phone'] = ( isset( $_POST['billing_phone'] ) ? sanitize_text_field( wp_unslash( $_POST['billing_phone'] ) ) : '' );
+    $params['billing_country'] = ( isset( $_POST['billing_country'] ) ? sanitize_text_field( wp_unslash( $_POST['billing_country'] ) ) : '' );
+    // phpcs:enable WordPress.Security.NonceVerification.Missing
     $address_validation_result = array(
         'success' => true,
     );

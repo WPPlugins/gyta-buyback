@@ -10,29 +10,50 @@
  * happen. When this occurs the version of the template file will be bumped and
  * the readme will list any important changes.
  *
- * @see https://docs.woocommerce.com/document/template-structure/
+ * @see https://woocommerce.com/document/template-structure/
  * @package WooCommerce\Templates\Emails
- * @version 3.7.0
+ * @version 10.4.0
  */
+
+use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+$email_improvements_enabled = FeaturesUtil::feature_is_enabled( 'email_improvements' );
 
 /*
  * @hooked WC_Emails::email_header() Output the email header
  */
 do_action( 'woocommerce_email_header', $email_heading, $email ); ?>
 
-<?php /* translators: %s: Customer first name */ ?>
+<?php echo $email_improvements_enabled ? '<div class="email-introduction">' : ''; ?>
+<p>
 <?php
-$text_to_display = get_option( 'wcpti_settings_order_complete_email_content' );
-if($text_to_display=='') {
-	$text_to_display = __( 'We have finished processing your order and your payment has been sent.', 'gyta-buyback' );
+if ( ! empty( $order->get_billing_first_name() ) ) {
+	/* translators: %s: Customer first name */
+	printf( esc_html__( 'Hi %s,', 'woocommerce' ), esc_html( $order->get_billing_first_name() ) );
+} else {
+	printf( esc_html__( 'Hi,', 'woocommerce' ) );
 }
 ?>
-<p><?php printf( esc_html__( 'Hi %s,', 'woocommerce' ), esc_html( $order->get_billing_first_name() ) ); ?></p>
-<p><?php echo esc_html( $text_to_display ); ?></p>
+</p>
+<?php
+// Gyta BuyBack: a trade-in "completed" means WE paid the CUSTOMER, so the core
+// sentence would be misleading. Merchant-configurable via
+// Gyta Buyback -> Email -> Order Completed.
+$wcpti_completed_text = get_option( 'wcpti_settings_order_complete_email_content' );
+if ( '' === $wcpti_completed_text ) {
+	$wcpti_completed_text = __( 'We have finished processing your order and your payment has been sent.', 'gyta-buyback' );
+}
+?>
+<p><?php echo esc_html( $wcpti_completed_text ); ?></p>
+<?php if ( $email_improvements_enabled ) : ?>
+	<p><?php esc_html_e( 'Here’s a reminder of what you’ve ordered:', 'woocommerce' ); ?></p>
+<?php endif; ?>
+<?php echo $email_improvements_enabled ? '</div>' : ''; ?>
+
 <?php
 
 /*
@@ -58,7 +79,9 @@ do_action( 'woocommerce_email_customer_details', $order, $sent_to_admin, $plain_
  * Show user-defined additional content - this is set in each email's settings.
  */
 if ( $additional_content ) {
+	echo $email_improvements_enabled ? '<table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation"><tr><td class="email-additional-content">' : '';
 	echo wp_kses_post( wpautop( wptexturize( $additional_content ) ) );
+	echo $email_improvements_enabled ? '</td></tr></table>' : '';
 }
 
 /*

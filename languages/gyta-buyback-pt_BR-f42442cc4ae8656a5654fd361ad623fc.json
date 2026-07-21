@@ -1,0 +1,30 @@
+{
+    "translation-revision-date": "2026-06-09T21:40:41+00:00",
+    "generator": "WP-CLI\/2.12.0",
+    "source": "assets\/js\/device-details-block.js",
+    "domain": "messages",
+    "locale_data": {
+        "messages": {
+            "": {
+                "domain": "messages",
+                "lang": "pt_BR",
+                "plural-forms": "nplurals=2; plural=(n > 1);"
+            },
+            "Condition": [
+                "Condi\u00e7\u00e3o"
+            ],
+            "IMEI \/ Serial": [
+                "IMEI \/ n\u00famero de s\u00e9rie"
+            ],
+            "Select condition\u2026": [
+                "Selecione a condi\u00e7\u00e3o\u2026"
+            ],
+            "Notes (optional)": [
+                "Observa\u00e7\u00f5es (opcional)"
+            ],
+            "Device Details": [
+                "Detalhes do aparelho"
+            ]
+        }
+    }
+}
