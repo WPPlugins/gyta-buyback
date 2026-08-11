@@ -6,7 +6,7 @@
  *   DOM, so switching modes preserves edits and one Save submits everything).
  * - On the free plan, disables the Dual/Net options so they read as locked.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  */
 (function ($) {
 	'use strict';

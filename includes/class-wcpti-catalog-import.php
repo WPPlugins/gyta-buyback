@@ -20,15 +20,22 @@
  * without saving. 500-row cap per file; errors land in a 15-minute
  * user-scoped transient shown after redirect.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
+/**
+ * Catalog CSV importer: parses the uploaded file, groups rows per device, and
+ * creates/updates simple or variable products additively (never deleting).
+ */
 class WCPTI_Catalog_Import {
     const MAX_ROWS = 500;
 
+    /**
+     * Register the admin-post handlers for the import and the sample-CSV download.
+     */
     public static function init() {
         add_action( 'admin_post_wcpti_catalog_import', array(__CLASS__, 'handle_import') );
         add_action( 'admin_post_wcpti_catalog_sample', array(__CLASS__, 'handle_sample_csv') );
@@ -87,13 +94,13 @@ class WCPTI_Catalog_Import {
             '\\'
         )) ) {
             // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition
-            $line++;
+            ++$line;
             if ( array(null) === $data ) {
                 continue;
                 // blank line.
             }
             if ( count( $rows ) >= self::MAX_ROWS ) {
-                $skipped++;
+                ++$skipped;
                 continue;
             }
             $cell = function ( $key ) use($map, $data) {
@@ -133,7 +140,7 @@ class WCPTI_Catalog_Import {
             if ( '' === $name ) {
                 continue;
             }
-            $existing = term_exists( $name, 'product_cat', ( $parent ?: null ) );
+            $existing = term_exists( $name, 'product_cat', ( $parent ? $parent : null ) );
             if ( $existing ) {
                 $parent = (int) (( is_array( $existing ) ? $existing['term_id'] : $existing ));
                 continue;
@@ -201,18 +208,21 @@ class WCPTI_Catalog_Import {
             }
         }
         if ( !$product ) {
-            $matches = get_posts( array(
-                'post_type'      => 'product',
-                'post_status'    => array(
-                    'publish',
-                    'draft',
-                    'pending',
-                    'private'
-                ),
-                'title'          => $model,
-                'posts_per_page' => 2,
-                'fields'         => 'ids',
-            ) );
+            $matches = get_posts( 
+                // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.get_posts_get_posts -- exact-title lookup during an admin-only import run; caching is irrelevant here.
+                array(
+                    'post_type'      => 'product',
+                    'post_status'    => array(
+                        'publish',
+                        'draft',
+                        'pending',
+                        'private'
+                    ),
+                    'title'          => $model,
+                    'posts_per_page' => 2,
+                    'fields'         => 'ids',
+                )
+             );
             if ( count( $matches ) > 1 ) {
                 /* translators: %s: model name */
                 $result['errors'][] = sprintf( __( '"%s": multiple products share this exact title — add a sku column to disambiguate. Skipped.', 'gyta-buyback' ), $model );
@@ -258,7 +268,7 @@ class WCPTI_Catalog_Import {
             if ( !$dry_run ) {
                 $product->save();
             }
-            $result[( $is_new ? 'created' : 'updated' )]++;
+            ++$result[( $is_new ? 'created' : 'updated' )];
             return $result;
         }
         // Variable path: a LOCAL "Condition" attribute + one variation per value.
@@ -325,7 +335,7 @@ class WCPTI_Catalog_Import {
             $touched = true;
         }
         if ( $touched ) {
-            $result[( $is_new ? 'created' : 'updated' )]++;
+            ++$result[( $is_new ? 'created' : 'updated' )];
         }
         if ( !$dry_run && !$is_new ) {
             // Refresh price ranges/lookups after variation edits.
@@ -416,6 +426,7 @@ class WCPTI_Catalog_Import {
             '"',
             '\\'
         );
+        // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_fputcsv -- sample-CSV download writes to php://output, not the filesystem.
         fputcsv(
             $out,
             array(
@@ -430,6 +441,7 @@ class WCPTI_Catalog_Import {
             '"',
             '\\'
         );
+        // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_fputcsv -- sample-CSV download writes to php://output, not the filesystem.
         fputcsv(
             $out,
             array(
@@ -444,6 +456,7 @@ class WCPTI_Catalog_Import {
             '"',
             '\\'
         );
+        // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_fputcsv -- sample-CSV download writes to php://output, not the filesystem.
         fputcsv(
             $out,
             array(
@@ -458,6 +471,7 @@ class WCPTI_Catalog_Import {
             '"',
             '\\'
         );
+        // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_fputcsv -- sample-CSV download writes to php://output, not the filesystem.
         fputcsv(
             $out,
             array(
@@ -472,12 +486,16 @@ class WCPTI_Catalog_Import {
             '"',
             '\\'
         );
+        // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_fputcsv -- sample-CSV download writes to php://output, not the filesystem.
         fclose( $out );
         // phpcs:ignore WordPress.WP.AlternativeFunctions
         exit;
     }
 
     /* ─────────────────────────────── Page ──────────────────────────────── */
+    /**
+     * Render the Import tab: result notices, error report, and the upload form.
+     */
     public static function render_page() {
         // phpcs:disable WordPress.Security.NonceVerification.Recommended -- display-only counters from our own redirect.
         if ( isset( $_GET['wcpti_import_created'] ) ) {
@@ -488,8 +506,8 @@ class WCPTI_Catalog_Import {
                 /* translators: 1: created count, 2: updated count, 3: error count */
                 __( '%1$d device(s) would be created, %2$d updated, %3$d error(s).', 'gyta-buyback' ),
                 (int) $_GET['wcpti_import_created'],
-                (int) (( isset( $_GET['wcpti_import_updated'] ) ? $_GET['wcpti_import_updated'] : 0 )),
-                (int) (( isset( $_GET['wcpti_import_errors'] ) ? $_GET['wcpti_import_errors'] : 0 ))
+                ( isset( $_GET['wcpti_import_updated'] ) ? (int) $_GET['wcpti_import_updated'] : 0 ),
+                ( isset( $_GET['wcpti_import_errors'] ) ? (int) $_GET['wcpti_import_errors'] : 0 )
             ) );
             echo '</strong>';
             if ( !$dry ) {

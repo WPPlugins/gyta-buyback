@@ -5,12 +5,19 @@
  *
  * Provides batch label creation and scan form generation for high-volume merchants.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   2.0.0
  */
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
+/**
+ * Batch label purchasing and per-carrier scan forms (Pro).
+ *
+ * Queues one background Action Scheduler job per selected order so a large
+ * batch cannot exhaust max_execution_time, and reports queued/skipped counts
+ * back on the Orders screen.
+ */
 class WCPTI_Batch_Shipping {
     /** Action Scheduler hook for a single queued label purchase. */
     const HOOK_LABEL = 'wcpti_batch_create_label';
@@ -57,9 +64,10 @@ class WCPTI_Batch_Shipping {
      * @return string
      */
     public static function handle_bulk_action( $redirect_url, $action, $order_ids ) {
-        if ( $action !== 'wcpti_create_labels' ) {
+        if ( 'wcpti_create_labels' !== $action ) {
             return $redirect_url;
         }
+        return $redirect_url;
         $results = self::queue_batch_labels( $order_ids );
         $redirect_url = add_query_arg( array(
             'wcpti_batch_queued'  => $results['queued'],
@@ -71,7 +79,7 @@ class WCPTI_Batch_Shipping {
     /**
      * Render the batch result on the WooCommerce Orders screen.
      *
-     * handle_bulk_action() puts the counts in the redirect URL, but only the
+     * The counts arrive in the redirect URL from handle_bulk_action(), but only the
      * plugin's own Batch Labels page rendered them — so a merchant who used the
      * Orders-screen bulk action saw the page reload completely unchanged: no
      * count, no "queued", no error. Since 1.6.x buys labels in the background
@@ -93,7 +101,7 @@ class WCPTI_Batch_Shipping {
         // phpcs:enable WordPress.Security.NonceVerification.Recommended
         printf( '<div class="notice notice-%1$s is-dismissible"><p>%2$s</p></div>', ( $queued > 0 ? 'success' : 'warning' ), esc_html( sprintf( 
             /* translators: 1: number of orders queued, 2: number skipped */
-            __( 'Gyta BuyBack: %1$d shipping label(s) queued in the background, %2$d skipped (already labelled, local pickup, or a shipping kit awaiting dispatch). Labels appear on the orders as each purchase completes.', 'gyta-buyback' ),
+            __( 'Gyta Buyback: %1$d shipping label(s) queued in the background, %2$d skipped (already labelled, local pickup, or a shipping kit awaiting dispatch). Labels appear on the orders as each purchase completes.', 'gyta-buyback' ),
             $queued,
             $skipped
          ) ) );
@@ -117,7 +125,7 @@ class WCPTI_Batch_Shipping {
         foreach ( (array) $order_ids as $order_id ) {
             $order_id = (int) $order_id;
             if ( 'skipped' === self::precheck( $order_id ) ) {
-                $skipped++;
+                ++$skipped;
                 continue;
             }
             if ( !function_exists( 'as_enqueue_async_action' ) ) {
@@ -127,12 +135,12 @@ class WCPTI_Batch_Shipping {
                 continue;
             }
             if ( function_exists( 'as_has_scheduled_action' ) && as_has_scheduled_action( self::HOOK_LABEL, array($order_id), 'gyta-buyback' ) ) {
-                $skipped++;
+                ++$skipped;
                 // already queued — never buy a second label.
                 continue;
             }
             as_enqueue_async_action( self::HOOK_LABEL, array($order_id), 'gyta-buyback' );
-            $queued++;
+            ++$queued;
         }
         WCPTI_Logger::info( "Batch labels queued: {$queued} queued, {$skipped} skipped" );
         return array(
@@ -213,13 +221,13 @@ class WCPTI_Batch_Shipping {
         foreach ( (array) $order_ids as $order_id ) {
             switch ( self::create_label_for_order( $order_id ) ) {
                 case 'success':
-                    $success++;
+                    ++$success;
                     break;
                 case 'skipped':
-                    $skipped++;
+                    ++$skipped;
                     break;
                 default:
-                    $failed++;
+                    ++$failed;
             }
         }
         WCPTI_Logger::info( "Batch label creation complete: {$success} success, {$failed} failed, {$skipped} skipped" );
@@ -234,6 +242,7 @@ class WCPTI_Batch_Shipping {
      * Generate a scan form for a set of shipments.
      *
      * @param array $shipment_ids Array of EasyPost shipment IDs.
+     * @param array $carriers     Carrier name(s) the shipments belong to.
      * @return array Result with scan_form_url or error.
      */
     public static function create_scan_form( $shipment_ids, $carriers = array() ) {
@@ -306,7 +315,7 @@ class WCPTI_Batch_Shipping {
      * Render the batch labels admin page.
      */
     public static function render_page() {
-        // Handle scan form creation
+        // Handle scan form creation.
         $scan_form_result = null;
         if ( isset( $_POST['wcpti_create_scan_form'] ) && check_admin_referer( 'wcpti_scan_form', 'wcpti_scan_form_nonce' ) ) {
             $order_ids = ( isset( $_POST['wcpti_scan_form_orders'] ) ? array_map( 'intval', (array) $_POST['wcpti_scan_form_orders'] ) : array() );
@@ -329,7 +338,7 @@ class WCPTI_Batch_Shipping {
                 $scan_form_result = self::create_scan_form( $shipment_ids, $carriers );
             }
         }
-        // Get recent orders with labels
+        // Get recent orders with labels.
         $orders_with_labels = wc_get_orders( array(
             'meta_key'     => '_wcpti_easypost_shipment_id',
             'meta_compare' => 'EXISTS',
@@ -337,7 +346,7 @@ class WCPTI_Batch_Shipping {
             'orderby'      => 'date',
             'order'        => 'DESC',
         ) );
-        // Get orders without labels (candidates for batch)
+        // Get orders without labels (candidates for batch).
         $orders_without_labels = wc_get_orders( array(
             'status'  => array('wc-processing', 'wc-on-hold'),
             'limit'   => 50,
@@ -355,27 +364,27 @@ class WCPTI_Batch_Shipping {
             }
         }
         ?>
-        <div class="wrap">
-            <h1><?php 
+		<div class="wrap">
+			<h1><?php 
         esc_html_e( 'Batch Labels', 'gyta-buyback' );
         ?></h1>
 
-            <?php 
+			<?php 
         if ( $scan_form_result ) {
             ?>
-                <?php 
+				<?php 
             if ( $scan_form_result['success'] ) {
                 ?>
-                    <div class="notice notice-success">
-                        <?php 
+					<div class="notice notice-success">
+						<?php 
                 $wcpti_forms = ( isset( $scan_form_result['forms'] ) ? $scan_form_result['forms'] : array() );
                 if ( count( $wcpti_forms ) > 1 ) {
                     echo '<p>' . esc_html__( 'Your selection spans multiple carriers, so one scan form was created per carrier:', 'gyta-buyback' ) . '</p>';
                 }
                 foreach ( $wcpti_forms as $wcpti_form ) {
                     ?>
-                            <p>
-                                <?php 
+							<p>
+								<?php 
                     printf(
                         /* translators: 1: carrier name + shipment count, 2: opening link tag, 3: closing link tag */
                         esc_html__( 'Scan form created%1$s — %2$sDownload Scan Form (PDF)%3$s', 'gyta-buyback' ),
@@ -384,43 +393,43 @@ class WCPTI_Batch_Shipping {
                         '</a>'
                     );
                     ?>
-                            </p>
-                        <?php 
+							</p>
+						<?php 
                 }
                 ?>
-                        <?php 
+						<?php 
                 if ( !empty( $scan_form_result['errors'] ) ) {
                     ?>
-                            <p><?php 
+							<p><?php 
                     esc_html_e( 'Some carriers could not be processed:', 'gyta-buyback' );
                     ?> <?php 
                     echo esc_html( implode( ' | ', $scan_form_result['errors'] ) );
                     ?></p>
-                        <?php 
+						<?php 
                 }
                 ?>
-                    </div>
-                <?php 
+					</div>
+				<?php 
             } else {
                 ?>
-                    <div class="notice notice-error"><p>
-                        <?php 
+					<div class="notice notice-error"><p>
+						<?php 
                 esc_html_e( 'Scan form error:', 'gyta-buyback' );
                 ?> <?php 
                 echo esc_html( $scan_form_result['error'] );
                 ?>
-                    </p></div>
-                <?php 
+					</p></div>
+				<?php 
             }
             ?>
-            <?php 
+			<?php 
         }
         ?>
 
-            <?php 
+			<?php 
         if ( isset( $_GET['wcpti_batch_queued'] ) ) {
             ?>
-                <?php 
+				<?php 
             $wcpti_queued = intval( $_GET['wcpti_batch_queued'] );
             $wcpti_skipped = intval( $_GET['wcpti_batch_skipped'] ?? 0 );
             // Roughly 4-8s per label, and Action Scheduler processes a queue
@@ -429,19 +438,19 @@ class WCPTI_Batch_Shipping {
             // think it failed. Give them a real number.
             $wcpti_eta = max( 1, (int) ceil( $wcpti_queued * 6 / 60 ) );
             ?>
-                <div class="notice notice-success is-dismissible"><p>
-                    <?php 
+				<div class="notice notice-success is-dismissible"><p>
+					<?php 
             printf( 
                 /* translators: 1: queued count, 2: skipped count */
                 esc_html__( '%1$d label(s) queued, %2$d skipped.', 'gyta-buyback' ),
-                $wcpti_queued,
-                $wcpti_skipped
+                absint( $wcpti_queued ),
+                absint( $wcpti_skipped )
              );
             ?>
-                    <?php 
+					<?php 
             if ( $wcpti_queued > 0 ) {
                 ?>
-                        <?php 
+						<?php 
                 printf( 
                     /* translators: %d: estimated minutes */
                     esc_html( _n(
@@ -450,17 +459,17 @@ class WCPTI_Batch_Shipping {
                         $wcpti_eta,
                         'gyta-buyback'
                     ) ),
-                    $wcpti_eta
+                    absint( $wcpti_eta )
                  );
                 ?>
-                    <?php 
+					<?php 
             }
             ?>
-                </p></div>
-            <?php 
+				</p></div>
+			<?php 
         }
         ?>
-            <?php 
+			<?php 
         // Live progress: how many of OUR label jobs are still pending?
         $wcpti_pending = ( function_exists( 'as_get_scheduled_actions' ) ? count( as_get_scheduled_actions( array(
             'hook'     => self::HOOK_LABEL,
@@ -470,9 +479,9 @@ class WCPTI_Batch_Shipping {
         ), 'ids' ) ) : 0 );
         if ( $wcpti_pending > 0 ) {
             ?>
-                <div class="notice notice-info"><p>
-                    <span class="spinner is-active" style="float:none;margin:0 6px 0 0;"></span>
-                    <?php 
+				<div class="notice notice-info"><p>
+					<span class="spinner is-active" style="float:none;margin:0 6px 0 0;"></span>
+					<?php 
             printf( 
                 /* translators: %d: number of labels still queued */
                 esc_html( _n(
@@ -484,205 +493,209 @@ class WCPTI_Batch_Shipping {
                 (int) $wcpti_pending
              );
             ?>
-                    <a href="<?php 
+					<a href="<?php 
             echo esc_url( admin_url( 'admin.php?page=wcpti-menu&tab=batch' ) );
             ?>"><?php 
             esc_html_e( 'Reload', 'gyta-buyback' );
             ?></a>
-                </p></div>
-            <?php 
+				</p></div>
+			<?php 
         }
         ?>
 
-            <h2><?php 
+			<h2><?php 
         printf( 
             /* translators: %d: number of orders */
             esc_html__( 'Orders Needing Labels (%d)', 'gyta-buyback' ),
             count( $candidates )
          );
         ?></h2>
-            <?php 
+			<?php 
         if ( empty( $candidates ) ) {
             ?>
-                <p><?php 
+				<p><?php 
             esc_html_e( 'No pending orders need shipping labels.', 'gyta-buyback' );
             ?></p>
-            <?php 
+			<?php 
         } else {
             ?>
-                <form method="post" action="<?php 
+				<form method="post" action="<?php 
             echo esc_url( admin_url( 'admin-post.php' ) );
             ?>">
-                    <?php 
+					<?php 
             wp_nonce_field( 'wcpti_batch_create', 'wcpti_batch_nonce' );
             ?>
-                    <input type="hidden" name="action" value="wcpti_batch_create_labels">
-                    <table class="widefat striped">
-                        <thead>
-                            <tr>
-                                <th><input type="checkbox" id="wcpti-select-all"></th>
-                                <th><?php 
+					<input type="hidden" name="action" value="wcpti_batch_create_labels">
+					<table class="widefat striped">
+						<thead>
+							<tr>
+								<th><input type="checkbox" id="wcpti-select-all"></th>
+								<th><?php 
             esc_html_e( 'Order', 'gyta-buyback' );
             ?></th>
-                                <th><?php 
+								<th><?php 
             esc_html_e( 'Date', 'gyta-buyback' );
             ?></th>
-                                <th><?php 
+								<th><?php 
             esc_html_e( 'Customer', 'gyta-buyback' );
             ?></th>
-                                <th><?php 
+								<th><?php 
             esc_html_e( 'Status', 'gyta-buyback' );
             ?></th>
-                                <th><?php 
+								<th><?php 
             esc_html_e( 'Total', 'gyta-buyback' );
             ?></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        <?php 
+							</tr>
+						</thead>
+						<tbody>
+						<?php 
             foreach ( $candidates as $order ) {
                 ?>
-                            <tr>
-                                <td><input type="checkbox" name="order_ids[]" value="<?php 
+							<tr>
+								<td><input type="checkbox" name="order_ids[]" value="<?php 
                 echo esc_attr( $order->get_id() );
                 ?>"></td>
-                                <td><a href="<?php 
+								<td><a href="<?php 
                 echo esc_url( $order->get_edit_order_url() );
                 ?>">#<?php 
                 echo esc_html( $order->get_order_number() );
                 ?></a></td>
-                                <td><?php 
+								<td><?php 
                 echo esc_html( $order->get_date_created()->date_i18n( 'M j, Y' ) );
                 ?></td>
-                                <td><?php 
+								<td><?php 
                 echo esc_html( $order->get_shipping_first_name() . ' ' . $order->get_shipping_last_name() );
                 ?></td>
-                                <td><?php 
+								<td><?php 
                 echo esc_html( wc_get_order_status_name( $order->get_status() ) );
                 ?></td>
-                                <td><?php 
+								<td><?php 
                 echo wp_kses_post( $order->get_formatted_order_total() );
                 ?></td>
-                            </tr>
-                        <?php 
+							</tr>
+						<?php 
             }
             ?>
-                        </tbody>
-                    </table>
-                    <p class="submit">
-                        <button type="submit" class="button-primary"><?php 
+						</tbody>
+					</table>
+					<p class="submit">
+						<button type="submit" class="button-primary"><?php 
             esc_html_e( 'Create Labels for Selected Orders', 'gyta-buyback' );
             ?></button>
-                    </p>
-                </form>
-                <script>
-                jQuery('#wcpti-select-all').on('change', function() {
-                    jQuery('input[name="order_ids[]"]').prop('checked', this.checked);
-                });
-                </script>
-            <?php 
+					</p>
+				</form>
+				<script>
+				jQuery('#wcpti-select-all').on('change', function() {
+					jQuery('input[name="order_ids[]"]').prop('checked', this.checked);
+				});
+				</script>
+			<?php 
         }
         ?>
 
-            <hr>
-            <h2><?php 
+			<hr>
+			<h2><?php 
         esc_html_e( 'Recent Orders with Labels', 'gyta-buyback' );
         ?></h2>
-            <?php 
+			<?php 
         if ( empty( $orders_with_labels ) ) {
             ?>
-                <p><?php 
+				<p><?php 
             esc_html_e( 'No orders with shipping labels yet.', 'gyta-buyback' );
             ?></p>
-            <?php 
+			<?php 
         } else {
             ?>
-                <form method="post" action="">
-                    <?php 
+				<form method="post" action="">
+					<?php 
             wp_nonce_field( 'wcpti_scan_form', 'wcpti_scan_form_nonce' );
             ?>
-                    <table class="widefat striped">
-                        <thead>
-                            <tr>
-                                <th><input type="checkbox" id="wcpti-scan-select-all"></th>
-                                <th><?php 
+					<table class="widefat striped">
+						<thead>
+							<tr>
+								<th><input type="checkbox" id="wcpti-scan-select-all"></th>
+								<th><?php 
             esc_html_e( 'Order', 'gyta-buyback' );
             ?></th>
-                                <th><?php 
+								<th><?php 
             esc_html_e( 'Date', 'gyta-buyback' );
             ?></th>
-                                <th><?php 
+								<th><?php 
             esc_html_e( 'Tracking', 'gyta-buyback' );
             ?></th>
-                                <th><?php 
+								<th><?php 
             esc_html_e( 'Carrier', 'gyta-buyback' );
             ?></th>
-                                <th><?php 
+								<th><?php 
             esc_html_e( 'Label', 'gyta-buyback' );
             ?></th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        <?php 
+							</tr>
+						</thead>
+						<tbody>
+						<?php 
             foreach ( $orders_with_labels as $order ) {
                 ?>
-                            <?php 
+							<?php 
                 $tracking = $order->get_meta( '_wcpti_easypost_tracking_code' );
                 $label = $order->get_meta( '_wcpti_easypost_postage_label_png_url' );
                 $rate = $order->get_meta( 'wcpti_easypost_selected_rate' );
                 $carrier = ( is_array( $rate ) && isset( $rate['carrier'] ) ? $rate['carrier'] : 'N/A' );
                 ?>
-                            <tr>
-                                <td><input type="checkbox" name="wcpti_scan_form_orders[]" value="<?php 
+							<tr>
+								<td><input type="checkbox" name="wcpti_scan_form_orders[]" value="<?php 
                 echo esc_attr( $order->get_id() );
                 ?>"></td>
-                                <td><a href="<?php 
+								<td><a href="<?php 
                 echo esc_url( $order->get_edit_order_url() );
                 ?>">#<?php 
                 echo esc_html( $order->get_order_number() );
                 ?></a></td>
-                                <td><?php 
+								<td><?php 
                 echo esc_html( $order->get_date_created()->date_i18n( 'M j, Y' ) );
                 ?></td>
-                                <td><?php 
-                echo esc_html( ( $tracking ?: '—' ) );
+								<td><?php 
+                echo esc_html( ( $tracking ? $tracking : '—' ) );
                 ?></td>
-                                <td><?php 
+								<td><?php 
                 echo esc_html( $carrier );
                 ?></td>
-                                <td><?php 
+								<td>
+								<?php 
                 if ( $label ) {
-                    ?><a href="<?php 
+                    ?>
+									<a href="<?php 
                     echo esc_url( $label );
                     ?>" target="_blank"><?php 
                     esc_html_e( 'View', 'gyta-buyback' );
-                    ?></a><?php 
+                    ?></a>
+									<?php 
                 } else {
-                    ?>—<?php 
+                    ?>
+	—<?php 
                 }
                 ?></td>
-                            </tr>
-                        <?php 
+							</tr>
+						<?php 
             }
             ?>
-                        </tbody>
-                    </table>
-                    <p class="submit">
-                        <button type="submit" name="wcpti_create_scan_form" value="1" class="button-secondary"><?php 
+						</tbody>
+					</table>
+					<p class="submit">
+						<button type="submit" name="wcpti_create_scan_form" value="1" class="button-secondary"><?php 
             esc_html_e( 'Generate Scan Form for Selected', 'gyta-buyback' );
             ?></button>
-                    </p>
-                </form>
-                <script>
-                jQuery('#wcpti-scan-select-all').on('change', function() {
-                    jQuery('input[name="wcpti_scan_form_orders[]"]').prop('checked', this.checked);
-                });
-                </script>
-            <?php 
+					</p>
+				</form>
+				<script>
+				jQuery('#wcpti-scan-select-all').on('change', function() {
+					jQuery('input[name="wcpti_scan_form_orders[]"]').prop('checked', this.checked);
+				});
+				</script>
+			<?php 
         }
         ?>
-        </div>
-        <?php 
+		</div>
+		<?php 
     }
 
 }

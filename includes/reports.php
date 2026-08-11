@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:ignore WordPress.Files.FileName -- legacy filename predates WPCS adoption; renaming breaks require paths in shipped zips.
 /**
  * Phase 3 — Buyback reporting.
  *
@@ -9,7 +9,7 @@
  * Read-only aggregation over trade-in orders. In buyback mode every order is a
  * trade-in; in dual mode we filter by the `_wcpti_is_tradein` flag. Premium.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.0
  */
 
@@ -17,6 +17,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Aggregated buyback reporting: payout totals, backlog, and resale margin.
+ *
+ * Pure read-side aggregation over orders and products, cached in transients;
+ * rendered by the premium dashboard Reports tab and the accounting CSV export.
+ */
 class WCPTI_Reports {
 
 	/** Statuses that represent money still owed (received/open, not yet paid). */
@@ -54,9 +60,9 @@ class WCPTI_Reports {
 		$page = 1;
 		do {
 			$args = array(
-				'limit' => 100,
-				'paged' => $page,
-				'type'  => 'shop_order',
+				'limit'   => 100,
+				'paged'   => $page,
+				'type'    => 'shop_order',
 				// Stable sort. Paging by date alone has no deterministic order for
 				// rows sharing a created-at second, so across LIMIT/OFFSET an order
 				// could be counted on two pages or skipped entirely — in the very
@@ -85,27 +91,31 @@ class WCPTI_Reports {
 				$total  = (float) $order->get_total();
 
 				if ( ! isset( $stats['by_status'][ $status ] ) ) {
-					$stats['by_status'][ $status ] = array( 'count' => 0, 'total' => 0.0 );
+					$stats['by_status'][ $status ] = array(
+						'count' => 0,
+						'total' => 0.0,
+					);
 				}
-				$stats['by_status'][ $status ]['count']++;
+				++$stats['by_status'][ $status ]['count'];
 				$stats['by_status'][ $status ]['total'] += $total;
 
 				if ( 'completed' === $status ) {
 					$stats['paid_total'] += $total;
-					$stats['paid_count']++;
+					++$stats['paid_count'];
 				} elseif ( in_array( $status, self::PENDING_STATUSES, true ) ) {
 					$stats['pending_total'] += $total;
-					$stats['pending_count']++;
+					++$stats['pending_count'];
 				}
 				if ( in_array( $status, self::AWAITING_STATUSES, true ) ) {
-					$stats['awaiting_count']++;
+					++$stats['awaiting_count'];
 				}
 				if ( 'success' === (string) $order->get_meta( '_wcpti_payout_status' ) ) {
-					$stats['auto_paid']++;
+					++$stats['auto_paid'];
 				}
 			}
-			$page++;
-		} while ( count( $orders ) === 100 );
+			++$page;
+			$batch = count( $orders );
+		} while ( 100 === $batch );
 
 		return $stats;
 	}
@@ -131,29 +141,31 @@ class WCPTI_Reports {
 			'inventory_units' => 0,
 			'realized_rev'    => 0.0,
 			'realized_cost'   => 0.0,
-			'by_product'      => array(), // pid => { name, condition, cost, stock, sold, revenue, margin, vat }
+			'by_product'      => array(), // pid => { name, condition, cost, stock, sold, revenue, margin, vat }.
 		);
 
 		// Inventory: every product carrying a trade-in cost basis.
 		$page = 1;
 		do {
-			$ids = get_posts( array(
-				'post_type'      => 'product',
-				'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
-				'posts_per_page' => 100,
-				'paged'          => $page,
-				'fields'         => 'ids',
-				'meta_key'       => '_wcpti_cost', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-			) );
+			$ids = get_posts( // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.get_posts_get_posts -- admin-side report aggregation; paginated, id-only, cached in a transient.
+				array(
+					'post_type'      => 'product',
+					'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
+					'posts_per_page' => 100,
+					'paged'          => $page,
+					'fields'         => 'ids',
+					'meta_key'       => '_wcpti_cost', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				) 
+			);
 			foreach ( $ids as $pid ) {
 				$product = wc_get_product( $pid );
 				if ( ! $product ) {
 					continue;
 				}
-				$cost  = (float) $product->get_meta( '_wcpti_cost' );
-				$stock = max( 0, (int) $product->get_stock_quantity() );
-				$stats['inventory_cost']  += $cost * $stock;
-				$stats['inventory_units'] += $stock;
+				$cost                        = (float) $product->get_meta( '_wcpti_cost' );
+				$stock                       = max( 0, (int) $product->get_stock_quantity() );
+				$stats['inventory_cost']    += $cost * $stock;
+				$stats['inventory_units']   += $stock;
 				$stats['by_product'][ $pid ] = array(
 					'name'      => $product->get_name(),
 					'condition' => (string) $product->get_meta( '_wcpti_condition' ),
@@ -165,22 +177,25 @@ class WCPTI_Reports {
 					'vat'       => 'yes' === $product->get_meta( '_wcpti_vat_margin_scheme' ),
 				);
 			}
-			$page++;
-		} while ( count( $ids ) === 100 );
+			++$page;
+			$batch = count( $ids );
+		} while ( 100 === $batch );
 
 		// Realized margin: paid sales whose lines carry a cost snapshot.
 		$page = 1;
 		do {
-			$orders = wc_get_orders( array(
-				'limit'        => 100,
-				'paged'        => $page,
-				'type'         => 'shop_order',
-				'status'       => array( 'wc-processing', 'wc-completed' ),
-				// Bounded window — without it this walks EVERY paid order the
-				// store has ever taken, which on an established shop means
-				// thousands of order + item-meta reads per report render.
-				'date_created' => '>=' . gmdate( 'Y-m-d', time() - self::margin_window_days() * DAY_IN_SECONDS ),
-			) );
+			$orders = wc_get_orders(
+				array(
+					'limit'        => 100,
+					'paged'        => $page,
+					'type'         => 'shop_order',
+					'status'       => array( 'wc-processing', 'wc-completed' ),
+					// Bounded window — without it this walks EVERY paid order the
+					// store has ever taken, which on an established shop means
+					// thousands of order + item-meta reads per report render.
+					'date_created' => '>=' . gmdate( 'Y-m-d', time() - self::margin_window_days() * DAY_IN_SECONDS ),
+				) 
+			);
 			foreach ( $orders as $order ) {
 				foreach ( $order->get_items() as $item ) {
 					$cost = $item->get_meta( '_wcpti_cost' );
@@ -192,11 +207,11 @@ class WCPTI_Reports {
 					// was refunded still counted as earned and inflated the one figure a
 					// merchant uses to decide what a device is worth buying.
 					// get_total_refunded_for_item() returns a positive amount.
-					$revenue = (float) $item->get_total() - (float) $order->get_total_refunded_for_item( $item->get_id() );
-					$lcost   = (float) $cost * $qty;
+					$revenue                 = (float) $item->get_total() - (float) $order->get_total_refunded_for_item( $item->get_id() );
+					$lcost                   = (float) $cost * $qty;
 					$stats['realized_rev']  += $revenue;
 					$stats['realized_cost'] += $lcost;
-					$pid = (int) $item->get_product_id();
+					$pid                     = (int) $item->get_product_id();
 					if ( isset( $stats['by_product'][ $pid ] ) ) {
 						$stats['by_product'][ $pid ]['sold']    += $qty;
 						$stats['by_product'][ $pid ]['revenue'] += $revenue;
@@ -204,8 +219,9 @@ class WCPTI_Reports {
 					}
 				}
 			}
-			$page++;
-		} while ( count( $orders ) === 100 );
+			++$page;
+			$batch = count( $orders );
+		} while ( 100 === $batch );
 
 		return $stats;
 	}
@@ -215,7 +231,11 @@ class WCPTI_Reports {
 	/** Cache lifetime for both report aggregates. */
 	const CACHE_TTL = 15 * MINUTE_IN_SECONDS;
 
-	/** @return int How far back realized margin is computed, in days. */
+	/**
+	 * Realized-margin lookback window.
+	 *
+	 * @return int How far back realized margin is computed, in days.
+	 */
 	public static function margin_window_days() {
 		/**
 		 * Filter the realized-margin lookback window.

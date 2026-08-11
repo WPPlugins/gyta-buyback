@@ -2,7 +2,7 @@
 /**
  * Kit reminder email (HTML).
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @var WC_Order $order
  * @var string   $email_heading
  * @var string   $additional_content
@@ -15,10 +15,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 do_action( 'woocommerce_email_header', $email_heading, $email ); ?>
 
-<p><?php
+<p>
+<?php
 /* translators: %s: customer first name */
 printf( esc_html__( 'Hi %s,', 'gyta-buyback' ), esc_html( $order->get_billing_first_name() ) );
-?></p>
+?>
+</p>
 
 <p><?php esc_html_e( 'Your trade-in shipping kit arrived a few days ago, but we haven\'t seen your device start its journey to us yet. No rush — just a friendly reminder that everything you need is already in your hands:', 'gyta-buyback' ); ?></p>
 
@@ -33,10 +35,12 @@ printf( esc_html__( 'Hi %s,', 'gyta-buyback' ), esc_html( $order->get_billing_fi
 <p><a href="<?php echo esc_url( $label_url ); ?>"><?php esc_html_e( 'Need the label again? Download it here.', 'gyta-buyback' ); ?></a></p>
 <?php endif; ?>
 
-<p><?php
+<p>
+<?php
 /* translators: %s: order number */
 printf( esc_html__( 'Your trade-in reference is order %s. The sooner it ships, the sooner you get paid.', 'gyta-buyback' ), esc_html( $order->get_order_number() ) );
-?></p>
+?>
+</p>
 
 <?php
 // Merchant's "Additional content" from the email settings screen.
@@ -45,4 +49,5 @@ if ( ! empty( $additional_content ) ) {
 }
 ?>
 
-<?php do_action( 'woocommerce_email_footer', $email );
+<?php
+do_action( 'woocommerce_email_footer', $email );

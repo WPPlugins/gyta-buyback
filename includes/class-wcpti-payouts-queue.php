@@ -11,15 +11,21 @@
  * Order queries are paginated (20/page here, 100/page in the CSV loop) —
  * never `limit => -1`.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
+/**
+ * Renders the payouts queue UI and handles its batch-send, retry, and CSV-export requests.
+ */
 class WCPTI_Payouts_Queue {
     const PER_PAGE = 20;
 
+    /**
+     * Register the admin-post handlers for batch send, single retry, and CSV export.
+     */
     public static function init() {
         add_action( 'admin_post_wcpti_payouts_send', array(__CLASS__, 'handle_batch_send') );
         add_action( 'admin_post_wcpti_payout_retry', array(__CLASS__, 'handle_retry') );
@@ -148,6 +154,10 @@ class WCPTI_Payouts_Queue {
     }
 
     /* ─────────────────────────────── Page ──────────────────────────────── */
+    /**
+     * Render the full payouts tab body: result/sandbox banners, then the
+     * "Ready to pay", "Recent payouts", and accounting-export sections.
+     */
     public static function render_page() {
         $paypal = new WCPTI_PayPal_Payouts_Client();
         $wise = new WCPTI_Wise_Client();
@@ -261,7 +271,7 @@ class WCPTI_Payouts_Queue {
             ?>
 					<tr>
 						<td><input type="checkbox" name="order_ids[]" value="<?php 
-            echo esc_attr( $order->get_id() );
+            echo esc_attr( (string) $order->get_id() );
             ?>" data-amount="<?php 
             echo esc_attr( number_format(
                 $amount,
@@ -490,14 +500,14 @@ class WCPTI_Payouts_Queue {
         foreach ( $order_ids as $order_id ) {
             $order = wc_get_order( $order_id );
             if ( !$order ) {
-                $skipped++;
+                ++$skipped;
                 continue;
             }
             $result = ( in_array( WCPTI_Payouts::status( $order ), array('failed', 'unclaimed'), true ) ? WCPTI_Payouts::retry_payout( $order ) : WCPTI_Payouts::queue_payout( $order, 'batch' ) );
             if ( is_wp_error( $result ) ) {
-                $skipped++;
+                ++$skipped;
             } else {
-                $queued++;
+                ++$queued;
             }
         }
         wp_safe_redirect( add_query_arg( array(
@@ -562,6 +572,7 @@ class WCPTI_Payouts_Queue {
         header( 'Content-Type: text/csv; charset=utf-8' );
         header( 'Content-Disposition: attachment; filename=trade-in-payouts.csv' );
         $out = fopen( 'php://output', 'w' );
+        // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_fputcsv -- streaming CSV to php://output, not a filesystem write.
         fputcsv(
             $out,
             array(
@@ -622,6 +633,7 @@ class WCPTI_Payouts_Queue {
                 }
             }
             $orders = wc_get_orders( $args );
+            $order_count = count( $orders );
             foreach ( $orders as $order ) {
                 $items = array();
                 $vat = '';
@@ -642,6 +654,7 @@ class WCPTI_Payouts_Queue {
                 }
                 $paid_at = (int) $order->get_meta( '_wcpti_payout_completed_at' );
                 $date = ( $paid_at ? gmdate( 'Y-m-d', $paid_at ) : (( $order->get_date_created() ? $order->get_date_created()->date( 'Y-m-d' ) : '' )) );
+                // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_fputcsv -- streaming CSV to php://output, not a filesystem write.
                 fputcsv(
                     $out,
                     array_map( array(__CLASS__, 'csv_safe'), array(
@@ -668,8 +681,8 @@ class WCPTI_Payouts_Queue {
                     '\\'
                 );
             }
-            $page++;
-        } while ( count( $orders ) === 100 );
+            ++$page;
+        } while ( 100 === $order_count );
         fclose( $out );
         // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
         exit;

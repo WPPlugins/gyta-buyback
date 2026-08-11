@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:ignore WordPress.Files.FileName -- legacy filename predates WPCS adoption; renaming breaks require paths in shipped zips.
 /**
  * QR drop-off display surfaces (Pro).
  *
@@ -8,7 +8,7 @@
  * anything. These are the customer-facing surfaces; generation + the runtime
  * capability probe live in the EasyPost client.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 
@@ -16,7 +16,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** @param WC_Order $order Order. @return string QR image URL ('' when absent). */
+/**
+ * Resolve the EasyPost QR drop-off image URL for an order (Pro only).
+ *
+ * @param WC_Order $order Order.
+ * @return string QR image URL ('' when absent).
+ */
 function wcpti_qr_url( $order ) {
 	if ( ! $order instanceof WC_Order || ! function_exists( 'wcpti_fs' ) || ! wcpti_fs()->can_use_premium_code__premium_only() ) {
 		return '';
@@ -27,6 +32,12 @@ function wcpti_qr_url( $order ) {
 // Thank-you / view-order: inline QR beside the print buttons (label UI is prio 10).
 add_action( 'woocommerce_thankyou', 'wcpti_qr_thankyou', 11 );
 add_action( 'woocommerce_view_order', 'wcpti_qr_thankyou', 11 );
+/**
+ * Render the QR drop-off box on the thank-you / view-order screens.
+ *
+ * @param int $order_id Order ID.
+ * @return void
+ */
 function wcpti_qr_thankyou( $order_id ) {
 	$order = wc_get_order( $order_id );
 	$url   = $order ? wcpti_qr_url( $order ) : '';
@@ -42,7 +53,16 @@ function wcpti_qr_thankyou( $order_id ) {
 
 // Email row — prio 25 (after shipping-info 20 / expiry 21 / net 22 / photos 23 / VAT 24).
 add_action( 'woocommerce_email_after_order_table', 'wcpti_qr_email_row', 25, 4 );
-function wcpti_qr_email_row( $order, $sent_to_admin, $plain_text, $email = null ) {
+/**
+ * Append the QR drop-off code to customer emails (HTML and plain text).
+ *
+ * @param WC_Order      $order         Order.
+ * @param bool          $sent_to_admin Whether this email goes to the admin.
+ * @param bool          $plain_text    Whether the email is plain text.
+ * @param WC_Email|null $email         Email object (unused).
+ * @return void
+ */
+function wcpti_qr_email_row( $order, $sent_to_admin, $plain_text, $email = null ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed, VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable -- hook signature.
 	if ( $sent_to_admin ) {
 		return;
 	}

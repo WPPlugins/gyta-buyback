@@ -8,7 +8,7 @@
  * inspection implies possession). Fires from the wcpti_offer_declined seam in
  * the approval controller.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 
@@ -19,6 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'wcpti_offer_declined', 'wcpti_maybe_create_return_label_on_decline', 10, 1 );
 
 /**
+ * Buy a store-to-customer return label when a trade-in offer is declined.
+ *
  * @param WC_Order $order The declined order.
  */
 function wcpti_maybe_create_return_label_on_decline( $order ) {
@@ -53,13 +55,15 @@ function wcpti_maybe_create_return_label_on_decline( $order ) {
 		return;
 	}
 
-	WCPTI_EasyPost::createLabel( array(
-		'orderObj'  => $order,
-		'order_id'  => $order->get_id(),
-		'direction' => 'outbound',
-		'role'      => 'return',
-		'options'   => array( 'print_custom_1' => 'Return of Order # ' . $order->get_id() ),
-	) );
+	WCPTI_EasyPost::createLabel(
+		array(
+			'orderObj'  => $order,
+			'order_id'  => $order->get_id(),
+			'direction' => 'outbound',
+			'role'      => 'return',
+			'options'   => array( 'print_custom_1' => 'Return of Order # ' . $order->get_id() ),
+		) 
+	);
 
 	// Fresh read: createLabel saved meta on its own order instance.
 	$order = wc_get_order( $order->get_id() );

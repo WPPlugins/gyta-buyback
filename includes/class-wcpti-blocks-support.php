@@ -5,12 +5,12 @@
  * Registers the plugin's custom payment gateways with the block-based cart
  * and checkout so they appear when the merchant uses the Checkout Block.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.5.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
-    exit;
+	exit;
 }
 
 /**
@@ -18,40 +18,45 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 add_action( 'woocommerce_blocks_loaded', 'wcpti_register_block_payment_methods' );
 
+/**
+ * Register every enabled WCPTI payout gateway with the Blocks Payments API.
+ *
+ * @return void
+ */
 function wcpti_register_block_payment_methods() {
 
-    // Bail if the Blocks Payments API is not available.
-    if ( ! class_exists( 'Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType' ) ) {
-        return;
-    }
+	// Bail if the Blocks Payments API is not available.
+	if ( ! class_exists( 'Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType' ) ) {
+		return;
+	}
 
-    // Include the generic block payment method class.
-    require_once __DIR__ . '/class-wcpti-block-payment-method.php';
+	// Include the generic block payment method class.
+	require_once __DIR__ . '/class-wcpti-block-payment-method.php';
 
-    add_action(
-        'woocommerce_blocks_payment_method_type_registration',
-        function ( $registry ) {
-            // --- Free gateways (always registered) ---
-            $registry->register( new WCPTI_Block_Payment_Method( 'wcpti_check' ) );
-            $registry->register( new WCPTI_Block_Payment_Method( 'wcpti_paypal' ) );
-            // NOTE: must match the classic gateway id (wcpti_amazon_giftcard) so
-            // WCPTI_Block_Payment_Method::get_gateway() can resolve it. The old
-            // 'wcpti_amazon_gift_card' never matched and the method silently
-            // failed to appear in block checkout.
-            $registry->register( new WCPTI_Block_Payment_Method( 'wcpti_amazon_giftcard' ) );
+	add_action(
+		'woocommerce_blocks_payment_method_type_registration',
+		function ( $registry ) {
+			// --- Free gateways (always registered) ---
+			$registry->register( new WCPTI_Block_Payment_Method( 'wcpti_check' ) );
+			$registry->register( new WCPTI_Block_Payment_Method( 'wcpti_paypal' ) );
+			// NOTE: must match the classic gateway id (wcpti_amazon_giftcard) so
+			// WCPTI_Block_Payment_Method::get_gateway() can resolve it. The old
+			// 'wcpti_amazon_gift_card' never matched and the method silently
+			// failed to appear in block checkout.
+			$registry->register( new WCPTI_Block_Payment_Method( 'wcpti_amazon_giftcard' ) );
 
-            // --- Premium gateways ---
-            if ( function_exists( 'wcpti_fs' ) && wcpti_fs()->can_use_premium_code__premium_only() ) {
-                $registry->register( new WCPTI_Block_Payment_Method( 'wcpti_store_credit' ) );
-                $registry->register( new WCPTI_Block_Payment_Method( 'wcpti_zelle' ) );
-                $registry->register( new WCPTI_Block_Payment_Method( 'wcpti_venmo' ) );
-                $registry->register( new WCPTI_Block_Payment_Method( 'wcpti_interac' ) );
-                $registry->register( new WCPTI_Block_Payment_Method( 'wcpti_ach_no_input' ) );
-                $registry->register( new WCPTI_Block_Payment_Method( 'wcpti_uk_bank_transfer' ) );
-                $registry->register( new WCPTI_Block_Payment_Method( 'wcpti_crypto' ) );
-            }
-        }
-    );
+			// --- Premium gateways ---
+			if ( function_exists( 'wcpti_fs' ) && wcpti_fs()->can_use_premium_code__premium_only() ) {
+				$registry->register( new WCPTI_Block_Payment_Method( 'wcpti_store_credit' ) );
+				$registry->register( new WCPTI_Block_Payment_Method( 'wcpti_zelle' ) );
+				$registry->register( new WCPTI_Block_Payment_Method( 'wcpti_venmo' ) );
+				$registry->register( new WCPTI_Block_Payment_Method( 'wcpti_interac' ) );
+				$registry->register( new WCPTI_Block_Payment_Method( 'wcpti_ach_no_input' ) );
+				$registry->register( new WCPTI_Block_Payment_Method( 'wcpti_uk_bank_transfer' ) );
+				$registry->register( new WCPTI_Block_Payment_Method( 'wcpti_crypto' ) );
+			}
+		}
+	);
 }
 
 /**
@@ -74,37 +79,47 @@ function wcpti_register_block_payment_methods() {
  */
 add_action( 'woocommerce_store_api_checkout_update_order_from_request', 'wcpti_blocks_bridge_payment_data', 10, 2 );
 
+/**
+ * Stamp trade-in metadata onto orders created through the block checkout.
+ *
+ * @param WC_Order        $order   Order being created by the Store API.
+ * @param WP_REST_Request $request The Store API checkout request.
+ * @return void
+ */
 function wcpti_blocks_bridge_payment_data( $order, $request ) {
-    if ( function_exists( 'wcpti_cart_is_tradein' ) ) {
-        $is_tradein = wcpti_cart_is_tradein();
-        $order->update_meta_data( '_wcpti_is_tradein', $is_tradein ? 'yes' : 'no' );
-        if ( $is_tradein && function_exists( 'WC' ) && WC()->cart ) {
-            $order->update_meta_data( '_cart_weight', sanitize_text_field( WC()->cart->get_cart_contents_weight() ) );
-        }
-    }
+	if ( function_exists( 'wcpti_cart_is_tradein' ) ) {
+		$is_tradein = wcpti_cart_is_tradein();
+		$order->update_meta_data( '_wcpti_is_tradein', $is_tradein ? 'yes' : 'no' );
+		if ( $is_tradein && function_exists( 'WC' ) && WC()->cart ) {
+			$order->update_meta_data( '_cart_weight', sanitize_text_field( WC()->cart->get_cart_contents_weight() ) );
+		}
+	}
 
-    $payment_data = isset( $request['payment_data'] ) ? $request['payment_data'] : array();
-    if ( ! empty( $payment_data ) && is_array( $payment_data ) ) {
-        foreach ( $payment_data as $pair ) {
-            if ( isset( $pair['key'], $pair['value'] ) ) {
-                $_POST[ sanitize_text_field( $pair['key'] ) ] = wc_clean( wp_unslash( $pair['value'] ) );
-            }
-        }
-    }
+	$payment_data = isset( $request['payment_data'] ) ? $request['payment_data'] : array();
+	if ( ! empty( $payment_data ) && is_array( $payment_data ) ) {
+		foreach ( $payment_data as $pair ) {
+			if ( isset( $pair['key'], $pair['value'] ) ) {
+				$_POST[ sanitize_text_field( $pair['key'] ) ] = wc_clean( wp_unslash( $pair['value'] ) );
+			}
+		}
+	}
 }
 
 /**
  * Declare compatibility with the WooCommerce cart/checkout blocks feature.
  */
-add_action( 'before_woocommerce_init', function () {
-    if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
-        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
-            'cart_checkout_blocks',
-            WCPTI_PLUGIN_DIR . 'gyta-buyback.php',
-            true
-        );
-    }
-} );
+add_action(
+	'before_woocommerce_init',
+	function () {
+		if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
+				'cart_checkout_blocks',
+				WCPTI_PLUGIN_DIR . 'gyta-buyback.php',
+				true
+			);
+		}
+	} 
+);
 
 /**
  * Buyback mode — relabel the block checkout "Place order" button.
@@ -117,22 +132,27 @@ add_action( 'before_woocommerce_init', function () {
  */
 add_action( 'wp_enqueue_scripts', 'wcpti_buyback_block_checkout_button' );
 
+/**
+ * Relabel the block-checkout Place Order button for buyback mode.
+ *
+ * @return void
+ */
 function wcpti_buyback_block_checkout_button() {
-    if ( ! function_exists( 'wcpti_store_mode' ) || 'buyback' !== wcpti_store_mode() ) {
-        return;
-    }
-    if ( ! function_exists( 'is_checkout' ) || ! is_checkout()
-        || ! function_exists( 'has_block' ) || ! has_block( 'woocommerce/checkout' ) ) {
-        return;
-    }
-    if ( ! wp_script_is( 'wc-blocks-checkout', 'registered' ) ) {
-        return;
-    }
-    wp_enqueue_script( 'wc-blocks-checkout' );
-    $label = wp_json_encode( wcpti_buyback_checkout_button_label() );
-    wp_add_inline_script(
-        'wc-blocks-checkout',
-        'window.wc && wc.blocksCheckout && wc.blocksCheckout.registerCheckoutFilters(' .
-        '"gyta-buyback",{placeOrderButtonLabel:function(){return ' . $label . ';}});'
-    );
+	if ( ! function_exists( 'wcpti_store_mode' ) || 'buyback' !== wcpti_store_mode() ) {
+		return;
+	}
+	if ( ! function_exists( 'is_checkout' ) || ! is_checkout()
+		|| ! function_exists( 'has_block' ) || ! has_block( 'woocommerce/checkout' ) ) {
+		return;
+	}
+	if ( ! wp_script_is( 'wc-blocks-checkout', 'registered' ) ) {
+		return;
+	}
+	wp_enqueue_script( 'wc-blocks-checkout' );
+	$label = wp_json_encode( wcpti_buyback_checkout_button_label() );
+	wp_add_inline_script(
+		'wc-blocks-checkout',
+		'window.wc && wc.blocksCheckout && wc.blocksCheckout.registerCheckoutFilters(' .
+		'"gyta-buyback",{placeOrderButtonLabel:function(){return ' . $label . ';}});'
+	);
 }

@@ -1,5 +1,6 @@
 <?php
 
+// phpcs:ignore WordPress.Files.FileName -- legacy filename predates WPCS adoption; renaming breaks require paths in shipped zips.
 /**
  * P1-C — Store-credit payout via an auto-generated WooCommerce coupon.
  *
@@ -14,7 +15,7 @@
  * WooCommerce's "Customer note" email) rather than depending on the completed-
  * order template firing woocommerce_email_after_order_table (it does not).
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.0
  */
 if ( !defined( 'ABSPATH' ) ) {
@@ -33,6 +34,15 @@ add_action(
     5,
     1
 );
+/**
+ * Issue the store-credit coupon when a store-credit trade-in completes (Pro only).
+ *
+ * Runs once per order: generates the coupon (including any configured bonus
+ * percentage), stamps its code on the order, and emails the customer.
+ *
+ * @param int $order_id Order ID.
+ * @return void
+ */
 function wcpti_maybe_issue_store_credit(  $order_id  ) {
     return;
     $order = wc_get_order( $order_id );
@@ -112,18 +122,30 @@ function wcpti_create_credit_coupon(
 }
 
 /* ───────────── Store-credit bonus badge (checkout) ───────────── */
-/** @return float Store-credit bonus percentage (0 = none). */
+/**
+ * Read the configured store-credit bonus percentage.
+ *
+ * @return float Store-credit bonus percentage (0 = none).
+ */
 function wcpti_store_credit_bonus_pct() {
     return (float) get_option( 'wcpti_settings_store_credit_bonus_percent', 0 );
 }
 
-/** @return string Admin-configured badge color (hex). */
+/**
+ * Read the configured badge color for the store-credit bonus badge.
+ *
+ * @return string Admin-configured badge color (hex).
+ */
 function wcpti_store_credit_badge_color() {
     $c = trim( (string) get_option( 'wcpti_settings_store_credit_badge_color', '' ) );
     return ( '' !== $c ? $c : '#2e7d32' );
 }
 
-/** @return string The bonus shown as "+10% bonus" (or "+10.5%" etc.), no markup. */
+/**
+ * Build the human-readable bonus badge text.
+ *
+ * @return string The bonus shown as "+10% bonus" (or "+10.5%" etc.), no markup.
+ */
 function wcpti_store_credit_badge_text() {
     $pct = wcpti_store_credit_bonus_pct();
     if ( $pct <= 0 ) {
@@ -146,6 +168,13 @@ add_filter(
     10,
     2
 );
+/**
+ * Append the bonus badge to the Store Credit gateway title at checkout.
+ *
+ * @param string $title Gateway title.
+ * @param string $id    Gateway id.
+ * @return string Possibly badge-suffixed title.
+ */
 function wcpti_store_credit_gateway_title(  $title, $id  ) {
     if ( 'wcpti_store_credit' !== $id || is_admin() ) {
         return $title;
@@ -165,6 +194,13 @@ add_filter(
     10,
     2
 );
+/**
+ * Show the bonus-inclusive payout amount in the gateway description.
+ *
+ * @param string $desc Gateway description.
+ * @param string $id   Gateway id.
+ * @return string Description with the computed bonus total when applicable.
+ */
 function wcpti_store_credit_gateway_desc(  $desc, $id  ) {
     if ( 'wcpti_store_credit' !== $id || is_admin() || !function_exists( 'WC' ) || !WC()->cart ) {
         return $desc;

@@ -20,7 +20,7 @@
  * are deleted on send/convert/expiry, and are wired into WP's privacy
  * export + erase tooling.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 if ( !defined( 'ABSPATH' ) ) {
@@ -30,6 +30,12 @@ require_once __DIR__ . '/class-wcpti-twilio-client.php';
 define( 'WCPTI_COMMS_GROUP', 'gyta-buyback' );
 /* ───────────────────────── Email registration ───────────────────────── */
 add_filter( 'woocommerce_email_classes', 'wcpti_comms_register_emails' );
+/**
+ * Register the Pro email classes (kit reminder, abandoned quote) with WooCommerce.
+ *
+ * @param array $emails WooCommerce email classes keyed by class name.
+ * @return array
+ */
 function wcpti_comms_register_emails(  $emails  ) {
     if ( !function_exists( 'wcpti_fs' ) || !wcpti_fs()->can_use_premium_code__premium_only() ) {
         return $emails;
@@ -42,7 +48,12 @@ function wcpti_comms_register_emails(  $emails  ) {
 }
 
 /* ─────────────────────────────── SMS ─────────────────────────────── */
-/** @return bool SMS active for an event? (Pro + Twilio configured + toggle.) */
+/**
+ * Whether SMS is active for an event (Pro + Twilio configured + toggle on).
+ *
+ * @param string $event Event key: 'label' | 'received' | 'paid'.
+ * @return bool
+ */
 function wcpti_sms_enabled(  $event  ) {
     return false;
     $toggles = array(
@@ -129,6 +140,12 @@ add_action(
     10,
     2
 );
+/**
+ * Action Scheduler callback: compose and send the SMS for an order event.
+ *
+ * @param int    $order_id Order ID.
+ * @param string $event    Event key: 'label' | 'received' | 'paid'.
+ */
 function wcpti_send_sms_cb(  $order_id, $event  ) {
     if ( !wcpti_sms_enabled( $event ) ) {
         return;
@@ -228,6 +245,12 @@ add_action(
     10,
     2
 );
+/**
+ * Queue the 'label' SMS when an outbound/inbound label is created.
+ *
+ * @param WC_Order $order Order.
+ * @param string   $role  Label role ('return' labels are skipped).
+ */
 function wcpti_sms_on_label(  $order, $role  ) {
     if ( 'return' === $role ) {
         return;
@@ -243,6 +266,13 @@ add_action(
     10,
     3
 );
+/**
+ * React to EasyPost tracker events: queue the 'received' SMS and manage the kit reminder schedule.
+ *
+ * @param WC_Order $order           Order.
+ * @param string   $role            Shipment role: 'inbound' | 'kit' | other.
+ * @param string   $tracking_status Normalized tracking status.
+ */
 function wcpti_comms_on_tracker_event(  $order, $role, $tracking_status  ) {
     if ( !$order instanceof WC_Order ) {
         return;
@@ -259,7 +289,7 @@ function wcpti_comms_on_tracker_event(  $order, $role, $tracking_status  ) {
     }
     if ( 'kit' === $role && 'delivered' === $tracking_status ) {
         if ( !$order->get_meta( '_wcpti_kit_delivered_at' ) ) {
-            $order->update_meta_data( '_wcpti_kit_delivered_at', time() );
+            $order->update_meta_data( '_wcpti_kit_delivered_at', (string) time() );
             $order->save();
         }
         $days = max( 1, (int) get_option( 'wcpti_settings_kit_reminder_days', 3 ) );
@@ -277,6 +307,11 @@ function wcpti_comms_on_tracker_event(  $order, $role, $tracking_status  ) {
 
 // Event: paid (prio 20 — well after store-credit at 5 and payouts at 6).
 add_action( 'woocommerce_order_status_completed', 'wcpti_sms_on_completed', 20 );
+/**
+ * Queue the 'paid' SMS when a trade-in (or net trade-in) order completes.
+ *
+ * @param int $order_id Order ID.
+ */
 function wcpti_sms_on_completed(  $order_id  ) {
     $order = wc_get_order( $order_id );
     if ( $order && (wcpti_order_is_tradein( $order ) || 'yes' === $order->get_meta( '_wcpti_has_net_tradein' )) ) {
@@ -286,6 +321,11 @@ function wcpti_sms_on_completed(  $order_id  ) {
 
 /* ───────────────────────── Kit reminder send ───────────────────────── */
 add_action( 'wcpti_send_kit_reminder', 'wcpti_send_kit_reminder_cb' );
+/**
+ * Action Scheduler callback: send the kit reminder email if the device still has not shipped.
+ *
+ * @param int $order_id Order ID.
+ */
 function wcpti_send_kit_reminder_cb(  $order_id  ) {
     return;
     $order = wc_get_order( $order_id );
@@ -305,7 +345,13 @@ function wcpti_send_kit_reminder_cb(  $order_id  ) {
     $mailer = WC()->mailer();
     $emails = ( $mailer ? $mailer->get_emails() : array() );
     if ( isset( $emails['WCPTI_Email_Kit_Reminder'] ) ) {
-        $emails['WCPTI_Email_Kit_Reminder']->trigger( $order->get_id() );
+        /**
+         * Kit-reminder email, registered under this exact key in wcpti_comms_register_emails().
+         *
+         * @var WCPTI_Email_Kit_Reminder $reminder_email
+         */
+        $reminder_email = $emails['WCPTI_Email_Kit_Reminder'];
+        $reminder_email->trigger( $order->get_id() );
         $order->add_order_note( __( 'Kit reminder email sent (device not shipped yet).', 'gyta-buyback' ) );
     }
 }
@@ -317,6 +363,13 @@ add_action(
     10,
     3
 );
+/**
+ * Unschedule the kit reminder when an order reaches a terminal status.
+ *
+ * @param int    $order_id Order ID.
+ * @param string $from     Previous status slug.
+ * @param string $to       New status slug.
+ */
 function wcpti_comms_terminal_unschedule(  $order_id, $from, $to  ) {
     if ( in_array( $to, array(
         'completed',
@@ -331,6 +384,11 @@ function wcpti_comms_terminal_unschedule(  $order_id, $from, $to  ) {
 
 add_action( 'woocommerce_before_delete_order', 'wcpti_comms_delete_unschedule' );
 add_action( 'before_delete_post', 'wcpti_comms_delete_unschedule' );
+/**
+ * Unschedule the kit reminder when an order is deleted.
+ *
+ * @param int $order_id Order (post) ID.
+ */
 function wcpti_comms_delete_unschedule(  $order_id  ) {
     if ( function_exists( 'as_unschedule_action' ) ) {
         as_unschedule_action( 'wcpti_send_kit_reminder', array((int) $order_id), WCPTI_COMMS_GROUP );
@@ -338,12 +396,20 @@ function wcpti_comms_delete_unschedule(  $order_id  ) {
 }
 
 /* ───────────────────────── Abandoned quote ───────────────────────── */
-/** @return bool Capture pipeline active? */
+/**
+ * Whether the abandoned-quote capture pipeline is active (Pro + setting on).
+ *
+ * @return bool
+ */
 function wcpti_aq_enabled() {
     return wcpti_fs()->can_use_premium_code__premium_only() && 'yes' === get_option( 'wcpti_settings_abandoned_quote_enabled', 'no' );
 }
 
-/** @return int Delay before the follow-up (seconds). */
+/**
+ * Delay before the abandoned-quote follow-up email, in seconds.
+ *
+ * @return int
+ */
 function wcpti_aq_delay() {
     return max( 1, (int) get_option( 'wcpti_settings_abandoned_quote_hours', 4 ) ) * HOUR_IN_SECONDS;
 }
@@ -451,7 +517,12 @@ function wcpti_aq_capture(  $email = '', $name = ''  ) {
     }
 }
 
-/** Fetch a stored snapshot for an identity. */
+/**
+ * Fetch a stored snapshot for an identity.
+ *
+ * @param string $identity Identity key ('u{id}' or 'e{md5}').
+ * @return array|null
+ */
 function wcpti_aq_get(  $identity  ) {
     if ( 0 === strpos( $identity, 'u' ) ) {
         $snapshot = get_user_meta( (int) substr( $identity, 1 ), '_wcpti_abandoned_quote', true );
@@ -461,7 +532,11 @@ function wcpti_aq_get(  $identity  ) {
     return ( is_array( $snapshot ) ? $snapshot : null );
 }
 
-/** Delete a stored snapshot (+ pending job) for an identity. */
+/**
+ * Delete a stored snapshot (+ pending job) for an identity.
+ *
+ * @param string $identity Identity key ('u{id}' or 'e{md5}').
+ */
 function wcpti_aq_forget(  $identity  ) {
     if ( '' === $identity ) {
         return;
@@ -478,6 +553,9 @@ function wcpti_aq_forget(  $identity  ) {
 
 // Capture points.
 add_action( 'woocommerce_add_to_cart', 'wcpti_aq_on_add_to_cart', 20 );
+/**
+ * Capture point: add-to-cart (logged-in users only — guests have no email yet).
+ */
 function wcpti_aq_on_add_to_cart() {
     if ( is_user_logged_in() ) {
         wcpti_aq_capture();
@@ -488,6 +566,11 @@ function wcpti_aq_on_add_to_cart() {
 add_action( 'wcpti_net_credit_applied', 'wcpti_aq_on_add_to_cart' );
 // Classic checkout: the email field arrives with every totals refresh.
 add_action( 'woocommerce_checkout_update_order_review', 'wcpti_aq_on_checkout_review' );
+/**
+ * Capture point: classic checkout totals refresh (carries the typed billing email).
+ *
+ * @param string $post_data URL-encoded checkout form data.
+ */
 function wcpti_aq_on_checkout_review(  $post_data  ) {
     parse_str( (string) $post_data, $fields );
     $email = ( isset( $fields['billing_email'] ) ? sanitize_email( wp_unslash( $fields['billing_email'] ) ) : '' );
@@ -501,9 +584,14 @@ add_action(
     'woocommerce_store_api_checkout_update_order_from_request',
     'wcpti_aq_on_block_checkout',
     10,
-    2
+    1
 );
-function wcpti_aq_on_block_checkout(  $order, $request  ) {
+/**
+ * Capture point: block checkout draft-order update (carries the typed billing email).
+ *
+ * @param WC_Order $order Draft order being updated from the Store API request.
+ */
+function wcpti_aq_on_block_checkout(  $order  ) {
     $email = ( $order instanceof WC_Order ? $order->get_billing_email() : '' );
     if ( $email ) {
         wcpti_aq_capture( $email, $order->get_billing_first_name() );
@@ -523,6 +611,11 @@ add_action(
     10,
     1
 );
+/**
+ * Forget the snapshot once the customer converts (both checkout stacks).
+ *
+ * @param WC_Order|int $order Order object or ID, depending on the firing hook.
+ */
 function wcpti_aq_on_converted(  $order  ) {
     $order = ( $order instanceof WC_Order ? $order : wc_get_order( $order ) );
     if ( !$order ) {
@@ -539,6 +632,11 @@ function wcpti_aq_on_converted(  $order  ) {
 
 // The delayed send.
 add_action( 'wcpti_send_abandoned_quote', 'wcpti_send_abandoned_quote_cb' );
+/**
+ * Action Scheduler callback: send the single abandoned-quote email, then forget the snapshot.
+ *
+ * @param string $identity Identity key ('u{id}' or 'e{md5}').
+ */
 function wcpti_send_abandoned_quote_cb(  $identity  ) {
     if ( !wcpti_aq_enabled() ) {
         return;
@@ -563,7 +661,13 @@ function wcpti_send_abandoned_quote_cb(  $identity  ) {
     $mailer = WC()->mailer();
     $emails = ( $mailer ? $mailer->get_emails() : array() );
     if ( isset( $emails['WCPTI_Email_Abandoned_Quote'] ) ) {
-        $emails['WCPTI_Email_Abandoned_Quote']->trigger( $snapshot );
+        /**
+         * Abandoned-quote email, registered under this exact key in wcpti_comms_register_emails().
+         *
+         * @var WCPTI_Email_Abandoned_Quote $aq_email
+         */
+        $aq_email = $emails['WCPTI_Email_Abandoned_Quote'];
+        $aq_email->trigger( $snapshot );
     }
     wcpti_aq_forget( $identity );
     // ONE email — the snapshot's job is done.
@@ -571,14 +675,26 @@ function wcpti_send_abandoned_quote_cb(  $identity  ) {
 
 /* ─────────────────────────── Privacy (GDPR) ─────────────────────────── */
 add_filter( 'wp_privacy_personal_data_exporters', 'wcpti_aq_register_exporter' );
+/**
+ * Register the abandoned-quote snapshot with WP's personal-data export tool.
+ *
+ * @param array $exporters Registered exporters.
+ * @return array
+ */
 function wcpti_aq_register_exporter(  $exporters  ) {
     $exporters['wcpti-abandoned-quote'] = array(
-        'exporter_friendly_name' => __( 'Gyta BuyBack — saved trade-in quote', 'gyta-buyback' ),
+        'exporter_friendly_name' => __( 'Gyta Buyback — saved trade-in quote', 'gyta-buyback' ),
         'callback'               => 'wcpti_aq_privacy_export',
     );
     return $exporters;
 }
 
+/**
+ * Privacy exporter callback: return the stored quote snapshot for an email address.
+ *
+ * @param string $email Email address being exported.
+ * @return array {data: array, done: bool}
+ */
 function wcpti_aq_privacy_export(  $email  ) {
     $data = array();
     $user = get_user_by( 'email', $email );
@@ -608,14 +724,26 @@ function wcpti_aq_privacy_export(  $email  ) {
 }
 
 add_filter( 'wp_privacy_personal_data_erasers', 'wcpti_aq_register_eraser' );
+/**
+ * Register the abandoned-quote snapshot with WP's personal-data erase tool.
+ *
+ * @param array $erasers Registered erasers.
+ * @return array
+ */
 function wcpti_aq_register_eraser(  $erasers  ) {
     $erasers['wcpti-abandoned-quote'] = array(
-        'eraser_friendly_name' => __( 'Gyta BuyBack — saved trade-in quote', 'gyta-buyback' ),
+        'eraser_friendly_name' => __( 'Gyta Buyback — saved trade-in quote', 'gyta-buyback' ),
         'callback'             => 'wcpti_aq_privacy_erase',
     );
     return $erasers;
 }
 
+/**
+ * Privacy eraser callback: delete any stored quote snapshot for an email address.
+ *
+ * @param string $email Email address being erased.
+ * @return array Standard WP eraser response.
+ */
 function wcpti_aq_privacy_erase(  $email  ) {
     $removed = false;
     $user = get_user_by( 'email', $email );

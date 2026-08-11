@@ -2,7 +2,7 @@
 /**
  * Abandoned quote email (plain text).
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @var array    $snapshot { email, name?, items: [ { label, quote? } … ] }
  * @var string   $email_heading
  * @var string   $additional_content

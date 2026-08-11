@@ -21,12 +21,15 @@
  * available. Jobs run in Action Scheduler group 'gyta-buyback' with a
  * 2m→10m→30m→2h→6h→daily poll backoff and a 30-day hard stop.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
+/**
+ * Orchestrates payout execution: queueing, provider calls, polling, and the admin surface.
+ */
 class WCPTI_Payouts {
     const GROUP = 'gyta-buyback';
 
@@ -48,6 +51,9 @@ class WCPTI_Payouts {
     /** Hard stop: give up polling 30 days after queueing. */
     const MAX_AGE = 2592000;
 
+    /**
+     * Wire up Action Scheduler callbacks, the hourly sweep, and admin hooks.
+     */
     public static function init() {
         add_action( self::HOOK_PROCESS, array(__CLASS__, 'process_payout') );
         add_action( self::HOOK_POLL, array(__CLASS__, 'poll_payout') );
@@ -80,7 +86,7 @@ class WCPTI_Payouts {
     /**
      * Hourly sweep: re-arm payouts stranded in a non-terminal state.
      *
-     * process_payout() marks an order 'processing' BEFORE the provider call, so
+     * The process_payout() step marks an order 'processing' BEFORE the provider call, so
      * a fatal, host restart or purged Action Scheduler table can leave the order
      * with no pending job. Every UI path then refuses it (queue_payout and
      * retry_payout both reject non-terminal states, and the order action hides),
@@ -151,8 +157,10 @@ class WCPTI_Payouts {
     }
 
     /**
+     * Payout amount for an order (the order total — re-quotes update it).
+     *
      * @param WC_Order $order Order.
-     * @return float Payout amount (the order total — re-quotes update it).
+     * @return float
      */
     public static function payout_amount( $order ) {
         /**
@@ -165,6 +173,8 @@ class WCPTI_Payouts {
     }
 
     /**
+     * Current payout state for an order.
+     *
      * @param WC_Order $order Order.
      * @return string '' | queued | processing | success | unclaimed | failed
      */
@@ -314,7 +324,11 @@ class WCPTI_Payouts {
         return self::queue_payout( $order, 'retry' );
     }
 
-    /** Auto-send on completion (opt-in; default OFF — real money stays manual). */
+    /**
+     * Auto-send on completion (opt-in; default OFF — real money stays manual).
+     *
+     * @param int $order_id Order ID.
+     */
     public static function maybe_send_on_complete( $order_id ) {
         return;
         if ( 'yes' !== get_option( 'wcpti_settings_payouts_send_on_complete', 'no' ) ) {
@@ -337,7 +351,11 @@ class WCPTI_Payouts {
     }
 
     /* ─────────────────────────── AS callbacks ──────────────────────────── */
-    /** Action Scheduler callback: execute the queued payout. */
+    /**
+     * Action Scheduler callback: execute the queued payout.
+     *
+     * @param int $order_id Order ID.
+     */
     public static function process_payout( $order_id ) {
         return;
         if ( !self::acquire_lock( $order_id ) ) {
@@ -351,7 +369,11 @@ class WCPTI_Payouts {
         }
     }
 
-    /** The lock-held body of process_payout(). */
+    /**
+     * The lock-held body of process_payout().
+     *
+     * @param int $order_id Order ID.
+     */
     private static function process_payout_locked( $order_id ) {
         $order = wc_get_order( $order_id );
         if ( !$order || 'queued' !== self::status( $order ) ) {
@@ -424,7 +446,11 @@ class WCPTI_Payouts {
         self::mark_failed( $order, $error );
     }
 
-    /** Action Scheduler callback: poll the provider for a final state. */
+    /**
+     * Action Scheduler callback: poll the provider for a final state.
+     *
+     * @param int $order_id Order ID.
+     */
     public static function poll_payout( $order_id ) {
         return;
         $order = wc_get_order( $order_id );
@@ -522,7 +548,12 @@ class WCPTI_Payouts {
     }
 
     /* ───────────────────────── State transitions ───────────────────────── */
-    /** @param WC_Order $order Order. @param string $txn_id Provider txn id. */
+    /**
+     * Record a confirmed successful payout and optionally auto-complete the order.
+     *
+     * @param WC_Order $order  Order.
+     * @param string   $txn_id Provider transaction id.
+     */
     private static function mark_success( $order, $txn_id ) {
         $order->update_meta_data( '_wcpti_payout_status', 'success' );
         $order->update_meta_data( '_wcpti_payout_completed_at', time() );
@@ -556,6 +587,8 @@ class WCPTI_Payouts {
     }
 
     /**
+     * Record a failed payout, optionally flagging it for admin review.
+     *
      * @param WC_Order $order     Order.
      * @param string   $error     Reason.
      * @param bool     $ambiguous The money MAY have gone out (crash/duplicate/
@@ -622,12 +655,22 @@ class WCPTI_Payouts {
         return (bool) $took;
     }
 
-    /** @param int $order_id Order id. */
+    /**
+     * Release the per-order payout lock.
+     *
+     * @param int $order_id Order id.
+     */
     private static function release_lock( $order_id ) {
         delete_option( 'wcpti_payout_lock_' . (int) $order_id );
     }
 
-    /** Schedule (or run synchronously without Action Scheduler) a payout job. */
+    /**
+     * Schedule (or run synchronously without Action Scheduler) a payout job.
+     *
+     * @param string $hook     HOOK_PROCESS or HOOK_POLL.
+     * @param int    $order_id Order id.
+     * @param int    $delay    Delay in seconds (0 = as soon as possible).
+     */
     private static function schedule( $hook, $order_id, $delay ) {
         if ( function_exists( 'as_schedule_single_action' ) ) {
             // One pending job per order per hook.
@@ -649,7 +692,11 @@ class WCPTI_Payouts {
         }
     }
 
-    /** Schedule the next status poll with backoff (2m→10m→30m→2h→6h→daily). */
+    /**
+     * Schedule the next status poll with backoff (2m→10m→30m→2h→6h→daily).
+     *
+     * @param WC_Order $order Order.
+     */
     private static function schedule_poll( $order ) {
         $count = (int) $order->get_meta( '_wcpti_payout_poll_count' );
         $order->update_meta_data( '_wcpti_payout_poll_count', $count + 1 );
@@ -660,7 +707,12 @@ class WCPTI_Payouts {
     }
 
     /* ─────────────────────────── Admin surface ─────────────────────────── */
-    /** Add "Send payout now" to the order-actions dropdown (payable orders only). */
+    /**
+     * Add "Send payout now" to the order-actions dropdown (payable orders only).
+     *
+     * @param array $actions Registered order actions.
+     * @return array
+     */
     public static function register_order_action( $actions ) {
         global $theorder;
         if ( $theorder instanceof WC_Order && wcpti_fs()->can_use_premium_code__premium_only() && '' !== self::provider_for_order( $theorder ) && !in_array( self::status( $theorder ), array('queued', 'processing', 'success'), true ) ) {
@@ -669,7 +721,11 @@ class WCPTI_Payouts {
         return $actions;
     }
 
-    /** Handle the order action. */
+    /**
+     * Handle the "Send payout now" order action.
+     *
+     * @param WC_Order $order Order.
+     */
     public static function handle_order_action( $order ) {
         if ( !wcpti_fs()->can_use_premium_code__premium_only() || !$order instanceof WC_Order ) {
             return;
@@ -687,7 +743,11 @@ class WCPTI_Payouts {
         }
     }
 
-    /** Display-only payout status line on the order screen (NO forms/inputs). */
+    /**
+     * Display-only payout status line on the order screen (NO forms/inputs).
+     *
+     * @param WC_Order $order Order.
+     */
     public static function render_status_line( $order ) {
         if ( !$order instanceof WC_Order ) {
             return;
@@ -730,7 +790,12 @@ class WCPTI_Payouts {
         echo '</p>';
     }
 
-    /** @return string Human provider label. */
+    /**
+     * Human-readable provider label.
+     *
+     * @param string $provider Provider key: 'paypal' | 'wise'.
+     * @return string
+     */
     public static function provider_label( $provider ) {
         $labels = array(
             'paypal' => __( 'PayPal', 'gyta-buyback' ),

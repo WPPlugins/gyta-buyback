@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:disable WordPress.Files.FileName.NotHyphenatedLowercase -- established public API/file layout since 1.x — renaming breaks backwards compatibility.
 /**
  * Structure C — Net settlement (trade-in toward a purchase), Apple/Samsung-style.
  *
@@ -18,7 +18,7 @@
  * Everything here is gated on `wcpti_net_active()` (store mode 'net' + premium),
  * so buyback/dual modes and existing stores are unaffected.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.0
  */
 
@@ -28,46 +28,78 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /* ───────────────────────────── Core helpers ───────────────────────────── */
 
-/** @return bool Is the store in net-settlement mode? */
+/**
+ * Whether net-settlement mode is on.
+ *
+ * @return bool Is the store in net-settlement mode?
+ */
 function wcpti_net_active() {
 	return 'net' === wcpti_store_mode();
 }
 
-/** @return string The per-session virtual coupon code used for the credit. */
+/**
+ * The virtual coupon code that carries the trade-in credit.
+ *
+ * @return string The per-session virtual coupon code used for the credit.
+ */
 function wcpti_net_coupon_code() {
 	return 'wcpti-trade-in-credit';
 }
 
-/** @return string Return-label delivery mode: 'apple' | 'samsung' | 'none'. */
+/**
+ * How the prepaid return label reaches the customer.
+ *
+ * @return string Return-label delivery mode: 'apple' | 'samsung' | 'none'.
+ */
 function wcpti_net_label_mode() {
 	$m = get_option( 'wcpti_settings_net_return_label_mode', 'apple' );
 	return in_array( $m, array( 'apple', 'samsung', 'none' ), true ) ? $m : 'apple';
 }
 
-/** @return int Days the customer has to return the device (deadline copy). */
+/**
+ * The return window shown in customer-facing copy.
+ *
+ * @return int Days the customer has to return the device (deadline copy).
+ */
 function wcpti_net_return_days() {
 	$d = (int) get_option( 'wcpti_settings_net_return_days', 14 );
 	return $d > 0 ? $d : 14;
 }
 
-/** @return string How to handle credit beyond the cart total: 'coupon' | 'zero'. */
+/**
+ * The excess-credit policy setting.
+ *
+ * @return string How to handle credit beyond the cart total: 'coupon' | 'zero'.
+ */
 function wcpti_net_excess_handling() {
 	$m = get_option( 'wcpti_settings_net_excess_handling', 'coupon' );
 	return in_array( $m, array( 'coupon', 'zero' ), true ) ? $m : 'coupon';
 }
 
-/** @return string Where to show the selector: 'both' | 'cart' | 'checkout'. */
+/**
+ * The selector placement setting.
+ *
+ * @return string Where to show the selector: 'both' | 'cart' | 'checkout'.
+ */
 function wcpti_net_placement() {
 	$p = get_option( 'wcpti_settings_net_selector_placement', 'both' );
 	return in_array( $p, array( 'both', 'cart', 'checkout' ), true ) ? $p : 'both';
 }
 
-/** @return bool Also show the trade-in picker on single product pages? */
+/**
+ * Whether the product-page selector is enabled.
+ *
+ * @return bool Also show the trade-in picker on single product pages?
+ */
 function wcpti_net_show_on_product() {
 	return 'yes' === get_option( 'wcpti_settings_net_selector_on_product', 'no' );
 }
 
-/** @return string The CTA label for the selector. */
+/**
+ * The selector's call-to-action heading (custom or default).
+ *
+ * @return string The CTA label for the selector.
+ */
 function wcpti_net_cta_label() {
 	$l = trim( (string) get_option( 'wcpti_settings_net_tradein_label', '' ) );
 	return '' !== $l ? $l : __( 'Have a device to trade in? Get instant credit', 'gyta-buyback' );
@@ -88,6 +120,9 @@ function wcpti_product_tradeable_for_credit( $product ) {
 	return $roles['tradeable'];
 }
 
+add_filter( 'woocommerce_is_purchasable', 'wcpti_net_filter_purchasable', 10, 2 );
+add_filter( 'woocommerce_variation_is_purchasable', 'wcpti_net_filter_purchasable', 10, 2 );
+
 /**
  * In net mode, buyback-only products are trade-in devices, not for sale — make
  * them non-purchasable so they can't be added to the cart as a purchase. (They
@@ -97,9 +132,6 @@ function wcpti_product_tradeable_for_credit( $product ) {
  * @param WC_Product $product     Product (or variation).
  * @return bool
  */
-add_filter( 'woocommerce_is_purchasable', 'wcpti_net_filter_purchasable', 10, 2 );
-add_filter( 'woocommerce_variation_is_purchasable', 'wcpti_net_filter_purchasable', 10, 2 );
-
 function wcpti_net_filter_purchasable( $purchasable, $product ) {
 	if ( ! wcpti_net_active() || ! $product instanceof WC_Product ) {
 		return $purchasable;
@@ -148,8 +180,9 @@ function wcpti_net_resolve_priced_product( $product_id, $variation_id = 0 ) {
 /**
  * Quote for a traded device = its (variation) price.
  *
- * @param int $product_id   Parent product ID.
- * @param int $variation_id Variation ID (0 for simple).
+ * @param int   $product_id   Parent product ID.
+ * @param int   $variation_id Variation ID (0 for simple).
+ * @param array $answers      Quiz answers (key => choice), when quiz pricing is on.
  * @return float
  */
 function wcpti_net_quote( $product_id, $variation_id = 0, $answers = array() ) {
@@ -199,7 +232,12 @@ function wcpti_net_get_items() {
 	return array();
 }
 
-/** Persist the items list to the session (null when emptied). */
+/**
+ * Persist the items list to the session (null when emptied).
+ *
+ * @param array $items List of trade-in entries to store.
+ * @return void
+ */
 function wcpti_net_set_items( $items ) {
 	if ( ! function_exists( 'WC' ) || ! WC()->session ) {
 		return;
@@ -207,7 +245,11 @@ function wcpti_net_set_items( $items ) {
 	WC()->session->set( 'wcpti_net_tradein', empty( $items ) ? null : array( 'items' => array_values( $items ) ) );
 }
 
-/** @return float Sum of all applied item quotes. */
+/**
+ * Total credit currently applied.
+ *
+ * @return float Sum of all applied item quotes.
+ */
 function wcpti_net_total_quote() {
 	$total = 0.0;
 	foreach ( wcpti_net_get_items() as $it ) {
@@ -280,6 +322,7 @@ function wcpti_net_order_label_mode( $order ) {
  * @param int    $product_id   Parent product ID of the traded device.
  * @param int    $variation_id Variation ID (condition), 0 for simple.
  * @param string $imei         Optional IMEI / serial.
+ * @param array  $answers      Quiz answers (key => choice), when quiz pricing is on.
  * @return float|WP_Error Quote amount of the added item on success.
  */
 function wcpti_net_apply_credit( $product_id, $variation_id = 0, $imei = '', $answers = array() ) {
@@ -369,13 +412,15 @@ function wcpti_net_apply_credit( $product_id, $variation_id = 0, $imei = '', $an
 	return $quote;
 }
 
+add_action( 'woocommerce_add_to_cart', 'wcpti_net_apply_pending_credit', 20 );
+
 /**
  * Apply a pending (selected-before-cart) trade-in credit as soon as a cart
  * exists. Fires for the classic form POST, wc-ajax adds, and Store API adds —
  * they all funnel through WC_Cart::add_to_cart(). Idempotent via has_discount.
+ *
+ * @return void
  */
-add_action( 'woocommerce_add_to_cart', 'wcpti_net_apply_pending_credit', 20 );
-
 function wcpti_net_apply_pending_credit() {
 	if ( ! wcpti_net_active() || ! function_exists( 'WC' ) || ! WC()->cart || ! WC()->session ) {
 		return;
@@ -386,6 +431,8 @@ function wcpti_net_apply_pending_credit() {
 	WC()->cart->apply_coupon( wcpti_net_coupon_code() );
 }
 
+add_filter( 'woocommerce_coupon_message', 'wcpti_net_coupon_applied_message', 10, 3 );
+
 /**
  * Friendlier success notice when our credit coupon is applied (the generic
  * "Coupon code applied successfully." reads oddly for an automatic credit).
@@ -395,12 +442,10 @@ function wcpti_net_apply_pending_credit() {
  * @param WC_Coupon $coupon   Coupon.
  * @return string
  */
-add_filter( 'woocommerce_coupon_message', 'wcpti_net_coupon_applied_message', 10, 3 );
-
 function wcpti_net_coupon_applied_message( $msg, $msg_code, $coupon ) {
 	if ( $coupon instanceof WC_Coupon
 		&& strtolower( $coupon->get_code() ) === wcpti_net_coupon_code()
-		&& 200 === (int) $msg_code ) { // WC_Coupon::WC_COUPON_SUCCESS
+		&& 200 === (int) $msg_code ) { // WC_Coupon::WC_COUPON_SUCCESS.
 		return __( 'Trade-in credit applied.', 'gyta-buyback' );
 	}
 	return $msg;
@@ -411,11 +456,15 @@ function wcpti_net_coupon_applied_message( $msg, $msg_code, $coupon ) {
  * "[Remove]" link (which bypasses wcpti_net_remove_credit()), clear the session
  * selection too — otherwise the order would still record a trade-in (and
  * generate a return label) with no discount given.
- *
- * @param string $code Removed coupon code.
  */
 add_action( 'woocommerce_removed_coupon', 'wcpti_net_on_native_coupon_removed' );
 
+/**
+ * Clear the session trade-in selection when the credit coupon is removed natively.
+ *
+ * @param string $code Removed coupon code.
+ * @return void
+ */
 function wcpti_net_on_native_coupon_removed( $code ) {
 	if ( strtolower( (string) $code ) === wcpti_net_coupon_code() && function_exists( 'WC' ) && WC()->session ) {
 		WC()->session->set( 'wcpti_net_tradein', null );
@@ -438,9 +487,14 @@ function wcpti_net_remove_credit( $item_id = '' ) {
 		}
 		return;
 	}
-	$items = array_values( array_filter( wcpti_net_get_items(), function ( $it ) use ( $item_id ) {
-		return ( isset( $it['id'] ) ? $it['id'] : '' ) !== $item_id;
-	} ) );
+	$items = array_values(
+		array_filter(
+			wcpti_net_get_items(),
+			function ( $it ) use ( $item_id ) {
+				return ( isset( $it['id'] ) ? $it['id'] : '' ) !== $item_id;
+			} 
+		) 
+	);
 	if ( empty( $items ) ) {
 		wcpti_net_remove_credit();
 		return;
@@ -454,13 +508,16 @@ function wcpti_net_remove_credit( $item_id = '' ) {
 /**
  * Register the credit as a virtual coupon (no DB post). The amount is the SUM
  * of every applied item\'s quote, so one coupon backs the whole bundle.
+ */
+add_filter( 'woocommerce_get_shop_coupon_data', 'wcpti_net_virtual_coupon', 10, 2 );
+
+/**
+ * Supply the virtual coupon's data when WooCommerce looks up our code.
  *
  * @param mixed  $data Coupon data (false if not found).
  * @param string $code Requested coupon code.
  * @return mixed
  */
-add_filter( 'woocommerce_get_shop_coupon_data', 'wcpti_net_virtual_coupon', 10, 2 );
-
 function wcpti_net_virtual_coupon( $data, $code ) {
 	if ( strtolower( $code ) !== wcpti_net_coupon_code() || ! function_exists( 'WC' ) || ! WC()->session ) {
 		return $data;
@@ -486,6 +543,8 @@ function wcpti_net_virtual_coupon( $data, $code ) {
 	);
 }
 
+add_filter( 'woocommerce_cart_totals_coupon_label', 'wcpti_net_coupon_label', 10, 2 );
+
 /**
  * Label the credit line clearly in cart/checkout totals.
  *
@@ -493,8 +552,6 @@ function wcpti_net_virtual_coupon( $data, $code ) {
  * @param WC_Coupon $coupon Coupon.
  * @return string
  */
-add_filter( 'woocommerce_cart_totals_coupon_label', 'wcpti_net_coupon_label', 10, 2 );
-
 function wcpti_net_coupon_label( $label, $coupon ) {
 	if ( ! $coupon instanceof WC_Coupon || strtolower( $coupon->get_code() ) !== wcpti_net_coupon_code() ) {
 		return $label;
@@ -511,9 +568,14 @@ function wcpti_net_coupon_label( $label, $coupon ) {
 	return __( 'Trade-in credit', 'gyta-buyback' );
 }
 
-/** Ensure coupons are usable in net mode (the credit is delivered as one). */
 add_filter( 'woocommerce_coupons_enabled', 'wcpti_net_enable_coupons' );
 
+/**
+ * Ensure coupons are usable in net mode (the credit is delivered as one).
+ *
+ * @param bool $enabled Whether coupons are enabled.
+ * @return bool
+ */
 function wcpti_net_enable_coupons( $enabled ) {
 	return wcpti_net_active() ? true : $enabled;
 }
@@ -550,7 +612,11 @@ function wcpti_net_tradeable_groups() {
 	return $groups;
 }
 
-/** @return string Transient key for the tradeable catalog (varies with what shapes the labels). */
+/**
+ * Cache key for the tradeable catalog.
+ *
+ * @return string Transient key for the tradeable catalog (varies with what shapes the labels).
+ */
 function wcpti_net_catalog_cache_key() {
 	$variant = array(
 		get_woocommerce_currency_symbol(),
@@ -600,6 +666,7 @@ function wcpti_net_tradeable_catalog() {
 	// Candidates: explicit buyback/both overrides, plus everything in a
 	// designated trade-in category. Resolved roles then filter precisely
 	// (excludes 'sell' overrides; respects the devices-sellable toggle).
+	// phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.get_posts_get_posts -- IDs-only candidate query; result is cached in an hourly transient.
 	$by_cap = get_posts(
 		array_merge(
 			$base,
@@ -618,11 +685,12 @@ function wcpti_net_tradeable_catalog() {
 
 	$by_cat = array();
 	if ( ! empty( $cat_ids ) ) {
+		// phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.get_posts_get_posts -- IDs-only candidate query; result is cached in an hourly transient.
 		$by_cat = get_posts(
 			array_merge(
 				$base,
 				array(
-					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query
+					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- runs once per hour behind the catalog transient.
 					'tax_query' => array(
 						array(
 							'taxonomy'         => 'product_cat',
@@ -652,7 +720,7 @@ function wcpti_net_tradeable_catalog() {
 			// payload (images, price HTML, availability, …) for each one.
 			foreach ( $product->get_children() as $vid ) {
 				$vp = wc_get_product( $vid );
-				if ( ! $vp || ! $vp->is_type( 'variation' ) || ! $vp->exists() ) {
+				if ( ! $vp instanceof WC_Product_Variation || ! $vp->is_type( 'variation' ) || ! $vp->exists() ) {
 					continue;
 				}
 				$cond   = wc_get_formatted_variation( $vp, true );
@@ -693,7 +761,7 @@ function wcpti_net_tradeable_catalog() {
  * back-compat shortcode, and (context 'product') the single product page.
  * Shows the applied/pending state or the picker.
  *
- * @param array $args { Optional. 'context' => 'cart'|'product' (default 'cart'). }
+ * @param array $args Optional args: 'context' => 'cart'|'product' (default 'cart').
  */
 function wcpti_net_render_selector( $args = array() ) {
 	$context = isset( $args['context'] ) ? $args['context'] : 'cart';
@@ -786,7 +854,11 @@ function wcpti_net_render_selector( $args = array() ) {
 	echo '</div>';
 }
 
-/** @return string Customer-facing return instructions based on the label mode. */
+/**
+ * Return-instructions sentence for the current label mode.
+ *
+ * @return string Customer-facing return instructions based on the label mode.
+ */
 function wcpti_net_return_instructions_text() {
 	$days = wcpti_net_return_days();
 	switch ( wcpti_net_label_mode() ) {
@@ -804,12 +876,24 @@ function wcpti_net_return_instructions_text() {
 
 // Cart page + checkout placement (respecting the placement setting).
 add_action( 'woocommerce_cart_collaterals', 'wcpti_net_render_cart' );
+
+/**
+ * Render the selector on the cart page when the placement setting allows it.
+ *
+ * @return void
+ */
 function wcpti_net_render_cart() {
 	if ( in_array( wcpti_net_placement(), array( 'both', 'cart' ), true ) ) {
 		wcpti_net_render_selector();
 	}
 }
 add_action( 'woocommerce_review_order_before_payment', 'wcpti_net_render_checkout' );
+
+/**
+ * Render the selector on classic checkout when the placement setting allows it.
+ *
+ * @return void
+ */
 function wcpti_net_render_checkout() {
 	if ( in_array( wcpti_net_placement(), array( 'both', 'checkout' ), true ) ) {
 		wcpti_net_render_selector();
@@ -820,6 +904,12 @@ function wcpti_net_render_checkout() {
 // one). Opt-in via the "show selector on product pages" setting; only on
 // sellable products (a trade-in-only device has nothing to buy).
 add_action( 'woocommerce_after_add_to_cart_form', 'wcpti_net_render_product_selector' );
+
+/**
+ * Render the selector under the add-to-cart form on sellable products (opt-in).
+ *
+ * @return void
+ */
 function wcpti_net_render_product_selector() {
 	if ( ! wcpti_net_active() || ! wcpti_net_show_on_product() ) {
 		return;
@@ -837,7 +927,13 @@ function wcpti_net_render_product_selector() {
 
 // Back-compat shortcode → same integrated selector.
 add_shortcode( 'wcpti_tradein_credit', 'wcpti_net_credit_shortcode' );
-function wcpti_net_credit_shortcode( $atts ) {
+
+/**
+ * [wcpti_tradein_credit] shortcode: the integrated selector, buffered.
+ *
+ * @return string Selector markup ('' outside net mode).
+ */
+function wcpti_net_credit_shortcode() {
 	if ( ! wcpti_net_active() ) {
 		return '';
 	}
@@ -849,6 +945,12 @@ function wcpti_net_credit_shortcode( $atts ) {
 /* ───────────────────────────── AJAX (classic) ───────────────────────────── */
 
 add_action( 'wp_enqueue_scripts', 'wcpti_net_enqueue_assets' );
+
+/**
+ * Enqueue the classic selector JS (cart, checkout, opted-in product pages).
+ *
+ * @return void
+ */
 function wcpti_net_enqueue_assets() {
 	if ( ! wcpti_net_active() || ! function_exists( 'is_cart' ) ) {
 		return;
@@ -880,14 +982,26 @@ function wcpti_net_enqueue_assets() {
 
 add_action( 'wp_ajax_wcpti_net_apply', 'wcpti_net_ajax_apply' );
 add_action( 'wp_ajax_nopriv_wcpti_net_apply', 'wcpti_net_ajax_apply' );
+
+/**
+ * AJAX: apply a trade-in credit (classic selector). Nonce-checked.
+ *
+ * @return void
+ */
 function wcpti_net_ajax_apply() {
 	check_ajax_referer( 'wcpti_net', 'nonce' );
+	// Guests pass through (the nopriv registration is intentional — the trade-in
+	// selector is a storefront surface), but a logged-in principal must hold at
+	// least the baseline 'read' capability.
+	if ( is_user_logged_in() && ! current_user_can( 'read' ) ) {
+		wp_send_json_error( array( 'message' => __( 'You are not allowed to do that.', 'gyta-buyback' ) ) );
+	}
 	$item = isset( $_POST['item'] ) ? sanitize_text_field( wp_unslash( $_POST['item'] ) ) : '';
 	$imei = isset( $_POST['imei'] ) ? sanitize_text_field( wp_unslash( $_POST['imei'] ) ) : '';
 	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- whitelisted key-by-key in wcpti_quiz_sanitize_answers().
-	$answers = isset( $_POST['answers'] ) && is_array( $_POST['answers'] ) ? wp_unslash( $_POST['answers'] ) : array();
+	$answers           = isset( $_POST['answers'] ) && is_array( $_POST['answers'] ) ? wp_unslash( $_POST['answers'] ) : array();
 	list( $pid, $vid ) = array_pad( explode( ':', $item ), 2, 0 );
-	$res = wcpti_net_apply_credit( (int) $pid, (int) $vid, $imei, $answers );
+	$res               = wcpti_net_apply_credit( (int) $pid, (int) $vid, $imei, $answers );
 	if ( is_wp_error( $res ) ) {
 		wp_send_json_error( array( 'message' => $res->get_error_message() ) );
 	}
@@ -896,8 +1010,20 @@ function wcpti_net_ajax_apply() {
 
 add_action( 'wp_ajax_wcpti_net_remove', 'wcpti_net_ajax_remove' );
 add_action( 'wp_ajax_nopriv_wcpti_net_remove', 'wcpti_net_ajax_remove' );
+
+/**
+ * AJAX: remove one (or all) applied trade-ins (classic selector). Nonce-checked.
+ *
+ * @return void
+ */
 function wcpti_net_ajax_remove() {
 	check_ajax_referer( 'wcpti_net', 'nonce' );
+	// Guests pass through (the nopriv registration is intentional — the trade-in
+	// selector is a storefront surface), but a logged-in principal must hold at
+	// least the baseline 'read' capability.
+	if ( is_user_logged_in() && ! current_user_can( 'read' ) ) {
+		wp_send_json_error( array( 'message' => __( 'You are not allowed to do that.', 'gyta-buyback' ) ) );
+	}
 	$item_id = isset( $_POST['item_id'] ) ? sanitize_text_field( wp_unslash( $_POST['item_id'] ) ) : '';
 	wcpti_net_remove_credit( $item_id );
 	wp_send_json_success();
@@ -908,6 +1034,13 @@ function wcpti_net_ajax_remove() {
 add_action( 'woocommerce_checkout_order_processed', 'wcpti_net_save_to_order', 20, 1 );
 add_action( 'woocommerce_store_api_checkout_order_processed', 'wcpti_net_save_to_order', 20, 1 );
 
+/**
+ * Persist the applied trade-in(s) to the order at checkout: meta, audit notes,
+ * excess-credit coupon, and the prepaid return label. Clears the session after.
+ *
+ * @param WC_Order|int $order Order object (Store API) or order ID (classic).
+ * @return void
+ */
 function wcpti_net_save_to_order( $order ) {
 	if ( ! wcpti_net_active() ) {
 		return;
@@ -926,7 +1059,13 @@ function wcpti_net_save_to_order( $order ) {
 
 	$mode = wcpti_net_label_mode();
 	$order->update_meta_data( '_wcpti_has_net_tradein', 'yes' );
-	$order->update_meta_data( '_wcpti_net_tradeins', array( 'label_mode' => $mode, 'items' => array_values( $items ) ) );
+	$order->update_meta_data(
+		'_wcpti_net_tradeins',
+		array(
+			'label_mode' => $mode,
+			'items'      => array_values( $items ),
+		) 
+	);
 
 	// Audit note for the merchant — one line per device + the total.
 	$currency = get_woocommerce_currency_symbol( $order->get_currency() );
@@ -962,7 +1101,7 @@ function wcpti_net_save_to_order( $order ) {
 	$other_discounts = 0.0;
 	$net_code        = function_exists( 'wcpti_net_coupon_code' ) ? strtolower( wcpti_net_coupon_code() ) : '';
 	foreach ( $order->get_items( 'coupon' ) as $coupon_item ) {
-		if ( strtolower( $coupon_item->get_code() ) !== $net_code ) {
+		if ( $coupon_item instanceof WC_Order_Item_Coupon && strtolower( $coupon_item->get_code() ) !== $net_code ) {
 			$other_discounts += (float) $coupon_item->get_discount();
 		}
 	}
@@ -1005,7 +1144,12 @@ function wcpti_net_save_to_order( $order ) {
 		&& 'no' !== get_option( 'wcpti_settings_vpfi_use_easypost' )
 		&& class_exists( 'WCPTI_EasyPost' ) ) {
 
-		WCPTI_EasyPost::createLabel( array( 'orderObj' => $order, 'order_id' => $order->get_id() ) );
+		WCPTI_EasyPost::createLabel(
+			array(
+				'orderObj' => $order,
+				'order_id' => $order->get_id(),
+			) 
+		);
 
 		if ( 'apple' === $mode ) {
 			// Don't email it — the fulfiller includes it in the box with the new item.
@@ -1020,16 +1164,22 @@ function wcpti_net_save_to_order( $order ) {
 
 /* ───────────────────────────── Customer comms ───────────────────────────── */
 
+add_action( 'woocommerce_email_after_order_table', 'wcpti_net_email_block', 22, 3 );
+
 /**
  * Show the trade-in + return instructions on customer emails (samsung mode shows
  * the label link; apple mode tells them it's in the box).
+ *
+ * @param WC_Order $order         Order the email is about.
+ * @param bool     $sent_to_admin Whether this email goes to the admin.
+ * @param bool     $plain_text    Whether the email renders as plain text.
+ * @return void
  */
-add_action( 'woocommerce_email_after_order_table', 'wcpti_net_email_block', 22, 4 );
-function wcpti_net_email_block( $order, $sent_to_admin, $plain_text, $email ) {
+function wcpti_net_email_block( $order, $sent_to_admin, $plain_text ) {
 	if ( $sent_to_admin || ! $order instanceof WC_Order || 'yes' !== $order->get_meta( '_wcpti_has_net_tradein' ) ) {
 		return;
 	}
-	$items    = wcpti_net_order_items( $order );
+	$items = wcpti_net_order_items( $order );
 	if ( empty( $items ) ) {
 		return;
 	}
@@ -1038,7 +1188,7 @@ function wcpti_net_email_block( $order, $sent_to_admin, $plain_text, $email ) {
 	$label    = $order->get_meta( '_wcpti_easypost_postage_label_png_url' );
 	$currency = get_woocommerce_currency_symbol( $order->get_currency() );
 
-	$heading = esc_html( _n( 'Your trade-in', 'Your trade-ins', count( $items ), 'gyta-buyback' ) );
+	$heading      = esc_html( _n( 'Your trade-in', 'Your trade-ins', count( $items ), 'gyta-buyback' ) );
 	$device_lines = array();
 	$credit_total = 0.0;
 	foreach ( $items as $it ) {
@@ -1092,14 +1242,20 @@ function wcpti_net_email_block( $order, $sent_to_admin, $plain_text, $email ) {
 	<?php
 }
 
-/** Thank-you page summary. */
 add_action( 'woocommerce_thankyou', 'wcpti_net_thankyou', 8, 1 );
+
+/**
+ * Thank-you page summary of the traded-in device(s) and return instructions.
+ *
+ * @param int $order_id Order ID.
+ * @return void
+ */
 function wcpti_net_thankyou( $order_id ) {
 	$order = wc_get_order( $order_id );
 	if ( ! $order || 'yes' !== $order->get_meta( '_wcpti_has_net_tradein' ) ) {
 		return;
 	}
-	$items    = wcpti_net_order_items( $order );
+	$items = wcpti_net_order_items( $order );
 	if ( empty( $items ) ) {
 		return;
 	}
@@ -1124,11 +1280,18 @@ function wcpti_net_thankyou( $order_id ) {
 /* ───────────────────────────── Admin order panel ───────────────────────────── */
 
 add_action( 'woocommerce_admin_order_data_after_order_details', 'wcpti_net_admin_display' );
+
+/**
+ * Admin order screen: traded-in devices, credit given, and label handling notes.
+ *
+ * @param WC_Order $order Order being edited.
+ * @return void
+ */
 function wcpti_net_admin_display( $order ) {
 	if ( ! $order instanceof WC_Order || 'yes' !== $order->get_meta( '_wcpti_has_net_tradein' ) ) {
 		return;
 	}
-	$items    = wcpti_net_order_items( $order );
+	$items = wcpti_net_order_items( $order );
 	if ( empty( $items ) ) {
 		return;
 	}

@@ -14,7 +14,7 @@
  * The selector UI is a `@wordpress/plugins` fill into the blocks' Discounts slot
  * (see assets/js/net-tradein-block.js). Net-only; loads only on block cart/checkout.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.0
  */
 
@@ -24,6 +24,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'woocommerce_blocks_loaded', 'wcpti_net_blocks_register' );
 
+/**
+ * Register the Store API integration: cart extension data and the update callback.
+ *
+ * @return void
+ */
 function wcpti_net_blocks_register() {
 
 	// Expose the applied trade-in as cart extension data (refreshes after updates).
@@ -50,7 +55,11 @@ function wcpti_net_blocks_register() {
 	}
 }
 
-/** @return array Cart extension data: every applied trade-in item (multi-item). */
+/**
+ * Build the cart extension data payload for the Store API.
+ *
+ * @return array Cart extension data: every applied trade-in item (multi-item).
+ */
 function wcpti_net_blocks_cart_data() {
 	$items = function_exists( 'wcpti_net_get_items' ) ? wcpti_net_get_items() : array();
 	$out   = array();
@@ -63,8 +72,8 @@ function wcpti_net_blocks_cart_data() {
 		);
 	}
 	return array(
-		'items' => $out,
-		'total' => function_exists( 'wcpti_net_total_quote' ) ? (float) wcpti_net_total_quote() : 0.0,
+		'items'   => $out,
+		'total'   => function_exists( 'wcpti_net_total_quote' ) ? (float) wcpti_net_total_quote() : 0.0,
 		// Back-compat single-item view for any cached block JS.
 		'applied' => empty( $out ) ? null : array(
 			'quote'     => function_exists( 'wcpti_net_total_quote' ) ? (float) wcpti_net_total_quote() : $out[0]['quote'],
@@ -74,23 +83,46 @@ function wcpti_net_blocks_cart_data() {
 	);
 }
 
-/** @return array Schema for the cart extension data. */
+/**
+ * Describe the cart extension data for the Store API.
+ *
+ * @return array Schema for the cart extension data.
+ */
 function wcpti_net_blocks_cart_schema() {
 	$item_props = array(
-		'id'        => array( 'type' => 'string', 'context' => array( 'view', 'edit' ), 'readonly' => true ),
-		'quote'     => array( 'type' => 'number', 'context' => array( 'view', 'edit' ), 'readonly' => true ),
-		'label'     => array( 'type' => 'string', 'context' => array( 'view', 'edit' ), 'readonly' => true ),
-		'condition' => array( 'type' => 'string', 'context' => array( 'view', 'edit' ), 'readonly' => true ),
+		'id'        => array(
+			'type'     => 'string',
+			'context'  => array( 'view', 'edit' ),
+			'readonly' => true,
+		),
+		'quote'     => array(
+			'type'     => 'number',
+			'context'  => array( 'view', 'edit' ),
+			'readonly' => true,
+		),
+		'label'     => array(
+			'type'     => 'string',
+			'context'  => array( 'view', 'edit' ),
+			'readonly' => true,
+		),
+		'condition' => array(
+			'type'     => 'string',
+			'context'  => array( 'view', 'edit' ),
+			'readonly' => true,
+		),
 	);
 	return array(
-		'items' => array(
+		'items'   => array(
 			'description' => __( 'Applied trade-in items.', 'gyta-buyback' ),
 			'type'        => 'array',
 			'readonly'    => true,
 			'context'     => array( 'view', 'edit' ),
-			'items'       => array( 'type' => 'object', 'properties' => $item_props ),
+			'items'       => array(
+				'type'       => 'object',
+				'properties' => $item_props,
+			),
 		),
-		'total' => array(
+		'total'   => array(
 			'description' => __( 'Total trade-in credit.', 'gyta-buyback' ),
 			'type'        => 'number',
 			'readonly'    => true,
@@ -102,9 +134,21 @@ function wcpti_net_blocks_cart_schema() {
 			'readonly'    => true,
 			'context'     => array( 'view', 'edit' ),
 			'properties'  => array(
-				'quote'     => array( 'type' => 'number', 'context' => array( 'view', 'edit' ), 'readonly' => true ),
-				'label'     => array( 'type' => 'string', 'context' => array( 'view', 'edit' ), 'readonly' => true ),
-				'condition' => array( 'type' => 'string', 'context' => array( 'view', 'edit' ), 'readonly' => true ),
+				'quote'     => array(
+					'type'     => 'number',
+					'context'  => array( 'view', 'edit' ),
+					'readonly' => true,
+				),
+				'label'     => array(
+					'type'     => 'string',
+					'context'  => array( 'view', 'edit' ),
+					'readonly' => true,
+				),
+				'condition' => array(
+					'type'     => 'string',
+					'context'  => array( 'view', 'edit' ),
+					'readonly' => true,
+				),
 			),
 		),
 	);
@@ -114,6 +158,8 @@ function wcpti_net_blocks_cart_schema() {
  * Store API update callback (extensionCartUpdate namespace 'wcpti-net').
  *
  * @param array $data { action: 'apply'|'remove', item: 'pid:vid', imei: string }.
+ *
+ * @throws \Automattic\WooCommerce\StoreApi\Exceptions\RouteException When applying the credit fails, so the block surfaces the error.
  */
 function wcpti_net_blocks_update( $data ) {
 	if ( ! function_exists( 'wcpti_net_active' ) || ! wcpti_net_active() ) {
@@ -126,11 +172,11 @@ function wcpti_net_blocks_update( $data ) {
 		return;
 	}
 	if ( 'apply' === $action ) {
-		$item    = isset( $data['item'] ) ? sanitize_text_field( $data['item'] ) : '';
-		$imei    = isset( $data['imei'] ) ? sanitize_text_field( $data['imei'] ) : '';
-		$answers = isset( $data['answers'] ) && is_array( $data['answers'] ) ? $data['answers'] : array();
+		$item              = isset( $data['item'] ) ? sanitize_text_field( $data['item'] ) : '';
+		$imei              = isset( $data['imei'] ) ? sanitize_text_field( $data['imei'] ) : '';
+		$answers           = isset( $data['answers'] ) && is_array( $data['answers'] ) ? $data['answers'] : array();
 		list( $pid, $vid ) = array_pad( explode( ':', $item ), 2, 0 );
-		$res = wcpti_net_apply_credit( (int) $pid, (int) $vid, $imei, $answers );
+		$res               = wcpti_net_apply_credit( (int) $pid, (int) $vid, $imei, $answers );
 		if ( is_wp_error( $res ) && class_exists( '\Automattic\WooCommerce\StoreApi\Exceptions\RouteException' ) ) {
 			// Surface as a 400 so extensionCartUpdate rejects and the block shows the message.
 			throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException( esc_html( $res->get_error_code() ), esc_html( $res->get_error_message() ), 400 );
@@ -138,12 +184,14 @@ function wcpti_net_blocks_update( $data ) {
 	}
 }
 
+add_action( 'wp_enqueue_scripts', 'wcpti_net_blocks_enqueue' );
+
 /**
  * Enqueue the block selector JS on block cart/checkout pages (net mode only),
  * with the static catalog + CTA localized.
+ *
+ * @return void
  */
-add_action( 'wp_enqueue_scripts', 'wcpti_net_blocks_enqueue' );
-
 function wcpti_net_blocks_enqueue() {
 	if ( ! function_exists( 'wcpti_net_active' ) || ! wcpti_net_active() || ! function_exists( 'has_block' ) ) {
 		return;

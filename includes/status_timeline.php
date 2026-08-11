@@ -1,5 +1,6 @@
 <?php
 
+// phpcs:ignore WordPress.Files.FileName -- legacy filename predates WPCS adoption; renaming breaks require paths in shipped zips.
 /**
  * P1-D — Customer-facing trade-in status timeline.
  *
@@ -10,7 +11,7 @@
  * Pure presentation, driven by signals already on the order (status, EasyPost
  * label/tracking meta, approval status). Premium; trade-in orders only.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.0
  */
 if ( !defined( 'ABSPATH' ) ) {
@@ -32,6 +33,15 @@ add_action(
     5,
     1
 );
+/**
+ * Render the visual trade-in status timeline for an order (Pro only).
+ *
+ * Maps the order status plus label/tracking meta onto the customer-facing
+ * step sequence (placed, label ready, in transit, received, paid).
+ *
+ * @param int $order_id Order ID.
+ * @return void
+ */
 function wcpti_render_status_timeline(  $order_id  ) {
     return;
     $order = wc_get_order( $order_id );
@@ -59,7 +69,7 @@ function wcpti_render_status_timeline(  $order_id  ) {
     $received = $under_review || $is_approved || $is_declined || $is_completed;
     // Linear progress level (higher = further along).
     $progress = 1;
-    // placed
+    // placed.
     if ( $has_label ) {
         $progress = 2;
     }

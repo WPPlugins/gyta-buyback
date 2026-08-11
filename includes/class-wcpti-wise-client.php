@@ -17,7 +17,7 @@
  *
  * SECRET HYGIENE: the API token is never logged and never appears in notes.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 
@@ -25,36 +25,67 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * REST client for the Wise API: recipient creation, quote/transfer/fund flow,
+ * and transfer status lookups.
+ */
 class WCPTI_Wise_Client {
 
-	/** @var string */
+	/**
+	 * Wise API token.
+	 *
+	 * @var string
+	 */
 	private $api_token;
 
-	/** @var string */
+	/**
+	 * Wise profile (business account) id.
+	 *
+	 * @var string
+	 */
 	private $profile_id;
 
-	/** @var bool */
+	/**
+	 * Whether sandbox mode is enabled in settings.
+	 *
+	 * @var bool
+	 */
 	private $sandbox;
 
+	/**
+	 * Load credentials and mode from the plugin settings.
+	 */
 	public function __construct() {
 		$this->api_token  = trim( (string) get_option( 'wcpti_settings_wise_api_token', '' ) );
 		$this->profile_id = trim( (string) get_option( 'wcpti_settings_wise_profile_id', '' ) );
 		$this->sandbox    = 'no' !== get_option( 'wcpti_settings_wise_sandbox', 'yes' );
 	}
 
-	/** @return bool Enabled in settings AND credentials present. */
+	/**
+	 * Whether Wise payouts are usable.
+	 *
+	 * @return bool Enabled in settings AND credentials present.
+	 */
 	public function is_configured() {
 		return 'yes' === get_option( 'wcpti_settings_wise_enabled', 'no' )
 			&& '' !== $this->api_token
 			&& '' !== $this->profile_id;
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the client is in sandbox mode.
+	 *
+	 * @return bool
+	 */
 	public function is_sandbox() {
 		return $this->sandbox;
 	}
 
-	/** @return string */
+	/**
+	 * API host for the configured mode.
+	 *
+	 * @return string
+	 */
 	private function base_url() {
 		return $this->sandbox ? 'https://api.sandbox.transferwise.tech' : 'https://api.transferwise.com';
 	}
@@ -89,7 +120,13 @@ class WCPTI_Wise_Client {
 		);
 	}
 
-	/** @return string First error message out of a Wise error body. */
+	/**
+	 * Pull the most specific error message out of a Wise error body.
+	 *
+	 * @param array|null $body     Decoded JSON response body.
+	 * @param string     $fallback Message to use when the body carries none.
+	 * @return string First error message out of a Wise error body.
+	 */
 	private function error_from_body( $body, $fallback ) {
 		if ( isset( $body['errors'][0]['message'] ) ) {
 			return (string) $body['errors'][0]['message'];
@@ -175,8 +212,15 @@ class WCPTI_Wise_Client {
 			'details'           => 'iban' === $details['type']
 				// Wise's iban-type contract uses the UPPERCASE 'IBAN' details key
 				// (unlike the camelCase sortCode/accountNumber of sort_code type).
-				? array( 'legalType' => 'PRIVATE', 'IBAN' => $details['account'] )
-				: array( 'legalType' => 'PRIVATE', 'sortCode' => $details['sort_code'], 'accountNumber' => $details['account'] ),
+				? array(
+					'legalType' => 'PRIVATE',
+					'IBAN'      => $details['account'],
+				)
+				: array(
+					'legalType'     => 'PRIVATE',
+					'sortCode'      => $details['sort_code'],
+					'accountNumber' => $details['account'],
+				),
 		);
 
 		$res = $this->request( 'POST', '/v1/accounts', $payload );
@@ -188,7 +232,7 @@ class WCPTI_Wise_Client {
 			return new WP_Error( 'wcpti_wise_recipient', $this->error_from_body( $res['body'], __( 'Wise rejected the recipient bank details.', 'gyta-buyback' ) ) );
 		}
 		$recipient_id = (int) $res['body']['id'];
-		$order->update_meta_data( '_wcpti_wise_recipient_id', $recipient_id );
+		$order->update_meta_data( '_wcpti_wise_recipient_id', (string) $recipient_id );
 		$order->save();
 		return $recipient_id;
 	}
@@ -208,19 +252,30 @@ class WCPTI_Wise_Client {
 	public function create_and_fund_transfer( $order, $amount, $ctid ) {
 		$recipient_id = $this->ensure_recipient( $order );
 		if ( is_wp_error( $recipient_id ) ) {
-			return array( 'success' => false, 'error' => $recipient_id->get_error_message() );
+			return array(
+				'success' => false,
+				'error'   => $recipient_id->get_error_message(),
+			);
 		}
 		$currency = $order->get_currency();
 
 		// 1) Quote — source == target currency: a plain balance payout, no FX.
-		$quote = $this->request( 'POST', '/v3/profiles/' . rawurlencode( $this->profile_id ) . '/quotes', array(
-			'sourceCurrency' => $currency,
-			'targetCurrency' => $currency,
-			'targetAmount'   => round( (float) $amount, 2 ),
-			'payOut'         => 'BANK_TRANSFER',
-		) );
+		$quote = $this->request(
+			'POST',
+			'/v3/profiles/' . rawurlencode( $this->profile_id ) . '/quotes',
+			array(
+				'sourceCurrency' => $currency,
+				'targetCurrency' => $currency,
+				'targetAmount'   => round( (float) $amount, 2 ),
+				'payOut'         => 'BANK_TRANSFER',
+			) 
+		);
 		if ( is_wp_error( $quote ) ) {
-			return array( 'success' => false, 'error' => $quote->get_error_message(), 'transient' => true );
+			return array(
+				'success'   => false,
+				'error'     => $quote->get_error_message(),
+				'transient' => true,
+			);
 		}
 		if ( ! in_array( $quote['code'], array( 200, 201 ), true ) || empty( $quote['body']['id'] ) ) {
 			return array(
@@ -231,20 +286,28 @@ class WCPTI_Wise_Client {
 		}
 
 		// 2) Transfer — idempotent on ctid.
-		$transfer = $this->request( 'POST', '/v1/transfers', array(
-			'targetAccount'         => (int) $recipient_id,
-			'quoteUuid'             => (string) $quote['body']['id'],
-			'customerTransactionId' => $ctid,
-			'details'               => array(
-				// Bank reference, not customer-facing prose: ASCII-only (banks
-				// reject exotic characters) and ≤18 chars (GBP Faster Payments
-				// limit) — the ASCII strip makes the byte-based substr safe.
-				'reference' => substr( 'Trade-in ' . preg_replace( '/[^A-Za-z0-9\- ]/', '', (string) $order->get_order_number() ), 0, 18 ),
-			),
-		) );
+		$transfer = $this->request(
+			'POST',
+			'/v1/transfers',
+			array(
+				'targetAccount'         => (int) $recipient_id,
+				'quoteUuid'             => (string) $quote['body']['id'],
+				'customerTransactionId' => $ctid,
+				'details'               => array(
+					// Bank reference, not customer-facing prose: ASCII-only (banks
+					// reject exotic characters) and ≤18 chars (GBP Faster Payments
+					// limit) — the ASCII strip makes the byte-based substr safe.
+					'reference' => substr( 'Trade-in ' . preg_replace( '/[^A-Za-z0-9\- ]/', '', (string) $order->get_order_number() ), 0, 18 ),
+				),
+			) 
+		);
 		if ( is_wp_error( $transfer ) ) {
 			// The transfer MAY have been created — the poller re-checks by ctid.
-			return array( 'success' => false, 'error' => $transfer->get_error_message(), 'transient' => true );
+			return array(
+				'success'   => false,
+				'error'     => $transfer->get_error_message(),
+				'transient' => true,
+			);
 		}
 		if ( ! in_array( $transfer['code'], array( 200, 201 ), true ) || empty( $transfer['body']['id'] ) ) {
 			return array(
@@ -260,7 +323,12 @@ class WCPTI_Wise_Client {
 		// 3) Fund from balance.
 		$fund = $this->request( 'POST', '/v3/profiles/' . rawurlencode( $this->profile_id ) . '/transfers/' . rawurlencode( $transfer_id ) . '/payments', array( 'type' => 'BALANCE' ) );
 		if ( is_wp_error( $fund ) ) {
-			return array( 'success' => false, 'transfer_id' => $transfer_id, 'error' => $fund->get_error_message(), 'transient' => true );
+			return array(
+				'success'     => false,
+				'transfer_id' => $transfer_id,
+				'error'       => $fund->get_error_message(),
+				'transient'   => true,
+			);
 		}
 		$fund_status = isset( $fund['body']['status'] ) ? strtoupper( (string) $fund['body']['status'] ) : '';
 		if ( ! in_array( $fund['code'], array( 200, 201 ), true ) || 'REJECTED' === $fund_status ) {
@@ -277,7 +345,11 @@ class WCPTI_Wise_Client {
 			);
 		}
 
-		return array( 'success' => true, 'transfer_id' => $transfer_id, 'state' => 'processing' );
+		return array(
+			'success'     => true,
+			'transfer_id' => $transfer_id,
+			'state'       => 'processing',
+		);
 	}
 
 	/**
@@ -289,7 +361,10 @@ class WCPTI_Wise_Client {
 	public function get_transfer_status( $transfer_id ) {
 		$res = $this->request( 'GET', '/v1/transfers/' . rawurlencode( $transfer_id ) );
 		if ( is_wp_error( $res ) ) {
-			return array( 'success' => false, 'error' => $res->get_error_message() );
+			return array(
+				'success' => false,
+				'error'   => $res->get_error_message(),
+			);
 		}
 		if ( 200 !== $res['code'] || empty( $res['body']['status'] ) ) {
 			return array(
@@ -311,6 +386,11 @@ class WCPTI_Wise_Client {
 		} elseif ( 'bounced_back' === $raw ) {
 			$warn = __( 'Wise reports the payment bounced back — it will retry or refund; keep an eye on this transfer in Wise.', 'gyta-buyback' );
 		}
-		return array( 'success' => true, 'state' => $state, 'warn' => $warn, 'raw' => $raw );
+		return array(
+			'success' => true,
+			'state'   => $state,
+			'warn'    => $warn,
+			'raw'     => $raw,
+		);
 	}
 }

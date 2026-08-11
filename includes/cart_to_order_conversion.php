@@ -1,8 +1,16 @@
 <?php
 
+// phpcs:disable WordPress.Files.FileName.NotHyphenatedLowercase -- established public API/file layout since 1.x — renaming breaks backwards compatibility.
+/**
+ * Cart-to-order conversion: thank-you/View-Order trade-in UI (shipping label,
+ * tracking, customer approval), order weight capture at checkout, and
+ * pre-checkout address validation via EasyPost.
+ *
+ * @package GytaBuyback
+ */
 if ( !defined( 'ABSPATH' ) ) {
     exit;
-    // Exit if accessed directly
+    // Exit if accessed directly.
 }
 add_action(
     'woocommerce_thankyou',
@@ -16,6 +24,16 @@ add_action(
     10,
     1
 );
+/**
+ * Render the trade-in UI on the thank-you and My-Account View-Order pages.
+ *
+ * Outputs the shipping-label print/download buttons (or the EasyPost error),
+ * the Pro tracking button, local drop-off instructions, and the customer
+ * approve/decline forms when customer approval is required.
+ *
+ * @param int $order_id WooCommerce order ID.
+ * @return void
+ */
 function wcpti_content_thankyou(  $order_id  ) {
     $order = wc_get_order( $order_id );
     // Trade-in specific UI (shipping label + customer approval). In buyback mode
@@ -25,14 +43,13 @@ function wcpti_content_thankyou(  $order_id  ) {
         return;
     }
     $wcpti_easypost_postage_label_png_url = $order->get_meta( '_wcpti_easypost_postage_label_png_url' );
-    if ( $wcpti_easypost_postage_label_png_url == '' ) {
-        // WCPTI_EasyPost::createLabel(array('orderObj'=>$orderObj, 'order_id'=>$order_id));
+    if ( '' === $wcpti_easypost_postage_label_png_url ) {
         $wcpti_easypost_error = $order->get_meta( '_wcpti_easypost_error' );
-        if ( $wcpti_easypost_error != '' ) {
+        if ( '' !== $wcpti_easypost_error ) {
             echo "<p class='wcpti-shippingLabelErrorDisplay'>" . esc_html__( 'Error obtaining shipping label:', 'gyta-buyback' ) . ' ' . esc_html( $wcpti_easypost_error ) . '</p>';
         }
     }
-    if ( $wcpti_easypost_postage_label_png_url != '' ) {
+    if ( '' !== $wcpti_easypost_postage_label_png_url ) {
         ?>
 		<div class="wcpti-actions <?php 
         echo esc_attr( wcpti_style_class() );
@@ -47,9 +64,9 @@ function wcpti_content_thankyou(  $order_id  ) {
 		<a href="<?php 
         echo esc_url( $wcpti_easypost_postage_label_png_url );
         ?>"
-		   download="shipping_label.png"
-		   class="wcpti_shipping_label_download">
-		   <button type="button" class="wcpti-btn-outline"><?php 
+			download="shipping_label.png"
+			class="wcpti_shipping_label_download">
+			<button type="button" class="wcpti-btn-outline"><?php 
         esc_html_e( 'Download Shipping Label', 'gyta-buyback' );
         ?></button>
 		</a>
@@ -57,6 +74,7 @@ function wcpti_content_thankyou(  $order_id  ) {
 		<?php 
     }
     if ( current_user_can( 'manage_woocommerce' ) ) {
+        // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce capability.
         // Merchant-preview only — customers should never see admin pricing links.
         ?>
 		<p style="color:#646970;font-style:italic;">
@@ -72,32 +90,31 @@ function wcpti_content_thankyou(  $order_id  ) {
 		</p>
 		<?php 
     }
-    $orderObj = new WC_Order($order_id);
-    if ( isLocalPickup( $orderObj ) ) {
+    $order_obj = new WC_Order($order_id);
+    if ( isLocalPickup( $order_obj ) ) {
         $text_to_display = get_option( 'wcpti_settings_order_placed_local_drop_off' );
-        if ( $text_to_display != '' ) {
+        // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- option may be false (unset) or string; mixed-type comparison, loose intentional.
+        if ( '' != $text_to_display ) {
             echo '<h3 class="wcpti-localDropOffInstructionsHeader">' . esc_html( sprintf( 
                 /* translators: %s: shipping method name (e.g. Local pickup) */
                 __( '%s instructions', 'gyta-buyback' ),
-                getShippingMethodLabel( $orderObj )
+                getShippingMethodLabel( $order_obj )
              ) ) . '</h3>';
             echo '<p class="wcpti-localDropOffInstructionsContent">' . esc_html( $text_to_display ) . '</p>';
         }
     }
     $customer_order_approval_required = get_option( 'wcpti_customer_order_approval_required' );
-    if ( $customer_order_approval_required == 'yes' ) {
-        // echo 'current status: '.$orderObj->get_status();
-        //echo '<br>';
+    if ( 'yes' === $customer_order_approval_required ) {
         $display_status = '';
-        if ( $orderObj->get_status() == 'cust-approved' ) {
+        if ( 'cust-approved' === $order_obj->get_status() ) {
             $display_status = __( 'Customer Approved', 'gyta-buyback' );
         }
-        if ( $orderObj->get_status() == 'cust-disapproved' ) {
+        if ( 'cust-disapproved' === $order_obj->get_status() ) {
             $display_status = __( 'Customer Disapproved', 'gyta-buyback' );
         }
-        if ( $display_status != '' ) {
+        if ( '' !== $display_status ) {
             echo '<div id="wcpti_order_notices" class=" notice ">';
-            // error is-dismissible
+            // The 'error' and 'is-dismissible' classes are intentionally not added.
             echo '<p>' . wp_kses_post( sprintf( 
                 /* translators: %s: current order status */
                 __( 'Your Current Status is: %s', 'gyta-buyback' ),
@@ -105,7 +122,7 @@ function wcpti_content_thankyou(  $order_id  ) {
              ) ) . '</p>';
             echo '</div>';
         }
-        if ( $orderObj->get_status() == 'wait-cust-app' ) {
+        if ( 'wait-cust-app' === $order_obj->get_status() ) {
             ?>
 				<div class="wcpti-actions <?php 
             echo esc_attr( wcpti_style_class() );
@@ -139,7 +156,7 @@ function wcpti_content_thankyou(  $order_id  ) {
             echo esc_attr( sprintf( 
                 /* translators: %s: order total with currency symbol */
                 __( 'I approve this order for %s', 'gyta-buyback' ),
-                get_woocommerce_currency_symbol() . $orderObj->get_total()
+                get_woocommerce_currency_symbol() . $order_obj->get_total()
              ) );
             ?>">
 				</form>
@@ -168,9 +185,19 @@ function wcpti_content_thankyou(  $order_id  ) {
 
 /**
  * Start: Store the cart weight into the order
- **/
-// From: https://www.businessbloomer.com/woocommerce-save-display-order-total-weight/
+ */
+// Adapted from https://www.businessbloomer.com/woocommerce-save-display-order-total-weight/ (Business Bloomer).
 add_action( 'woocommerce_checkout_update_order_meta', 'wcpti_save_weight_order' );
+/**
+ * Stamp trade-in metadata onto a newly checked-out order.
+ *
+ * Records `_wcpti_is_tradein` (yes/no) as the post-checkout source of truth,
+ * and stores the cart weight in `_cart_weight` for trade-ins so the inbound
+ * shipping label can be built later.
+ *
+ * @param int $order_id WooCommerce order ID.
+ * @return void
+ */
 function wcpti_save_weight_order(  $order_id  ) {
     $order = wc_get_order( $order_id );
     if ( !$order ) {
@@ -192,11 +219,21 @@ function wcpti_save_weight_order(  $order_id  ) {
 
 /**
  * End: Store the cart weight into the order
- **/
+ */
 /**
  * Start: Validate the address before checking out
- **/
+ */
 add_action( 'woocommerce_checkout_process', 'wcpti_validate_address_pre_checkout' );
+/**
+ * Validate the billing address with EasyPost before checkout completes.
+ *
+ * Runs on `woocommerce_checkout_process` for trade-in carts only. Skips
+ * validation when no EasyPost key is configured, when local pickup is the
+ * chosen shipping method, or when validation is disabled in settings. On
+ * failure it adds an error notice, which stops the checkout.
+ *
+ * @return void
+ */
 function wcpti_validate_address_pre_checkout() {
     // Only validate the customer address for trade-ins (it becomes the inbound
     // label's "from" address). Normal purchases in a dual store skip this.
@@ -204,8 +241,9 @@ function wcpti_validate_address_pre_checkout() {
         return;
     }
     $easypost_api_key = get_option( 'wcpti_settings_easypost_api_key' );
-    if ( $easypost_api_key == '' ) {
-        // If no key is on file, skip this check because it won't work anyways
+    // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual -- option may be false (unset) or string; mixed-type comparison, loose intentional.
+    if ( '' == $easypost_api_key ) {
+        // If no key is on file, skip this check because it won't work anyways.
         return;
     }
     // https://stackoverflow.com/questions/49535670/make-order-notes-required-if-shipping-method-is-local-pickup-in-woocommerce
@@ -213,9 +251,9 @@ function wcpti_validate_address_pre_checkout() {
     // method falls through to address validation, which is the correct default.
     $chosen_methods = ( WC()->session ? (array) WC()->session->get( 'chosen_shipping_methods' ) : array() );
     $chosen_shipping = explode( ':', (string) ($chosen_methods[0] ?? '') );
-    if ( $chosen_shipping[0] == 'local_pickup' ) {
+    if ( 'local_pickup' === $chosen_shipping[0] ) {
         return;
-        // no need to validate the address, they're going to drop it off
+        // No need to validate the address, they're going to drop it off.
     }
     // phpcs:disable WordPress.Security.NonceVerification.Missing -- runs inside WooCommerce's checkout submit (its own nonce).
     $params = array();
@@ -230,38 +268,27 @@ function wcpti_validate_address_pre_checkout() {
     $address_validation_result = array(
         'success' => true,
     );
+    // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- option may be false (unset) or string; mixed-type comparison, loose intentional.
     if ( get_option( 'wcpti_settings_vpfi_use_easypost' ) != 'no' ) {
+        // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- option may be false (unset) or string; mixed-type comparison, loose intentional.
         if ( get_option( 'wcpti_settings_easypost_skip_address_validation' ) != 'yes' ) {
             $address_validation_result = WCPTI_EasyPost::validateAddress( $params );
         }
     }
-    /*
-    echo "<pre>";
-    	print_r($_POST,true);
-    echo "</pre>";
-    */
-    if ( $address_validation_result['success'] === true ) {
-        // do nothing
-    } else {
+    if ( true !== $address_validation_result['success'] ) {
         $message = $address_validation_result['message'];
         if ( is_array( $message ) ) {
             $message = implode( ', ', $message );
         }
-        // wc_add_notice( $address_validation_result['response'], 'error' );
         wc_add_notice( sprintf( 
             /* translators: %s: address validation error detail */
             __( 'Shipping Validation Error: %s', 'gyta-buyback' ),
             $message
          ), 'error' );
-        // apparently, by adding a 'notice', that stops the checkout process
+        // Adding an 'error' notice is what stops the checkout process.
     }
-    /*
-    if ( empty( $_POST['contactmethod'] ) ) {
-    	wc_add_notice( 'Please select your preferred contact method.', 'error' );
-    }
-    */
 }
 
 /**
  * End: Validate the address before checking out
- **/
+ */

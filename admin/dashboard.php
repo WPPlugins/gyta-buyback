@@ -1,12 +1,12 @@
 <?php
 
 if ( !defined( 'ABSPATH' ) ) {
-    die( "No cheating!" );
+    die( 'No cheating!' );
 }
 // Current tab — Checkout is the default/first tab.
 $current_tab = ( isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : 'checkout' );
-// Tab definitions — each lists the setting section IDs it contains
-$tabs = array(
+// Tab definitions — each lists the setting section IDs it contains.
+$wcpti_tabs = array(
     'checkout' => __( 'Checkout', 'gyta-buyback' ),
     'design'   => __( 'Design', 'gyta-buyback' ),
     'general'  => __( 'Address', 'gyta-buyback' ),
@@ -17,7 +17,7 @@ $tabs = array(
     'payouts'  => __( 'Payouts', 'gyta-buyback' ),
     'reports'  => __( 'Reports', 'gyta-buyback' ),
 );
-// Map setting section title IDs to tabs
+// Map setting section title IDs to tabs.
 $tab_sections = array(
     'general'  => array('wcpti_settings_tab_section_title_mailing_address'),
     'checkout' => array('wcpti_settings_tab_section_title_checkout_options', 'wcpti_settings_tab_variable_product_options'),
@@ -60,10 +60,9 @@ if ( isset( $_POST['wcpti_save_settings'] ) && check_admin_referer( 'wcpti_setti
         echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Dual / Net store modes are Pro features', 'gyta-buyback' ) . '</strong> — ' . esc_html__( 'your store stays in Buyback mode.', 'gyta-buyback' ) . ' <a href="' . esc_url( wcpti_upgrade_url() ) . '">' . esc_html( wcpti_upgrade_cta_text() ) . '</a></p></div>';
     }
 }
-// EasyPost status
+// EasyPost status.
 $ep_client = new WCPTI_EasyPost_Client();
 $key_mode = $ep_client->get_key_mode();
-$sdk_on = $ep_client->is_sdk_active();
 ?>
 <style>
 	.gytah1label {
@@ -79,7 +78,7 @@ echo esc_url( plugin_dir_url( __FILE__ ) . '../images/Gyta-Buyback-Logo-2.png' )
 	</div>
 
 	<?php 
-if ( $key_mode === 'test' ) {
+if ( 'test' === $key_mode ) {
     ?>
 		<div class="notice notice-warning"><p><strong>⚠️ <?php 
     esc_html_e( 'EasyPost Test Mode', 'gyta-buyback' );
@@ -87,7 +86,7 @@ if ( $key_mode === 'test' ) {
     esc_html_e( 'Test API key active. Labels use test endpoints.', 'gyta-buyback' );
     ?></p></div>
 	<?php 
-} elseif ( $key_mode === 'production' ) {
+} elseif ( 'production' === $key_mode ) {
     ?>
 		<div class="notice notice-info"><p><strong>✅ <?php 
     esc_html_e( 'EasyPost Production Mode', 'gyta-buyback' );
@@ -106,12 +105,12 @@ if ( function_exists( 'wcpti_render_onboarding_checklist' ) ) {
 
 	<nav class="nav-tab-wrapper woo-nav-tab-wrapper">
 		<?php 
-foreach ( $tabs as $tab_id => $tab_label ) {
+foreach ( $wcpti_tabs as $tab_id => $tab_label ) {
     ?>
 			<a href="<?php 
     echo esc_url( add_query_arg( 'tab', $tab_id, admin_url( 'admin.php?page=wcpti-menu' ) ) );
     ?>"
-			   class="nav-tab <?php 
+				class="nav-tab <?php 
     echo ( $current_tab === $tab_id ? 'nav-tab-active' : '' );
     ?>">
 				<?php 
@@ -129,15 +128,15 @@ if ( !wcpti_isWooCommerceActivated() ) {
 		<div class="notice notice-error"><p><strong><?php 
     esc_html_e( 'WooCommerce must be installed and activated', 'gyta-buyback' );
     ?></strong> <?php 
-    esc_html_e( 'to configure Gyta BuyBack settings.', 'gyta-buyback' );
+    esc_html_e( 'to configure Gyta Buyback settings.', 'gyta-buyback' );
     ?></p></div>
 	<?php 
-} elseif ( $current_tab === 'batch' ) {
+} elseif ( 'batch' === $current_tab ) {
     ?>
 		<?php 
     ?>
 			<?php 
-    // Free plan: grayed-out preview + upgrade CTA
+    // Free plan: grayed-out preview + upgrade CTA.
     ?>
 			<div class="wcpti-batch-upgrade-wrap">
 				<div class="wcpti-batch-upgrade-cta">
@@ -223,7 +222,7 @@ if ( !wcpti_isWooCommerceActivated() ) {
 		<?php 
     ?>
 	<?php 
-} elseif ( $current_tab === 'import' ) {
+} elseif ( 'import' === $current_tab ) {
     ?>
 		<?php 
     ?>
@@ -269,7 +268,7 @@ if ( !wcpti_isWooCommerceActivated() ) {
 		<?php 
     ?>
 	<?php 
-} elseif ( $current_tab === 'payouts' ) {
+} elseif ( 'payouts' === $current_tab ) {
     ?>
 		<?php 
     ?>
@@ -328,7 +327,7 @@ if ( !wcpti_isWooCommerceActivated() ) {
 		<?php 
     ?>
 	<?php 
-} elseif ( $current_tab === 'reports' ) {
+} elseif ( 'reports' === $current_tab ) {
     ?>
 		<?php 
     ?>

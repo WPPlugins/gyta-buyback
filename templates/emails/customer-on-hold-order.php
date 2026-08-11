@@ -31,14 +31,14 @@ do_action( 'woocommerce_email_header', $email_heading, $email ); ?>
 <?php
 if ( ! empty( $order->get_billing_first_name() ) ) {
 	/* translators: %s: Customer first name */
-	printf( esc_html__( 'Hi %s,', 'woocommerce' ), esc_html( $order->get_billing_first_name() ) );
+	printf( esc_html__( 'Hi %s,', 'gyta-buyback' ), esc_html( $order->get_billing_first_name() ) );
 } else {
-	printf( esc_html__( 'Hi,', 'woocommerce' ) );
+	printf( esc_html__( 'Hi,', 'gyta-buyback' ) );
 }
 ?>
 </p>
 <?php
-// Gyta BuyBack: on a trade-in the customer is SENDING us an item, so the core
+// Gyta Buyback: on a trade-in the customer is SENDING us an item, so the core
 // "on hold until we confirm your payment" copy is backwards. Tell them what to
 // do next instead: print the prepaid label, drop it off, or contact us.
 $wcpti_label_url = $order->get_meta( '_wcpti_easypost_postage_label_png_url' );
@@ -65,13 +65,13 @@ if ( '' !== $wcpti_label_url ) {
 	$wcpti_msg .= ' ' . __( 'Please contact us to get a copy of your shipping label.', 'gyta-buyback' );
 	echo '<p>' . esc_html( $wcpti_msg ) . '</p>';
 }
-if ( $email_improvements_enabled ) : ?>
-	<p><?php esc_html_e( 'Here’s a reminder of what you’ve ordered:', 'woocommerce' ); ?></p>
+if ( $email_improvements_enabled ) :
+	?>
+	<p><?php esc_html_e( 'Here’s a reminder of what you’ve ordered:', 'gyta-buyback' ); ?></p>
 <?php endif; ?>
 <?php echo $email_improvements_enabled ? '</div>' : ''; ?>
 
 <?php
-
 /*
  * @hooked WC_Emails::order_details() Shows the order details table.
  * @hooked WC_Structured_Data::generate_order_data() Generates structured data.

@@ -7,7 +7,7 @@
  * free AND premium merchants; only the CTAs are free-plan-gated at runtime.
  * Loaded inside the WooCommerce-active block (uses WC CRUD).
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 
@@ -24,6 +24,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 add_action( 'admin_init', 'wcpti_maybe_activation_redirect' );
 
+/**
+ * Consume the activation transient and redirect to the welcome dashboard.
+ *
+ * The transient is deleted before the guards run, so the redirect can only
+ * ever fire once even when a guard aborts it.
+ *
+ * @return void
+ */
 function wcpti_maybe_activation_redirect() {
 	if ( ! get_transient( 'wcpti_activation_redirect' ) ) {
 		return;
@@ -60,7 +68,7 @@ function wcpti_payout_gateway_enabled_map() {
 		'wcpti_uk_bank_transfer' => 'no',
 		'wcpti_crypto'           => 'no',
 	);
-	$map = array();
+	$map              = array();
 	foreach ( $gateway_defaults as $id => $default ) {
 		$s          = get_option( 'woocommerce_' . $id . '_settings', array() );
 		$map[ $id ] = 'yes' === ( isset( $s['enabled'] ) ? $s['enabled'] : $default );
@@ -85,9 +93,20 @@ function wcpti_checklist_state() {
 			// wcpti_settings_* (the Woo value is placeholder-prefill on the tab).
 			'address' => '' !== (string) get_option( 'wcpti_settings_address_1', '' ),
 			'api_key' => '' !== (string) get_option( 'wcpti_settings_easypost_api_key', '' ),
-			'product' => (bool) wc_get_products( array( 'limit' => 1, 'status' => 'publish', 'return' => 'ids' ) ),
+			'product' => (bool) wc_get_products(
+				array(
+					'limit'  => 1,
+					'status' => 'publish',
+					'return' => 'ids',
+				) 
+			),
 			'gateway' => in_array( true, wcpti_payout_gateway_enabled_map(), true ),
-			'order'   => (bool) wc_get_orders( array( 'limit' => 1, 'return' => 'ids' ) ),
+			'order'   => (bool) wc_get_orders(
+				array(
+					'limit'  => 1,
+					'return' => 'ids',
+				) 
+			),
 		);
 		set_transient( 'wcpti_checklist_cache', $state, 5 * MINUTE_IN_SECONDS );
 	}
@@ -215,6 +234,12 @@ function wcpti_render_onboarding_checklist() {
  */
 add_action( 'admin_post_wcpti_create_sample_product', 'wcpti_handle_create_sample_product' );
 
+/**
+ * Admin-post handler that creates the variable sample trade-in product and
+ * redirects to its edit screen (or to the existing sample when one survives).
+ *
+ * @return void
+ */
 function wcpti_handle_create_sample_product() {
 	if ( ! current_user_can( 'manage_woocommerce' ) ) {
 		wp_die( esc_html__( 'You are not allowed to do this.', 'gyta-buyback' ) );
@@ -286,7 +311,7 @@ function wcpti_render_payout_methods_card() {
 		'wcpti_paypal'          => __( 'PayPal', 'gyta-buyback' ),
 		'wcpti_amazon_giftcard' => __( 'Amazon Gift Card', 'gyta-buyback' ),
 	);
-	$pro_rows = array(
+	$pro_rows  = array(
 		__( 'Store Credit (with bonus %)', 'gyta-buyback' ),
 		__( 'Zelle', 'gyta-buyback' ),
 		__( 'Venmo', 'gyta-buyback' ),

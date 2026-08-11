@@ -16,7 +16,7 @@
  * The cart/order trade-in state is always recomputed server-side from the
  * stored mode + cart-item / order meta.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.0
  */
 

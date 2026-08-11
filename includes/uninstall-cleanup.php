@@ -1,6 +1,6 @@
 <?php
 /**
- * Gyta BuyBack — uninstall cleanup (single source of truth).
+ * Gyta Buyback — uninstall cleanup (single source of truth).
  *
  * NOT a WordPress `uninstall.php`, deliberately. Freemius's uploader REJECTS
  * any plugin ZIP containing one:
@@ -33,11 +33,17 @@
  * Keep in sync with includes/settings.php option ids + activator/notice/
  * onboarding flags.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 
-if ( ! defined( 'ABSPATH' ) || ! defined( 'WCPTI_UNINSTALLING' ) ) {
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+// This file is a cleanup routine, not a standalone script — it only runs when
+// the uninstall flow includes it with WCPTI_UNINSTALLING defined.
+if ( ! defined( 'WCPTI_UNINSTALLING' ) ) {
 	exit;
 }
 
@@ -211,65 +217,71 @@ $wcpti_uninstall_options = array(
  * Guarded with function_exists: gyta-buyback.php's Freemius after_uninstall
  * callback `require`s this file (not require_once), so both paths firing in one
  * request must not fatal on a redeclaration.
- *
- * @param string[] $wcpti_uninstall_options Option names to delete.
- * @return void
  */
 if ( ! function_exists( 'wcpti_uninstall_site' ) ) :
-function wcpti_uninstall_site( $wcpti_uninstall_options ) {
-	foreach ( $wcpti_uninstall_options as $wcpti_uninstall_option ) {
-		delete_option( $wcpti_uninstall_option );
+	/**
+	 * Delete every option, transient, and meta row this plugin owns on the current site.
+	 *
+	 * @param string[] $wcpti_uninstall_options Option names to delete.
+	 * @return void
+	 */
+	function wcpti_uninstall_site( $wcpti_uninstall_options ) {
+		foreach ( $wcpti_uninstall_options as $wcpti_uninstall_option ) {
+			delete_option( $wcpti_uninstall_option );
+		}
+
+		delete_transient( 'wcpti_checklist_cache' );
+		delete_transient( 'wcpti_activation_redirect' );
+		delete_transient( 'wcpti_store_mode_blocked' );
+		delete_transient( 'wcpti_paypal_token' );
+
+		// Cancel every pending background job in the plugin's Action Scheduler group
+		// (payout processing/polling, reminders). Guarded — AS ships with WooCommerce,
+		// which may already be gone during uninstall.
+		if ( function_exists( 'as_unschedule_all_actions' ) ) {
+			as_unschedule_all_actions( '', array(), 'gyta-buyback' );
+		}
+
+		// Per-order payout mutex options (wcpti_payout_lock_{id}) — normally deleted on
+		// release, but a crashed run can leave one behind; sweep them by prefix. Guest
+		// abandoned-quote snapshots (transient wcpti_aq_{hash}) are swept the same way.
+		global $wpdb;
+		if ( isset( $wpdb ) ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- uninstall cleanup of dynamic option names.
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'wcpti_payout_lock_' ) . '%' ) );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_wcpti_aq_' ) . '%', $wpdb->esc_like( '_transient_timeout_wcpti_aq_' ) . '%' ) );
+			// Per-user catalog-import reports (transient wcpti_catalog_import_report_{uid}).
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_wcpti_catalog_import_report_' ) . '%', $wpdb->esc_like( '_transient_timeout_wcpti_catalog_import_report_' ) . '%' ) );
+			// Report aggregates (wcpti_report_{slug}_{mode}) and the Net tradeable
+			// catalog (wcpti_net_catalog_{hash}) — both have dynamic names (1.6.1).
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_wcpti_report_' ) . '%', $wpdb->esc_like( '_transient_timeout_wcpti_report_' ) . '%', $wpdb->esc_like( '_transient_wcpti_net_catalog_' ) . '%', $wpdb->esc_like( '_transient_timeout_wcpti_net_catalog_' ) . '%' ) );
+		}
+
+		// Abandoned-quote snapshots stored in USER meta (logged-in customers).
+		if ( isset( $wpdb ) ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->usermeta} WHERE meta_key = %s", '_wcpti_abandoned_quote' ) );
+
+			// The prefix sweeps above bypass the options/meta APIs, so anything still
+			// cached would read as "not deleted" for the rest of this request.
+			wp_cache_flush();
+		}
 	}
-
-	delete_transient( 'wcpti_checklist_cache' );
-	delete_transient( 'wcpti_activation_redirect' );
-	delete_transient( 'wcpti_store_mode_blocked' );
-	delete_transient( 'wcpti_paypal_token' );
-
-	// Cancel every pending background job in the plugin's Action Scheduler group
-	// (payout processing/polling, reminders). Guarded — AS ships with WooCommerce,
-	// which may already be gone during uninstall.
-	if ( function_exists( 'as_unschedule_all_actions' ) ) {
-		as_unschedule_all_actions( '', array(), 'gyta-buyback' );
-	}
-
-	// Per-order payout mutex options (wcpti_payout_lock_{id}) — normally deleted on
-	// release, but a crashed run can leave one behind; sweep them by prefix. Guest
-	// abandoned-quote snapshots (transient wcpti_aq_{hash}) are swept the same way.
-	global $wpdb;
-	if ( isset( $wpdb ) ) {
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- uninstall cleanup of dynamic option names.
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( 'wcpti_payout_lock_' ) . '%' ) );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_wcpti_aq_' ) . '%', $wpdb->esc_like( '_transient_timeout_wcpti_aq_' ) . '%' ) );
-		// Per-user catalog-import reports (transient wcpti_catalog_import_report_{uid}).
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_wcpti_catalog_import_report_' ) . '%', $wpdb->esc_like( '_transient_timeout_wcpti_catalog_import_report_' ) . '%' ) );
-		// Report aggregates (wcpti_report_{slug}_{mode}) and the Net tradeable
-		// catalog (wcpti_net_catalog_{hash}) — both have dynamic names (1.6.1).
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_wcpti_report_' ) . '%', $wpdb->esc_like( '_transient_timeout_wcpti_report_' ) . '%', $wpdb->esc_like( '_transient_wcpti_net_catalog_' ) . '%', $wpdb->esc_like( '_transient_timeout_wcpti_net_catalog_' ) . '%' ) );
-	}
-
-	// Abandoned-quote snapshots stored in USER meta (logged-in customers).
-	if ( isset( $wpdb ) ) {
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->usermeta} WHERE meta_key = %s", '_wcpti_abandoned_quote' ) );
-
-		// The prefix sweeps above bypass the options/meta APIs, so anything still
-		// cached would read as "not deleted" for the rest of this request.
-		wp_cache_flush();
-	}
-}
 endif;
 
 if ( is_multisite() ) {
 	// Network uninstall: WordPress fires uninstall.php ONCE, not per site.
-	$wcpti_uninstall_sites = get_sites( array(
-		'fields' => 'ids',
-		'number' => 0, // every site; the loop is delete-only and idempotent.
-	) );
+	$wcpti_uninstall_sites = get_sites(
+		array(
+			'fields' => 'ids',
+			'number' => 0, // every site; the loop is delete-only and idempotent.
+		) 
+	);
 	foreach ( $wcpti_uninstall_sites as $wcpti_uninstall_site_id ) {
+		// phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.switch_to_blog_switch_to_blog -- delete-only DB context switch during network uninstall; no hooks from the target site are needed.
 		switch_to_blog( (int) $wcpti_uninstall_site_id );
 		wcpti_uninstall_site( $wcpti_uninstall_options );
 		restore_current_blog();

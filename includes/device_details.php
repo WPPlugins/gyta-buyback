@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:disable WordPress.Files.FileName.NotHyphenatedLowercase -- established public API/file layout since 1.x; renaming breaks backwards compatibility.
 /**
  * P1-A — Trade-in device details capture (condition / IMEI / notes).
  *
@@ -15,7 +15,7 @@
  * ANY enabled placement (product page / cart / checkout — classic or block) flow
  * through to the order line item. Premium + opt-in.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.0
  */
 
@@ -41,7 +41,11 @@ define( 'WCPTI_ITEM_META_CONDITION', 'wcpti_condition' );
 define( 'WCPTI_ITEM_META_IMEI', 'wcpti_imei' );
 define( 'WCPTI_ITEM_META_NOTES', 'wcpti_notes' );
 
-/** @return array<string,string> Stable meta key => translated display label. */
+/**
+ * Map each stable line-item meta key to its translated display label.
+ *
+ * @return array<string,string> Stable meta key => translated display label.
+ */
 function wcpti_item_meta_labels() {
 	return array(
 		WCPTI_ITEM_META_CONDITION => __( 'Condition', 'gyta-buyback' ),
@@ -52,8 +56,15 @@ function wcpti_item_meta_labels() {
 
 // Show the friendly, translated label wherever WooCommerce renders item meta
 // (order screen, emails, thank-you page, My Account, packing slips).
-add_filter( 'woocommerce_order_item_display_meta_key', 'wcpti_item_display_meta_key', 10, 3 );
-function wcpti_item_display_meta_key( $display_key, $meta, $item ) {
+add_filter( 'woocommerce_order_item_display_meta_key', 'wcpti_item_display_meta_key', 10, 2 );
+/**
+ * Swap a stable device meta key for its translated display label.
+ *
+ * @param string $display_key The key as WooCommerce would display it.
+ * @param object $meta        The WC_Meta_Data being rendered.
+ * @return string The translated label, or the original display key.
+ */
+function wcpti_item_display_meta_key( $display_key, $meta ) {
 	$labels = wcpti_item_meta_labels();
 	$key    = is_object( $meta ) ? (string) $meta->key : '';
 	return isset( $labels[ $key ] ) ? $labels[ $key ] : $display_key;
@@ -91,19 +102,32 @@ function wcpti_item_device_meta( $item, $which ) {
 	return '';
 }
 
-/** @return bool Is per-device capture on (premium + opt-in)? */
+/**
+ * Whether per-device detail capture is active (premium + opt-in).
+ *
+ * @return bool True when the premium code can run and the setting is on.
+ */
 function wcpti_device_details_enabled() {
 	return wcpti_fs()->can_use_premium_code__premium_only()
 		&& 'yes' === get_option( 'wcpti_settings_collect_device_details' );
 }
 
-/** @return string Placement: 'checkout' | 'cart' | 'product' | 'all'. */
+/**
+ * The configured placement for the device detail fields.
+ *
+ * @return string Placement: 'checkout' | 'cart' | 'product' | 'all'.
+ */
 function wcpti_device_details_placement() {
 	$p = get_option( 'wcpti_settings_device_details_placement', 'checkout' );
 	return in_array( $p, array( 'checkout', 'cart', 'product', 'all' ), true ) ? $p : 'checkout';
 }
 
-/** @return bool Should the fields show at $where ('product'|'cart'|'checkout')? */
+/**
+ * Whether the device detail fields should render at a given location.
+ *
+ * @param string $where Location being rendered: 'product' | 'cart' | 'checkout'.
+ * @return bool True when the feature is on and the placement matches.
+ */
 function wcpti_device_show_at( $where ) {
 	if ( ! wcpti_device_details_enabled() ) {
 		return false;
@@ -112,7 +136,11 @@ function wcpti_device_show_at( $where ) {
 	return 'all' === $p || $p === $where;
 }
 
-/** @return string[] Configured condition options (one per line), with defaults. */
+/**
+ * The condition options offered in the Condition select.
+ *
+ * @return string[] Configured condition options (one per line), with defaults.
+ */
 function wcpti_device_condition_options() {
 	$raw  = (string) get_option( 'wcpti_settings_device_conditions', '' );
 	$opts = array();
@@ -133,7 +161,12 @@ function wcpti_device_condition_options() {
 	return $opts;
 }
 
-/** @return bool Is this product trade-in-eligible (Buyback: all; Dual: per role; Net: no)? */
+/**
+ * Whether a product is trade-in-eligible for device detail capture.
+ *
+ * @param WC_Product $product The product being checked.
+ * @return bool True when eligible (Buyback: all; Dual: per role; Net: no).
+ */
 function wcpti_device_product_eligible( $product ) {
 	$mode = wcpti_store_mode();
 	if ( 'buyback' === $mode ) {
@@ -182,7 +215,12 @@ function wcpti_render_device_fields( $name_base, $values = array(), $heading = '
 	echo '</div>';
 }
 
-/** Sanitize a raw { condition, imei, notes } array. */
+/**
+ * Sanitize a raw { condition, imei, notes } array.
+ *
+ * @param mixed $raw Raw submitted value (any non-array becomes empty fields).
+ * @return array Sanitized { condition, imei, notes } strings.
+ */
 function wcpti_device_sanitize( $raw ) {
 	$raw = is_array( $raw ) ? $raw : array();
 	return array(
@@ -195,6 +233,9 @@ function wcpti_device_sanitize( $raw ) {
 /* ───────────────────────── Product page placement ───────────────────────── */
 
 add_action( 'woocommerce_before_add_to_cart_button', 'wcpti_device_product_fields' );
+/**
+ * Render the device detail fields on the single product page.
+ */
 function wcpti_device_product_fields() {
 	global $product;
 	if ( ! wcpti_device_show_at( 'product' ) || ! $product instanceof WC_Product || ! wcpti_device_product_eligible( $product ) ) {
@@ -207,13 +248,20 @@ function wcpti_device_product_fields() {
 }
 
 // Capture product-page values into the cart item.
-add_filter( 'woocommerce_add_cart_item_data', 'wcpti_device_capture_pdp', 20, 2 );
-function wcpti_device_capture_pdp( $cart_item_data, $product_id ) {
+add_filter( 'woocommerce_add_cart_item_data', 'wcpti_device_capture_pdp', 20 );
+/**
+ * Capture product-page device details into the new cart item's data.
+ *
+ * @param array $cart_item_data Cart item data being built.
+ * @return array Cart item data with `_wcpti_device` added when posted.
+ */
+function wcpti_device_capture_pdp( $cart_item_data ) {
 	if ( ! wcpti_device_show_at( 'product' ) ) {
 		return $cart_item_data;
 	}
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- runs inside WooCommerce's add-to-cart nonce flow.
 	if ( isset( $_POST['wcpti_device_pdp'] ) && is_array( $_POST['wcpti_device_pdp'] ) ) {
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- array sanitized field-by-field in wcpti_device_sanitize(); WooCommerce add-to-cart nonce flow.
 		$cart_item_data['_wcpti_device'] = wcpti_device_sanitize( wp_unslash( $_POST['wcpti_device_pdp'] ) );
 	}
 	return $cart_item_data;
@@ -222,6 +270,12 @@ function wcpti_device_capture_pdp( $cart_item_data, $product_id ) {
 /* ───────────────────────────── Cart placement ───────────────────────────── */
 
 add_action( 'woocommerce_after_cart_item_name', 'wcpti_device_cart_fields', 10, 2 );
+/**
+ * Render the device detail fields under each item on the cart page.
+ *
+ * @param array  $cart_item     The cart item being rendered.
+ * @param string $cart_item_key The cart item key.
+ */
 function wcpti_device_cart_fields( $cart_item, $cart_item_key ) {
 	if ( ! wcpti_device_show_at( 'cart' ) || ! wcpti_cart_is_tradein() ) {
 		return;
@@ -235,11 +289,14 @@ function wcpti_device_cart_fields( $cart_item, $cart_item_key ) {
 
 // Save cart-page values when the cart is updated.
 add_action( 'woocommerce_cart_updated', 'wcpti_device_save_cart_fields' );
+/**
+ * Persist cart-page device details into the cart session on cart update.
+ */
 function wcpti_device_save_cart_fields() {
 	if ( ! wcpti_device_show_at( 'cart' ) || ! function_exists( 'WC' ) || ! WC()->cart ) {
 		return;
 	}
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- runs on WooCommerce's cart update (its own nonce).
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- each item is sanitized below via wcpti_device_sanitize(); runs on WooCommerce's cart update (its own nonce).
 	$cart_post = ( isset( $_POST['cart'] ) && is_array( $_POST['cart'] ) ) ? wp_unslash( $_POST['cart'] ) : array();
 	if ( empty( $cart_post ) ) {
 		return;
@@ -259,7 +316,10 @@ function wcpti_device_save_cart_fields() {
 /* ──────────────────────── Checkout (classic) placement ──────────────────────── */
 
 add_action( 'woocommerce_after_order_notes', 'wcpti_render_device_details_fields' );
-function wcpti_render_device_details_fields( $checkout ) {
+/**
+ * Render one device detail card per trade-in cart item on classic checkout.
+ */
+function wcpti_render_device_details_fields() {
 	if ( ! wcpti_device_show_at( 'checkout' ) || ! wcpti_cart_is_tradein() || ! function_exists( 'WC' ) || ! WC()->cart ) {
 		return;
 	}
@@ -308,14 +368,21 @@ function wcpti_device_imei_missing( $posted = array() ) {
 	return false;
 }
 
-/** @return string The shared error message. */
+/**
+ * The shared IMEI-required validation error message.
+ *
+ * @return string The translated error message.
+ */
 function wcpti_device_imei_error() {
 	return __( 'Please provide the IMEI / serial number for each device.', 'gyta-buyback' );
 }
 
 add_action( 'woocommerce_checkout_process', 'wcpti_validate_device_details' );
+/**
+ * Classic checkout validation: reject checkout when a required IMEI is missing.
+ */
 function wcpti_validate_device_details() {
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- inside WooCommerce's checkout nonce flow.
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- values sanitized per-field in wcpti_device_imei_missing(); inside WooCommerce's checkout nonce flow.
 	$posted = ( isset( $_POST['wcpti_device'] ) && is_array( $_POST['wcpti_device'] ) ) ? wp_unslash( $_POST['wcpti_device'] ) : array();
 	if ( wcpti_device_imei_missing( $posted ) ) {
 		wc_add_notice( wcpti_device_imei_error(), 'error' );
@@ -326,23 +393,36 @@ function wcpti_validate_device_details() {
 // same requirement is enforced on the cart-errors seam (mirrors the pattern
 // already used for the condition quiz in includes/quiz.php).
 add_action( 'woocommerce_store_api_cart_errors', 'wcpti_validate_device_details_store_api', 10, 1 );
+/**
+ * Store API (block checkout) validation: enforce the same IMEI requirement.
+ *
+ * The hook is an action; the shared WP_Error object is mutated in place.
+ *
+ * @param WP_Error $errors Cart errors collection.
+ */
 function wcpti_validate_device_details_store_api( $errors ) {
 	if ( wcpti_device_imei_missing() && $errors instanceof WP_Error ) {
 		$errors->add( 'wcpti_imei_required', wcpti_device_imei_error() );
 	}
-	return $errors;
 }
 
 /* ────────────────────────── Persist to the order ────────────────────────── */
 
-add_action( 'woocommerce_checkout_create_order_line_item', 'wcpti_save_device_details_line_item', 10, 4 );
-function wcpti_save_device_details_line_item( $item, $cart_item_key, $values, $order ) {
+add_action( 'woocommerce_checkout_create_order_line_item', 'wcpti_save_device_details_line_item', 10, 3 );
+/**
+ * Persist device details onto the order line item at checkout.
+ *
+ * @param WC_Order_Item $item          The order line item being created.
+ * @param string        $cart_item_key The originating cart item key.
+ * @param array         $values        The originating cart item data.
+ */
+function wcpti_save_device_details_line_item( $item, $cart_item_key, $values ) {
 	if ( ! wcpti_device_details_enabled() ) {
 		return;
 	}
 	// Cart item data (product/cart/block) is the base; classic-checkout POST overrides.
 	$d = isset( $values['_wcpti_device'] ) ? $values['_wcpti_device'] : array();
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- inside WooCommerce's checkout nonce flow.
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- sanitized below via wcpti_device_sanitize(); inside WooCommerce's checkout nonce flow.
 	$posted = ( isset( $_POST['wcpti_device'] ) && is_array( $_POST['wcpti_device'] ) ) ? wp_unslash( $_POST['wcpti_device'] ) : array();
 	if ( isset( $posted[ $cart_item_key ] ) ) {
 		$d = array_merge( $d, wcpti_device_sanitize( $posted[ $cart_item_key ] ) );
@@ -366,6 +446,9 @@ function wcpti_save_device_details_line_item( $item, $cart_item_key, $values, $o
 /* ──────────────────── Checkout (block / Store API) placement ──────────────────── */
 
 add_action( 'woocommerce_blocks_loaded', 'wcpti_device_blocks_register' );
+/**
+ * Register the Store API cart extension data and the block update callback.
+ */
 function wcpti_device_blocks_register() {
 	if ( function_exists( 'woocommerce_store_api_register_endpoint_data' ) && class_exists( '\Automattic\WooCommerce\StoreApi\Schemas\V1\CartSchema' ) ) {
 		woocommerce_store_api_register_endpoint_data(
@@ -416,14 +499,36 @@ function wcpti_device_blocks_cart_data() {
 /** Schema for the device cart extension data. */
 function wcpti_device_blocks_cart_schema() {
 	return array(
-		'active'     => array( 'type' => 'boolean', 'readonly' => true, 'context' => array( 'view', 'edit' ) ),
-		'required'   => array( 'type' => 'boolean', 'readonly' => true, 'context' => array( 'view', 'edit' ) ),
-		'conditions' => array( 'type' => 'array', 'readonly' => true, 'context' => array( 'view', 'edit' ), 'items' => array( 'type' => 'string' ) ),
-		'items'      => array( 'type' => 'array', 'readonly' => true, 'context' => array( 'view', 'edit' ), 'items' => array( 'type' => 'object' ) ),
+		'active'     => array(
+			'type'     => 'boolean',
+			'readonly' => true,
+			'context'  => array( 'view', 'edit' ),
+		),
+		'required'   => array(
+			'type'     => 'boolean',
+			'readonly' => true,
+			'context'  => array( 'view', 'edit' ),
+		),
+		'conditions' => array(
+			'type'     => 'array',
+			'readonly' => true,
+			'context'  => array( 'view', 'edit' ),
+			'items'    => array( 'type' => 'string' ),
+		),
+		'items'      => array(
+			'type'     => 'array',
+			'readonly' => true,
+			'context'  => array( 'view', 'edit' ),
+			'items'    => array( 'type' => 'object' ),
+		),
 	);
 }
 
-/** Store API update callback: set a cart item's device details from the block. */
+/**
+ * Store API update callback: set a cart item's device details from the block.
+ *
+ * @param array $data Posted data: { key, condition, imei, notes }.
+ */
 function wcpti_device_blocks_update( $data ) {
 	if ( ! wcpti_device_details_enabled() || ! function_exists( 'WC' ) || ! WC()->cart ) {
 		return;
@@ -432,16 +537,21 @@ function wcpti_device_blocks_update( $data ) {
 	if ( '' === $key || ! isset( WC()->cart->cart_contents[ $key ] ) ) {
 		return;
 	}
-	WC()->cart->cart_contents[ $key ]['_wcpti_device'] = wcpti_device_sanitize( array(
-		'condition' => isset( $data['condition'] ) ? $data['condition'] : '',
-		'imei'      => isset( $data['imei'] ) ? $data['imei'] : '',
-		'notes'     => isset( $data['notes'] ) ? $data['notes'] : '',
-	) );
+	WC()->cart->cart_contents[ $key ]['_wcpti_device'] = wcpti_device_sanitize(
+		array(
+			'condition' => isset( $data['condition'] ) ? $data['condition'] : '',
+			'imei'      => isset( $data['imei'] ) ? $data['imei'] : '',
+			'notes'     => isset( $data['notes'] ) ? $data['notes'] : '',
+		) 
+	);
 	WC()->cart->set_session();
 }
 
 // Enqueue the block fill on block cart/checkout.
 add_action( 'wp_enqueue_scripts', 'wcpti_device_blocks_enqueue' );
+/**
+ * Enqueue the block checkout/cart script (and its JSON translations).
+ */
 function wcpti_device_blocks_enqueue() {
 	if ( ! wcpti_device_show_at( 'checkout' ) || ! function_exists( 'has_block' ) ) {
 		return;

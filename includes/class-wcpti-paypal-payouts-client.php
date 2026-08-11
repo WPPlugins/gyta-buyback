@@ -13,7 +13,7 @@
  * never appear in order notes. Log lines carry HTTP status + PayPal debug_id
  * only.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 
@@ -21,38 +21,69 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * REST client for the PayPal Payouts API: OAuth token handling, payout creation,
+ * status lookups, and unclaimed-item cancellation.
+ */
 class WCPTI_PayPal_Payouts_Client {
 
 	const TOKEN_TRANSIENT = 'wcpti_paypal_token';
 
-	/** @var string */
+	/**
+	 * PayPal REST app client ID.
+	 *
+	 * @var string
+	 */
 	private $client_id;
 
-	/** @var string */
+	/**
+	 * PayPal REST app client secret.
+	 *
+	 * @var string
+	 */
 	private $client_secret;
 
-	/** @var bool */
+	/**
+	 * Whether sandbox mode is enabled in settings.
+	 *
+	 * @var bool
+	 */
 	private $sandbox;
 
+	/**
+	 * Load credentials and mode from the plugin settings.
+	 */
 	public function __construct() {
 		$this->client_id     = trim( (string) get_option( 'wcpti_settings_paypal_client_id', '' ) );
 		$this->client_secret = trim( (string) get_option( 'wcpti_settings_paypal_client_secret', '' ) );
 		$this->sandbox       = 'no' !== get_option( 'wcpti_settings_paypal_sandbox', 'yes' );
 	}
 
-	/** @return bool Enabled in settings AND credentials present. */
+	/**
+	 * Whether PayPal Payouts is usable.
+	 *
+	 * @return bool Enabled in settings AND credentials present.
+	 */
 	public function is_configured() {
 		return 'yes' === get_option( 'wcpti_settings_paypal_payouts_enabled', 'no' )
 			&& '' !== $this->client_id
 			&& '' !== $this->client_secret;
 	}
 
-	/** @return bool */
+	/**
+	 * Whether the client is in sandbox mode.
+	 *
+	 * @return bool
+	 */
 	public function is_sandbox() {
 		return $this->sandbox;
 	}
 
-	/** @return string API base URL for the configured mode. */
+	/**
+	 * API host for the configured mode.
+	 *
+	 * @return string API base URL for the configured mode.
+	 */
 	private function base_url() {
 		return $this->sandbox ? 'https://api-m.sandbox.paypal.com' : 'https://api-m.paypal.com';
 	}
@@ -184,7 +215,11 @@ class WCPTI_PayPal_Payouts_Client {
 
 		$res = $this->request( 'POST', '/v1/payments/payouts', $payload );
 		if ( is_wp_error( $res ) ) {
-			return array( 'success' => false, 'error' => $res->get_error_message(), 'transient' => true );
+			return array(
+				'success'   => false,
+				'error'     => $res->get_error_message(),
+				'transient' => true,
+			);
 		}
 
 		$body = is_array( $res['body'] ) ? $res['body'] : array();
@@ -205,7 +240,7 @@ class WCPTI_PayPal_Payouts_Client {
 		// this key already exists, so report "already sent" instead of failing.
 		// PayPal buries the signal in details[] ({"name":"USER_BUSINESS_ERROR",
 		// "details":[{"issue":"Batch with given sender_batch_id already exists"}]});
-		// the top-level message is a generic "User business error."
+		// the top-level message is a generic "User business error".
 		$dup_haystack = $err_name . ' ' . $err_msg;
 		if ( isset( $body['details'] ) && is_array( $body['details'] ) ) {
 			foreach ( $body['details'] as $detail ) {
@@ -213,7 +248,12 @@ class WCPTI_PayPal_Payouts_Client {
 			}
 		}
 		if ( 400 === $res['code'] && ( false !== stripos( $dup_haystack, 'already exist' ) || false !== stripos( $dup_haystack, 'ALREADY_EXISTS' ) ) ) {
-			return array( 'success' => true, 'duplicate' => true, 'batch_id' => '', 'status' => 'PENDING' );
+			return array(
+				'success'   => true,
+				'duplicate' => true,
+				'batch_id'  => '',
+				'status'    => 'PENDING',
+			);
 		}
 
 		if ( 403 === $res['code'] ) {
@@ -225,9 +265,9 @@ class WCPTI_PayPal_Payouts_Client {
 		}
 
 		return array(
-			'success' => false,
-			'code'    => $res['code'],
-			'error'   => trim( $err_name . ' ' . $err_msg . ( $res['debug_id'] ? ' (debug_id ' . $res['debug_id'] . ')' : '' ) ),
+			'success'   => false,
+			'code'      => $res['code'],
+			'error'     => trim( $err_name . ' ' . $err_msg . ( $res['debug_id'] ? ' (debug_id ' . $res['debug_id'] . ')' : '' ) ),
 			// 5xx/429/0 are AMBIGUOUS: PayPal may have accepted the batch before
 			// the response was lost. Treating them as confirmed-dead is what lets
 			// a retry mint a new sender_batch_id and pay the customer twice.
@@ -255,7 +295,10 @@ class WCPTI_PayPal_Payouts_Client {
 	public function get_payout_status( $batch_id ) {
 		$res = $this->request( 'GET', '/v1/payments/payouts/' . rawurlencode( $batch_id ) );
 		if ( is_wp_error( $res ) ) {
-			return array( 'success' => false, 'error' => $res->get_error_message() );
+			return array(
+				'success' => false,
+				'error'   => $res->get_error_message(),
+			);
 		}
 		$body = is_array( $res['body'] ) ? $res['body'] : array();
 		if ( 200 !== $res['code'] ) {
@@ -302,18 +345,27 @@ class WCPTI_PayPal_Payouts_Client {
 	public function cancel_payout_item( $item_id ) {
 		$res = $this->request( 'POST', '/v1/payments/payouts-item/' . rawurlencode( $item_id ) . '/cancel' );
 		if ( is_wp_error( $res ) ) {
-			return array( 'success' => false, 'error' => $res->get_error_message() );
+			return array(
+				'success' => false,
+				'error'   => $res->get_error_message(),
+			);
 		}
 		$body   = is_array( $res['body'] ) ? $res['body'] : array();
 		$status = isset( $body['transaction_status'] ) ? strtoupper( (string) $body['transaction_status'] ) : '';
 		if ( in_array( $res['code'], array( 200, 201 ), true ) && 'RETURNED' === $status ) {
-			return array( 'success' => true, 'raw' => $status );
+			return array(
+				'success' => true,
+				'raw'     => $status,
+			);
 		}
 		// Already returned/refunded (e.g. the 30-day auto-return happened) also
 		// means the money is safe to resend.
 		$err_name = isset( $body['name'] ) ? (string) $body['name'] : '';
 		if ( false !== stripos( $err_name, 'ALREADY' ) || in_array( $status, array( 'RETURNED', 'REFUNDED', 'REVERSED' ), true ) ) {
-			return array( 'success' => true, 'raw' => '' !== $status ? $status : $err_name );
+			return array(
+				'success' => true,
+				'raw'     => '' !== $status ? $status : $err_name,
+			);
 		}
 		return array(
 			'success' => false,

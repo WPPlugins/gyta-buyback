@@ -5,7 +5,7 @@
  * meta area, reading current values from the `wcpti_device` cart extension data
  * and saving each change via extensionCartUpdate('wcpti-device').
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  */
 (function () {
 	'use strict';

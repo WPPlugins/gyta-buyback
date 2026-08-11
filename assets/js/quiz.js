@@ -2,7 +2,7 @@
  * Condition quiz — live quote estimate on the product page (display only; the
  * authoritative quote is recomputed server-side from the answer keys).
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  */
 (function ($) {
 	'use strict';

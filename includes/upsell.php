@@ -8,7 +8,7 @@
  * includes/requote.php. Loaded right after the Freemius init (needs only
  * wcpti_fs(); WooCommerce-dependent pieces guard with function_exists).
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 
@@ -80,6 +80,12 @@ function wcpti_upgrade_cta_text() {
  */
 add_action( 'woocommerce_admin_order_data_after_order_details', 'wcpti_render_order_pro_preview', 20 );
 
+/**
+ * Render the locked PRO status-timeline preview on free-plan trade-in orders.
+ *
+ * @param WC_Order $order Order being edited.
+ * @return void
+ */
 function wcpti_render_order_pro_preview( $order ) {
 	if ( ! function_exists( 'wcpti_fs' ) || ! wcpti_fs()->is_free_plan() ) {
 		return;
@@ -91,12 +97,30 @@ function wcpti_render_order_pro_preview( $order ) {
 	// Same msgids as the live timeline (includes/status_timeline.php) so the
 	// preview shares its translations.
 	$steps = array(
-		array( 'label' => __( 'Order placed', 'gyta-buyback' ),         'state' => 'done' ),
-		array( 'label' => __( 'Prepaid label sent', 'gyta-buyback' ),   'state' => 'done' ),
-		array( 'label' => __( 'On its way to us', 'gyta-buyback' ),     'state' => 'current' ),
-		array( 'label' => __( 'Received & inspected', 'gyta-buyback' ), 'state' => 'todo' ),
-		array( 'label' => __( 'Offer approved', 'gyta-buyback' ),       'state' => 'todo' ),
-		array( 'label' => __( 'Payment sent', 'gyta-buyback' ),         'state' => 'todo' ),
+		array(
+			'label' => __( 'Order placed', 'gyta-buyback' ),
+			'state' => 'done',
+		),
+		array(
+			'label' => __( 'Prepaid label sent', 'gyta-buyback' ),
+			'state' => 'done',
+		),
+		array(
+			'label' => __( 'On its way to us', 'gyta-buyback' ),
+			'state' => 'current',
+		),
+		array(
+			'label' => __( 'Received & inspected', 'gyta-buyback' ),
+			'state' => 'todo',
+		),
+		array(
+			'label' => __( 'Offer approved', 'gyta-buyback' ),
+			'state' => 'todo',
+		),
+		array(
+			'label' => __( 'Payment sent', 'gyta-buyback' ),
+			'state' => 'todo',
+		),
 	);
 
 	echo '<div class="wcpti-order-pro-preview wcpti-locked" style="clear:both;margin-top:12px;padding:12px;border:1px solid #dcdcde;border-radius:4px;opacity:.85;">';

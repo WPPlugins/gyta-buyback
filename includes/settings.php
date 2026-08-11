@@ -1,8 +1,9 @@
 <?php
 
+// phpcs:disable WordPress.Files.FileName.InvalidClassFileName, Universal.Files.SeparateFunctionsFromOO.Mixed -- established public API/file layout since 1.x — renaming breaks backwards compatibility.
 if ( !defined( 'ABSPATH' ) ) {
     exit;
-    // Exit if accessed directly
+    // Exit if accessed directly.
 }
 /**
  * Lock a premium settings field on the free plan: disable the input, gray it
@@ -25,14 +26,15 @@ function wcpti_settings_lock(  array $field  ) {
     return $field;
 }
 
+add_action( 'woocommerce_admin_field_info', 'wcpti_render_info_field' );
 /**
  * Renderer for the custom 'info' settings field type — WooCommerce has no
  * built-in one, so without this the row (used for the free-plan VPFI upsell
  * notice) silently rendered nothing.
  *
  * @param array $field Field definition ('text' key holds the HTML).
+ * @return void
  */
-add_action( 'woocommerce_admin_field_info', 'wcpti_render_info_field' );
 function wcpti_render_info_field(  $field  ) {
     ?>
 	<tr class="wcpti-info-row" valign="top">
@@ -44,24 +46,22 @@ function wcpti_render_info_field(  $field  ) {
 	<?php 
 }
 
+add_filter(
+    'woocommerce_admin_settings_sanitize_option_wcpti_settings_store_mode',
+    'wcpti_sanitize_store_mode',
+    10,
+    1
+);
 /**
  * Server-side guard for the Store Mode option: on the free plan the premium
  * modes must never persist (the JS disables the options; this stops form
  * tampering). Stores 'buyback' and flags the block so the dashboard can show a
  * trial CTA notice after save.
  *
- * @param mixed  $value     Sanitized value about to be saved.
- * @param array  $option    Option definition.
- * @param mixed  $raw_value Raw submitted value.
+ * @param mixed $value Sanitized value about to be saved.
  * @return mixed
  */
-add_filter(
-    'woocommerce_admin_settings_sanitize_option_wcpti_settings_store_mode',
-    'wcpti_sanitize_store_mode',
-    10,
-    3
-);
-function wcpti_sanitize_store_mode(  $value, $option, $raw_value  ) {
+function wcpti_sanitize_store_mode(  $value  ) {
     if ( in_array( $value, array('dual', 'net'), true ) && function_exists( 'wcpti_fs' ) && wcpti_fs()->is_free_plan() ) {
         set_transient( 'wcpti_store_mode_blocked', $value, 60 );
         return 'buyback';
@@ -90,9 +90,13 @@ function wcpti_product_cat_options() {
 }
 
 /**
- * Start: Settings tab
- **/
-// from: https://www.speakinginbytes.com/2014/07/woocommerce-settings-tab/
+ * Settings definitions for the plugin.
+ *
+ * Originally a WooCommerce settings tab (based on
+ * https://www.speakinginbytes.com/2014/07/woocommerce-settings-tab/); the tab
+ * hooks are gone since v2.0 and the class now only supplies get_settings() to
+ * the dedicated Gyta Buyback admin page.
+ */
 class WCPTI_Settings_Tab {
     /**
      * Bootstraps the class and hooks required actions & filters.
@@ -121,12 +125,11 @@ class WCPTI_Settings_Tab {
      * @return array Array of settings for @see woocommerce_admin_fields() function.
      */
     public static function get_settings() {
-        // https://www.easypost.com/service-levels-and-parcels
+        // Service-level reference: https://www.easypost.com/service-levels-and-parcels.
         $easypost_service_levels = (require WCPTI_PLUGIN_DIR . 'includes/data/easypost-service-levels.php');
-        $activation_date = get_option( '_wcpti_settings_activation_date' );
         $settings = array();
         $settings[] = array(
-            'name' => __( 'Gyta BuyBack Settings', 'gyta-buyback' ),
+            'name' => __( 'Gyta Buyback Settings', 'gyta-buyback' ),
             'type' => 'title',
             'desc' => __( 'Please carefully utilize all of the settings below', 'gyta-buyback' ),
             'id'   => 'wcpti_settings_tab_section_title_ptis',
@@ -185,11 +188,11 @@ class WCPTI_Settings_Tab {
                 'US' => __( 'United States', 'gyta-buyback' ),
                 'AU' => __( 'Australia', 'gyta-buyback' ),
                 'AT' => __( 'Austria', 'gyta-buyback' ),
-                "CA" => __( 'Canada', 'gyta-buyback' ),
-                "DE" => __( 'Germany', 'gyta-buyback' ),
+                'CA' => __( 'Canada', 'gyta-buyback' ),
+                'DE' => __( 'Germany', 'gyta-buyback' ),
                 'ES' => __( 'Spain', 'gyta-buyback' ),
                 'MX' => __( 'Mexico', 'gyta-buyback' ),
-                "GB" => __( 'United Kingdom', 'gyta-buyback' ),
+                'GB' => __( 'United Kingdom', 'gyta-buyback' ),
             ),
             'id'      => 'wcpti_settings_country',
         );
@@ -312,26 +315,6 @@ class WCPTI_Settings_Tab {
             'id'       => 'wcpti_customer_order_approval_required',
             'default'  => 'no',
         );
-        /*
-        array(
-        	'name' => __( 'Cart Shipping To Address', 'gyta-buyback' ),
-        	'type' => 'checkbox',
-        	//'options' => array('US'=>"United States", "CA"=>"Canada"),
-        	'desc' => __( 'Remove the "Shipping to" and address display from the cart summary when checking out', 'gyta-buyback' ),
-        	'desc_tip'  => __( 'Cleans up the display since showing the customer their own address is not relevant to buybacks.', 'gyta-buyback' ),
-        	'id'   => 'wcpti_settings_remove_shipping_to_and_address',
-        ),
-        */
-        /*
-        array(
-        	'name' => __( 'Remove Ship To', 'gyta-buyback' ),
-        	'type' => 'checkbox',
-        	//'options' => array('US'=>"United States", "CA"=>"Canada"),
-        	'desc' => __( 'Remove the "Ship to a different address?" input when checking out', 'gyta-buyback' ),
-        	'desc_tip'  => __( 'No need for a shipping address from the customer since you are not shipping items to them.', 'gyta-buyback' ),
-        	'id'   => 'wcpti_settings_remove_ship_to',
-        ),
-        */
         // ── Trade-in device details (Buyback & Dual) ──────────────
         // Per-line-item condition / IMEI / notes for items the customer is trading
         // in. This is NOT the Net "trade in toward a purchase" picker (that lives in
@@ -528,7 +511,7 @@ class WCPTI_Settings_Tab {
             'desc' => __( 'Hide various fields in the product-variations administration screen to make it easier to set up and change prices.', 'gyta-buyback' ),
             'id'   => 'wcpti_settings_tab_variable_product_options',
         );
-        // Free plan: show grayed-out disabled fields with upgrade prompt
+        // Free plan: show grayed-out disabled fields with upgrade prompt.
         $upgrade_desc = sprintf(
             '<span style="color:#a7aaad;"><span class="dashicons dashicons-lock" style="font-size:14px;width:14px;height:14px;vertical-align:text-bottom;"></span> %s <a href="%s">%s</a></span>',
             esc_html__( 'Simplify your product editing workflow.', 'gyta-buyback' ),
@@ -590,16 +573,7 @@ class WCPTI_Settings_Tab {
             'desc' => __( 'Use EasyPost to handle shipping label generation', 'gyta-buyback' ),
             'id'   => 'wcpti_settings_tab_section_title_easypost_options',
         );
-        // mode is determined by the API key, shouldn't be based on selection here (EasyPost API doesn't line up with how they're distributing API keys)
-        /*
-        array(
-        	'name' => __( 'Mode', 'gyta-buyback' ),
-        	'type' => 'select',
-        	'options' => array('production'=>"Production", "test"=>"Test"),
-        	'desc' => __( 'Test mode will not charge shipping or generate valid shipping labels, but will allow for testing of the process.', 'gyta-buyback' ),
-        	'id'   => 'wcpti_settings_easypost_mode',
-        ),
-        */
+        // There is deliberately no test/production Mode setting: EasyPost derives the mode from the API key itself.
         $settings[] = array(
             'name' => __( 'API Key', 'gyta-buyback' ),
             'type' => 'password',
@@ -705,14 +679,14 @@ class WCPTI_Settings_Tab {
         $settings[] = array(
             'name'    => __( 'Royal Mail Predefined Package', 'gyta-buyback' ),
             'type'    => 'select',
-            'options' => [
+            'options' => array(
                 ''             => __( 'Please Select', 'gyta-buyback' ),
                 'LARGELETTER'  => 'LARGELETTER',
                 'SMALLPARCEL'  => 'SMALLPARCEL',
                 'MEDIUMPARCEL' => 'MEDIUMPARCEL',
                 'LETTER'       => 'LETTER',
                 'PRINTEDPAPER' => 'PRINTEDPAPER',
-            ],
+            ),
             'desc'    => __( 'For Royal Mail ONLY - Select a default package size for shipping label generation', 'gyta-buyback' ),
             'id'      => 'wcpti_settings_easypost_royal_mail_predefined_package_size',
         );
@@ -970,4 +944,4 @@ class WCPTI_Settings_Tab {
 WCPTI_Settings_Tab::init();
 /**
  * End: Settings tab
- **/
+ */

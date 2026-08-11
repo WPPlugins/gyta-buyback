@@ -13,13 +13,17 @@
  *
  * Buyback/dual modes only; the Net flow keeps its own label logic untouched.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
-/** @return bool Kit flow active? (Pro + enabled + buyback/dual mode.) */
+/**
+ * Whether the shipping-kit flow is active.
+ *
+ * @return bool Kit flow active? (Pro + enabled + buyback/dual mode.)
+ */
 function wcpti_kits_enabled() {
     if ( !function_exists( 'wcpti_fs' ) || !wcpti_fs()->can_use_premium_code__premium_only() ) {
         return false;
@@ -30,19 +34,33 @@ function wcpti_kits_enabled() {
     return in_array( wcpti_store_mode(), array('buyback', 'dual'), true );
 }
 
-/** @return string 'in_box' (default) or 'email' — how the inbound label reaches the customer. */
+/**
+ * How the inbound (device-return) label reaches the customer.
+ *
+ * @return string 'in_box' (default) or 'email'.
+ */
 function wcpti_kit_inbound_label_mode() {
     $m = get_option( 'wcpti_settings_kit_inbound_label', 'in_box' );
     return ( in_array( $m, array('in_box', 'email'), true ) ? $m : 'in_box' );
 }
 
-/** @param WC_Order $order Order. @return bool This order runs the kit flow? */
+/**
+ * Whether an order runs the shipping-kit flow.
+ *
+ * @param WC_Order $order Order.
+ * @return bool This order runs the kit flow?
+ */
 function wcpti_order_is_kit(  $order  ) {
     return $order instanceof WC_Order && '' !== (string) $order->get_meta( '_wcpti_easypost_kit_shipment_id' );
 }
 
 /* ───────────────────────── Status: wc-kit-sent ───────────────────────── */
 add_action( 'init', 'wcpti_register_kit_status' );
+/**
+ * Register the wc-kit-sent post status (always, so existing orders survive).
+ *
+ * @return void
+ */
 function wcpti_register_kit_status() {
     // Registered UNCONDITIONALLY. Gating registration on the feature toggle
     // meant that switching kits off made every live wc-kit-sent order vanish
@@ -60,6 +78,12 @@ function wcpti_register_kit_status() {
 }
 
 add_filter( 'wc_order_statuses', 'wcpti_add_kit_status' );
+/**
+ * Add "Kit sent" to the order-status list, right after On hold.
+ *
+ * @param array $statuses Registered order statuses.
+ * @return array Statuses including wc-kit-sent.
+ */
 function wcpti_add_kit_status(  $statuses  ) {
     // Also unconditional — otherwise an existing kit-sent order renders as a raw
     // slug (or disappears from the status filter) the moment kits are disabled.
@@ -79,6 +103,12 @@ function wcpti_add_kit_status(  $statuses  ) {
 
 /* ─────────────────────────── Order action ─────────────────────────── */
 add_action( 'woocommerce_order_actions', 'wcpti_kit_register_action' );
+/**
+ * Offer the "Mark kit sent" order action while the kit is still unshipped.
+ *
+ * @param array $actions Registered order actions.
+ * @return array Actions, with the kit action added when eligible.
+ */
 function wcpti_kit_register_action(  $actions  ) {
     global $theorder;
     if ( $theorder instanceof WC_Order && wcpti_fs()->can_use_premium_code__premium_only() && wcpti_order_is_kit( $theorder ) && !$theorder->has_status( 'kit-sent' ) && '' === (string) $theorder->get_meta( '_wcpti_easypost_shipment_id' ) ) {
@@ -88,6 +118,12 @@ function wcpti_kit_register_action(  $actions  ) {
 }
 
 add_action( 'woocommerce_order_action_wcpti_mark_kit_sent', 'wcpti_handle_mark_kit_sent' );
+/**
+ * Handle the "Mark kit sent" order action: move the order to kit-sent.
+ *
+ * @param WC_Order $order The order being acted on.
+ * @return void
+ */
 function wcpti_handle_mark_kit_sent(  $order  ) {
     if ( !wcpti_fs()->can_use_premium_code__premium_only() || !wcpti_order_is_kit( $order ) ) {
         return;
@@ -97,6 +133,12 @@ function wcpti_handle_mark_kit_sent(  $order  ) {
 
 /* ────────────── Kit sent → buy the inbound label (legacy ns) ────────────── */
 add_action( 'woocommerce_order_status_kit-sent', 'wcpti_kit_on_sent', 10 );
+/**
+ * On kit-sent: buy the inbound return label so it travels in the box.
+ *
+ * @param int $order_id Order ID.
+ * @return void
+ */
 function wcpti_kit_on_sent(  $order_id  ) {
     return;
     $order = wc_get_order( $order_id );
@@ -164,6 +206,12 @@ function wcpti_kit_on_sent(  $order_id  ) {
 // area, which for a fresh kit order is empty (the inbound label comes later).
 add_action( 'woocommerce_thankyou', 'wcpti_kit_thankyou', 9 );
 add_action( 'woocommerce_view_order', 'wcpti_kit_thankyou', 9 );
+/**
+ * Explain the kit flow on the thank-you / view-order screens.
+ *
+ * @param int $order_id Order ID.
+ * @return void
+ */
 function wcpti_kit_thankyou(  $order_id  ) {
     $order = wc_get_order( $order_id );
     if ( !$order || !wcpti_order_is_kit( $order ) || !wcpti_fs()->can_use_premium_code__premium_only() ) {

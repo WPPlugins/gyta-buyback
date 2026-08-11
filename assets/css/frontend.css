@@ -1,5 +1,5 @@
 /**
- * Gyta BuyBack — customer-facing design system.
+ * Gyta Buyback — customer-facing design system.
  *
  * Three templates (classic / card / minimal) selected on the Design tab; the
  * accent color arrives as --wcpti-accent via wp_add_inline_style. Every classic
@@ -7,7 +7,7 @@
  * block checkout uses WooCommerce's native components on purpose (theme-matched)
  * and is not styled here.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since 1.6.1
  */
 

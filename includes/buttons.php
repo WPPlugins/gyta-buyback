@@ -13,7 +13,7 @@
  *     product buttons and the checkout button (no second button, no cart flag) —
  *     see wcpti_loop_add_to_cart_text() / wcpti_order_button_text() below.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.0
  */
 
@@ -32,11 +32,14 @@ function wcpti_dual_buttons_active() {
 
 /* ─────────────────────── Single product page ─────────────────────── */
 
-/**
- * Inject the trade-in affordance inside the single add-to-cart form.
- */
 add_action( 'woocommerce_after_add_to_cart_button', 'wcpti_single_tradein_button' );
 
+/**
+ * Inject the trade-in affordance inside the single add-to-cart form.
+ *
+ * Trade-in-only products get a hidden wcpti_tradein flag on the native button;
+ * products that allow both get a second trade-in submit button.
+ */
 function wcpti_single_tradein_button() {
 	if ( ! wcpti_dual_buttons_active() ) {
 		return;
@@ -61,11 +64,13 @@ function wcpti_single_tradein_button() {
 	// button (which carries its own name) is the one clicked. Sharing the
 	// single_add_to_cart_button class lets Woo's variation script enable/disable
 	// it alongside the buy button for variable products.
-	echo '<input type="hidden" name="add-to-cart" value="' . esc_attr( $product->get_id() ) . '" />';
+	echo '<input type="hidden" name="add-to-cart" value="' . esc_attr( (string) $product->get_id() ) . '" />';
 	echo '<button type="submit" name="wcpti_tradein" value="1" class="button alt single_add_to_cart_button wp-element-button wcpti-tradein-button" style="margin-top:8px;">'
 		. esc_html( wcpti_tradein_button_label() )
 		. '</button>';
 }
+
+add_filter( 'woocommerce_product_single_add_to_cart_text', 'wcpti_single_add_to_cart_text', 10, 2 );
 
 /**
  * Relabel the native button to the trade-in label for trade-in-only products.
@@ -74,8 +79,6 @@ function wcpti_single_tradein_button() {
  * @param WC_Product $product Product.
  * @return string
  */
-add_filter( 'woocommerce_product_single_add_to_cart_text', 'wcpti_single_add_to_cart_text', 10, 2 );
-
 function wcpti_single_add_to_cart_text( $text, $product = null ) {
 	// Buyback mode: the whole store is a trade-in, so relabel every sell button.
 	if ( 'buyback' === wcpti_store_mode() ) {
@@ -98,13 +101,16 @@ function wcpti_single_add_to_cart_text( $text, $product = null ) {
  * product "Select options" text. Unavailable products keep WooCommerce's
  * "Read more" (external/grouped/out-of-stock are not purchasable), so we only
  * relabel a genuine add-to-cart affordance.
+ */
+add_filter( 'woocommerce_product_add_to_cart_text', 'wcpti_loop_add_to_cart_text', 10, 2 );
+
+/**
+ * Relabel the shop-loop / archive add-to-cart button in buyback mode.
  *
  * @param string     $text    Button text.
  * @param WC_Product $product Product.
  * @return string
  */
-add_filter( 'woocommerce_product_add_to_cart_text', 'wcpti_loop_add_to_cart_text', 10, 2 );
-
 function wcpti_loop_add_to_cart_text( $text, $product = null ) {
 	if ( is_admin() || 'buyback' !== wcpti_store_mode() ) {
 		return $text;
@@ -122,12 +128,15 @@ function wcpti_loop_add_to_cart_text( $text, $product = null ) {
  *
  * (The block checkout button is relabeled separately via the Blocks
  * `placeOrderButtonLabel` filter — see includes/class-wcpti-blocks-support.php.)
+ */
+add_filter( 'woocommerce_order_button_text', 'wcpti_order_button_text' );
+
+/**
+ * Relabel the classic checkout "Place order" button in buyback mode.
  *
  * @param string $text Button text.
  * @return string
  */
-add_filter( 'woocommerce_order_button_text', 'wcpti_order_button_text' );
-
 function wcpti_order_button_text( $text ) {
 	return 'buyback' === wcpti_store_mode() ? wcpti_buyback_checkout_button_label() : $text;
 }
@@ -136,15 +145,18 @@ function wcpti_order_button_text( $text ) {
 
 /**
  * Adjust the loop add-to-cart link for trade-in products.
+ */
+add_filter( 'woocommerce_loop_add_to_cart_link', 'wcpti_loop_add_to_cart_link', 10, 3 );
+
+/**
+ * Adjust the loop add-to-cart link for trade-in products (dual mode).
  *
  * @param string     $html    Default link HTML.
  * @param WC_Product $product Product.
  * @param array      $args    Link args.
  * @return string
  */
-add_filter( 'woocommerce_loop_add_to_cart_link', 'wcpti_loop_add_to_cart_link', 10, 3 );
-
-function wcpti_loop_add_to_cart_link( $html, $product, $args = array() ) {
+function wcpti_loop_add_to_cart_link( $html, $product, $args = array() ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed, VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable -- hook signature.
 	if ( ! wcpti_dual_buttons_active() || ! $product instanceof WC_Product ) {
 		return $html;
 	}
@@ -195,7 +207,7 @@ function wcpti_loop_tradein_link( $product ) {
 
 	$url = add_query_arg(
 		array(
-			'add-to-cart'  => $product->get_id(),
+			'add-to-cart'   => $product->get_id(),
 			'wcpti_tradein' => '1',
 		),
 		get_permalink( $product->get_id() )
@@ -217,6 +229,12 @@ function wcpti_loop_tradein_link( $product ) {
  */
 add_shortcode( 'wcpti_tradein_button', 'wcpti_tradein_button_shortcode' );
 
+/**
+ * Render the [wcpti_tradein_button] shortcode.
+ *
+ * @param array $atts Shortcode attributes; supports `id` (product ID, defaults to the current post).
+ * @return string Trade-in link HTML, or empty string when the product is missing or not trade-in-eligible.
+ */
 function wcpti_tradein_button_shortcode( $atts ) {
 	$atts    = shortcode_atts( array( 'id' => 0 ), $atts, 'wcpti_tradein_button' );
 	$product = $atts['id'] ? wc_get_product( (int) $atts['id'] ) : ( function_exists( 'wc_get_product' ) ? wc_get_product( get_the_ID() ) : null );

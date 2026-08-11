@@ -15,7 +15,7 @@
  * Free plan: the tab appears only for shop managers, as a locked preview —
  * customers never see upsells.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 if ( !defined( 'ABSPATH' ) ) {
@@ -23,16 +23,29 @@ if ( !defined( 'ABSPATH' ) ) {
 }
 const WCPTI_ACCOUNT_ENDPOINT = 'trade-ins';
 add_action( 'init', 'wcpti_account_register_endpoint' );
+/**
+ * Register the My-Account "trade-ins" rewrite endpoint, flushing rewrite
+ * rules once per plugin version so upgrades that ship new endpoints work.
+ *
+ * @return void
+ */
 function wcpti_account_register_endpoint() {
     add_rewrite_endpoint( WCPTI_ACCOUNT_ENDPOINT, EP_ROOT | EP_PAGES );
     // Upgrade-safe flush: once per plugin version (covers activation too).
     if ( get_option( 'wcpti_rewrite_version' ) !== WCPTI_VERSION ) {
         flush_rewrite_rules( false );
+        // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.flush_rewrite_rules_flush_rewrite_rules -- one-time, version-gated flush on endpoint registration.
         update_option( 'wcpti_rewrite_version', WCPTI_VERSION, false );
     }
 }
 
 add_filter( 'query_vars', 'wcpti_account_query_var' );
+/**
+ * Expose the trade-ins endpoint as a public query var.
+ *
+ * @param array $vars Registered query vars.
+ * @return array Query vars including the trade-ins endpoint.
+ */
 function wcpti_account_query_var(  $vars  ) {
     $vars[] = WCPTI_ACCOUNT_ENDPOINT;
     return $vars;
@@ -40,6 +53,13 @@ function wcpti_account_query_var(  $vars  ) {
 
 // Menu item right after Orders.
 add_filter( 'woocommerce_account_menu_items', 'wcpti_account_menu_item' );
+/**
+ * Insert the "My Trade-ins" item into the My-Account menu, right after
+ * Orders. On the free plan only shop managers see it (locked preview).
+ *
+ * @param array $items My-Account menu items (endpoint => label).
+ * @return array Menu items with the trade-ins entry added.
+ */
 function wcpti_account_menu_item(  $items  ) {
     if ( !wcpti_fs()->can_use_premium_code__premium_only() && !current_user_can( 'manage_woocommerce' ) ) {
         return $items;
@@ -163,6 +183,14 @@ function wcpti_render_approval_forms(  $order  ) {
 
 /* ────────────────────────────── The endpoint ────────────────────────────── */
 add_action( 'woocommerce_account_' . WCPTI_ACCOUNT_ENDPOINT . '_endpoint', 'wcpti_account_render_tradeins' );
+/**
+ * Render the endpoint content: the customer's paginated trade-in list with
+ * status chips, label buttons, and inline approve/decline forms. Free plan
+ * renders a locked upsell preview (only shop managers can reach it).
+ *
+ * @param string $page Endpoint value from the URL — the page number.
+ * @return void
+ */
 function wcpti_account_render_tradeins(  $page  ) {
     // Shop-manager locked preview (customers never reach here — no menu item).
     echo '<div class="wcpti-box"><h3 style="margin:0 0 8px;">' . esc_html__( 'My Trade-ins is a Pro feature', 'gyta-buyback' ) . '</h3>';
@@ -253,6 +281,11 @@ function wcpti_account_render_tradeins(  $page  ) {
 
 // Endpoint title.
 add_filter( 'woocommerce_endpoint_' . WCPTI_ACCOUNT_ENDPOINT . '_title', 'wcpti_account_endpoint_title' );
+/**
+ * Page title for the trade-ins My-Account endpoint.
+ *
+ * @return string Translated endpoint title.
+ */
 function wcpti_account_endpoint_title() {
     return __( 'My Trade-ins', 'gyta-buyback' );
 }

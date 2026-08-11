@@ -7,7 +7,7 @@
  * go through extensionCartUpdate('wcpti-net') which mutates the server cart and
  * triggers a cart refresh (so the virtual-coupon discount appears).
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  */
 (function () {
 	'use strict';

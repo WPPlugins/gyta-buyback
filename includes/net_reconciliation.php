@@ -1,5 +1,6 @@
 <?php
 
+// phpcs:disable WordPress.Files.FileName.NotHyphenatedLowercase -- established public API/file layout since 1.x — renaming breaks backwards compatibility.
 /**
  * Net settlement — post-inspection reconciliation (Pro).
  *
@@ -21,7 +22,7 @@
  * 'action' — the submit builds a detached form on document.body (requote
  * pattern).
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 if ( !defined( 'ABSPATH' ) ) {
@@ -40,7 +41,7 @@ if ( !defined( 'ABSPATH' ) ) {
 function wcpti_net_credit_given(  $order  ) {
     $credit = 0.0;
     foreach ( $order->get_items( 'coupon' ) as $coupon_item ) {
-        if ( wcpti_net_coupon_code() === $coupon_item->get_code() ) {
+        if ( $coupon_item instanceof WC_Order_Item_Coupon && wcpti_net_coupon_code() === $coupon_item->get_code() ) {
             $credit += (float) $coupon_item->get_discount() + (float) $coupon_item->get_discount_tax();
         }
     }
@@ -48,7 +49,11 @@ function wcpti_net_credit_given(  $order  ) {
     return round( $credit, wc_get_price_decimals() );
 }
 
-/** @return string 'coupon' (default) or 'manual' — how to settle a higher grade. */
+/**
+ * Read the merchant's higher-grade settlement preference.
+ *
+ * @return string 'coupon' (default) or 'manual' — how to settle a higher grade.
+ */
 function wcpti_net_reconcile_higher_mode() {
     $m = get_option( 'wcpti_settings_net_reconcile_higher', 'coupon' );
     return ( in_array( $m, array('coupon', 'manual'), true ) ? $m : 'coupon' );
@@ -56,6 +61,15 @@ function wcpti_net_reconcile_higher_mode() {
 
 /* ─────────────────────────── Admin panel (prio 15) ─────────────────────────── */
 add_action( 'woocommerce_admin_order_data_after_order_details', 'wcpti_net_reconcile_panel', 15 );
+/**
+ * Render the reconciliation panel on the admin order screen.
+ *
+ * Shows a locked preview on the free plan, a display-only summary once
+ * reconciled, or the actual-value form (detached-form submit, no nested form).
+ *
+ * @param WC_Order $order Order being edited.
+ * @return void
+ */
 function wcpti_net_reconcile_panel(  $order  ) {
     if ( !$order instanceof WC_Order || 'yes' !== $order->get_meta( '_wcpti_has_net_tradein' ) ) {
         return;
@@ -123,7 +137,7 @@ function wcpti_net_reconcile_panel(  $order  ) {
     esc_html_e( 'Actual value (whole trade-in bundle)', 'gyta-buyback' );
     ?></label>
 			<input type="number" id="wcpti_net_actual_value" step="<?php 
-    echo esc_attr( 1 / pow( 10, $decimals ) );
+    echo esc_attr( (string) (1 / pow( 10, $decimals )) );
     ?>" min="0" value="<?php 
     echo esc_attr( number_format(
         $credited,
@@ -144,7 +158,7 @@ function wcpti_net_reconcile_panel(  $order  ) {
     echo esc_url( admin_url( 'admin-post.php' ) );
     ?>"
 			data-order="<?php 
-    echo esc_attr( $order->get_id() );
+    echo esc_attr( (string) $order->get_id() );
     ?>"
 			data-nonce="<?php 
     echo esc_attr( $nonce );
@@ -190,9 +204,17 @@ function wcpti_net_reconcile_panel(  $order  ) {
 
 /* ─────────────────────────────── Handler ─────────────────────────────── */
 add_action( 'admin_post_wcpti_net_reconcile', 'wcpti_handle_net_reconcile' );
+/**
+ * Admin-post handler: record the inspected value and settle the difference.
+ *
+ * Nonce- and capability-checked; idempotent via _wcpti_net_reconciled.
+ *
+ * @return void
+ */
 function wcpti_handle_net_reconcile() {
     $order_id = ( isset( $_POST['order_id'] ) ? absint( $_POST['order_id'] ) : 0 );
     if ( !current_user_can( 'edit_shop_orders' ) && !current_user_can( 'manage_woocommerce' ) ) {
+        // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce capability.
         wp_die( esc_html__( 'You are not allowed to do this.', 'gyta-buyback' ) );
     }
     check_admin_referer( 'wcpti_net_reconcile_' . $order_id, 'wcpti_reconcile_nonce' );
@@ -202,7 +224,7 @@ function wcpti_handle_net_reconcile() {
         wp_safe_redirect( $redirect_url );
         exit;
     }
-    $actual = ( isset( $_POST['wcpti_actual_value'] ) ? wc_format_decimal( wp_unslash( $_POST['wcpti_actual_value'] ) ) : '' );
+    $actual = ( isset( $_POST['wcpti_actual_value'] ) ? wc_format_decimal( sanitize_text_field( wp_unslash( $_POST['wcpti_actual_value'] ) ) ) : '' );
     $reason = ( isset( $_POST['wcpti_reconcile_reason'] ) ? sanitize_textarea_field( wp_unslash( $_POST['wcpti_reconcile_reason'] ) ) : '' );
     if ( '' === $actual || !is_numeric( $actual ) || (float) $actual < 0 ) {
         $order->add_order_note( __( 'Reconciliation not saved: invalid actual value.', 'gyta-buyback' ) );
@@ -213,12 +235,9 @@ function wcpti_handle_net_reconcile() {
     $credited = wcpti_net_credit_given( $order );
     $delta = round( $credited - $actual, wc_get_price_decimals() );
     // >0 = customer owes.
-    $currency = array(
-        'currency' => $order->get_currency(),
-    );
-    $order->update_meta_data( '_wcpti_net_actual_value', $actual );
-    $order->update_meta_data( '_wcpti_net_reconcile_delta', $delta );
-    $order->update_meta_data( '_wcpti_net_reconciled', time() );
+    $order->update_meta_data( '_wcpti_net_actual_value', (string) $actual );
+    $order->update_meta_data( '_wcpti_net_reconcile_delta', (string) $delta );
+    $order->update_meta_data( '_wcpti_net_reconciled', (string) time() );
     $order->save();
     if ( '' !== $reason ) {
         $order->add_order_note( sprintf( 
@@ -282,7 +301,7 @@ function wcpti_net_reconcile_lower(  $order, $delta, $reason  ) {
                             wp_strip_all_tags( wc_price( $new_amount, $currency ) )
                         ) );
                     }
-                    $order->update_meta_data( '_wcpti_reconcile_clawback', $clawback );
+                    $order->update_meta_data( '_wcpti_reconcile_clawback', (string) $clawback );
                     $order->save();
                     $remaining = round( $remaining - $clawback, wc_get_price_decimals() );
                 }
@@ -308,16 +327,16 @@ function wcpti_net_reconcile_lower(  $order, $delta, $reason  ) {
         __( 'Trade-in adjustment (order #%s)', 'gyta-buyback' ),
         $order->get_order_number()
      ) . (( '' !== $reason ? ' — ' . $reason : '' )) );
-    $fee->set_amount( $remaining );
-    $fee->set_total( $remaining );
+    $fee->set_amount( (string) $remaining );
+    $fee->set_total( (string) $remaining );
     $adjustment->add_item( $fee );
     $adjustment->set_currency( $order->get_currency() );
     $adjustment->set_address( $order->get_address( 'billing' ), 'billing' );
-    $adjustment->update_meta_data( '_wcpti_adjustment_for', $order->get_id() );
+    $adjustment->update_meta_data( '_wcpti_adjustment_for', (string) $order->get_id() );
     $adjustment->calculate_totals( false );
     $adjustment->update_status( 'pending' );
     $adjustment->save();
-    $order->update_meta_data( '_wcpti_adjustment_order', $adjustment->get_id() );
+    $order->update_meta_data( '_wcpti_adjustment_order', (string) $adjustment->get_id() );
     $order->save();
     $order->add_order_note( sprintf( 
         /* translators: 1: amount owed, 2: difference-order number */
@@ -357,7 +376,7 @@ function wcpti_net_reconcile_lower(  $order, $delta, $reason  ) {
     // 4) Primary path: the Customer Invoice email carries the pay link.
     $mailer = WC()->mailer();
     $emails = ( $mailer ? $mailer->get_emails() : array() );
-    if ( isset( $emails['WC_Email_Customer_Invoice'] ) ) {
+    if ( isset( $emails['WC_Email_Customer_Invoice'] ) && $emails['WC_Email_Customer_Invoice'] instanceof WC_Email_Customer_Invoice ) {
         $emails['WC_Email_Customer_Invoice']->trigger( $adjustment->get_id(), $adjustment );
         $order->add_order_note( __( 'Payment-link invoice emailed to the customer for the difference.', 'gyta-buyback' ) );
     }
@@ -367,13 +386,13 @@ function wcpti_net_reconcile_lower(  $order, $delta, $reason  ) {
  * Default charge strategy: pay the difference order with the customer's saved
  * token on the parent order's gateway, if the gateway supports tokenization.
  *
- * @param WC_Order $adjustment Difference order (pending).
- * @param WC_Order $parent     Parent net order.
+ * @param WC_Order $adjustment   Difference order (pending).
+ * @param WC_Order $parent_order Parent net order.
  * @return bool Paid?
  */
-function wcpti_reconcile_charge_via_token(  $adjustment, $parent  ) {
-    $customer_id = $parent->get_customer_id();
-    $gateway_id = $parent->get_payment_method();
+function wcpti_reconcile_charge_via_token(  $adjustment, $parent_order  ) {
+    $customer_id = $parent_order->get_customer_id();
+    $gateway_id = $parent_order->get_payment_method();
     if ( !$customer_id || '' === $gateway_id ) {
         return false;
     }
@@ -430,7 +449,7 @@ function wcpti_net_reconcile_higher(  $order, $extra  ) {
         );
         if ( '' !== $code ) {
             $order->update_meta_data( '_wcpti_reconcile_credit_code', $code );
-            $order->update_meta_data( '_wcpti_reconcile_credit_amount', $extra );
+            $order->update_meta_data( '_wcpti_reconcile_credit_amount', (string) $extra );
             $order->save();
             // Customer note — auto-emailed.
             $order->add_order_note( sprintf( 
@@ -452,6 +471,14 @@ function wcpti_net_reconcile_higher(  $order, $extra  ) {
 /* ────────────────────── Difference-order settlement watch ────────────────────── */
 add_action( 'woocommerce_order_status_processing', 'wcpti_net_adjustment_settled', 10 );
 add_action( 'woocommerce_order_status_completed', 'wcpti_net_adjustment_settled', 10 );
+/**
+ * Note the parent net order once its difference order is paid (processing/completed).
+ *
+ * Idempotent via _wcpti_adjustment_settled on the difference order.
+ *
+ * @param int $order_id Order transitioning to processing/completed.
+ * @return void
+ */
 function wcpti_net_adjustment_settled(  $order_id  ) {
     $adjustment = wc_get_order( $order_id );
     if ( !$adjustment ) {
@@ -461,7 +488,7 @@ function wcpti_net_adjustment_settled(  $order_id  ) {
     if ( !$parent_id || $adjustment->get_meta( '_wcpti_adjustment_settled' ) ) {
         return;
     }
-    $adjustment->update_meta_data( '_wcpti_adjustment_settled', time() );
+    $adjustment->update_meta_data( '_wcpti_adjustment_settled', (string) time() );
     $adjustment->save();
     $parent = wc_get_order( $parent_id );
     if ( $parent ) {

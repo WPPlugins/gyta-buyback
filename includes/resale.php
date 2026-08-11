@@ -19,7 +19,7 @@
  * when available. At SALE time the unit cost is snapshotted onto the sold
  * line item (`_wcpti_cost`) so margins survive later cost changes.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 
@@ -83,7 +83,7 @@ function wcpti_resale_units( $order ) {
 		if ( '' === $condition ) {
 			$condition = (string) $item->get_meta( __( 'Condition assessment', 'gyta-buyback' ) );
 		}
-		$imei = wcpti_item_device_meta( $item, 'imei' );
+		$imei    = wcpti_item_device_meta( $item, 'imei' );
 		$units[] = array(
 			'product_id'   => (int) $item->get_product_id(),
 			'variation_id' => (int) $item->get_variation_id(),
@@ -106,16 +106,24 @@ function wcpti_resale_units( $order ) {
  * @return WC_Product|null
  */
 function wcpti_resale_find_product( $source, $condition ) {
-	$ids = get_posts( array(
-		'post_type'      => 'product',
-		'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
-		'posts_per_page' => 1,
-		'fields'         => 'ids',
-		'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-			array( 'key' => '_wcpti_resale_source', 'value' => $source ),
-			array( 'key' => '_wcpti_condition', 'value' => $condition ),
-		),
-	) );
+	$ids = get_posts( // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.get_posts_get_posts -- single-id lookup (posts_per_page=1), admin-side conversion flow.
+		array(
+			'post_type'      => 'product',
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private' ),
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+			array(
+		'key'   => '_wcpti_resale_source',
+		'value' => $source,
+			),
+			array(
+			'key'   => '_wcpti_condition',
+			'value' => $condition,
+			),
+			),
+		) 
+	);
 	if ( empty( $ids ) ) {
 		return null;
 	}
@@ -135,7 +143,11 @@ function wcpti_resale_set_cost( $product, $cost, $order_id ) {
 	$product->update_meta_data( '_wcpti_cost', $cost );
 	$history   = $product->get_meta( '_wcpti_cost_history' );
 	$history   = is_array( $history ) ? $history : array();
-	$history[] = array( 'cost' => $cost, 'order' => (int) $order_id, 'time' => time() );
+	$history[] = array(
+		'cost'  => $cost,
+		'order' => (int) $order_id,
+		'time'  => time(),
+	);
 	$product->update_meta_data( '_wcpti_cost_history', $history );
 
 	if ( method_exists( $product, 'set_cogs_value' )
@@ -147,6 +159,12 @@ function wcpti_resale_set_cost( $product, $cost, $order_id ) {
 /* ─────────────────────────── Order action ─────────────────────────── */
 
 add_action( 'woocommerce_order_actions', 'wcpti_resale_register_action' );
+/**
+ * Offer the "Convert trade-in to resale stock" order action (Pro only).
+ *
+ * @param array $actions Registered order actions.
+ * @return array Actions, with the convert action added when eligible.
+ */
 function wcpti_resale_register_action( $actions ) {
 	global $theorder;
 	if ( $theorder instanceof WC_Order
@@ -159,6 +177,14 @@ function wcpti_resale_register_action( $actions ) {
 }
 
 add_action( 'woocommerce_order_action_wcpti_convert_resale', 'wcpti_handle_convert_resale' );
+/**
+ * Convert a received trade-in order into resale product stock (Pro only).
+ *
+ * Idempotent: an order is converted at most once.
+ *
+ * @param WC_Order $order The order being acted on.
+ * @return void
+ */
 function wcpti_handle_convert_resale( $order ) {
 	if ( ! wcpti_fs()->can_use_premium_code__premium_only() || ! $order instanceof WC_Order ) {
 		return;
@@ -244,11 +270,13 @@ function wcpti_handle_convert_resale( $order ) {
 	$order->update_meta_data( '_wcpti_resale_converted', time() );
 	$order->update_meta_data( '_wcpti_resale_product_ids', array_values( array_unique( $product_ids ) ) );
 	$order->save();
-	$order->add_order_note( sprintf(
+	$order->add_order_note(
+		sprintf(
 		/* translators: %s: comma-separated list of created/restocked products */
-		__( 'Converted to resale stock: %s. Draft products need a price before publishing.', 'gyta-buyback' ),
-		implode( '; ', $notes )
-	) );
+			__( 'Converted to resale stock: %s. Draft products need a price before publishing.', 'gyta-buyback' ),
+			implode( '; ', $notes )
+		) 
+	);
 }
 
 /* ──────────────────── Margin snapshot at SALE time ──────────────────── */
@@ -256,7 +284,18 @@ function wcpti_handle_convert_resale( $order ) {
 // When a resale product sells, freeze its unit cost onto the sold line — the
 // margin report reads this snapshot, immune to later cost changes.
 add_action( 'woocommerce_checkout_create_order_line_item', 'wcpti_resale_snapshot_cost', 25, 4 );
-function wcpti_resale_snapshot_cost( $item, $cart_item_key, $values, $order ) {
+/**
+ * Freeze the product's trade-in cost basis onto the sold line item.
+ *
+ * The margin report reads this snapshot, immune to later cost edits.
+ *
+ * @param WC_Order_Item_Product $item          Line item being created.
+ * @param string                $cart_item_key Cart item key (unused).
+ * @param array                 $values        Cart item values (unused).
+ * @param WC_Order              $order         Order being created (unused).
+ * @return void
+ */
+function wcpti_resale_snapshot_cost( $item, $cart_item_key, $values, $order ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed, VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable -- hook signature.
 	$product = $item->get_product();
 	if ( ! $product ) {
 		return;

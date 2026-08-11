@@ -2,7 +2,7 @@
 /**
  * Abandoned quote email (HTML).
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @var array    $snapshot { email, name?, items: [ { label, quote? } … ] }
  * @var string   $email_heading
  * @var string   $additional_content
@@ -15,14 +15,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 do_action( 'woocommerce_email_header', $email_heading, $email ); ?>
 
-<p><?php
+<p>
+<?php
 if ( ! empty( $snapshot['name'] ) ) {
 	/* translators: %s: customer first name */
 	printf( esc_html__( 'Hi %s,', 'gyta-buyback' ), esc_html( $snapshot['name'] ) );
 } else {
 	esc_html_e( 'Hi,', 'gyta-buyback' );
 }
-?></p>
+?>
+</p>
 
 <p><?php esc_html_e( 'You checked what your device is worth — and your quote is still good. Finish your trade-in whenever you\'re ready:', 'gyta-buyback' ); ?></p>
 
@@ -54,4 +56,5 @@ if ( ! empty( $additional_content ) ) {
 }
 ?>
 
-<?php do_action( 'woocommerce_email_footer', $email );
+<?php
+do_action( 'woocommerce_email_footer', $email );

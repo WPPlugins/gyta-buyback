@@ -13,7 +13,7 @@
  * arithmetic live here, and a SNAPSHOT of the answered labels/pcts is stored
  * on the cart/order so later question edits never rewrite history.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 
@@ -21,7 +21,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** @return bool Quiz pricing active? (Pro + enabled.) */
+/**
+ * Whether quiz pricing is active (Pro + setting enabled).
+ *
+ * @return bool
+ */
 function wcpti_quiz_enabled() {
 	if ( ! function_exists( 'wcpti_fs' ) || ! wcpti_fs()->can_use_premium_code__premium_only() ) {
 		return false;
@@ -29,7 +33,11 @@ function wcpti_quiz_enabled() {
 	return 'yes' === get_option( 'wcpti_settings_quiz_enabled', 'no' );
 }
 
-/** @return string The translatable default question set (textarea DSL). */
+/**
+ * The translatable default question set (textarea DSL).
+ *
+ * @return string
+ */
 function wcpti_quiz_default_questions() {
 	return __( "Does it power on? | Yes: 0 | No: -40\nScreen condition | Perfect: 0 | Scratched: -15 | Cracked: -35", 'gyta-buyback' );
 }
@@ -56,7 +64,7 @@ function wcpti_quiz_parse( $raw ) {
 		if ( '' === $label || empty( $parts ) ) {
 			continue;
 		}
-		$answers  = array();
+		$answers   = array();
 		$used_keys = array();
 		foreach ( $parts as $part ) {
 			// "Answer label: pct" — split on the LAST colon so labels may contain colons.
@@ -85,12 +93,12 @@ function wcpti_quiz_parse( $raw ) {
 			if ( isset( $used_keys[ $a_key ] ) ) {
 				$suffix = 2;
 				while ( isset( $used_keys[ $a_key . '-' . $suffix ] ) ) {
-					$suffix++;
+					++$suffix;
 				}
 				$a_key = $a_key . '-' . $suffix;
 			}
 			$used_keys[ $a_key ] = true;
-			$answers[] = array(
+			$answers[]           = array(
 				'key'   => $a_key,
 				'label' => $a_label,
 				'pct'   => (float) $a_pct,
@@ -107,7 +115,11 @@ function wcpti_quiz_parse( $raw ) {
 	return $questions;
 }
 
-/** @return array[] The active parsed question set (memoized per request). */
+/**
+ * The active parsed question set (memoized per request).
+ *
+ * @return array[]
+ */
 function wcpti_quiz_questions() {
 	static $memo = null;
 	if ( null !== $memo ) {
@@ -148,8 +160,10 @@ function wcpti_quiz_sanitize_answers( $raw ) {
 }
 
 /**
+ * Whether every active question has been answered.
+ *
  * @param array $answers Sanitized [qkey => akey].
- * @return bool Every active question answered?
+ * @return bool
  */
 function wcpti_quiz_is_complete( $answers ) {
 	foreach ( wcpti_quiz_questions() as $q ) {
@@ -165,6 +179,8 @@ function wcpti_quiz_is_complete( $answers ) {
 }
 
 /**
+ * Sum the percentage modifiers of the selected answers.
+ *
  * @param array $answers Sanitized [qkey => akey].
  * @return float Summed percentage modifier (e.g. -55.0).
  */
@@ -206,7 +222,11 @@ function wcpti_quiz_snapshot( $answers ) {
 		$akey = isset( $answers[ $q['key'] ] ) ? $answers[ $q['key'] ] : '';
 		foreach ( $q['answers'] as $a ) {
 			if ( $a['key'] === $akey ) {
-				$snap[] = array( 'q' => $q['label'], 'a' => $a['label'], 'pct' => $a['pct'] );
+				$snap[] = array(
+					'q'   => $q['label'],
+					'a'   => $a['label'],
+					'pct' => $a['pct'],
+				);
 				break;
 			}
 		}
@@ -275,6 +295,9 @@ function wcpti_quiz_applies_to_product( $product_id ) {
 // PDP: render the quiz above the add-to-cart button (prio 15 — after the
 // device-details card at 10).
 add_action( 'woocommerce_before_add_to_cart_button', 'wcpti_quiz_render_pdp', 15 );
+/**
+ * Render the quiz box on the product page (quiz-applicable products only).
+ */
 function wcpti_quiz_render_pdp() {
 	if ( ! wcpti_quiz_enabled() ) {
 		return;
@@ -292,6 +315,9 @@ function wcpti_quiz_render_pdp() {
 
 // Enqueue the live-estimate JS on quiz-enabled PDPs.
 add_action( 'wp_enqueue_scripts', 'wcpti_quiz_enqueue' );
+/**
+ * Enqueue and localize the live-estimate script on quiz-enabled product pages.
+ */
 function wcpti_quiz_enqueue() {
 	if ( ! wcpti_quiz_enabled() || ! function_exists( 'is_product' ) || ! is_product() ) {
 		return;
@@ -310,17 +336,29 @@ function wcpti_quiz_enqueue() {
 			}
 		}
 	}
-	wp_localize_script( 'wcpti-quiz', 'WCPTIQuiz', array(
-		'base'       => (float) $product->get_price(),
-		'variations' => $variations,
-		'decimals'   => wc_get_price_decimals(),
-		'symbol'     => get_woocommerce_currency_symbol(),
-	) );
+	wp_localize_script(
+		'wcpti-quiz',
+		'WCPTIQuiz',
+		array(
+			'base'       => (float) $product->get_price(),
+			'variations' => $variations,
+			'decimals'   => wc_get_price_decimals(),
+			'symbol'     => get_woocommerce_currency_symbol(),
+		) 
+	);
 }
 
 // Capture answers into the cart item (prio 30 — after the trade-in flag at 10
 // and device details at 20). Trade-in adds only.
 add_filter( 'woocommerce_add_cart_item_data', 'wcpti_quiz_capture_cart_item', 30, 3 );
+/**
+ * Capture the answered quiz into the cart item data (answers, snapshot, locked quote).
+ *
+ * @param array $cart_item_data Cart item data so far.
+ * @param int   $product_id     Product ID.
+ * @param int   $variation_id   Variation ID (0 for simple products).
+ * @return array
+ */
 function wcpti_quiz_capture_cart_item( $cart_item_data, $product_id, $variation_id ) {
 	if ( ! wcpti_quiz_enabled() || ! wcpti_quiz_applies_to_product( $product_id ) ) {
 		return $cart_item_data;
@@ -329,7 +367,7 @@ function wcpti_quiz_capture_cart_item( $cart_item_data, $product_id, $variation_
 	if ( 'dual' === wcpti_store_mode() && empty( $cart_item_data['_wcpti_is_tradein'] ) ) {
 		return $cart_item_data;
 	}
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- WooCommerce's own add-to-cart request; keys whitelisted server-side.
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- WooCommerce's own add-to-cart request; keys unslashed + whitelisted per-answer inside wcpti_quiz_sanitize_answers().
 	$answers = wcpti_quiz_sanitize_answers( isset( $_REQUEST['wcpti_quiz'] ) ? (array) $_REQUEST['wcpti_quiz'] : array() );
 	if ( ! wcpti_quiz_is_complete( $answers ) ) {
 		return $cart_item_data; // validation (below) already blocked this add.
@@ -349,8 +387,15 @@ function wcpti_quiz_capture_cart_item( $cart_item_data, $product_id, $variation_
 }
 
 // Block incomplete/tampered adds with a notice.
-add_filter( 'woocommerce_add_to_cart_validation', 'wcpti_quiz_validate_add', 11, 3 );
-function wcpti_quiz_validate_add( $passed, $product_id, $quantity ) {
+add_filter( 'woocommerce_add_to_cart_validation', 'wcpti_quiz_validate_add', 11, 2 );
+/**
+ * Block trade-in adds whose quiz is incomplete or tampered with.
+ *
+ * @param bool $passed     Validation result so far.
+ * @param int  $product_id Product ID.
+ * @return bool
+ */
+function wcpti_quiz_validate_add( $passed, $product_id ) {
 	if ( ! $passed || ! wcpti_quiz_enabled() || ! wcpti_quiz_applies_to_product( $product_id ) ) {
 		return $passed;
 	}
@@ -359,7 +404,7 @@ function wcpti_quiz_validate_add( $passed, $product_id, $quantity ) {
 	if ( 'dual' === wcpti_store_mode() && empty( $_REQUEST['wcpti_tradein'] ) ) {
 		return $passed;
 	}
-	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- WooCommerce add-to-cart request; keys unslashed + whitelisted per-answer inside wcpti_quiz_sanitize_answers().
 	$answers = wcpti_quiz_sanitize_answers( isset( $_REQUEST['wcpti_quiz'] ) ? (array) $_REQUEST['wcpti_quiz'] : array() );
 	if ( ! wcpti_quiz_is_complete( $answers ) ) {
 		wc_add_notice( __( 'Please answer the device-condition questions to get your quote.', 'gyta-buyback' ), 'error' );
@@ -373,8 +418,14 @@ function wcpti_quiz_validate_add( $passed, $product_id, $quantity ) {
 // the customer to the product page instead. Dual-mode Store API adds are
 // always BUY adds (the trade-in flag only rides the classic form), so they
 // pass through untouched.
-add_action( 'woocommerce_store_api_validate_add_to_cart', 'wcpti_quiz_validate_store_api_add', 10, 2 );
-function wcpti_quiz_validate_store_api_add( $product, $request ) {
+add_action( 'woocommerce_store_api_validate_add_to_cart', 'wcpti_quiz_validate_store_api_add', 10, 1 );
+/**
+ * Reject buyback-mode Store API adds (no quiz answers possible) with a routed error.
+ *
+ * @param WC_Product $product Product being added.
+ * @throws \Automattic\WooCommerce\StoreApi\Exceptions\RouteException When the quiz is required but unanswerable.
+ */
+function wcpti_quiz_validate_store_api_add( $product ) {
 	if ( ! wcpti_quiz_enabled() || ! $product instanceof WC_Product || ! wcpti_quiz_applies_to_product( $product->get_id() ) ) {
 		return;
 	}
@@ -390,6 +441,11 @@ function wcpti_quiz_validate_store_api_add( $product, $request ) {
 
 // The locked quote IS the cart line price.
 add_action( 'woocommerce_before_calculate_totals', 'wcpti_quiz_price_cart_items', 10, 1 );
+/**
+ * Apply the locked quiz quote as each trade-in cart line's price.
+ *
+ * @param WC_Cart $cart Cart.
+ */
 function wcpti_quiz_price_cart_items( $cart ) {
 	if ( ! wcpti_quiz_enabled() ) {
 		return;
@@ -403,6 +459,13 @@ function wcpti_quiz_price_cart_items( $cart ) {
 
 // Show the assessment on cart/checkout line items.
 add_filter( 'woocommerce_get_item_data', 'wcpti_quiz_cart_item_rows', 10, 2 );
+/**
+ * Show the condition assessment as cart/checkout line-item rows.
+ *
+ * @param array $item_data Display rows so far.
+ * @param array $cart_item Cart item.
+ * @return array
+ */
 function wcpti_quiz_cart_item_rows( $item_data, $cart_item ) {
 	if ( empty( $cart_item['_wcpti_quiz']['summary'] ) ) {
 		return $item_data;
@@ -417,8 +480,15 @@ function wcpti_quiz_cart_item_rows( $item_data, $cart_item ) {
 }
 
 // Persist to the order line: visible summary + hidden full record.
-add_action( 'woocommerce_checkout_create_order_line_item', 'wcpti_quiz_save_line_item', 20, 4 );
-function wcpti_quiz_save_line_item( $item, $cart_item_key, $values, $order ) {
+add_action( 'woocommerce_checkout_create_order_line_item', 'wcpti_quiz_save_line_item', 20, 3 );
+/**
+ * Persist the quiz record to the order line item (visible summary + hidden full record).
+ *
+ * @param WC_Order_Item_Product $item          Order line item.
+ * @param string                $cart_item_key Cart item key.
+ * @param array                 $values        Cart item values.
+ */
+function wcpti_quiz_save_line_item( $item, $cart_item_key, $values ) {
 	if ( empty( $values['_wcpti_quiz'] ) ) {
 		return;
 	}

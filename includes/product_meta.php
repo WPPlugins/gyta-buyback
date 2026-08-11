@@ -1,5 +1,6 @@
 <?php
 
+// phpcs:ignore WordPress.Files.FileName.NotHyphenatedLowercase -- established public API/file layout since 1.x — renaming breaks backwards compatibility.
 /**
  * Phase 2 — Per-product capability (Dual store mode).
  *
@@ -10,7 +11,7 @@
  * In buyback / net store modes these helpers are not consulted for button
  * rendering (the button layer no-ops), preserving legacy behavior.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.0
  */
 if ( !defined( 'ABSPATH' ) ) {
@@ -56,7 +57,11 @@ function wcpti_tradein_category_ids() {
     return $memo;
 }
 
-/** @return bool Whether trade-in-category devices are also offered for sale. */
+/**
+ * Whether trade-in-category devices are also offered for sale.
+ *
+ * @return bool
+ */
 function wcpti_tradein_devices_sellable() {
     return 'yes' === get_option( 'wcpti_settings_tradein_devices_sellable', 'no' );
 }
@@ -98,6 +103,7 @@ function wcpti_product_in_tradein_category(  $product  ) {
  * no re-tagging). An explicit per-product capability override always wins;
  * otherwise the role resolves from the trade-in categories.
  *
+ * Roles:
  *   sellable  — can be bought normally (Add to Cart / purchasable).
  *   tradeable — can be traded in (Dual "Trade in" button / Net credit selector).
  *
@@ -226,15 +232,15 @@ function wcpti_buyback_checkout_button_label() {
 }
 
 /* ───────────────────────── Product admin UI ───────────────────────── */
+add_action( 'woocommerce_product_options_general_product_data', 'wcpti_render_product_capability_field' );
 /**
  * Render the capability selector on the product "General" tab (premium only —
  * it only matters in dual mode, which is premium).
  */
-add_action( 'woocommerce_product_options_general_product_data', 'wcpti_render_product_capability_field' );
 function wcpti_render_product_capability_field() {
     // Free plan: show the same selector disabled, with a Pro upsell, so the
-    // feature is discoverable rather than silently absent. (The disabled control
-    // submits nothing, and the save handler is premium-gated separately.)
+    // feature is discoverable rather than silently absent. The disabled control
+    // submits nothing, and the save handler is premium-gated separately.
     $upgrade = ' <span class="wcpti-pro-badge">PRO</span> <a href="' . esc_url( wcpti_upgrade_url() ) . '" class="wcpti-pro-link">' . esc_html( wcpti_upgrade_cta_text() ) . '</a>';
     woocommerce_wp_select( array(
         'id'                => '_wcpti_product_capability',
@@ -274,12 +280,12 @@ function wcpti_capability_options(  $bulk = false  ) {
     );
 }
 
+add_action( 'woocommerce_admin_process_product_object', 'wcpti_save_product_capability' );
 /**
  * Persist the capability (HPOS-safe via the product object).
  *
  * @param WC_Product $product Product being saved.
  */
-add_action( 'woocommerce_admin_process_product_object', 'wcpti_save_product_capability' );
 function wcpti_save_product_capability(  $product  ) {
     // phpcs:ignore WordPress.Security.NonceVerification.Missing -- runs inside WooCommerce's product save (its own nonce).
     $val = ( isset( $_POST['_wcpti_product_capability'] ) ? sanitize_text_field( wp_unslash( $_POST['_wcpti_product_capability'] ) ) : '' );
@@ -290,11 +296,14 @@ function wcpti_save_product_capability(  $product  ) {
 }
 
 /* ─────────────── Products list: Quick Edit + Bulk Edit ─────────────── */
+add_filter( 'manage_edit-product_columns', 'wcpti_product_cap_column' );
 /**
  * Hidden column carrying each product's capability so the Quick-Edit JS can
  * pre-select the dropdown. Rendered invisibly (CSS hides .column-wcpti_cap).
+ *
+ * @param array $columns Products-list columns.
+ * @return array Columns with the hidden capability column appended.
  */
-add_filter( 'manage_edit-product_columns', 'wcpti_product_cap_column' );
 function wcpti_product_cap_column(  $columns  ) {
     return $columns;
 }
@@ -305,15 +314,23 @@ add_action(
     10,
     2
 );
+/**
+ * Print the product's capability value inside the hidden column cell.
+ *
+ * @param string $column  Current column key.
+ * @param int    $post_id Product post id.
+ */
 function wcpti_product_cap_column_value(  $column, $post_id  ) {
     if ( 'wcpti_cap' !== $column ) {
         return;
     }
-    echo '<span class="wcpti-cap-value" style="display:none;">' . esc_attr( get_post_meta( $post_id, '_wcpti_product_capability', true ) ) . '</span>';
+    echo '<span class="wcpti-cap-value" style="display:none;">' . esc_html( get_post_meta( $post_id, '_wcpti_product_capability', true ) ) . '</span>';
 }
 
-/** Quick Edit field. */
 add_action( 'woocommerce_product_quick_edit_end', 'wcpti_quick_edit_capability_field' );
+/**
+ * Render the capability selector in the products-list Quick Edit panel.
+ */
 function wcpti_quick_edit_capability_field() {
     return;
     ?>
@@ -340,8 +357,10 @@ function wcpti_quick_edit_capability_field() {
 	<?php 
 }
 
-/** Bulk Edit field. */
 add_action( 'woocommerce_product_bulk_edit_end', 'wcpti_bulk_edit_capability_field' );
+/**
+ * Render the capability selector in the products-list Bulk Edit panel.
+ */
 function wcpti_bulk_edit_capability_field() {
     return;
     ?>
@@ -368,28 +387,38 @@ function wcpti_bulk_edit_capability_field() {
 	<?php 
 }
 
-/** Save Quick Edit (WooCommerce persists $product after this action). */
 add_action( 'woocommerce_product_quick_edit_save', 'wcpti_quick_edit_capability_save' );
+/**
+ * Save the Quick Edit capability (WooCommerce persists $product after this action).
+ *
+ * @param WC_Product $product Product being quick-edited.
+ */
 function wcpti_quick_edit_capability_save(  $product  ) {
+    // phpcs:disable WordPress.Security.NonceVerification.Recommended -- inside WooCommerce's quick-edit save (its own nonce).
     if ( !wcpti_fs()->can_use_premium_code__premium_only() || !isset( $_REQUEST['_wcpti_product_capability'] ) ) {
         return;
     }
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- inside WooCommerce's quick-edit save (its own nonce).
     $val = sanitize_text_field( wp_unslash( $_REQUEST['_wcpti_product_capability'] ) );
+    // phpcs:enable WordPress.Security.NonceVerification.Recommended
     if ( !in_array( $val, array('sell', 'buyback', 'both'), true ) ) {
         $val = '';
     }
     $product->update_meta_data( '_wcpti_product_capability', $val );
 }
 
-/** Save Bulk Edit ('' = no change; 'inherit' = clear to store default). */
 add_action( 'woocommerce_product_bulk_edit_save', 'wcpti_bulk_edit_capability_save' );
+/**
+ * Save the Bulk Edit capability ('' = no change; 'inherit' = clear to store default).
+ *
+ * @param WC_Product $product Product being bulk-edited.
+ */
 function wcpti_bulk_edit_capability_save(  $product  ) {
+    // phpcs:disable WordPress.Security.NonceVerification.Recommended -- inside WooCommerce's bulk-edit save (its own nonce).
     if ( !wcpti_fs()->can_use_premium_code__premium_only() || !isset( $_REQUEST['_wcpti_product_capability_bulk'] ) ) {
         return;
     }
-    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- inside WooCommerce's bulk-edit save (its own nonce).
     $val = sanitize_text_field( wp_unslash( $_REQUEST['_wcpti_product_capability_bulk'] ) );
+    // phpcs:enable WordPress.Security.NonceVerification.Recommended
     if ( '' === $val ) {
         return;
         // No change.

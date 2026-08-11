@@ -1,9 +1,9 @@
 # NOTE: AI-assisted translation — pending native review.
 # Copyright (C) 2026 Gaucho Plugins
-# This file is distributed under the same license as the Gyta BuyBack (Premium) plugin.
+# This file is distributed under the same license as the Gyta Buyback (Premium) plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gyta BuyBack (Premium) 1.6.1\n"
+"Project-Id-Version: Gyta Buyback (Premium) 1.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gyta-buyback\n"
 "POT-Creation-Date: 2026-07-21T03:01:58+00:00\n"
 "PO-Revision-Date: 2026-06-09T21:40:41+00:00\n"
@@ -19,8 +19,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: gyta-buyback.php
-msgid "Gyta BuyBack (Premium)"
-msgstr "Gyta BuyBack (Premium)"
+msgid "Gyta Buyback (Premium)"
+msgstr "Gyta Buyback (Premium)"
 
 #. Plugin URI of the plugin
 #: gyta-buyback.php
@@ -30,7 +30,7 @@ msgstr "https://gytabuyback.com/"
 #. Description of the plugin
 #: gyta-buyback.php
 msgid ""
-"Complete Product Trade-In and BuyBack System. Upgrades WooCommerce into a "
+"Complete Product Trade-In and Buyback System. Upgrades WooCommerce into a "
 "trade-in system so you can run a buyback site purchasing phones, "
 "electronics, or anything else."
 msgstr ""
@@ -116,8 +116,8 @@ msgid "WooCommerce must be installed and activated"
 msgstr "必须安装并启用 WooCommerce"
 
 #: admin/dashboard.php:120
-msgid "to configure Gyta BuyBack settings."
-msgstr "才能配置 Gyta BuyBack 设置。"
+msgid "to configure Gyta Buyback settings."
+msgstr "才能配置 Gyta Buyback 设置。"
 
 #: admin/dashboard.php:131
 msgid "Batch Labels is a Premium Feature"
@@ -520,14 +520,14 @@ msgid ""
 "Order link: %2$s\n"
 "\n"
 "--\n"
-"Gyta BuyBack Plugin"
+"Gyta Buyback Plugin"
 msgstr ""
 "恭喜！订单 %1$d 已获确认，现在应进行付款并完成结清。\n"
 "\n"
 "订单链接：%2$s\n"
 "\n"
 "--\n"
-"Gyta BuyBack Plugin"
+"Gyta Buyback Plugin"
 
 #. translators: %d: order ID
 #: gyta-buyback.php:511
@@ -545,14 +545,14 @@ msgid ""
 "Order link: %2$s\n"
 "\n"
 "--\n"
-"Gyta BuyBack Plugin"
+"Gyta Buyback Plugin"
 msgstr ""
 "抱歉！订单 %1$d 已被拒绝，现在应退回给客户。\n"
 "\n"
 "订单链接：%2$s\n"
 "\n"
 "--\n"
-"Gyta BuyBack Plugin"
+"Gyta Buyback Plugin"
 
 #: includes/account-tab.php:53 includes/account-tab.php:57
 #: includes/account-tab.php:237
@@ -860,33 +860,33 @@ msgstr "运输地址验证错误：%s"
 
 #: includes/class-wcpti-admin-notices.php:67
 msgid ""
-"<strong>Gyta BuyBack</strong> requires WooCommerce to be installed and "
+"<strong>Gyta Buyback</strong> requires WooCommerce to be installed and "
 "activated."
-msgstr "<strong>Gyta BuyBack</strong> 需要安装并启用 WooCommerce。"
+msgstr "<strong>Gyta Buyback</strong> 需要安装并启用 WooCommerce。"
 
 #. translators: 1: required WooCommerce version, 2: current WooCommerce version
 #: includes/class-wcpti-admin-notices.php:80
 #, php-format
 msgid ""
-"<strong>Gyta BuyBack</strong> requires WooCommerce %1$s or later. You are "
+"<strong>Gyta Buyback</strong> requires WooCommerce %1$s or later. You are "
 "running %2$s."
 msgstr ""
-"<strong>Gyta BuyBack</strong> 需要 WooCommerce %1$s 或更高版本。您当前运行的"
+"<strong>Gyta Buyback</strong> 需要 WooCommerce %1$s 或更高版本。您当前运行的"
 "是 %2$s。"
 
 #. translators: 1: number of days remaining, 2: settings page URL
 #: includes/class-wcpti-admin-notices.php:120
 #, php-format
 msgid ""
-"<strong>Gyta BuyBack</strong> — EasyPost webhooks now need a signing secret. "
+"<strong>Gyta Buyback</strong> — EasyPost webhooks now need a signing secret. "
 "Tracking updates keep working for %1$d more day. <a href=\"%2$s\">Copy your "
 "secret</a> into your EasyPost webhook settings."
 msgid_plural ""
-"<strong>Gyta BuyBack</strong> — EasyPost webhooks now need a signing secret. "
+"<strong>Gyta Buyback</strong> — EasyPost webhooks now need a signing secret. "
 "Tracking updates keep working for %1$d more days. <a href=\"%2$s\">Copy your "
 "secret</a> into your EasyPost webhook settings."
 msgstr[0] ""
-"<strong>Gyta BuyBack</strong> — EasyPost Webhook 现在需要签名密钥。物流跟踪更"
+"<strong>Gyta Buyback</strong> — EasyPost Webhook 现在需要签名密钥。物流跟踪更"
 "新还能正常工作 %1$d 天。请<a href=\"%2$s\">复制您的密钥</a>并填入 EasyPost "
 "的 Webhook 设置。"
 
@@ -898,31 +898,31 @@ msgstr "订单总额"
 #: includes/class-wcpti-admin-notices.php:150
 #, php-format
 msgid ""
-"<strong>Gyta BuyBack</strong> — shipping insurance now works (it never "
+"<strong>Gyta Buyback</strong> — shipping insurance now works (it never "
 "applied before this update). New labels are insured for %1$s and EasyPost "
 "bills the premium. <a href=\"%2$s\">Change or switch it off</a>."
-msgstr "<strong>Gyta BuyBack</strong> — 运输保险现已生效（本次更新前从未生效）。新面单将按 %1$s 投保，EasyPost 会收取保费。<a href=\"%2$s\">修改或关闭</a>。"
+msgstr "<strong>Gyta Buyback</strong> — 运输保险现已生效（本次更新前从未生效）。新面单将按 %1$s 投保，EasyPost 会收取保费。<a href=\"%2$s\">修改或关闭</a>。"
 
-#. translators: %s: Gyta BuyBack settings page URL
+#. translators: %s: Gyta Buyback settings page URL
 #: includes/class-wcpti-admin-notices.php:165
 #, php-format
 msgid ""
-"<strong>Gyta BuyBack</strong> — No EasyPost API key configured. <a "
+"<strong>Gyta Buyback</strong> — No EasyPost API key configured. <a "
 "href=\"%s\">Add your API key</a> to enable shipping labels."
 msgstr ""
-"<strong>Gyta BuyBack</strong> — 尚未配置 EasyPost API 密钥。<a href=\"%s\">添"
+"<strong>Gyta Buyback</strong> — 尚未配置 EasyPost API 密钥。<a href=\"%s\">添"
 "加您的 API 密钥</a>以启用运输面单。"
 
 #. translators: 1: Gyta dashboard URL (sample-product button), 2: new-product URL
 #: includes/class-wcpti-admin-notices.php:186
 #, php-format
 msgid ""
-"<strong>Gyta BuyBack</strong> — No buyback products yet, so there is nothing "
+"<strong>Gyta Buyback</strong> — No buyback products yet, so there is nothing "
 "customers can trade in. <a href=\"%1$s\">Create a sample product in one "
 "click</a> or <a href=\"%2$s\">add your own</a> — the product price is what "
 "you pay the customer."
 msgstr ""
-"<strong>Gyta BuyBack</strong> — 尚无回购产品，客户没有可以以旧换新的商品。<a "
+"<strong>Gyta Buyback</strong> — 尚无回购产品，客户没有可以以旧换新的商品。<a "
 "href=\"%1$s\">一键创建示例产品</a>或<a href=\"%2$s\">添加您自己的产品</a> — "
 "产品价格即您支付给客户的金额。"
 
@@ -930,11 +930,11 @@ msgstr ""
 #: includes/class-wcpti-admin-notices.php:198
 #, php-format
 msgid ""
-"<strong>Gyta BuyBack</strong> — No payout method is enabled, so customers "
+"<strong>Gyta Buyback</strong> — No payout method is enabled, so customers "
 "can't choose how to get paid. <a href=\"%s\">Enable Check or PayPal</a> to "
 "start accepting trade-ins."
 msgstr ""
-"<strong>Gyta BuyBack</strong> — 未启用任何付款方式，客户无法选择收款方式。<a "
+"<strong>Gyta Buyback</strong> — 未启用任何付款方式，客户无法选择收款方式。<a "
 "href=\"%s\">启用支票或 PayPal</a> 即可开始接受以旧换新。"
 
 #. translators: 1: upgrade/trial URL, 2: upgrade/trial CTA text
@@ -1731,8 +1731,8 @@ msgid "Kit reminder email sent (device not shipped yet)."
 msgstr "已发送寄件套装提醒邮件（设备尚未寄出）。"
 
 #: includes/comms/comms.php:511 includes/comms/comms.php:541
-msgid "Gyta BuyBack — saved trade-in quote"
-msgstr "Gyta BuyBack — 已保存的以旧换新报价"
+msgid "Gyta Buyback — saved trade-in quote"
+msgstr "Gyta Buyback — 已保存的以旧换新报价"
 
 #: includes/comms/comms.php:527
 msgid "Saved trade-in quote"
@@ -2794,36 +2794,36 @@ msgid ""
 "public privacy page."
 msgstr "此信息供内部使用，不一定需要出现在您的公开隐私页面上。"
 
-#. translators: %s: Gyta BuyBack privacy policy URL
+#. translators: %s: Gyta Buyback privacy policy URL
 #: includes/privacy.php:42
 #, php-format
 msgid ""
-"Gyta BuyBack documentation and version history is stored on an external "
+"Gyta Buyback documentation and version history is stored on an external "
 "website. Their privacy policy is <a href=\"%s\" target=\"_blank\">here</a>."
 msgstr ""
-"Gyta BuyBack 的文档与版本历史存放在外部网站上。其隐私政策请见<a href=\"%s\" "
+"Gyta Buyback 的文档与版本历史存放在外部网站上。其隐私政策请见<a href=\"%s\" "
 "target=\"_blank\">此处</a>。"
 
 #. translators: %s: Freemius privacy policy URL
 #: includes/privacy.php:47
 #, php-format
 msgid ""
-"Gyta BuyBack uses Freemius to track basic plugin usage statistics and to "
+"Gyta Buyback uses Freemius to track basic plugin usage statistics and to "
 "handle premium plugin accounts and account management. Their privacy policy "
 "is <a href=\"%s\" target=\"_blank\">here</a>."
 msgstr ""
-"Gyta BuyBack 使用 Freemius 统计插件的基本使用情况，并处理高级版账户及账户管"
+"Gyta Buyback 使用 Freemius 统计插件的基本使用情况，并处理高级版账户及账户管"
 "理。其隐私政策请见<a href=\"%s\" target=\"_blank\">此处</a>。"
 
 #. translators: %s: EasyPost privacy policy URL
 #: includes/privacy.php:52
 #, php-format
 msgid ""
-"Gyta BuyBack uses EasyPost to create shipping labels and verify addresses. "
+"Gyta Buyback uses EasyPost to create shipping labels and verify addresses. "
 "Your account with their system is subject to their privacy policy. Their "
 "privacy policy is <a href=\"%s\" target=\"_blank\">here</a>."
 msgstr ""
-"Gyta BuyBack 使用 EasyPost 创建运输面单并验证地址。您在其系统中的账户受其隐私"
+"Gyta Buyback 使用 EasyPost 创建运输面单并验证地址。您在其系统中的账户受其隐私"
 "政策约束，详见<a href=\"%s\" target=\"_blank\">此处</a>。"
 
 #: includes/product_meta.php:188 includes/product_meta.php:202
@@ -2966,14 +2966,14 @@ msgid ""
 "Order link: %2$s\n"
 "\n"
 "--\n"
-"Gyta BuyBack Plugin"
+"Gyta Buyback Plugin"
 msgstr ""
 "客户尝试确认订单 %1$d，但报价锁定期已失效。请发送新报价以重新锁定价格。\n"
 "\n"
 "订单链接：%2$s\n"
 "\n"
 "--\n"
-"Gyta BuyBack 插件"
+"Gyta Buyback 插件"
 
 #. translators: %d: number of completed orders
 #: includes/reports.php:254
@@ -3240,8 +3240,8 @@ msgid "Track the return here: %s"
 msgstr "在此查询退回物流：%s"
 
 #: includes/settings.php:132
-msgid "Gyta BuyBack Settings"
-msgstr "Gyta BuyBack 设置"
+msgid "Gyta Buyback Settings"
+msgstr "Gyta Buyback 设置"
 
 #: includes/settings.php:134
 msgid "Please carefully utilize all of the settings below"
@@ -4530,3 +4530,8 @@ msgstr "已应用以旧换新："
 #: assets/js/net-tradein-block.js:107
 msgid "Have a device to trade in?"
 msgstr "有要以旧换新的设备吗？"
+
+#: templates/emails/customer-completed-order.php:53
+#: templates/emails/customer-on-hold-order.php:69
+msgid "Here’s a reminder of what you’ve ordered:"
+msgstr ""

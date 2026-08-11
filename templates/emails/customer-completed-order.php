@@ -33,14 +33,14 @@ do_action( 'woocommerce_email_header', $email_heading, $email ); ?>
 <?php
 if ( ! empty( $order->get_billing_first_name() ) ) {
 	/* translators: %s: Customer first name */
-	printf( esc_html__( 'Hi %s,', 'woocommerce' ), esc_html( $order->get_billing_first_name() ) );
+	printf( esc_html__( 'Hi %s,', 'gyta-buyback' ), esc_html( $order->get_billing_first_name() ) );
 } else {
-	printf( esc_html__( 'Hi,', 'woocommerce' ) );
+	printf( esc_html__( 'Hi,', 'gyta-buyback' ) );
 }
 ?>
 </p>
 <?php
-// Gyta BuyBack: a trade-in "completed" means WE paid the CUSTOMER, so the core
+// Gyta Buyback: a trade-in "completed" means WE paid the CUSTOMER, so the core
 // sentence would be misleading. Merchant-configurable via
 // Gyta Buyback -> Email -> Order Completed.
 $wcpti_completed_text = get_option( 'wcpti_settings_order_complete_email_content' );
@@ -50,12 +50,11 @@ if ( '' === $wcpti_completed_text ) {
 ?>
 <p><?php echo esc_html( $wcpti_completed_text ); ?></p>
 <?php if ( $email_improvements_enabled ) : ?>
-	<p><?php esc_html_e( 'Here’s a reminder of what you’ve ordered:', 'woocommerce' ); ?></p>
+	<p><?php esc_html_e( 'Here’s a reminder of what you’ve ordered:', 'gyta-buyback' ); ?></p>
 <?php endif; ?>
 <?php echo $email_improvements_enabled ? '</div>' : ''; ?>
 
 <?php
-
 /*
  * @hooked WC_Emails::order_details() Shows the order details table.
  * @hooked WC_Structured_Data::generate_order_data() Generates structured data.

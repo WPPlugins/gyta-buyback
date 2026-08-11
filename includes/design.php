@@ -11,7 +11,7 @@
  *
  * Free feature — no gating.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 
@@ -19,19 +19,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** @return string Active customer-facing style template: classic|card|minimal. */
+/**
+ * Read the active customer-facing style template.
+ *
+ * @return string Active customer-facing style template: classic|card|minimal.
+ */
 function wcpti_customer_style() {
 	$s = get_option( 'wcpti_settings_customer_style', 'classic' );
 	return in_array( $s, array( 'classic', 'card', 'minimal' ), true ) ? $s : 'classic';
 }
 
-/** @return string Accent color (hex) for customer-facing UI. */
+/**
+ * Read the configured accent color for customer-facing UI.
+ *
+ * @return string Accent color (hex) for customer-facing UI.
+ */
 function wcpti_accent_color() {
 	$c = sanitize_hex_color( (string) get_option( 'wcpti_settings_accent_color', '' ) );
 	return $c ? $c : '#1f7a4d';
 }
 
-/** @return string Class string for a customer-facing surface root element. */
+/**
+ * Build the style class for a customer-facing surface root element.
+ *
+ * @return string Class string for a customer-facing surface root element.
+ */
 function wcpti_style_class() {
 	return 'wcpti-style-' . wcpti_customer_style();
 }
@@ -43,6 +55,11 @@ function wcpti_style_class() {
  * a ~4 KB file stays correct under full-page caching.
  */
 add_action( 'wp_enqueue_scripts', 'wcpti_enqueue_frontend_style' );
+/**
+ * Enqueue the front-end stylesheet and inject the accent custom property.
+ *
+ * @return void
+ */
 function wcpti_enqueue_frontend_style() {
 	wp_enqueue_style( 'wcpti-frontend', WCPTI_PLUGIN_URL . 'assets/css/frontend.css', array(), WCPTI_VERSION );
 	wp_add_inline_style( 'wcpti-frontend', ':root{--wcpti-accent:' . wcpti_accent_color() . ';}' );
@@ -57,6 +74,12 @@ function wcpti_enqueue_frontend_style() {
  * @param array $field WooCommerce settings field definition.
  */
 add_action( 'woocommerce_admin_field_wcpti_style_picker', 'wcpti_render_style_picker' );
+/**
+ * Render the visual style-picker control on the Design settings tab.
+ *
+ * @param array $field WooCommerce settings field definition.
+ * @return void
+ */
 function wcpti_render_style_picker( $field ) {
 	$current   = wcpti_customer_style();
 	$templates = array(
@@ -99,11 +122,23 @@ function wcpti_render_style_picker( $field ) {
 
 // Whitelist the template value; sanitize the accent color on save.
 add_filter( 'woocommerce_admin_settings_sanitize_option_wcpti_settings_customer_style', 'wcpti_sanitize_customer_style' );
+/**
+ * Whitelist the saved style-template value.
+ *
+ * @param mixed $value Submitted setting value.
+ * @return string One of classic|card|minimal.
+ */
 function wcpti_sanitize_customer_style( $value ) {
 	return in_array( $value, array( 'classic', 'card', 'minimal' ), true ) ? $value : 'classic';
 }
 
 add_filter( 'woocommerce_admin_settings_sanitize_option_wcpti_settings_accent_color', 'wcpti_sanitize_accent_color' );
+/**
+ * Sanitize the saved accent color to a hex value.
+ *
+ * @param mixed $value Submitted setting value.
+ * @return string Sanitized hex color, or '' when invalid.
+ */
 function wcpti_sanitize_accent_color( $value ) {
 	$c = sanitize_hex_color( (string) $value );
 	return $c ? $c : '';

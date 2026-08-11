@@ -3,7 +3,7 @@
  * Pre-selects the "Buy / Trade-in" dropdown from the row's hidden value when the
  * Quick Edit form opens.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  */
 (function ($) {
 	'use strict';

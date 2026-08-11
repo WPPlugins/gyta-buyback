@@ -12,7 +12,7 @@
  * gateway process_payment() persists it. (Previously these inputs were never
  * submitted, so block-checkout orders had no payout destination.)
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.5.0
  */
 

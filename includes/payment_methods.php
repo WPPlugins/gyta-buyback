@@ -1,8 +1,16 @@
 <?php
 
+/**
+ * TradeIn payment (payout) gateways for Gyta Buyback.
+ *
+ * @package Gyta_Buyback
+ */
+// phpcs:disable WordPress.Files.FileName -- established public API/file layout since 1.x — renaming breaks backwards compatibility.
+// phpcs:disable Generic.Files.OneObjectStructurePerFile.MultipleFound -- all gateway classes have shipped in this one file since 1.x — splitting breaks backwards compatibility.
+// phpcs:disable PEAR.NamingConventions.ValidClassName.Invalid -- WCPTI_generic_gateway and WCPTI_ACH_no_input are established public class names since 1.x — renaming breaks backwards compatibility.
 if ( !defined( 'ABSPATH' ) ) {
     exit;
-    // Exit if accessed directly
+    // Exit if accessed directly.
 }
 /**
  * Translation string registry — NEVER executed.
@@ -57,8 +65,14 @@ function wcpti_register_gateway_i18n_strings() {
  * Refactored in v2.0.0: Shared logic lives in WCPTI_generic_gateway.
  * Each concrete gateway only declares its unique configuration via properties.
  * All meta keys, gateway IDs, and HTML field names are preserved for backward compatibility.
- **/
+ */
 add_action( 'plugins_loaded', 'wcpti_init_gateway_class' );
+/**
+ * Declare all WCPTI gateway classes.
+ *
+ * Runs on plugins_loaded so WooCommerce's WC_Payment_Gateway base class
+ * exists before the gateway classes extending it are defined.
+ */
 function wcpti_init_gateway_class() {
     /**
      * Base gateway class for all WCPTI payment methods.
@@ -71,15 +85,32 @@ function wcpti_init_gateway_class() {
      *   - $meta_key_map: maps field key => order meta key (for backward compat)
      */
     class WCPTI_generic_gateway extends WC_Payment_Gateway {
+        /**
+         * Title the user sees at checkout (admin-configurable).
+         *
+         * @var string
+         */
         public $title;
 
+        /**
+         * Description the user sees at checkout (admin-configurable).
+         *
+         * @var string
+         */
         public $description;
 
+        /**
+         * Instructions option value (admin-configurable).
+         *
+         * @var string
+         */
         public $instructions;
 
         /**
          * Configuration for checkout payment fields.
          * Each entry: ['key' => 'field-name', 'label' => 'Display Label', 'required' => true]
+         *
+         * @var array
          */
         protected $payment_fields_config = array();
 
@@ -88,20 +119,44 @@ function wcpti_init_gateway_class() {
          * Keys: as used in payment_fields_config 'key'
          * Values: order meta key to save (e.g., '_wcpti_paypal_address')
          * If empty, defaults to '_wcpti_' . str_replace('-', '_', $key)
+         *
+         * @var array
          */
         protected $meta_key_map = array();
 
-        /** Default values — overridden by subclasses */
+        /**
+         * Default checkout title — overridden by subclasses.
+         *
+         * @var string
+         */
         protected $gateway_default_title = '';
 
+        /**
+         * Default checkout description — overridden by subclasses.
+         *
+         * @var string
+         */
         protected $gateway_default_description = '';
 
+        /**
+         * Default enabled state ('yes'/'no') — overridden by subclasses.
+         *
+         * @var string
+         */
         protected $gateway_default_enabled = 'no';
 
-        /** Filter name for payment fields — overridden by subclasses */
+        /**
+         * Filter name for payment fields — overridden by subclasses.
+         *
+         * @var string
+         */
         protected $payment_fields_filter = '';
 
-        function generalSetup() {
+        /**
+         * Shared constructor tail: loads settings, sets user-configured
+         * title/description/instructions, and registers the settings-save hook.
+         */
+        public function generalSetup() {
             // Load the settings.
             $this->init_form_fields();
             $this->init_settings();
@@ -175,9 +230,12 @@ function wcpti_init_gateway_class() {
         /**
          * Shared process_payment — saves meta from $payment_fields_config,
          * then runs the standard order processing (EasyPost label, status update, cart empty).
+         *
+         * @param int $order_id The trade-in order being processed.
+         * @return array Result and redirect URL for WooCommerce.
          */
         public function process_payment( $order_id ) {
-            // Save payment-specific meta data
+            // Save payment-specific meta data.
             if ( !empty( $this->payment_fields_config ) ) {
                 $order = wc_get_order( $order_id );
                 foreach ( $this->payment_fields_config as $field_def ) {
@@ -185,16 +243,18 @@ function wcpti_init_gateway_class() {
                     $field_key = $this->id . '-' . $key;
                     $meta_key = $this->get_meta_key( $key );
                     $value = ( isset( $_POST[$field_key] ) ? sanitize_text_field( wp_unslash( $_POST[$field_key] ) ) : '' );
+                    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- runs inside WooCommerce's checkout submit (its own nonce).
                     $order->update_meta_data( $meta_key, $value );
                 }
                 $order->save();
             }
-            // Standard order processing — EasyPost label, status, cart
+            // Standard order processing — EasyPost label, status, cart.
             global $woocommerce;
             $order = wc_get_order( $order_id );
-            $orderObj = new WC_Order($order_id);
-            if ( !isLocalPickup( $orderObj ) ) {
+            $order_obj = new WC_Order($order_id);
+            if ( !isLocalPickup( $order_obj ) ) {
                 if ( get_option( 'wcpti_settings_vpfi_use_easypost' ) != 'no' ) {
+                    // phpcs:ignore Universal.Operators.StrictComparisons.LooseNotEqual -- option may be unset (false) or 'no'; mixed-type comparison, loose intentional.
                     // Buying the label inline keeps it on the thank-you page, but
                     // checkout must never hang on a third party: cap the call, and
                     // if it fails or times out hand off to Action Scheduler rather
@@ -211,14 +271,14 @@ function wcpti_init_gateway_class() {
                         // Block checkout hits this same branch via gateway
                         // delegation; the Net flow never runs these gateways.
                         WCPTI_EasyPost::createLabel( array(
-                            'orderObj'  => $orderObj,
+                            'orderObj'  => $order_obj,
                             'order_id'  => $order_id,
                             'direction' => 'outbound',
                             'role'      => 'kit',
                         ) );
                     } else {
                         WCPTI_EasyPost::createLabel( array(
-                            'orderObj' => $orderObj,
+                            'orderObj' => $order_obj,
                             'order_id' => $order_id,
                         ) );
                     }
@@ -245,6 +305,7 @@ function wcpti_init_gateway_class() {
                 }
                 $field_key = $this->id . '-' . $field_def['key'];
                 if ( !isset( $_POST[$field_key] ) || empty( sanitize_text_field( wp_unslash( $_POST[$field_key] ) ) ) ) {
+                    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- runs inside WooCommerce's checkout submit (its own nonce).
                     // phpcs:disable WordPress.WP.I18n.NonSingularStringLiteralText -- as above: a literal from $payment_fields_config.
                     /* translators: %s: the required checkout field's label */
                     wc_add_notice( sprintf( __( '%s is required', 'gyta-buyback' ), '<b>' . esc_html( __( $field_def['label'], 'gyta-buyback' ) ) . '</b>' ), 'error' );
@@ -258,6 +319,9 @@ function wcpti_init_gateway_class() {
         /**
          * Get the order meta key for a given field key.
          * Uses $meta_key_map for backward compatibility, or generates a default.
+         *
+         * @param string $field_key Field key from $payment_fields_config.
+         * @return string Order meta key to store the field value under.
          */
         protected function get_meta_key( $field_key ) {
             if ( isset( $this->meta_key_map[$field_key] ) ) {
@@ -266,6 +330,11 @@ function wcpti_init_gateway_class() {
             return '_wcpti_' . str_replace( '-', '_', $field_key );
         }
 
+        /**
+         * Render the gateway's checkout fieldset from pre-built form rows.
+         *
+         * @param array $params Array with a 'fields' key holding form-row HTML strings.
+         */
         public function outputPaymentInputFields( $params = array() ) {
             $fields = $params['fields'];
             ?>
@@ -298,27 +367,62 @@ function wcpti_init_gateway_class() {
 
     }
 
-    // ─── PayPal ──────────────────────────────────────────────
+    /**
+     * PayPal payout gateway.
+     */
     class WCPTI_PayPal extends WCPTI_generic_gateway {
+        /**
+         * Default checkout title.
+         *
+         * @var string
+         */
         protected $gateway_default_title = 'PayPal';
 
+        /**
+         * Default checkout description.
+         *
+         * @var string
+         */
         protected $gateway_default_description = 'Get Paid via PayPal after we receive your package.';
 
+        /**
+         * Enabled by default.
+         *
+         * @var string
+         */
         protected $gateway_default_enabled = 'yes';
 
+        /**
+         * Filter name for the checkout payment fields.
+         *
+         * @var string
+         */
         protected $payment_fields_filter = 'woocommerce_wcpti_paypal_form_fields';
 
+        /**
+         * Checkout field definitions.
+         *
+         * @var array
+         */
         protected $payment_fields_config = array(array(
             'key'      => 'paypal-email-address',
             'label'    => 'PayPal Email Address',
             'required' => true,
         ));
 
+        /**
+         * Field key => order meta key (backward compatible).
+         *
+         * @var array
+         */
         protected $meta_key_map = array(
             'paypal-email-address' => '_wcpti_paypal_address',
         );
 
-        function __construct() {
+        /**
+         * Configure gateway identity and run shared setup.
+         */
+        public function __construct() {
             $this->id = 'wcpti_paypal';
             $this->icon = apply_filters( 'woocommerce_paypal_icon', '' );
             $this->has_fields = true;
@@ -329,15 +433,35 @@ function wcpti_init_gateway_class() {
 
     }
 
-    // ─── Check ───────────────────────────────────────────────
+    /**
+     * Check payout gateway.
+     */
     class WCPTI_Check extends WCPTI_generic_gateway {
+        /**
+         * Default checkout title.
+         *
+         * @var string
+         */
         protected $gateway_default_title = 'Check';
 
+        /**
+         * Default checkout description.
+         *
+         * @var string
+         */
         protected $gateway_default_description = 'Receive a check payment after we receive your package.';
 
+        /**
+         * Enabled by default.
+         *
+         * @var string
+         */
         protected $gateway_default_enabled = 'yes';
 
-        function __construct() {
+        /**
+         * Configure gateway identity and run shared setup.
+         */
+        public function __construct() {
             $this->id = 'wcpti_check';
             $this->icon = apply_filters( 'woocommerce_cheque_icon', '' );
             $this->has_fields = false;
@@ -348,27 +472,62 @@ function wcpti_init_gateway_class() {
 
     }
 
-    // ─── Amazon Gift Card ────────────────────────────────────
+    /**
+     * Amazon Gift Card payout gateway.
+     */
     class WCPTI_AmazonGiftCard extends WCPTI_generic_gateway {
+        /**
+         * Default checkout title.
+         *
+         * @var string
+         */
         protected $gateway_default_title = 'Amazon Gift Card';
 
+        /**
+         * Default checkout description.
+         *
+         * @var string
+         */
         protected $gateway_default_description = 'Receive an Amazon Gift Card after we receive your package.';
 
+        /**
+         * Disabled by default.
+         *
+         * @var string
+         */
         protected $gateway_default_enabled = 'no';
 
+        /**
+         * Filter name for the checkout payment fields.
+         *
+         * @var string
+         */
         protected $payment_fields_filter = 'woocommerce_wcpti_amazon_gift_card_form_fields';
 
+        /**
+         * Checkout field definitions.
+         *
+         * @var array
+         */
         protected $payment_fields_config = array(array(
             'key'      => 'amazon-gift-card-address',
             'label'    => 'Amazon Gift Card email address',
             'required' => true,
         ));
 
+        /**
+         * Field key => order meta key (backward compatible).
+         *
+         * @var array
+         */
         protected $meta_key_map = array(
             'amazon-gift-card-address' => '_wcpti_amazon-gift-card-address',
         );
 
-        function __construct() {
+        /**
+         * Configure gateway identity and run shared setup.
+         */
+        public function __construct() {
             $this->id = 'wcpti_amazon_giftcard';
             $this->icon = apply_filters( 'woocommerce_cheque_icon', '' );
             $this->has_fields = true;
@@ -379,15 +538,35 @@ function wcpti_init_gateway_class() {
 
     }
 
-    // ─── Store Credit (coupon payout) — registered only on premium ───
+    /**
+     * Store Credit (coupon payout) gateway — registered only on premium.
+     */
     class WCPTI_StoreCredit extends WCPTI_generic_gateway {
+        /**
+         * Default checkout title.
+         *
+         * @var string
+         */
         protected $gateway_default_title = 'Store Credit';
 
+        /**
+         * Default checkout description.
+         *
+         * @var string
+         */
         protected $gateway_default_description = 'Receive store credit (a coupon code) after we receive your item.';
 
+        /**
+         * Disabled by default.
+         *
+         * @var string
+         */
         protected $gateway_default_enabled = 'no';
 
-        function __construct() {
+        /**
+         * Configure gateway identity and run shared setup.
+         */
+        public function __construct() {
             $this->id = 'wcpti_store_credit';
             $this->icon = apply_filters( 'woocommerce_cheque_icon', '' );
             $this->has_fields = false;
@@ -400,6 +579,14 @@ function wcpti_init_gateway_class() {
 
 }
 
+/**
+ * Register the WCPTI payout gateways with WooCommerce.
+ *
+ * Premium-only gateways are appended only when premium code is available.
+ *
+ * @param array $methods Registered gateway class names.
+ * @return array Gateway class names including the WCPTI payout gateways.
+ */
 function wcpti_add_gateways(  $methods  ) {
     $methods[] = 'WCPTI_Check';
     $methods[] = 'WCPTI_PayPal';
@@ -453,4 +640,4 @@ function wcpti_filter_gateways_by_mode(  $gateways  ) {
 add_filter( 'woocommerce_available_payment_gateways', 'wcpti_filter_gateways_by_mode', 100 );
 /**
  * End: TradeIn Payment Methods
- **/
+ */

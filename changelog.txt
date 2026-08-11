@@ -1,3 +1,11 @@
+= 1.6.3 =
+* Security: Updated the bundled HTTP libraries used to talk to EasyPost, clearing nine published advisories (Guzzle 7.15.3, PSR-7 2.13.0).
+* Security: The EasyPost webhook now answers an unauthenticated request with 401 before it reads the request body.
+* Fix: Upgrading from an older version no longer changes a store's country from Austria to Australia.
+* Fix: The Orders-screen "Create Shipping Labels" bulk action is now correctly limited to the Pro plan.
+* Fix: Two email templates loaded three strings from WooCommerce's text domain, so they could show untranslated.
+* Brand: Consistent "Gyta Buyback" naming throughout.
+
 = 1.6.2 =
 * Security: Inspection photos taken during a re-quote are now private to store staff — they were previously listed in the site's public media library.
 * Fix: Coupons and store credit can no longer be applied to a trade-in payout cart, so a payout can't be reduced by a coupon.

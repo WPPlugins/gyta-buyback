@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:ignore WordPress.Files.FileName.NotHyphenatedLowercase -- established public API/file layout since 1.x — renaming breaks backwards compatibility.
 /**
  * Quote expiry — "your offer is locked for N days" (Pro).
  *
@@ -11,7 +11,7 @@
  * Free-build visibility: runtime-gated only (wcpti_quote_expiry_days() is 0
  * on the free plan, so every hook no-ops) — no __premium_only markers.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.1
  */
 
@@ -19,7 +19,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** @return int Lock window in days; 0 = feature off (free plan or unset). */
+/**
+ * The configured quote-lock window.
+ *
+ * @return int Lock window in days; 0 = feature off (free plan or unset).
+ */
 function wcpti_quote_expiry_days() {
 	if ( ! function_exists( 'wcpti_fs' ) || ! wcpti_fs()->can_use_premium_code__premium_only() ) {
 		return 0;
@@ -29,6 +33,8 @@ function wcpti_quote_expiry_days() {
 }
 
 /**
+ * Read the order's lock deadline.
+ *
  * @param WC_Order $order Order.
  * @return int Unix timestamp the quote is locked until, 0 when unstamped.
  */
@@ -37,6 +43,8 @@ function wcpti_quote_locked_until( $order ) {
 }
 
 /**
+ * Has the order's quote lock lapsed?
+ *
  * @param WC_Order $order Order.
  * @return bool True when a lock exists and has lapsed.
  */
@@ -105,6 +113,12 @@ function wcpti_quote_expiry_customer_line( $order ) {
 // Thank-you / View-Order line (prio 9: above the label/approval UI at 10).
 add_action( 'woocommerce_thankyou', 'wcpti_quote_expiry_thankyou', 9, 1 );
 add_action( 'woocommerce_view_order', 'wcpti_quote_expiry_thankyou', 9, 1 );
+
+/**
+ * Print the customer-facing lock/expiry line on the thank-you and view-order pages.
+ *
+ * @param int $order_id Order id the page is rendering.
+ */
 function wcpti_quote_expiry_thankyou( $order_id ) {
 	$order = wc_get_order( $order_id );
 	if ( ! $order ) {
@@ -119,8 +133,16 @@ function wcpti_quote_expiry_thankyou( $order_id ) {
 }
 
 // Email line (prio 21 — between shipping-info at 20 and the net block at 22).
-add_action( 'woocommerce_email_after_order_table', 'wcpti_quote_expiry_email_line', 21, 4 );
-function wcpti_quote_expiry_email_line( $order, $sent_to_admin = false, $plain_text = false, $email = null ) {
+add_action( 'woocommerce_email_after_order_table', 'wcpti_quote_expiry_email_line', 21, 3 );
+
+/**
+ * Print the lock/expiry line in customer order emails.
+ *
+ * @param WC_Order|mixed $order         Order the email is about.
+ * @param bool           $sent_to_admin Whether this email goes to the admin.
+ * @param bool           $plain_text    Whether the email renders as plain text.
+ */
+function wcpti_quote_expiry_email_line( $order, $sent_to_admin = false, $plain_text = false ) {
 	if ( $sent_to_admin || ! $order instanceof WC_Order ) {
 		return;
 	}
@@ -138,6 +160,12 @@ function wcpti_quote_expiry_email_line( $order, $sent_to_admin = false, $plain_t
 // Merchant view on the order screen (prio 12 — under the requote panel).
 // DISPLAY-ONLY markup: no <form>, no inputs (order-save hijack rule).
 add_action( 'woocommerce_admin_order_data_after_order_details', 'wcpti_quote_expiry_admin_line', 12 );
+
+/**
+ * Show the merchant the lock state on the order-edit screen.
+ *
+ * @param WC_Order $order Order being edited.
+ */
 function wcpti_quote_expiry_admin_line( $order ) {
 	if ( ! $order instanceof WC_Order ) {
 		return;
@@ -158,6 +186,14 @@ function wcpti_quote_expiry_admin_line( $order ) {
 
 // Refuse approvals on lapsed offers (seam in wcpti_customer_approval_controller).
 add_filter( 'wcpti_customer_can_approve', 'wcpti_quote_expiry_block_approval', 10, 2 );
+
+/**
+ * Block customer approval once the quote lock has lapsed, alerting the merchant once.
+ *
+ * @param bool     $can_approve Whether the approval may proceed so far.
+ * @param WC_Order $order       Order being approved.
+ * @return bool False when the quote has expired; otherwise the incoming value.
+ */
 function wcpti_quote_expiry_block_approval( $can_approve, $order ) {
 	if ( ! $can_approve || ! wcpti_quote_is_expired( $order ) ) {
 		return $can_approve;
@@ -170,12 +206,12 @@ function wcpti_quote_expiry_block_approval( $can_approve, $order ) {
 		$order->update_meta_data( '_wcpti_quote_expired_notified', time() );
 		$order->save();
 		$order->add_order_note( __( 'Customer tried to approve after the quote expired — approval blocked. Send a revised offer to unlock.', 'gyta-buyback' ) );
-		wp_mail(
+		wp_mail( // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.wp_mail_wp_mail -- one-time transactional merchant alert, meta-guarded against repeats.
 			get_option( 'admin_email' ),
 			/* translators: %d: order ID */
 			sprintf( __( 'Order %d: approval blocked — quote expired', 'gyta-buyback' ), $order->get_id() ),
 			/* translators: 1: order ID, 2: order edit URL */
-			sprintf( __( "The customer tried to approve order %1\$d but the quote lock has lapsed. Send a revised offer to re-lock the price.\n\nOrder link: %2\$s\n\n--\nGyta BuyBack Plugin", 'gyta-buyback' ), $order->get_id(), $order->get_edit_order_url() )
+			sprintf( __( "The customer tried to approve order %1\$d but the quote lock has lapsed. Send a revised offer to re-lock the price.\n\nOrder link: %2\$s\n\n--\nGyta Buyback Plugin", 'gyta-buyback' ), $order->get_id(), $order->get_edit_order_url() )
 		);
 	}
 	return false;
@@ -184,6 +220,12 @@ function wcpti_quote_expiry_block_approval( $can_approve, $order ) {
 // A revised offer re-locks the price for a fresh window (and clears the
 // expired-notified guard so a future lapse alerts again).
 add_action( 'wcpti_revised_offer_sent', 'wcpti_quote_expiry_restamp', 10, 1 );
+
+/**
+ * Re-lock the price for a fresh window after a revised offer is sent.
+ *
+ * @param WC_Order|int $order Re-quoted order (or its id).
+ */
 function wcpti_quote_expiry_restamp( $order ) {
 	if ( $order instanceof WC_Order ) {
 		$order->delete_meta_data( '_wcpti_quote_expired_notified' );

@@ -19,7 +19,7 @@
  * Follow-up (not yet built): auto-create a return shipping label on decline
  * (needs a reverse to/from mode in WCPTI_EasyPost::createLabel).
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.0
  */
 if ( !defined( 'ABSPATH' ) ) {
@@ -34,12 +34,12 @@ function wcpti_requote_available() {
     return wcpti_fs()->can_use_premium_code__premium_only() && 'yes' === get_option( 'wcpti_customer_order_approval_required' );
 }
 
+add_action( 'woocommerce_admin_order_data_after_order_details', 'wcpti_render_requote_panel' );
 /**
  * Render the re-quote panel on the order edit screen (legacy + HPOS).
  *
  * @param WC_Order $order Order being edited.
  */
-add_action( 'woocommerce_admin_order_data_after_order_details', 'wcpti_render_requote_panel' );
 function wcpti_render_requote_panel(  $order  ) {
     wcpti_render_requote_panel_locked( $order );
     return;
@@ -187,13 +187,18 @@ function wcpti_render_requote_panel_locked(  $order  ) {
     echo '</div>';
 }
 
-/**
- * Handle the revised-offer submission.
- */
 add_action( 'admin_post_wcpti_send_revised_offer', 'wcpti_handle_send_revised_offer' );
+/**
+ * Handle the revised-offer submission posted from the order-edit panel.
+ *
+ * Verifies capability + nonce, updates the order total to the revised amount,
+ * archives/attaches inspection photos, and moves the order to the
+ * awaiting-customer-approval status.
+ */
 function wcpti_handle_send_revised_offer() {
     $order_id = ( isset( $_POST['order_id'] ) ? absint( $_POST['order_id'] ) : 0 );
     if ( !current_user_can( 'edit_shop_orders' ) && !current_user_can( 'manage_woocommerce' ) ) {
+        // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce capabilities.
         wp_die( esc_html__( 'You are not allowed to do this.', 'gyta-buyback' ) );
     }
     check_admin_referer( 'wcpti_send_revised_offer_' . $order_id, 'wcpti_requote_nonce' );
@@ -204,6 +209,7 @@ function wcpti_handle_send_revised_offer() {
         exit;
     }
     $amount = ( isset( $_POST['wcpti_revised_amount'] ) ? wc_format_decimal( wp_unslash( $_POST['wcpti_revised_amount'] ) ) : '' );
+    // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- wc_format_decimal() sanitizes to a plain decimal string, then validated below.
     $reason = ( isset( $_POST['wcpti_revised_reason'] ) ? sanitize_textarea_field( wp_unslash( $_POST['wcpti_revised_reason'] ) ) : '' );
     if ( '' === $amount || !is_numeric( $amount ) || (float) $amount < 0 ) {
         $order->add_order_note( __( 'Revised offer not sent: invalid amount.', 'gyta-buyback' ) );
@@ -300,7 +306,7 @@ function wcpti_handle_send_revised_offer() {
  */
 function wcpti_requote_handle_photo_uploads(  $order  ) {
     // phpcs:disable WordPress.Security.NonceVerification.Missing -- caller already ran check_admin_referer().
-    if ( empty( $_FILES['wcpti_photos'] ) || !is_array( $_FILES['wcpti_photos']['name'] ) ) {
+    if ( empty( $_FILES['wcpti_photos'] ) || !isset( $_FILES['wcpti_photos']['name'] ) || !is_array( $_FILES['wcpti_photos']['name'] ) ) {
         return array();
     }
     require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -355,12 +361,14 @@ function wcpti_requote_handle_photo_uploads(  $order  ) {
 }
 
 /* ───────────────── Customer-facing photo gallery ───────────────── */
+add_action( 'woocommerce_thankyou', 'wcpti_requote_photo_gallery', 9 );
+add_action( 'woocommerce_view_order', 'wcpti_requote_photo_gallery', 9 );
 /**
  * Inspection-photo gallery on the approval page (thank-you / view-order),
  * shown while the revised offer awaits the customer's decision.
+ *
+ * @param int $order_id Order id the page is rendering.
  */
-add_action( 'woocommerce_thankyou', 'wcpti_requote_photo_gallery', 9 );
-add_action( 'woocommerce_view_order', 'wcpti_requote_photo_gallery', 9 );
 function wcpti_requote_photo_gallery(  $order_id  ) {
     $order = wc_get_order( $order_id );
     if ( !$order || !wcpti_fs()->can_use_premium_code__premium_only() ) {
@@ -394,22 +402,21 @@ function wcpti_requote_photo_gallery(  $order_id  ) {
     echo '</div></div>';
 }
 
-/**
- * Same gallery in the revised-offer email — prio 23 (between net 22 / VAT 24),
- * guarded to the awaiting-approval window.
- */
 add_action(
     'woocommerce_email_after_order_table',
     'wcpti_requote_photos_email',
     23,
-    4
+    3
 );
-function wcpti_requote_photos_email(
-    $order,
-    $sent_to_admin,
-    $plain_text,
-    $email = null
-) {
+/**
+ * Same gallery in the revised-offer email — prio 23 (between net 22 / VAT 24),
+ * guarded to the awaiting-approval window.
+ *
+ * @param WC_Order|mixed $order         Order the email is about.
+ * @param bool           $sent_to_admin Whether this email goes to the admin.
+ * @param bool           $plain_text    Whether the email renders as plain text.
+ */
+function wcpti_requote_photos_email(  $order, $sent_to_admin, $plain_text  ) {
     if ( $sent_to_admin || !$order instanceof WC_Order ) {
         return;
     }
@@ -441,31 +448,39 @@ function wcpti_requote_photos_email(
     echo '</p>';
 }
 
-/* ─────────────── Inspection-photo privacy ───────────────
- * media_handle_sideload() files land in the Media Library as ordinary
- * unattached attachments (post_parent 0, post_status inherit). WordPress's
- * /wp/v2/media endpoint is readable by ANY anonymous visitor, so without this
- * every inspection photo the store has ever taken is enumerable as a complete,
- * chronological index — and those frames routinely show IMEI/serial stickers,
- * lock screens and the customer's device.
+/*
+─────────────── Inspection-photo privacy ───────────────
+* media_handle_sideload() files land in the Media Library as ordinary
+* unattached attachments (post_parent 0, post_status inherit). WordPress's
+* /wp/v2/media endpoint is readable by ANY anonymous visitor, so without this
+* every inspection photo the store has ever taken is enumerable as a complete,
+* chronological index — and those frames routinely show IMEI/serial stickers,
+* lock screens and the customer's device.
+*
+* Photos are tagged with _wcpti_inspection_photo on upload; here they are
+* hidden from REST enumeration and the media grid for anyone who cannot manage
+* orders. Direct URLs still resolve, which is what lets the customer see the
+* evidence for their revised offer in email and on the order page — the hole
+* this closes is DISCOVERY, not the individual signed-ish link.
+*/
+/**
+ * Whether the current user may browse inspection photos in REST / the media grid.
  *
- * Photos are tagged with _wcpti_inspection_photo on upload; here they are
- * hidden from REST enumeration and the media grid for anyone who cannot manage
- * orders. Direct URLs still resolve, which is what lets the customer see the
- * evidence for their revised offer in email and on the order page — the hole
- * this closes is DISCOVERY, not the individual signed-ish link.
+ * @return bool
  */
 function wcpti_user_can_see_inspection_photos() {
     return current_user_can( 'edit_shop_orders' ) || current_user_can( 'manage_woocommerce' ) || current_user_can( 'manage_options' );
+    // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce capabilities.
 }
 
-add_filter(
-    'rest_attachment_query',
-    'wcpti_hide_inspection_photos_from_rest',
-    10,
-    2
-);
-function wcpti_hide_inspection_photos_from_rest(  $args, $request  ) {
+add_filter( 'rest_attachment_query', 'wcpti_hide_inspection_photos_from_rest' );
+/**
+ * Hide inspection photos from anonymous /wp/v2/media enumeration.
+ *
+ * @param array $args WP_Query args for the REST attachment query.
+ * @return array Filtered query args.
+ */
+function wcpti_hide_inspection_photos_from_rest(  $args  ) {
     if ( wcpti_user_can_see_inspection_photos() ) {
         return $args;
     }
@@ -480,9 +495,14 @@ function wcpti_hide_inspection_photos_from_rest(  $args, $request  ) {
     return $args;
 }
 
-// Same treatment for the wp-admin media grid, so a subscriber-level user with
-// upload_files cannot browse them either.
 add_filter( 'ajax_query_attachments_args', 'wcpti_hide_inspection_photos_from_grid' );
+/**
+ * Same treatment for the wp-admin media grid, so a subscriber-level user with
+ * upload_files cannot browse inspection photos either.
+ *
+ * @param array $args Query args for the media-grid AJAX attachment query.
+ * @return array Filtered query args.
+ */
 function wcpti_hide_inspection_photos_from_grid(  $args  ) {
     if ( wcpti_user_can_see_inspection_photos() ) {
         return $args;

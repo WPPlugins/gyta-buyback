@@ -1,4 +1,4 @@
-=== Gyta BuyBack | WooCommerce Product Trade-In and Buy Back System ===
+=== Gyta Buyback | WooCommerce Product Trade-In and Buy Back System ===
 Contributors: gauchoplugins, brandonfire, freemius
 Author URI: https://gauchoplugins.com/
 Plugin URI: https://gytabuyback.com/
@@ -8,7 +8,7 @@ Requires at least: 5.9
 Tested up to: 7.0
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,7 @@ WooCommerce trade-in and buyback with reversed payments, prepaid EasyPost shippi
 
 == Description ==
 
-**Gyta BuyBack** turns your WooCommerce store into a professional trade-in and buyback operation. Instead of selling products *to* customers, you purchase products *from* them — with automated payments, prepaid shipping labels, and a fully streamlined workflow built right into the WordPress admin.
+**Gyta Buyback** turns your WooCommerce store into a professional trade-in and buyback operation. Instead of selling products *to* customers, you purchase products *from* them — with automated payments, prepaid shipping labels, and a fully streamlined workflow built right into the WordPress admin.
 
 📖 **[Full Documentation](https://gytabuyback.com/docs)** | 🌐 **[Official Website](https://gytabuyback.com/)** | 🛒 **[Upgrade to Premium](https://gytabuyback.com/)**
 
@@ -24,7 +24,7 @@ WooCommerce trade-in and buyback with reversed payments, prepaid EasyPost shippi
 
 = 🔄 How It Works =
 
-WooCommerce is built for traditional ecommerce — the customer pays you. **Gyta BuyBack flips the script.** It adds reversed payment gateways so *you* pay the customer, automatically generates prepaid return shipping labels, and gives you every tool you need to run a professional buyback or trade-in business.
+WooCommerce is built for traditional ecommerce — the customer pays you. **Gyta Buyback flips the script.** It adds reversed payment gateways so *you* pay the customer, automatically generates prepaid return shipping labels, and gives you every tool you need to run a professional buyback or trade-in business.
 
 1. **Customer submits a trade-in** — They add their item to your WooCommerce cart and check out as normal.
 2. **You generate a shipping label** — A prepaid EasyPost label is created automatically (or in batch) and emailed to the customer.
@@ -35,7 +35,7 @@ WooCommerce is built for traditional ecommerce — the customer pays you. **Gyta
 
 = 🏢 Who Is This For? =
 
-Gyta BuyBack is purpose-built for businesses that buy products from consumers:
+Gyta Buyback is purpose-built for businesses that buy products from consumers:
 
 * **Used Phone & Electronics Buyers** — Run a phone or electronics trade-in program directly from your WordPress site.
 * **Recommerce & Refurbishment Companies** — Streamline the intake of used goods for refurbishment and resale.
@@ -60,7 +60,7 @@ Gyta BuyBack is purpose-built for businesses that buy products from consumers:
 * **WP-CLI Commands** — Manage labels, verify addresses, and debug orders from the command line for advanced users and automation.
 * **WooCommerce HPOS Compatible** — Fully compatible with WooCommerce High-Performance Order Storage (Custom Order Tables).
 * **Cart & Checkout Block Support** — Works with the modern WooCommerce block-based cart and checkout.
-* **Admin Dashboard** — A dedicated Gyta BuyBack menu in wp-admin with quick links, settings, and order tools.
+* **Admin Dashboard** — A dedicated Gyta Buyback menu in wp-admin with quick links, settings, and order tools.
 * **Privacy & GDPR Ready** — Built-in privacy policy content suggestions for your site's privacy page.
 * **Multisite Compatible** — Works on WordPress multisite installations with network or local activation.
 * **Design Templates** — Pick a look for everything your customers see (Classic, Card, or Minimal) and set an accent colour to match your brand.
@@ -116,7 +116,7 @@ A precious metals dealer lists buyback categories. Sellers check out, receive a 
 
 = 🔌 EasyPost Integration =
 
-Gyta BuyBack uses the [EasyPost](https://www.easypost.com/) shipping API to power its label generation. With EasyPost you get access to discounted rates from all major carriers:
+Gyta Buyback uses the [EasyPost](https://www.easypost.com/) shipping API to power its label generation. With EasyPost you get access to discounted rates from all major carriers:
 
 * **USPS** — First Class, Priority, Priority Express
 * **UPS** — Ground, 2nd Day Air, Next Day Air
@@ -130,7 +130,7 @@ Labels are generated right from the WooCommerce order screen, attached to the or
 
 = 🧑‍💻 WP-CLI Support =
 
-For developers and power users, Gyta BuyBack includes a full set of WP-CLI commands:
+For developers and power users, Gyta Buyback includes a full set of WP-CLI commands:
 
 `wp gyta diagnose` — Run plugin diagnostics
 `wp gyta status` — Show EasyPost connection status
@@ -187,20 +187,20 @@ Creating labels for many orders at once is done from the **Batch Labels** admin 
 
 1. Log in to your WordPress admin dashboard.
 2. Navigate to **Plugins → Add New**.
-3. Search for **"Gyta BuyBack"**.
+3. Search for **"Gyta Buyback"**.
 4. Click **Install Now**, then **Activate**.
-5. Go to **WooCommerce → Settings → Gyta BuyBack** to configure the plugin.
+5. Go to **WooCommerce → Settings → Gyta Buyback** to configure the plugin.
 
 = Manual Installation =
 
 1. Download the plugin zip file from [WordPress.org](https://wordpress.org/plugins/gyta-buyback/) or [gytabuyback.com](https://gytabuyback.com/).
 2. In your WordPress admin, go to **Plugins → Add New → Upload Plugin**.
 3. Upload the zip file and click **Install Now**.
-4. Activate the plugin and navigate to **WooCommerce → Settings → Gyta BuyBack**.
+4. Activate the plugin and navigate to **WooCommerce → Settings → Gyta Buyback**.
 
 = Quick Start =
 
-1. **Configure your business address** under the Gyta BuyBack settings tab.
+1. **Configure your business address** under the Gyta Buyback settings tab.
 2. **Add your EasyPost API key** to enable automatic shipping label generation.
 3. **Enable the reversed payment gateways** you'd like to offer (Check, PayPal, Zelle, etc.) under **WooCommerce → Settings → Payments**.
 4. **Create your buyback products** as normal WooCommerce products with the prices you're willing to pay.
@@ -212,11 +212,11 @@ Creating labels for many orders at once is done from the **Batch Labels** admin 
 
 = Does this plugin require WooCommerce? =
 
-Yes. Gyta BuyBack extends WooCommerce and requires it to be installed and activated. It is compatible with WooCommerce 7.0 and later.
+Yes. Gyta Buyback extends WooCommerce and requires it to be installed and activated. It is compatible with WooCommerce 7.0 and later.
 
 = How do the reversed payment methods work? =
 
-Instead of collecting money from the customer, Gyta BuyBack's payment gateways record that *you* owe the *customer*. The order is placed and you fulfill payment to the customer offline through the selected method (Check, PayPal, Zelle, Venmo, etc.).
+Instead of collecting money from the customer, Gyta Buyback's payment gateways record that *you* owe the *customer*. The order is placed and you fulfill payment to the customer offline through the selected method (Check, PayPal, Zelle, Venmo, etc.).
 
 = Do I need an EasyPost account? =
 
@@ -224,11 +224,11 @@ An EasyPost account is recommended but not required. Without it, you can still u
 
 = What shipping carriers are supported? =
 
-Through EasyPost, you can generate labels for USPS, UPS, FedEx, and many other carriers. Gyta BuyBack automatically selects the cheapest rate or lets you choose.
+Through EasyPost, you can generate labels for USPS, UPS, FedEx, and many other carriers. Gyta Buyback automatically selects the cheapest rate or lets you choose.
 
 = Is this compatible with WooCommerce HPOS (High-Performance Order Storage)? =
 
-Yes. Gyta BuyBack fully supports WooCommerce HPOS / Custom Order Tables and the block-based cart and checkout.
+Yes. Gyta Buyback fully supports WooCommerce HPOS / Custom Order Tables and the block-based cart and checkout.
 
 = Can I use this on a WordPress multisite? =
 
@@ -285,6 +285,14 @@ Used only if you enable automatic payouts via Wise and enter your own Wise API t
 * [Wise Privacy Policy](https://wise.com/gb/legal/privacy-policy)
 
 == Changelog ==
+
+= 1.6.3 =
+* Security: Updated the bundled HTTP libraries used to talk to EasyPost, clearing nine published advisories (Guzzle 7.15.3, PSR-7 2.13.0).
+* Security: The EasyPost webhook now answers an unauthenticated request with 401 before it reads the request body.
+* Fix: Upgrading from an older version no longer changes a store's country from Austria to Australia.
+* Fix: The Orders-screen "Create Shipping Labels" bulk action is now correctly limited to the Pro plan.
+* Fix: Two email templates loaded three strings from WooCommerce's text domain, so they could show untranslated.
+* Brand: Consistent "Gyta Buyback" naming throughout.
 
 = 1.6.2 =
 * Security: Inspection photos taken during a re-quote are now private to store staff — they were previously listed in the site's public media library.

@@ -5,7 +5,7 @@
  * on checkout it triggers WooCommerce's update_checkout (no reload); on the cart
  * it reloads so the totals + applied state re-render.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  */
 (function ($) {
 	'use strict';

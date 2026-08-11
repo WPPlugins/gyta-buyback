@@ -12,7 +12,7 @@
  * re-checking server-side (wcpti_product_allows_tradein) that the product is
  * actually trade-in-eligible — a tampered flag can't turn a sale into a payout.
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @since   1.6.0
  */
 
@@ -20,17 +20,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+add_filter( 'woocommerce_add_cart_item_data', 'wcpti_flag_tradein_cart_item', 10, 2 );
+
 /**
  * Flag a cart item as a trade-in when added via a trade-in affordance.
  *
  * @param array $cart_item_data Cart item data.
  * @param int   $product_id     Product ID.
- * @param int   $variation_id   Variation ID.
  * @return array
  */
-add_filter( 'woocommerce_add_cart_item_data', 'wcpti_flag_tradein_cart_item', 10, 3 );
-
-function wcpti_flag_tradein_cart_item( $cart_item_data, $product_id, $variation_id ) {
+function wcpti_flag_tradein_cart_item( $cart_item_data, $product_id ) {
 	if ( 'dual' !== wcpti_store_mode() ) {
 		return $cart_item_data; // buyback handled by the predicate; net is future.
 	}
@@ -41,6 +40,8 @@ function wcpti_flag_tradein_cart_item( $cart_item_data, $product_id, $variation_
 	}
 	return $cart_item_data;
 }
+
+add_filter( 'woocommerce_add_to_cart_validation', 'wcpti_dual_block_tradein_only_purchase', 9, 2 );
 
 /**
  * Dual mode: a trade-in-only product must not be purchasable as a normal sale.
@@ -54,12 +55,9 @@ function wcpti_flag_tradein_cart_item( $cart_item_data, $product_id, $variation_
  *
  * @param bool $passed     Whether validation passed so far.
  * @param int  $product_id Product being added.
- * @param int  $quantity   Quantity.
  * @return bool
  */
-add_filter( 'woocommerce_add_to_cart_validation', 'wcpti_dual_block_tradein_only_purchase', 9, 3 );
-
-function wcpti_dual_block_tradein_only_purchase( $passed, $product_id, $quantity ) {
+function wcpti_dual_block_tradein_only_purchase( $passed, $product_id ) {
 	if ( 'dual' !== wcpti_store_mode() ) {
 		return $passed;
 	}
@@ -75,17 +73,16 @@ function wcpti_dual_block_tradein_only_purchase( $passed, $product_id, $quantity
 	return $passed;
 }
 
+add_filter( 'woocommerce_add_to_cart_validation', 'wcpti_enforce_cart_exclusivity', 10, 2 );
+
 /**
  * Keep a cart homogeneous: a cart is either all-buy or all-trade-in, never both.
  *
  * @param bool $passed     Whether validation passed so far.
  * @param int  $product_id Product being added.
- * @param int  $quantity   Quantity.
  * @return bool
  */
-add_filter( 'woocommerce_add_to_cart_validation', 'wcpti_enforce_cart_exclusivity', 10, 3 );
-
-function wcpti_enforce_cart_exclusivity( $passed, $product_id, $quantity ) {
+function wcpti_enforce_cart_exclusivity( $passed, $product_id ) {
 	if ( 'dual' !== wcpti_store_mode() || ! function_exists( 'WC' ) || ! WC()->cart ) {
 		return $passed;
 	}
@@ -114,6 +111,8 @@ function wcpti_enforce_cart_exclusivity( $passed, $product_id, $quantity ) {
 	return $passed;
 }
 
+add_filter( 'woocommerce_get_item_data', 'wcpti_cart_item_tradein_badge', 10, 2 );
+
 /**
  * Show a "Trade-in" badge on flagged cart/checkout line items.
  *
@@ -121,8 +120,6 @@ function wcpti_enforce_cart_exclusivity( $passed, $product_id, $quantity ) {
  * @param array $cart_item Cart item.
  * @return array
  */
-add_filter( 'woocommerce_get_item_data', 'wcpti_cart_item_tradein_badge', 10, 2 );
-
 function wcpti_cart_item_tradein_badge( $item_data, $cart_item ) {
 	if ( ! empty( $cart_item['_wcpti_is_tradein'] ) ) {
 		$item_data[] = array(
@@ -133,23 +130,24 @@ function wcpti_cart_item_tradein_badge( $item_data, $cart_item ) {
 	return $item_data;
 }
 
+add_action( 'woocommerce_checkout_create_order_line_item', 'wcpti_save_tradein_line_meta', 10, 3 );
+
 /**
  * Persist the trade-in flag onto the order line item (hidden meta).
  *
  * @param WC_Order_Item_Product $item          Line item.
  * @param string                $cart_item_key Cart item key.
  * @param array                 $values        Cart item values.
- * @param WC_Order              $order         Order.
  */
-add_action( 'woocommerce_checkout_create_order_line_item', 'wcpti_save_tradein_line_meta', 10, 4 );
-
-function wcpti_save_tradein_line_meta( $item, $cart_item_key, $values, $order ) {
+function wcpti_save_tradein_line_meta( $item, $cart_item_key, $values ) {
 	if ( ! empty( $values['_wcpti_is_tradein'] ) ) {
 		$item->add_meta_data( '_wcpti_is_tradein', 'yes', true );
 	}
 }
 
 /* ───────────────── Per-mode commerce rules (dual only) ───────────────── */
+
+add_filter( 'woocommerce_can_reduce_order_stock', 'wcpti_no_stock_for_tradein', 10, 2 );
 
 /**
  * Never reduce stock for a trade-in (the customer is selling TO us).
@@ -158,8 +156,6 @@ function wcpti_save_tradein_line_meta( $item, $cart_item_key, $values, $order ) 
  * @param WC_Order $order  Order.
  * @return bool
  */
-add_filter( 'woocommerce_can_reduce_order_stock', 'wcpti_no_stock_for_tradein', 10, 2 );
-
 function wcpti_no_stock_for_tradein( $reduce, $order ) {
 	if ( 'buyback' === wcpti_store_mode() ) {
 		return $reduce; // preserve legacy behavior exactly.
@@ -167,18 +163,16 @@ function wcpti_no_stock_for_tradein( $reduce, $order ) {
 	return wcpti_order_is_tradein( $order ) ? false : $reduce;
 }
 
+add_filter( 'woocommerce_coupon_is_valid', 'wcpti_no_coupons_for_tradein', 10, 1 );
+
 /**
  * Disallow coupons on a trade-in (payout) cart — a discount on a payout is
  * nonsensical and a fraud vector.
  *
- * @param bool      $valid  Whether the coupon is valid.
- * @param WC_Coupon $coupon Coupon.
- * @param object    $disc   Discounts object.
+ * @param bool $valid Whether the coupon is valid.
  * @return bool
  */
-add_filter( 'woocommerce_coupon_is_valid', 'wcpti_no_coupons_for_tradein', 10, 3 );
-
-function wcpti_no_coupons_for_tradein( $valid, $coupon = null, $disc = null ) {
+function wcpti_no_coupons_for_tradein( $valid ) {
 	// Net mode is the one mode where a coupon is legitimate on a cart containing
 	// a trade-in: the cart also holds the PURCHASE the credit is applied against,
 	// and a promo code should still discount that purchase.
@@ -194,14 +188,14 @@ function wcpti_no_coupons_for_tradein( $valid, $coupon = null, $disc = null ) {
 	return wcpti_cart_is_tradein() ? false : $valid;
 }
 
+add_action( 'woocommerce_before_calculate_totals', 'wcpti_no_tax_for_tradein', 10, 1 );
+
 /**
  * Zero-rate tax on trade-in line items (cart-scoped: we set the status on the
  * cart's product instance, not the global product).
  *
  * @param WC_Cart $cart Cart.
  */
-add_action( 'woocommerce_before_calculate_totals', 'wcpti_no_tax_for_tradein', 10, 1 );
-
 function wcpti_no_tax_for_tradein( $cart ) {
 	if ( 'dual' !== wcpti_store_mode() ) {
 		return;
@@ -213,6 +207,8 @@ function wcpti_no_tax_for_tradein( $cart ) {
 	}
 }
 
+add_action( 'woocommerce_before_checkout_form', 'wcpti_tradein_checkout_banner', 5 );
+
 /**
  * Make the selling intent unmistakable on the checkout for trade-in carts.
  * Classic checkout: a WooCommerce notice. Block checkout: a server-rendered
@@ -220,8 +216,6 @@ function wcpti_no_tax_for_tradein( $cart ) {
  * homogeneous (all-buy or all-trade-in, enforced above), so the trade-in
  * state cannot change client-side once the checkout page renders.
  */
-add_action( 'woocommerce_before_checkout_form', 'wcpti_tradein_checkout_banner', 5 );
-
 function wcpti_tradein_checkout_banner() {
 	if ( 'dual' !== wcpti_store_mode() || ! wcpti_cart_is_tradein() ) {
 		return;
@@ -231,6 +225,12 @@ function wcpti_tradein_checkout_banner() {
 
 add_filter( 'render_block_woocommerce/checkout', 'wcpti_tradein_block_checkout_banner', 10, 1 );
 
+/**
+ * Prepend the trade-in banner to the block-checkout markup for trade-in carts.
+ *
+ * @param string $content Rendered checkout block HTML.
+ * @return string
+ */
 function wcpti_tradein_block_checkout_banner( $content ) {
 	if ( 'dual' !== wcpti_store_mode() || ! function_exists( 'wcpti_cart_is_tradein' ) || ! wcpti_cart_is_tradein() ) {
 		return $content;

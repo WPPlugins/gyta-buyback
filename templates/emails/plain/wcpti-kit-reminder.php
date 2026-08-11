@@ -2,7 +2,7 @@
 /**
  * Kit reminder email (plain text).
  *
- * @package GytaBuyBack
+ * @package GytaBuyback
  * @var WC_Order $order
  * @var string   $email_heading
  * @var string   $additional_content
