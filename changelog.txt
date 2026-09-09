@@ -1,3 +1,8 @@
+= 1.6.4 =
+* Fixed: Installing the free and Pro versions together no longer breaks the site on activation.
+* Fixed: The free version no longer shows as "Gyta Buyback (Premium)" in the plugins list.
+* Compatibility: Tested up to WordPress 7.1.
+
 = 1.6.3 =
 * Security: Updated the bundled HTTP libraries used to talk to EasyPost, clearing nine published advisories (Guzzle 7.15.3, PSR-7 2.13.0).
 * Security: The EasyPost webhook now answers an unauthenticated request with 401 before it reads the request body.
@@ -54,6 +59,7 @@
 * Fix: IMEI/serial is now enforced on block checkout too, not just the classic one; device details are stored under stable keys so exports and reports keep working after a language change.
 * Improved: Performance — buyback reports and the Net trade-in picker are cached, and bulk label creation runs in the background instead of timing out on large selections.
 * Improved: Your per-email "Additional content" text now appears in the kit-reminder and abandoned-quote emails, and block scripts load their translations.
+
 = 1.6.0 =
 * New (Premium): Store Modes — run your store as Buyback (default), Dual (buy + trade-in), or Net settlement (trade in toward a purchase). https://docs.gytabuyback.com/features/store-modes/
 * New (Premium): Net settlement with Apple- or Samsung-style prepaid return labels.

@@ -1,9 +1,9 @@
 # NOTE: AI-assisted translation — pending native review.
 # Copyright (C) 2026 Gaucho Plugins
-# This file is distributed under the same license as the Gyta Buyback (Premium) plugin.
+# This file is distributed under the same license as the Gyta Buyback plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Gyta Buyback (Premium) 1.6.1\n"
+"Project-Id-Version: Gyta Buyback 1.6.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gyta-buyback\n"
 "POT-Creation-Date: 2026-07-21T03:01:58+00:00\n"
 "PO-Revision-Date: 2026-06-09T21:40:41+00:00\n"
@@ -19,8 +19,8 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: gyta-buyback.php
-msgid "Gyta Buyback (Premium)"
-msgstr "Gyta Buyback (Premium)"
+msgid "Gyta Buyback"
+msgstr "Gyta Buyback"
 
 #. Plugin URI of the plugin
 #: gyta-buyback.php

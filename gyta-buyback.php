@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Plugin Name: Gyta Buyback (Premium)
+ * Plugin Name: Gyta Buyback
  * Plugin URI: https://gytabuyback.com/
  * Description: Complete Product Trade-In and Buyback System. Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
  * Author: Gaucho Plugins
- * Version: 1.6.3
+ * Version: 1.6.4
  * Requires at least: 5.9
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
@@ -25,254 +25,269 @@ if ( !defined( 'ABSPATH' ) ) {
     exit;
     // Exit if accessed directly.
 }
-// Plugin constants.
-define( 'WCPTI_VERSION', '1.6.3' );
-define( 'WCPTI_PLUGIN_FILE', __FILE__ );
-define( 'WCPTI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
-define( 'WCPTI_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'WCPTI_MINIMUM_WC_VERSION', '7.0' );
-// Matches the "Requires PHP" header. The bundled vendor/ autoloader runs
-// Composer's platform_check.php, which THROWS below 8.1 (a transitive
-// dependency of the EasyPost SDK requires it) — so 8.1 is a hard floor, not a
-// preference, and WordPress must be told or it will happily install and fatal.
-define( 'WCPTI_MINIMUM_PHP_VERSION', '8.1' );
 /*
- * Hard PHP floor, checked BEFORE anything else loads.
+ * Freemius free/premium coexistence guard — and the reason the ENTIRE body of
+ * this file lives inside the else below.
  *
- * The plugin header stops WordPress installing or activating this on an older
- * PHP, but it does not help a site that is already running the plugin and then
- * downgrades PHP — and the very first thing below is the Composer autoloader,
- * whose platform_check.php THROWS on PHP < 8.1 (Guzzle pulls in
- * symfony/deprecation-contracts, which requires 8.1). That is a white screen,
- * with no way back in through wp-admin. Bail with a notice instead.
- */
-if ( version_compare( PHP_VERSION, WCPTI_MINIMUM_PHP_VERSION, '<' ) ) {
-    add_action( 'admin_notices', function () {
-        echo '<div class="notice notice-error"><p><strong>Gyta Buyback</strong> ';
-        printf( 
-            /* translators: 1: required PHP version, 2: PHP version running on this server */
-            esc_html__( 'requires PHP %1$s or newer. This server is running PHP %2$s, so the plugin has stopped itself to avoid breaking your site. Ask your host to upgrade PHP.', 'gyta-buyback' ),
-            esc_html( WCPTI_MINIMUM_PHP_VERSION ),
-            esc_html( PHP_VERSION )
-         );
-        echo '</p></div>';
-    } );
-    return;
-}
-/**
- * Load the plugin text domain.
+ * The premium build installs to gyta-buyback-premium/ and the WordPress.org
+ * free build to gyta-buyback/, so a free user who starts a trial ends up with
+ * BOTH folders. PHP early-binds unconditional top-level function and class
+ * declarations at COMPILE time, so a second copy fatals with "Cannot redeclare"
+ * before a single statement of this file runs — an early return here would not
+ * help, and neither does the ABSPATH exit above. Declarations have to be
+ * syntactically conditional, which is what the else buys us.
  *
- * Hooked on `init` (not earlier) on purpose: since WordPress 6.7 a
- * `_doing_it_wrong` notice is emitted if a text domain is loaded — or any
- * __()/_e() runs — before the `init` action. The free WordPress.org build can
- * rely on translate.wordpress.org language packs, but the Pro/Freemius build
- * ships bundled .mo/.json files in /languages, so the explicit loader is
- * required there for translations to work out of the box. One call serves both.
+ * Do not lift anything out of the else. plugins/gb/unit/FreemiusCoexistenceTest
+ * fails the build if you do.
  */
-add_action( 'init', 'wcpti_load_textdomain' );
-/**
- * Load the plugin text domain from the bundled /languages directory.
- *
- * @return void
- */
-function wcpti_load_textdomain() {
-    load_plugin_textdomain( 'gyta-buyback', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-}
-
-/**
- * Prefer the plugin's own bundled translation over a translate.wordpress.org
- * language pack for our domain. This guarantees the hand-curated de_DE / de_AT
- * (and any other bundled locale) is used even if a community pack later appears
- * on .org. Only the language-pack path (inside WP_LANG_DIR) is redirected; the
- * plugin's own /languages load path is left untouched.
- */
-add_filter(
-    'load_textdomain_mofile',
-    'wcpti_prefer_bundled_mofile',
-    10,
-    2
-);
-/**
- * Redirect a language-pack .mo path to the plugin's bundled file when one exists.
- *
- * @param string $mofile Path to the .mo file WordPress is about to load.
- * @param string $domain Text domain being loaded.
- * @return string Possibly-substituted .mo path.
- */
-function wcpti_prefer_bundled_mofile(  $mofile, $domain  ) {
-    if ( 'gyta-buyback' !== $domain || false === strpos( $mofile, WP_LANG_DIR ) ) {
-        return $mofile;
-    }
-    $bundled = WCPTI_PLUGIN_DIR . 'languages/gyta-buyback-' . determine_locale() . '.mo';
-    return ( file_exists( $bundled ) ? $bundled : $mofile );
-}
-
-/**
- * Return 30-day nonce TTL for customer trade-in approval forms (thank-you page).
- * Defined at file scope so nonce generation always matches verify logic, regardless
- * of whether admin option checks have run when the form is rendered.
- */
-if ( !function_exists( 'wcpti_extend_approval_nonce_life' ) ) {
-    /**
-     * Filter callback for `nonce_life`: returns the 30-day approval-nonce TTL.
-     *
-     * @param int $life Default nonce lifetime in seconds (unused).
-     * @return int Thirty days, in seconds.
-     */
-    function wcpti_extend_approval_nonce_life(  $life  ) {
-        // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found,VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable -- hook signature.
-        return 30 * DAY_IN_SECONDS;
-    }
-
-}
-// Load infrastructure classes.
-require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-logger.php';
-require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-activator.php';
-require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-deactivator.php';
-require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-migrator.php';
-require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-admin-notices.php';
-// Load Composer autoloader (for EasyPost SDK + dependencies).
-$wcpti_autoloader = WCPTI_PLUGIN_DIR . 'vendor/autoload.php';
-if ( file_exists( $wcpti_autoloader ) ) {
-    require_once $wcpti_autoloader;
-}
-// Load EasyPost SDK wrapper (works with or without the SDK).
-require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-easypost-client.php';
-// Load email shipping info hook (adds label + tracking to customer emails).
-require_once WCPTI_PLUGIN_DIR . 'includes/email-shipping-info.php';
-// Load webhook handler (REST endpoint for EasyPost tracking events).
-require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-easypost-webhooks.php';
-// Load WooCommerce Block checkout support (payment gateway integration).
-require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-blocks-support.php';
-WCPTI_EasyPost_Webhooks::init();
-// Load batch shipping (admin page + bulk action for multi-order label creation).
-require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-batch-shipping.php';
-WCPTI_Batch_Shipping::init();
-// Payout execution (Pro): PayPal Payouts + Wise clients, orchestrator, queue tab.
-// Loaded unconditionally — every execution path re-checks premium at runtime.
-require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-paypal-payouts-client.php';
-require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-wise-client.php';
-require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-payouts.php';
-require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-payouts-queue.php';
-WCPTI_Payouts::init();
-WCPTI_Payouts_Queue::init();
-// Catalog CSV import (Pro): bulk-load the trade-in device price list.
-require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-catalog-import.php';
-WCPTI_Catalog_Import::init();
-// Admin-post handler for batch label creation.
-add_action( 'admin_post_wcpti_batch_create_labels', 'wcpti_handle_batch_create_labels' );
-/**
- * Handle the batch label-creation form: queue labels for the selected orders,
- * then redirect back to the Batch tab with queued/skipped counters.
- *
- * @return void
- */
-function wcpti_handle_batch_create_labels() {
-    if ( !current_user_can( 'manage_options' ) || !check_admin_referer( 'wcpti_batch_create', 'wcpti_batch_nonce' ) ) {
-        wp_die( esc_html__( 'Unauthorized', 'gyta-buyback' ), 403 );
-    }
-    $order_ids = ( isset( $_POST['order_ids'] ) ? array_map( 'intval', (array) $_POST['order_ids'] ) : array() );
-    $results = WCPTI_Batch_Shipping::queue_batch_labels( $order_ids );
-    wp_safe_redirect( add_query_arg( array(
-        'wcpti_batch_queued'  => $results['queued'],
-        'wcpti_batch_skipped' => $results['skipped'],
-    ), admin_url( 'admin.php?page=wcpti-menu&tab=batch' ) ) );
-    exit;
-}
-
-// Load WP-CLI commands (only when running in CLI).
-if ( defined( 'WP_CLI' ) && WP_CLI ) {
-    require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-cli.php';
-}
-/**
- * Uninstall cleanup, via Freemius's `after_uninstall` action.
- *
- * There is deliberately NO uninstall.php in this plugin. WordPress core's
- * uninstall_plugin() includes uninstall.php and RETURNS, which would stop
- * Freemius's own registered uninstall callback from ever running — and
- * Freemius's uploader rejects any ZIP containing one for exactly that reason.
- * The cleanup therefore lives in an ordinary shipped include and runs from
- * this callback. See includes/uninstall-cleanup.php for the full explanation.
- *
- * 1.6.0 shipped this callback pointing at a root uninstall.php that the
- * release engine stripped from the artifact, so uninstalling fataled and left
- * every option — API keys and payout credentials included — on the site. The
- * file_exists guard below makes that class of failure impossible to
- * reintroduce, whatever packaging does.
- */
-function wcpti_fs_uninstall_cleanup() {
-    if ( !defined( 'WCPTI_UNINSTALLING' ) ) {
-        define( 'WCPTI_UNINSTALLING', true );
-    }
-    $wcpti_cleanup = __DIR__ . '/includes/uninstall-cleanup.php';
-    if ( file_exists( $wcpti_cleanup ) ) {
-        require $wcpti_cleanup;
-    }
-}
-
-// Register activation/deactivation hooks.
-register_activation_hook( __FILE__, array('WCPTI_Activator', 'activate') );
-register_deactivation_hook( __FILE__, array('WCPTI_Deactivator', 'deactivate') );
-// Run migrations on plugins_loaded (for users who update without deactivating).
-add_action( 'plugins_loaded', array('WCPTI_Migrator', 'run'), 5 );
-// Init admin notices.
-WCPTI_Admin_Notices::init();
-// Enqueue admin styles + the admin-settings JS (dynamic per-mode visibility + color picker).
-add_action( 'admin_enqueue_scripts', 'wcpti_enqueue_admin_assets' );
-/**
- * Enqueue admin CSS everywhere, plus screen-specific scripts on the products
- * list (Quick-Edit helper) and the plugin settings page (settings JS, color
- * picker, WooCommerce enhanced select).
- *
- * @param string $hook Current admin page hook suffix.
- * @return void
- */
-function wcpti_enqueue_admin_assets(  $hook = ''  ) {
-    wp_enqueue_style(
-        'wcpti-admin',
-        WCPTI_PLUGIN_URL . 'assets/css/admin.css',
-        array(),
-        WCPTI_VERSION
-    );
-    // Products list: Quick-Edit pre-select for the Buy / Trade-in role (premium).
-    $is_products = 'edit.php' === $hook && isset( $_GET['post_type'] ) && 'product' === $_GET['post_type'];
-    // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-    if ( $is_products && function_exists( 'wcpti_fs' ) && wcpti_fs()->can_use_premium_code__premium_only() ) {
-        wp_enqueue_script(
-            'wcpti-product-admin',
-            WCPTI_PLUGIN_URL . 'assets/js/product-admin.js',
-            array('jquery'),
-            WCPTI_VERSION,
-            true
-        );
-    }
-    // Only on the Gyta Buyback settings screen.
-    $is_settings = false !== strpos( (string) $hook, 'wcpti-menu' ) || isset( $_GET['page'] ) && 'wcpti-menu' === $_GET['page'];
-    // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-    if ( !$is_settings ) {
-        return;
-    }
-    wp_enqueue_style( 'wp-color-picker' );
-    // Searchable multiselect for the trade-in categories field (WooCommerce
-    // registers these in admin; WC is a hard dependency of this plugin).
-    wp_enqueue_script( 'wc-enhanced-select' );
-    wp_enqueue_style( 'woocommerce_admin_styles' );
-    wp_enqueue_script(
-        'wcpti-admin-settings',
-        WCPTI_PLUGIN_URL . 'assets/js/admin-settings.js',
-        array('jquery', 'wp-color-picker'),
-        WCPTI_VERSION,
-        true
-    );
-    wp_localize_script( 'wcpti-admin-settings', 'wcptiAdmin', array(
-        'isPremium' => ( function_exists( 'wcpti_fs' ) && wcpti_fs()->can_use_premium_code__premium_only() ? 1 : 0 ),
-        'pricing'   => esc_url_raw( ( function_exists( 'wcpti_upgrade_url' ) ? wcpti_upgrade_url() : admin_url( 'admin.php?page=wcpti-menu-pricing' ) ) ),
-    ) );
-}
-
 if ( function_exists( 'wcpti_fs' ) ) {
     wcpti_fs()->set_basename( false, __FILE__ );
 } else {
+    // Plugin constants.
+    define( 'WCPTI_VERSION', '1.6.4' );
+    define( 'WCPTI_PLUGIN_FILE', __FILE__ );
+    define( 'WCPTI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+    define( 'WCPTI_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+    define( 'WCPTI_MINIMUM_WC_VERSION', '7.0' );
+    // Matches the "Requires PHP" header. The bundled vendor/ autoloader runs
+    // Composer's platform_check.php, which THROWS below 8.1 (a transitive
+    // dependency of the EasyPost SDK requires it) — so 8.1 is a hard floor, not a
+    // preference, and WordPress must be told or it will happily install and fatal.
+    define( 'WCPTI_MINIMUM_PHP_VERSION', '8.1' );
+    /*
+     * Hard PHP floor, checked BEFORE anything else loads.
+     *
+     * The plugin header stops WordPress installing or activating this on an older
+     * PHP, but it does not help a site that is already running the plugin and then
+     * downgrades PHP — and the very first thing below is the Composer autoloader,
+     * whose platform_check.php THROWS on PHP < 8.1 (Guzzle pulls in
+     * symfony/deprecation-contracts, which requires 8.1). That is a white screen,
+     * with no way back in through wp-admin. Bail with a notice instead.
+     */
+    if ( version_compare( PHP_VERSION, WCPTI_MINIMUM_PHP_VERSION, '<' ) ) {
+        add_action( 'admin_notices', function () {
+            echo '<div class="notice notice-error"><p><strong>Gyta Buyback</strong> ';
+            printf( 
+                /* translators: 1: required PHP version, 2: PHP version running on this server */
+                esc_html__( 'requires PHP %1$s or newer. This server is running PHP %2$s, so the plugin has stopped itself to avoid breaking your site. Ask your host to upgrade PHP.', 'gyta-buyback' ),
+                esc_html( WCPTI_MINIMUM_PHP_VERSION ),
+                esc_html( PHP_VERSION )
+             );
+            echo '</p></div>';
+        } );
+        return;
+    }
+    /**
+     * Load the plugin text domain.
+     *
+     * Hooked on `init` (not earlier) on purpose: since WordPress 6.7 a
+     * `_doing_it_wrong` notice is emitted if a text domain is loaded — or any
+     * __()/_e() runs — before the `init` action. The free WordPress.org build can
+     * rely on translate.wordpress.org language packs, but the Pro/Freemius build
+     * ships bundled .mo/.json files in /languages, so the explicit loader is
+     * required there for translations to work out of the box. One call serves both.
+     */
+    add_action( 'init', 'wcpti_load_textdomain' );
+    /**
+     * Load the plugin text domain from the bundled /languages directory.
+     *
+     * @return void
+     */
+    function wcpti_load_textdomain() {
+        load_plugin_textdomain( 'gyta-buyback', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+    }
+
+    /**
+     * Prefer the plugin's own bundled translation over a translate.wordpress.org
+     * language pack for our domain. This guarantees the hand-curated de_DE / de_AT
+     * (and any other bundled locale) is used even if a community pack later appears
+     * on .org. Only the language-pack path (inside WP_LANG_DIR) is redirected; the
+     * plugin's own /languages load path is left untouched.
+     */
+    add_filter(
+        'load_textdomain_mofile',
+        'wcpti_prefer_bundled_mofile',
+        10,
+        2
+    );
+    /**
+     * Redirect a language-pack .mo path to the plugin's bundled file when one exists.
+     *
+     * @param string $mofile Path to the .mo file WordPress is about to load.
+     * @param string $domain Text domain being loaded.
+     * @return string Possibly-substituted .mo path.
+     */
+    function wcpti_prefer_bundled_mofile(  $mofile, $domain  ) {
+        if ( 'gyta-buyback' !== $domain || false === strpos( $mofile, WP_LANG_DIR ) ) {
+            return $mofile;
+        }
+        $bundled = WCPTI_PLUGIN_DIR . 'languages/gyta-buyback-' . determine_locale() . '.mo';
+        return ( file_exists( $bundled ) ? $bundled : $mofile );
+    }
+
+    /**
+     * Return 30-day nonce TTL for customer trade-in approval forms (thank-you page).
+     * Defined at file scope so nonce generation always matches verify logic, regardless
+     * of whether admin option checks have run when the form is rendered.
+     */
+    if ( !function_exists( 'wcpti_extend_approval_nonce_life' ) ) {
+        /**
+         * Filter callback for `nonce_life`: returns the 30-day approval-nonce TTL.
+         *
+         * @param int $life Default nonce lifetime in seconds (unused).
+         * @return int Thirty days, in seconds.
+         */
+        function wcpti_extend_approval_nonce_life(  $life  ) {
+            // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found,VariableAnalysis.CodeAnalysis.VariableAnalysis.UnusedVariable -- hook signature.
+            return 30 * DAY_IN_SECONDS;
+        }
+
+    }
+    // Load infrastructure classes.
+    require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-logger.php';
+    require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-activator.php';
+    require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-deactivator.php';
+    require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-migrator.php';
+    require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-admin-notices.php';
+    // Load Composer autoloader (for EasyPost SDK + dependencies).
+    $wcpti_autoloader = WCPTI_PLUGIN_DIR . 'vendor/autoload.php';
+    if ( file_exists( $wcpti_autoloader ) ) {
+        require_once $wcpti_autoloader;
+    }
+    // Load EasyPost SDK wrapper (works with or without the SDK).
+    require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-easypost-client.php';
+    // Load email shipping info hook (adds label + tracking to customer emails).
+    require_once WCPTI_PLUGIN_DIR . 'includes/email-shipping-info.php';
+    // Load webhook handler (REST endpoint for EasyPost tracking events).
+    require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-easypost-webhooks.php';
+    // Load WooCommerce Block checkout support (payment gateway integration).
+    require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-blocks-support.php';
+    WCPTI_EasyPost_Webhooks::init();
+    // Load batch shipping (admin page + bulk action for multi-order label creation).
+    require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-batch-shipping.php';
+    WCPTI_Batch_Shipping::init();
+    // Payout execution (Pro): PayPal Payouts + Wise clients, orchestrator, queue tab.
+    // Loaded unconditionally — every execution path re-checks premium at runtime.
+    require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-paypal-payouts-client.php';
+    require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-wise-client.php';
+    require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-payouts.php';
+    require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-payouts-queue.php';
+    WCPTI_Payouts::init();
+    WCPTI_Payouts_Queue::init();
+    // Catalog CSV import (Pro): bulk-load the trade-in device price list.
+    require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-catalog-import.php';
+    WCPTI_Catalog_Import::init();
+    // Admin-post handler for batch label creation.
+    add_action( 'admin_post_wcpti_batch_create_labels', 'wcpti_handle_batch_create_labels' );
+    /**
+     * Handle the batch label-creation form: queue labels for the selected orders,
+     * then redirect back to the Batch tab with queued/skipped counters.
+     *
+     * @return void
+     */
+    function wcpti_handle_batch_create_labels() {
+        if ( !current_user_can( 'manage_options' ) || !check_admin_referer( 'wcpti_batch_create', 'wcpti_batch_nonce' ) ) {
+            wp_die( esc_html__( 'Unauthorized', 'gyta-buyback' ), 403 );
+        }
+        $order_ids = ( isset( $_POST['order_ids'] ) ? array_map( 'intval', (array) $_POST['order_ids'] ) : array() );
+        $results = WCPTI_Batch_Shipping::queue_batch_labels( $order_ids );
+        wp_safe_redirect( add_query_arg( array(
+            'wcpti_batch_queued'  => $results['queued'],
+            'wcpti_batch_skipped' => $results['skipped'],
+        ), admin_url( 'admin.php?page=wcpti-menu&tab=batch' ) ) );
+        exit;
+    }
+
+    // Load WP-CLI commands (only when running in CLI).
+    if ( defined( 'WP_CLI' ) && WP_CLI ) {
+        require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-cli.php';
+    }
+    /**
+     * Uninstall cleanup, via Freemius's `after_uninstall` action.
+     *
+     * There is deliberately NO uninstall.php in this plugin. WordPress core's
+     * uninstall_plugin() includes uninstall.php and RETURNS, which would stop
+     * Freemius's own registered uninstall callback from ever running — and
+     * Freemius's uploader rejects any ZIP containing one for exactly that reason.
+     * The cleanup therefore lives in an ordinary shipped include and runs from
+     * this callback. See includes/uninstall-cleanup.php for the full explanation.
+     *
+     * 1.6.0 shipped this callback pointing at a root uninstall.php that the
+     * release engine stripped from the artifact, so uninstalling fataled and left
+     * every option — API keys and payout credentials included — on the site. The
+     * file_exists guard below makes that class of failure impossible to
+     * reintroduce, whatever packaging does.
+     */
+    function wcpti_fs_uninstall_cleanup() {
+        if ( !defined( 'WCPTI_UNINSTALLING' ) ) {
+            define( 'WCPTI_UNINSTALLING', true );
+        }
+        $wcpti_cleanup = __DIR__ . '/includes/uninstall-cleanup.php';
+        if ( file_exists( $wcpti_cleanup ) ) {
+            require $wcpti_cleanup;
+        }
+    }
+
+    // Register activation/deactivation hooks.
+    register_activation_hook( __FILE__, array('WCPTI_Activator', 'activate') );
+    register_deactivation_hook( __FILE__, array('WCPTI_Deactivator', 'deactivate') );
+    // Run migrations on plugins_loaded (for users who update without deactivating).
+    add_action( 'plugins_loaded', array('WCPTI_Migrator', 'run'), 5 );
+    // Init admin notices.
+    WCPTI_Admin_Notices::init();
+    // Enqueue admin styles + the admin-settings JS (dynamic per-mode visibility + color picker).
+    add_action( 'admin_enqueue_scripts', 'wcpti_enqueue_admin_assets' );
+    /**
+     * Enqueue admin CSS everywhere, plus screen-specific scripts on the products
+     * list (Quick-Edit helper) and the plugin settings page (settings JS, color
+     * picker, WooCommerce enhanced select).
+     *
+     * @param string $hook Current admin page hook suffix.
+     * @return void
+     */
+    function wcpti_enqueue_admin_assets(  $hook = ''  ) {
+        wp_enqueue_style(
+            'wcpti-admin',
+            WCPTI_PLUGIN_URL . 'assets/css/admin.css',
+            array(),
+            WCPTI_VERSION
+        );
+        // Products list: Quick-Edit pre-select for the Buy / Trade-in role (premium).
+        $is_products = 'edit.php' === $hook && isset( $_GET['post_type'] ) && 'product' === $_GET['post_type'];
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        if ( $is_products && function_exists( 'wcpti_fs' ) && wcpti_fs()->can_use_premium_code__premium_only() ) {
+            wp_enqueue_script(
+                'wcpti-product-admin',
+                WCPTI_PLUGIN_URL . 'assets/js/product-admin.js',
+                array('jquery'),
+                WCPTI_VERSION,
+                true
+            );
+        }
+        // Only on the Gyta Buyback settings screen.
+        $is_settings = false !== strpos( (string) $hook, 'wcpti-menu' ) || isset( $_GET['page'] ) && 'wcpti-menu' === $_GET['page'];
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        if ( !$is_settings ) {
+            return;
+        }
+        wp_enqueue_style( 'wp-color-picker' );
+        // Searchable multiselect for the trade-in categories field (WooCommerce
+        // registers these in admin; WC is a hard dependency of this plugin).
+        wp_enqueue_script( 'wc-enhanced-select' );
+        wp_enqueue_style( 'woocommerce_admin_styles' );
+        wp_enqueue_script(
+            'wcpti-admin-settings',
+            WCPTI_PLUGIN_URL . 'assets/js/admin-settings.js',
+            array('jquery', 'wp-color-picker'),
+            WCPTI_VERSION,
+            true
+        );
+        wp_localize_script( 'wcpti-admin-settings', 'wcptiAdmin', array(
+            'isPremium' => ( function_exists( 'wcpti_fs' ) && wcpti_fs()->can_use_premium_code__premium_only() ? 1 : 0 ),
+            'pricing'   => esc_url_raw( ( function_exists( 'wcpti_upgrade_url' ) ? wcpti_upgrade_url() : admin_url( 'admin.php?page=wcpti-menu-pricing' ) ) ),
+        ) );
+    }
+
     // DO NOT REMOVE THIS IF, IT IS ESSENTIAL FOR THE `function_exists` CALL ABOVE TO PROPERLY WORK.
     if ( !function_exists( 'wcpti_fs' ) ) {
         /**
@@ -719,5 +734,7 @@ if ( function_exists( 'wcpti_fs' ) ) {
             3
         );
     }
+    // Registered from the effective copy only; the dormant copy above never
+    // declares wcpti_fs_uninstall_cleanup().
+    wcpti_fs()->add_action( 'after_uninstall', 'wcpti_fs_uninstall_cleanup' );
 }
-wcpti_fs()->add_action( 'after_uninstall', 'wcpti_fs_uninstall_cleanup' );
