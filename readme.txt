@@ -8,7 +8,7 @@ Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.6.4
+Stable tag: 1.6.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -286,17 +286,15 @@ Used only if you enable automatic payouts via Wise and enter your own Wise API t
 
 == Changelog ==
 
-= 1.6.4 =
-* Fixed: Installing the free and Pro versions together no longer breaks the site on activation.
-* Fixed: The free version no longer shows as "Gyta Buyback (Premium)" in the plugins list.
-* Compatibility: Tested up to WordPress 7.1.
+= 1.6.5 =
+* Fix: Checkout button label no longer overridden by CartFlows/Astra.
 
 See changelog.txt for the full version history.
 
 == Upgrade Notice ==
 
-= 1.6.4 =
-Fixes a fatal error on activation when the free and Pro versions are installed together (for example when starting a Pro trial from the free version). Update before starting a trial.
+= 1.6.5 =
+Checkout button label fix for stores using CartFlows or Astra.
 
 = 1.6.1 =
 Security + reliability release. The EasyPost webhook now requires a signing secret (generated for you - paste it into EasyPost), Net trade-in credit is validated against the chosen device, and automatic payouts can no longer double-send after a timeout. PHP 8.1 is now required.

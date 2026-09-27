@@ -70,7 +70,7 @@ function wcpti_single_tradein_button() {
 		. '</button>';
 }
 
-add_filter( 'woocommerce_product_single_add_to_cart_text', 'wcpti_single_add_to_cart_text', 10, 2 );
+add_filter( 'woocommerce_product_single_add_to_cart_text', 'wcpti_single_add_to_cart_text', PHP_INT_MAX, 2 ); // merchant setting wins — see wcpti_order_button_text().
 
 /**
  * Relabel the native button to the trade-in label for trade-in-only products.
@@ -102,7 +102,7 @@ function wcpti_single_add_to_cart_text( $text, $product = null ) {
  * "Read more" (external/grouped/out-of-stock are not purchasable), so we only
  * relabel a genuine add-to-cart affordance.
  */
-add_filter( 'woocommerce_product_add_to_cart_text', 'wcpti_loop_add_to_cart_text', 10, 2 );
+add_filter( 'woocommerce_product_add_to_cart_text', 'wcpti_loop_add_to_cart_text', PHP_INT_MAX, 2 ); // merchant setting wins — see wcpti_order_button_text().
 
 /**
  * Relabel the shop-loop / archive add-to-cart button in buyback mode.
@@ -128,8 +128,14 @@ function wcpti_loop_add_to_cart_text( $text, $product = null ) {
  *
  * (The block checkout button is relabeled separately via the Blocks
  * `placeOrderButtonLabel` filter — see includes/class-wcpti-blocks-support.php.)
+ *
+ * Priority: this must run LAST. The label is an explicit merchant setting, and
+ * checkout builders relabel the same button at high priority — CartFlows hooks
+ * `woocommerce_order_button_text` at 99 and appends the cart total, so at the
+ * default 10 the merchant's "Get my offer" silently became "Place Order 4,409 EGP"
+ * on a Pro trial store (Sep 2026). PHP_INT_MAX cannot be out-prioritised.
  */
-add_filter( 'woocommerce_order_button_text', 'wcpti_order_button_text' );
+add_filter( 'woocommerce_order_button_text', 'wcpti_order_button_text', PHP_INT_MAX );
 
 /**
  * Relabel the classic checkout "Place order" button in buyback mode.
