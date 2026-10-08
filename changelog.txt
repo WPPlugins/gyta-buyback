@@ -1,3 +1,6 @@
+= 1.6.6 =
+* Updated Freemius SDK to the latest version.
+
 = 1.6.5 =
 * Fix: Checkout button label no longer overridden by CartFlows/Astra.
 

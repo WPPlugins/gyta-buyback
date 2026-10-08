@@ -8,7 +8,7 @@ Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.6.5
+Stable tag: 1.6.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -286,12 +286,15 @@ Used only if you enable automatic payouts via Wise and enter your own Wise API t
 
 == Changelog ==
 
-= 1.6.5 =
-* Fix: Checkout button label no longer overridden by CartFlows/Astra.
+= 1.6.6 =
+* Updated Freemius SDK to the latest version.
 
 See changelog.txt for the full version history.
 
 == Upgrade Notice ==
+
+= 1.6.6 =
+Maintenance release. Updated Freemius SDK to the latest version.
 
 = 1.6.5 =
 Checkout button label fix for stores using CartFlows or Astra.
