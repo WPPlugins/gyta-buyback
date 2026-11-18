@@ -35,10 +35,19 @@ class WCPTI_Logger {
 	/**
 	 * Log an error message.
 	 *
+	 * Passing $report also counts it in the opt-in error reports (1.7.0), under
+	 * that name only: the message itself stays on this site, because it can
+	 * hold order numbers, addresses or provider text.
+	 *
 	 * @param string $message The error message.
+	 * @param string $report  Optional report name, lowercase_with_underscores.
+	 * @param string $code    Optional short code, e.g. an HTTP status.
 	 */
-	public static function error( $message ) {
+	public static function error( $message, $report = '', $code = '' ) {
 		self::log( $message, 'error' );
+		if ( '' !== $report && class_exists( 'WCPTI_Error_Reports' ) ) {
+			WCPTI_Error_Reports::record( 'error', (string) $report, (string) $code );
+		}
 	}
 
 	/**

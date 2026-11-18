@@ -41,7 +41,20 @@ if ( ! empty( $order->get_billing_first_name() ) ) {
 // Gyta Buyback: on a trade-in the customer is SENDING us an item, so the core
 // "on hold until we confirm your payment" copy is backwards. Tell them what to
 // do next instead: print the prepaid label, drop it off, or contact us.
-$wcpti_label_url = $order->get_meta( '_wcpti_easypost_postage_label_png_url' );
+$wcpti_label_url = (string) $order->get_meta( '_wcpti_easypost_postage_label_png_url' );
+// 1.6.7: a kit order has no inbound label yet by design (it is bought when the
+// kit ships), and a label whose checkout purchase timed out is retried in the
+// background and emailed when it exists. Both used to fall through to "Something
+// went wrong with your shipping label. Please contact us".
+$wcpti_is_kit_order = function_exists( 'wcpti_order_is_kit' ) && wcpti_order_is_kit( $order );
+$wcpti_label_retry  = false;
+if ( function_exists( 'as_next_scheduled_action' ) ) {
+	foreach ( array( false, true ) as $wcpti_retry_is_kit ) {
+		if ( false !== as_next_scheduled_action( 'wcpti_retry_label', array( (int) $order->get_id(), $wcpti_retry_is_kit ), 'gyta-buyback' ) ) {
+			$wcpti_label_retry = true;
+		}
+	}
+}
 if ( '' !== $wcpti_label_url ) {
 	printf(
 		/* translators: 1: opening link tag to the shipping label, 2: closing link tag */
@@ -49,12 +62,22 @@ if ( '' !== $wcpti_label_url ) {
 		'<a href="' . esc_url( $wcpti_label_url ) . '">',
 		'</a>'
 	);
+} elseif ( $wcpti_is_kit_order ) {
+	// Same sentences as the thank-you page's kit box, so existing translations apply.
+	echo '<p>' . esc_html__( 'We\'ll send you a prepaid shipping kit — a box with everything you need. No printer, no packaging, no cost.', 'gyta-buyback' ) . '</p>';
+	if ( function_exists( 'wcpti_kit_inbound_label_mode' ) && 'email' === wcpti_kit_inbound_label_mode() ) {
+		echo '<p>' . esc_html__( 'We\'ll email your prepaid return label when the kit ships.', 'gyta-buyback' ) . '</p>';
+	} else {
+		echo '<p>' . esc_html__( 'The prepaid return label is inside the box — attach it and drop the package off.', 'gyta-buyback' ) . '</p>';
+	}
 } elseif ( function_exists( 'isLocalPickup' ) && isLocalPickup( $order ) ) {
-	$wcpti_dropoff = get_option( 'wcpti_settings_order_placed_local_drop_off' );
+	$wcpti_dropoff = (string) get_option( 'wcpti_settings_order_placed_local_drop_off', '' );
 	if ( '' === $wcpti_dropoff ) {
 		$wcpti_dropoff = __( 'Thanks for your order. Please drop off your item(s) during our normal business hours.', 'gyta-buyback' );
 	}
 	echo '<p>' . esc_html( $wcpti_dropoff ) . '</p>';
+} elseif ( $wcpti_label_retry ) {
+	echo '<p>' . esc_html__( 'Thanks for your order. Your prepaid shipping label is still being created. We\'ll email it to you as soon as it\'s ready.', 'gyta-buyback' ) . '</p>';
 } elseif ( 'no' !== get_option( 'wcpti_settings_vpfi_use_easypost' ) ) {
 	$wcpti_label_error = $order->get_meta( '_wcpti_easypost_error' );
 	$wcpti_msg         = __( 'Thanks for your order. Something went wrong with your shipping label.', 'gyta-buyback' );

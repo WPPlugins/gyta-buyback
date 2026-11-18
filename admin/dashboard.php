@@ -569,4 +569,10 @@ esc_html_e( 'See pricing', 'gyta-buyback' );
 		</div>
 	<?php 
 ?>
+
+	<?php 
+if ( class_exists( 'WCPTI_Error_Reports' ) ) {
+    WCPTI_Error_Reports::renderSettingsCard();
+}
+?>
 </div>

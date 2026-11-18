@@ -22,6 +22,10 @@ class WCPTI_Deactivator {
 	 * Run deactivation tasks.
 	 */
 	public static function deactivate() {
+		// Opt-in error reports (1.7.0): stop the hourly send. It re-arms on the
+		// next admin load after reactivation if the store had said yes.
+		wp_clear_scheduled_hook( 'wcpti_error_reports_send' );
+
 		// The RECURRING Action Scheduler job has to be cancelled here — it is
 		// the only scheduled action that re-arms itself. Action Scheduler
 		// reschedules a recurring action even when the run throws, so one left

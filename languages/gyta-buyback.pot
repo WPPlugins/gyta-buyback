@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Gaucho Plugins
+# Copyright (C) 2026 Jupiter Software LLC
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
@@ -31,12 +31,12 @@ msgstr ""
 
 #. Author of the plugin
 #: gyta-buyback.php
-msgid "Gaucho Plugins"
+msgid "ionNebula"
 msgstr ""
 
 #. Author URI of the plugin
 #: gyta-buyback.php
-msgid "https://gauchoplugins.com"
+msgid "https://ionnebula.com"
 msgstr ""
 
 #: admin/dashboard.php:10

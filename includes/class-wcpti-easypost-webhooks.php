@@ -162,7 +162,7 @@ class WCPTI_EasyPost_Webhooks {
 		// means a deliberate wipe: refuse rather than fall open.
 		$webhook_secret = (string) get_option( 'wcpti_settings_easypost_webhook_secret', '' );
 		if ( '' === $webhook_secret ) {
-			WCPTI_Logger::error( 'EasyPost webhook rejected: no signing secret configured.' );
+			WCPTI_Logger::error( 'EasyPost webhook rejected: no signing secret configured.', 'webhook_rejected', 'no_secret' );
 			return new WP_REST_Response( array( 'error' => 'Webhook not configured' ), 401 );
 		}
 
@@ -185,7 +185,7 @@ class WCPTI_EasyPost_Webhooks {
             // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- EasyPost sends the HMAC base64-encoded.
 			$expected = base64_encode( hash_hmac( 'sha256', $body, $webhook_secret, true ) );
 			if ( ! hash_equals( $expected, (string) $signature ) ) {
-				WCPTI_Logger::error( 'EasyPost webhook: Invalid HMAC signature.' );
+				WCPTI_Logger::error( 'EasyPost webhook: Invalid HMAC signature.', 'webhook_rejected', 'bad_signature' );
 				return new WP_REST_Response( array( 'error' => 'Invalid signature' ), 401 );
 			}
 			// A valid signature proves the merchant finished the setup.

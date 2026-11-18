@@ -121,7 +121,7 @@ class WCPTI_PayPal_Payouts_Client {
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
 		if ( 200 !== $code || empty( $body['access_token'] ) ) {
-			WCPTI_Logger::error( 'PayPal OAuth failed (HTTP ' . $code . ')' );
+			WCPTI_Logger::error( 'PayPal OAuth failed (HTTP ' . $code . ')', 'paypal_sign_in_failed', 'http_' . (int) $code );
 			return new WP_Error( 'wcpti_paypal_auth', __( 'PayPal authentication failed — check the Client ID and Secret in Payouts settings.', 'gyta-buyback' ) );
 		}
 		$ttl = isset( $body['expires_in'] ) ? max( 60, (int) $body['expires_in'] - 60 ) : 300;

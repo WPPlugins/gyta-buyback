@@ -423,6 +423,18 @@ class WCPTI_Payouts {
                 $order->save();
             }
             if ( !empty( $result['success'] ) ) {
+                if ( !empty( $result['approval_needed'] ) && 'yes' !== (string) $order->get_meta( '_wcpti_payout_awaiting_approval' ) ) {
+                    // 1.6.7: the transfer exists in Wise but the merchant has to
+                    // approve it there (UK/EEA accounts). Stay 'processing' so the
+                    // poller marks it Paid once Wise sends it, and never re-key.
+                    $order->update_meta_data( '_wcpti_payout_awaiting_approval', 'yes' );
+                    $order->save();
+                    $order->add_order_note( sprintf( 
+                        /* translators: %s: link to Wise */
+                        __( 'Waiting for your approval in Wise: Wise needs you to approve this payout in your Wise account before it sends the money (Wise requires this for UK and EEA accounts). Approve it here: %s. This order updates to Paid by itself once Wise sends it.', 'gyta-buyback' ),
+                        $client->approval_url()
+                     ) );
+                }
                 self::schedule_poll( $order );
                 return;
             }
@@ -562,6 +574,7 @@ class WCPTI_Payouts {
         }
         $order->delete_meta_data( '_wcpti_payout_last_error' );
         $order->delete_meta_data( '_wcpti_payout_needs_review' );
+        $order->delete_meta_data( '_wcpti_payout_awaiting_approval' );
         $order->save();
         $amount = (float) $order->get_meta( '_wcpti_payout_amount' );
         // Customer note — auto-emailed by WooCommerce.
@@ -598,6 +611,7 @@ class WCPTI_Payouts {
     private static function mark_failed( $order, $error, $ambiguous = false ) {
         $order->update_meta_data( '_wcpti_payout_status', 'failed' );
         $order->update_meta_data( '_wcpti_payout_last_error', $error );
+        $order->delete_meta_data( '_wcpti_payout_awaiting_approval' );
         if ( $ambiguous ) {
             $order->update_meta_data( '_wcpti_payout_needs_review', 'yes' );
         }
@@ -607,7 +621,7 @@ class WCPTI_Payouts {
             __( 'Payout FAILED: %s', 'gyta-buyback' ),
             $error
          ) );
-        WCPTI_Logger::error( 'Payout failed for order #' . $order->get_id() . ': ' . $error );
+        WCPTI_Logger::error( 'Payout failed for order #' . $order->get_id() . ': ' . $error, 'payout_failed' );
         /**
          * Fires when a payout reaches a FAILED state.
          *
@@ -756,14 +770,6 @@ class WCPTI_Payouts {
         if ( '' === $status && '' === self::provider_for_order( $order ) ) {
             return;
         }
-        $labels = array(
-            ''           => __( 'Ready to send', 'gyta-buyback' ),
-            'queued'     => __( 'Queued', 'gyta-buyback' ),
-            'processing' => __( 'Processing', 'gyta-buyback' ),
-            'success'    => __( 'Paid', 'gyta-buyback' ),
-            'unclaimed'  => __( 'Unclaimed', 'gyta-buyback' ),
-            'failed'     => __( 'Failed', 'gyta-buyback' ),
-        );
         $colors = array(
             'success' => '#00a32a',
             'failed'  => '#d63638',
@@ -771,7 +777,11 @@ class WCPTI_Payouts {
         $color = ( isset( $colors[$status] ) ? $colors[$status] : '#646970' );
         $amount = ( 'success' === $status || in_array( $status, array('queued', 'processing', 'unclaimed'), true ) ? (float) $order->get_meta( '_wcpti_payout_amount' ) : self::payout_amount( $order ) );
         echo '<p class="wcpti-payout-status" style="margin-top:8px;"><strong>' . esc_html__( 'Payout', 'gyta-buyback' ) . ':</strong> ';
-        echo '<span style="color:' . esc_attr( $color ) . ';font-weight:600;">' . esc_html( ( isset( $labels[$status] ) ? $labels[$status] : $status ) ) . '</span>';
+        echo '<span style="color:' . esc_attr( $color ) . ';font-weight:600;">' . esc_html( self::status_label( $order ) ) . '</span>';
+        if ( self::is_awaiting_wise_approval( $order ) ) {
+            $wise = new WCPTI_Wise_Client();
+            echo ' (<a href="' . esc_url( $wise->approval_url() ) . '" target="_blank" rel="noopener">' . esc_html__( 'approve in Wise', 'gyta-buyback' ) . '</a>)';
+        }
         echo ' — ' . esc_html( wp_strip_all_tags( wc_price( $amount, array(
             'currency' => $order->get_currency(),
         ) ) ) );
@@ -788,6 +798,38 @@ class WCPTI_Payouts {
             echo '<br><span style="color:#d63638;font-size:12px;">' . esc_html( $err ) . '</span>';
         }
         echo '</p>';
+    }
+
+    /**
+     * Is this payout's Wise transfer waiting for the merchant to approve it in Wise?
+     *
+     * @param WC_Order $order Order.
+     * @return bool
+     */
+    public static function is_awaiting_wise_approval( $order ) {
+        return 'processing' === self::status( $order ) && 'yes' === (string) $order->get_meta( '_wcpti_payout_awaiting_approval' );
+    }
+
+    /**
+     * Human-readable payout status, shared by the order screen and the Payouts tab.
+     *
+     * @param WC_Order $order Order.
+     * @return string
+     */
+    public static function status_label( $order ) {
+        if ( self::is_awaiting_wise_approval( $order ) ) {
+            return __( 'Waiting for your approval in Wise', 'gyta-buyback' );
+        }
+        $labels = array(
+            ''           => __( 'Ready to send', 'gyta-buyback' ),
+            'queued'     => __( 'Queued', 'gyta-buyback' ),
+            'processing' => __( 'Processing', 'gyta-buyback' ),
+            'success'    => __( 'Paid', 'gyta-buyback' ),
+            'unclaimed'  => __( 'Unclaimed', 'gyta-buyback' ),
+            'failed'     => __( 'Failed', 'gyta-buyback' ),
+        );
+        $status = self::status( $order );
+        return ( isset( $labels[$status] ) ? $labels[$status] : $status );
     }
 
     /**

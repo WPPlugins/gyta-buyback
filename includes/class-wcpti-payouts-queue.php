@@ -342,13 +342,8 @@ class WCPTI_Payouts_Queue {
             return;
         }
         echo '<h2 style="margin-top:8px;">' . esc_html__( 'Recent payouts', 'gyta-buyback' ) . '</h2>';
-        $labels = array(
-            'queued'     => __( 'Queued', 'gyta-buyback' ),
-            'processing' => __( 'Processing', 'gyta-buyback' ),
-            'success'    => __( 'Paid', 'gyta-buyback' ),
-            'unclaimed'  => __( 'Unclaimed', 'gyta-buyback' ),
-            'failed'     => __( 'Failed', 'gyta-buyback' ),
-        );
+        // 1.6.7: status labels come from WCPTI_Payouts::status_label(), shared with
+        // the order screen (adds "Waiting for your approval in Wise").
         ?>
 		<table class="widefat striped">
 			<thead><tr>
@@ -398,7 +393,7 @@ class WCPTI_Payouts_Queue {
 					<td><span style="color:<?php 
             echo esc_attr( $color );
             ?>;font-weight:600;"><?php 
-            echo esc_html( ( isset( $labels[$state] ) ? $labels[$state] : $state ) );
+            echo esc_html( WCPTI_Payouts::status_label( $order ) );
             ?></span></td>
 					<td><?php 
             echo esc_html( (string) $order->get_meta( '_wcpti_payout_txn_id' ) );

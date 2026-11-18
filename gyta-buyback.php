@@ -4,12 +4,12 @@
  * Plugin Name: Gyta Buyback
  * Plugin URI: https://gytabuyback.com/
  * Description: Complete Product Trade-In and Buyback System. Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
- * Author: Gaucho Plugins
- * Version: 1.6.6
+ * Author: ionNebula
+ * Version: 1.6.7
  * Requires at least: 5.9
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
- * Author URI: https://gauchoplugins.com
+ * Author URI: https://ionnebula.com
  * WC requires at least: 7.0
  * WC tested up to: 10.7
  * WC-HPOS: true
@@ -44,7 +44,7 @@ if ( function_exists( 'wcpti_fs' ) ) {
     wcpti_fs()->set_basename( false, __FILE__ );
 } else {
     // Plugin constants.
-    define( 'WCPTI_VERSION', '1.6.6' );
+    define( 'WCPTI_VERSION', '1.6.7' );
     define( 'WCPTI_PLUGIN_FILE', __FILE__ );
     define( 'WCPTI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
     define( 'WCPTI_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -145,6 +145,10 @@ if ( function_exists( 'wcpti_fs' ) ) {
     }
     // Load infrastructure classes.
     require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-logger.php';
+    // 1.7.0: opt-in error reports to ionNebula. Sends nothing until an
+    // administrator says yes (WordPress.org guideline 7); see the class docblock.
+    require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-error-reports.php';
+    WCPTI_Error_Reports::boot();
     require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-activator.php';
     require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-deactivator.php';
     require_once WCPTI_PLUGIN_DIR . 'includes/class-wcpti-migrator.php';

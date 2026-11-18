@@ -200,9 +200,9 @@ class WCPTI_Batch_Shipping {
                 WCPTI_Logger::info( "Batch label created for order #{$order_id}" );
                 return 'success';
             }
-            WCPTI_Logger::error( "Batch label failed for order #{$order_id}" );
+            WCPTI_Logger::error( "Batch label failed for order #{$order_id}", 'batch_label_failed' );
         } catch ( \Exception $e ) {
-            WCPTI_Logger::error( "Batch label exception for order #{$order_id}: " . $e->getMessage() );
+            WCPTI_Logger::error( "Batch label exception for order #{$order_id}: " . $e->getMessage(), 'batch_label_exception' );
         }
         $order->add_order_note( __( 'Batch shipping: the label could not be created. Try again from the Batch labels screen.', 'gyta-buyback' ) );
         return 'failed';
@@ -288,7 +288,7 @@ class WCPTI_Batch_Shipping {
                     'scan_form_url' => $scan_form->form_url,
                 );
             } catch ( \Exception $e ) {
-                WCPTI_Logger::error( 'Scan form creation failed (' . $carrier . '): ' . $e->getMessage() );
+                WCPTI_Logger::error( 'Scan form creation failed (' . $carrier . '): ' . $e->getMessage(), 'scan_form_failed', strtolower( (string) $carrier ) );
                 $errors[] = (( '_unknown' === $carrier ? '' : $carrier . ': ' )) . $e->getMessage();
             }
         }

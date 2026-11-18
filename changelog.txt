@@ -1,3 +1,11 @@
+= 1.6.7 =
+* New: optional error reports to ionNebula, so we can find and fix problems sooner. Off until an administrator turns them on; see the privacy note on the settings page.
+* Changed: Gyta Buyback is now published by ionNebula. Security and support: support@ionnebula.com.
+* Improved: the order email explains kit orders and shipping labels that are still being retried, instead of saying something went wrong.
+* Improved: the store country setting lists every country, and warns before risky changes.
+* Fixed: Wise payouts in Sandbox mode use Wise's current sandbox.
+* Improved: Wise payouts that need approval in Wise now wait for that approval instead of failing.
+
 = 1.6.6 =
 * Updated Freemius SDK to the latest version.
 

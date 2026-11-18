@@ -1,5 +1,5 @@
 # NOTE: AI-assisted translation — pending native review.
-# Copyright (C) 2026 Gaucho Plugins
+# Copyright (C) 2026 Jupiter Software LLC
 # This file is distributed under the same license as the Gyta Buyback plugin.
 msgid ""
 msgstr ""
@@ -41,13 +41,13 @@ msgstr ""
 
 #. Author of the plugin
 #: gyta-buyback.php
-msgid "Gaucho Plugins"
-msgstr "Gaucho Plugins"
+msgid "ionNebula"
+msgstr "ionNebula"
 
 #. Author URI of the plugin
 #: gyta-buyback.php
-msgid "https://gauchoplugins.com"
-msgstr "https://gauchoplugins.com"
+msgid "https://ionnebula.com"
+msgstr "https://ionnebula.com"
 
 #: admin/dashboard.php:10 includes/settings.php:385
 msgid "Checkout"

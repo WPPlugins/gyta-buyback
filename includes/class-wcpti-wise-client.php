@@ -84,10 +84,15 @@ class WCPTI_Wise_Client {
 	/**
 	 * API host for the configured mode.
 	 *
+	 * 1.6.7: Wise retired its V1 sandbox host (the old transferwise.tech one)
+	 * on 2026-06-30; it now answers 410 Gone. Sandbox mode uses the V2 sandbox.
+	 * Paths are unchanged. V2 needs sandbox credentials issued for V2.
+	 * https://docs.wise.com/guides/developer/environments/sandbox-v2-migration
+	 *
 	 * @return string
 	 */
 	private function base_url() {
-		return $this->sandbox ? 'https://api.sandbox.transferwise.tech' : 'https://api.transferwise.com';
+		return $this->sandbox ? 'https://api.wise-sandbox.com' : 'https://api.transferwise.com';
 	}
 
 	/**
@@ -115,9 +120,28 @@ class WCPTI_Wise_Client {
 			return $response;
 		}
 		return array(
-			'code' => (int) wp_remote_retrieve_response_code( $response ),
-			'body' => json_decode( wp_remote_retrieve_body( $response ), true ),
+			'code'         => (int) wp_remote_retrieve_response_code( $response ),
+			'body'         => json_decode( wp_remote_retrieve_body( $response ), true ),
+			// 1.6.7: Wise's strong-customer-authentication answer (see needs_approval_in_wise()).
+			'2fa_approval' => strtoupper( (string) wp_remote_retrieve_header( $response, 'x-2fa-approval-result' ) ),
 		);
+	}
+
+	/**
+	 * Did Wise refuse to fund this transfer over the API because the account
+	 * owner has to approve it in Wise itself?
+	 *
+	 * 1.6.7: Wise accounts in the UK and EEA can't fund transfers with a
+	 * personal API token (strong customer authentication). Wise answers 403
+	 * with `x-2fa-approval-result: REJECTED`; the transfer still exists and can
+	 * be funded in the Wise website or app. That is not a balance problem.
+	 * https://docs.wise.com/guides/developer/auth-and-security/personal-api-token
+	 *
+	 * @param array $res A request() result.
+	 * @return bool
+	 */
+	private function needs_approval_in_wise( $res ) {
+		return 403 === (int) $res['code'] && 'REJECTED' === ( isset( $res['2fa_approval'] ) ? $res['2fa_approval'] : '' );
 	}
 
 	/**
@@ -228,7 +252,7 @@ class WCPTI_Wise_Client {
 			return $res;
 		}
 		if ( ! in_array( $res['code'], array( 200, 201 ), true ) || empty( $res['body']['id'] ) ) {
-			WCPTI_Logger::error( 'Wise recipient create failed for order #' . $order->get_id() . ' (HTTP ' . $res['code'] . ')' );
+			WCPTI_Logger::error( 'Wise recipient create failed for order #' . $order->get_id() . ' (HTTP ' . $res['code'] . ')', 'wise_recipient_failed', 'http_' . (int) $res['code'] );
 			return new WP_Error( 'wcpti_wise_recipient', $this->error_from_body( $res['body'], __( 'Wise rejected the recipient bank details.', 'gyta-buyback' ) ) );
 		}
 		$recipient_id = (int) $res['body']['id'];
@@ -247,7 +271,7 @@ class WCPTI_Wise_Client {
 	 * @param WC_Order $order  Order.
 	 * @param float    $amount Amount in the order currency.
 	 * @param string   $ctid   customerTransactionId (uuid) — already persisted.
-	 * @return array { success, transfer_id?, state?, error?, transient? }
+	 * @return array { success, transfer_id?, state?, error?, transient?, approval_needed? }
 	 */
 	public function create_and_fund_transfer( $order, $amount, $ctid ) {
 		$recipient_id = $this->ensure_recipient( $order );
@@ -330,6 +354,18 @@ class WCPTI_Wise_Client {
 				'transient'   => true,
 			);
 		}
+		if ( $this->needs_approval_in_wise( $fund ) ) {
+			// Keep the transfer: the merchant approves (funds) it in Wise, and the
+			// poller marks the payout Paid once Wise reports it sent. Never treat
+			// this as failed, or a retry would create a second transfer.
+			WCPTI_Logger::info( 'Wise transfer ' . $transfer_id . ' for order #' . $order->get_id() . ' needs approval in Wise (account requires it).' );
+			return array(
+				'success'         => true,
+				'transfer_id'     => $transfer_id,
+				'state'           => 'processing',
+				'approval_needed' => true,
+			);
+		}
 		$fund_status = isset( $fund['body']['status'] ) ? strtoupper( (string) $fund['body']['status'] ) : '';
 		if ( ! in_array( $fund['code'], array( 200, 201 ), true ) || 'REJECTED' === $fund_status ) {
 			$err = $this->error_from_body( $fund['body'], '' );
@@ -350,6 +386,18 @@ class WCPTI_Wise_Client {
 			'transfer_id' => $transfer_id,
 			'state'       => 'processing',
 		);
+	}
+
+	/**
+	 * Where the merchant approves a transfer in Wise (1.6.7).
+	 *
+	 * Wise's home lists transfers waiting to be paid. Checked 2026-11-16: both
+	 * addresses answer and send a signed-out visitor to Wise's sign-in first.
+	 *
+	 * @return string
+	 */
+	public function approval_url() {
+		return $this->sandbox ? 'https://wise-sandbox.com/home' : 'https://wise.com/home';
 	}
 
 	/**

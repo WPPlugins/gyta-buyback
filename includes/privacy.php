@@ -52,6 +52,11 @@ function wcpti_plugin_add_privacy_policy_content() {
 		__( 'Gyta Buyback uses EasyPost to create shipping labels and verify addresses. Your account with their system is subject to their privacy policy. Their privacy policy is <a href="%s" target="_blank">here</a>.', 'gyta-buyback' ),
 		'https://www.easypost.com/privacy'
 	) . '</p>';
+	$content .= '<p>' . sprintf(
+		/* translators: %s: ionNebula privacy policy URL */
+		__( 'Only if an administrator opted in to error reports: Gyta Buyback sends ionNebula short error reports and a daily check-in with a random site id and software versions. No customer data is included. Their privacy policy is <a href="%s" target="_blank">here</a>.', 'gyta-buyback' ),
+		'https://ionnebula.com/privacy/#error-reports'
+	) . '</p>';
 
 	wp_add_privacy_policy_content( 'Gyta Buyback', wp_kses_post( wpautop( $content, false ) ) );
 }

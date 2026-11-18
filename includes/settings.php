@@ -90,6 +90,305 @@ function wcpti_product_cat_options() {
 }
 
 /**
+ * Country options (code => name) for the store's mailing address.
+ *
+ * 1.6.7: every country WooCommerce knows, instead of a fixed list of eight.
+ * The old list lost at least one trial (a Netherlands store could not save its
+ * country: WooCommerce only saves a select value that is in its options). The
+ * eight original codes stay valid, so no saved setting changes.
+ *
+ * @return array<string,string>
+ */
+function wcpti_store_country_options() {
+    $legacy = array(
+        'US' => __( 'United States', 'gyta-buyback' ),
+        'AU' => __( 'Australia', 'gyta-buyback' ),
+        'AT' => __( 'Austria', 'gyta-buyback' ),
+        'CA' => __( 'Canada', 'gyta-buyback' ),
+        'DE' => __( 'Germany', 'gyta-buyback' ),
+        'ES' => __( 'Spain', 'gyta-buyback' ),
+        'MX' => __( 'Mexico', 'gyta-buyback' ),
+        'GB' => __( 'United Kingdom', 'gyta-buyback' ),
+    );
+    $countries = array();
+    if ( function_exists( 'WC' ) ) {
+        $wc = WC();
+        if ( is_object( $wc ) && isset( $wc->countries ) && is_object( $wc->countries ) && method_exists( $wc->countries, 'get_countries' ) ) {
+            $countries = (array) $wc->countries->get_countries();
+        }
+    }
+    if ( empty( $countries ) ) {
+        return $legacy;
+    }
+    // Never drop a code a store may already have saved.
+    foreach ( $legacy as $code => $name ) {
+        if ( !isset( $countries[$code] ) ) {
+            $countries[$code] = $name;
+        }
+    }
+    return $countries;
+}
+
+/**
+ * Countries EasyPost's built-in carrier accounts ship FROM without the store
+ * connecting its own carrier (checked 2026-11-13 on EasyPost's carrier pages:
+ * USPS, UPS, FedEx and others from the US; Canada Post from Canada).
+ */
+const WCPTI_EASYPOST_BUILT_IN_ORIGINS = array('US', 'CA');
+/**
+ * Payout methods that only work in one country, keyed by gateway id.
+ * Checked 2026-11-13: Zelle, Venmo and ACH are US-only; Interac is Canadian;
+ * the UK Bank Transfer method pays UK bank accounts.
+ */
+const WCPTI_SINGLE_COUNTRY_PAYOUTS = array(
+    'wcpti_zelle'            => 'US',
+    'wcpti_venmo'            => 'US',
+    'wcpti_ach_no_input'     => 'US',
+    'wcpti_interac'          => 'CA',
+    'wcpti_uk_bank_transfer' => 'GB',
+);
+/**
+ * Countries where PayPal lets a business receive payouts but not send them
+ * (PayPal Payouts country list, updated 2026-10-02).
+ */
+const WCPTI_PAYPAL_RECEIVE_ONLY = array('IN', 'MX');
+/**
+ * Whether one of Gyta's payout gateways is switched on in WooCommerce.
+ *
+ * @param string $gateway_id Gateway id, e.g. wcpti_zelle.
+ * @return bool
+ */
+function wcpti_payout_gateway_enabled(  $gateway_id  ) {
+    $settings = get_option( 'woocommerce_' . $gateway_id . '_settings', array() );
+    return is_array( $settings ) && isset( $settings['enabled'] ) && 'yes' === $settings['enabled'];
+}
+
+/**
+ * The store's country as the settings screen shows it: the saved value, or,
+ * when never saved, WooCommerce's store country (which the page pre-selects).
+ *
+ * @return string Two-letter country code.
+ */
+function wcpti_store_country_current() {
+    $country = (string) get_option( 'wcpti_settings_country', '' );
+    if ( '' === $country ) {
+        $country = (string) strtok( (string) get_option( 'woocommerce_default_country', 'US' ), ':' );
+    }
+    return strtoupper( $country );
+}
+
+/**
+ * What won't work from this country because of one change a store is making.
+ *
+ * 1.6.7 (Kyle, 2026-11-13: warn only where they can break things, not
+ * forever): checked at the moment of a change, never on page load.
+ *  - $change ''        : the Country field changed; every conflict with the
+ *                        store's current settings.
+ *  - $change 'labels'  : "Use EasyPost" was just switched on; the label
+ *                        conflict only, as if it were on.
+ *  - $change a gateway : that payout method was just switched on; its
+ *                        conflict only, as if it were on.
+ * Warnings only: nothing is blocked (a store may connect a carrier later).
+ *
+ * @param string $country Two-letter country code.
+ * @param string $change  '' | 'labels' | a payout gateway id.
+ * @return string[] Plain-text warnings, empty when nothing conflicts.
+ */
+function wcpti_store_country_conflicts(  $country, $change = ''  ) {
+    $country = strtoupper( trim( (string) $country ) );
+    $change = (string) $change;
+    if ( '' === $country ) {
+        return array();
+    }
+    $names = wcpti_store_country_options();
+    $name = ( isset( $names[$country] ) ? $names[$country] : $country );
+    $labels_on = 'labels' === $change || '' === $change && 'no' !== get_option( 'wcpti_settings_vpfi_use_easypost' );
+    $gateway_on = static function ( $gateway_id ) use($change) {
+        return $change === $gateway_id || '' === $change && wcpti_payout_gateway_enabled( $gateway_id );
+    };
+    $warnings = array();
+    if ( $labels_on && !in_array( $country, WCPTI_EASYPOST_BUILT_IN_ORIGINS, true ) ) {
+        $warnings[] = sprintf( 
+            /* translators: %s: country name */
+            __( 'Shipping labels: EasyPost\'s built-in carriers don\'t ship from %s. Connect your own carrier account in EasyPost before customers check out, or switch to local drop-off.', 'gyta-buyback' ),
+            $name
+         );
+    }
+    $labels = array(
+        'wcpti_zelle'            => __( 'Zelle', 'gyta-buyback' ),
+        'wcpti_venmo'            => __( 'Venmo', 'gyta-buyback' ),
+        'wcpti_ach_no_input'     => __( 'ACH Transfer', 'gyta-buyback' ),
+        'wcpti_interac'          => __( 'Interac e-Transfer', 'gyta-buyback' ),
+        'wcpti_uk_bank_transfer' => __( 'UK Bank Transfer', 'gyta-buyback' ),
+    );
+    $home = array(
+        'US' => __( 'the United States', 'gyta-buyback' ),
+        'CA' => __( 'Canada', 'gyta-buyback' ),
+        'GB' => __( 'the United Kingdom', 'gyta-buyback' ),
+    );
+    foreach ( WCPTI_SINGLE_COUNTRY_PAYOUTS as $gateway_id => $only_in ) {
+        if ( $country !== $only_in && $gateway_on( $gateway_id ) ) {
+            $warnings[] = sprintf( 
+                /* translators: 1: payout method, 2: the one country it works in */
+                __( 'Payouts: %1$s is switched on, but it only works in %2$s. Customers elsewhere can\'t be paid this way.', 'gyta-buyback' ),
+                $labels[$gateway_id],
+                $home[$only_in]
+             );
+        }
+    }
+    if ( in_array( $country, WCPTI_PAYPAL_RECEIVE_ONLY, true ) && $gateway_on( 'wcpti_paypal' ) ) {
+        $warnings[] = sprintf( 
+            /* translators: %s: country name */
+            __( 'Payouts: PayPal doesn\'t let businesses in %s send payouts, so PayPal payouts won\'t work from this store.', 'gyta-buyback' ),
+            $name
+         );
+    }
+    return $warnings;
+}
+
+/**
+ * Warning box HTML for a list of warnings ('' when there are none).
+ *
+ * @param string[] $warnings Plain-text warnings.
+ * @return string HTML.
+ */
+function wcpti_store_country_conflicts_html(  array $warnings  ) {
+    if ( empty( $warnings ) ) {
+        return '';
+    }
+    $items = '';
+    foreach ( $warnings as $warning ) {
+        $items .= '<li>' . esc_html( $warning ) . '</li>';
+    }
+    return '<div class="wcpti-country-conflicts notice notice-warning inline" style="margin:8px 0 0">' . '<p><strong>' . esc_html__( 'Check before customers check out:', 'gyta-buyback' ) . '</strong></p>' . '<ul style="list-style:disc;margin-left:20px">' . $items . '</ul></div>';
+}
+
+add_action( 'wp_ajax_wcpti_country_conflicts', 'wcpti_ajax_country_conflicts' );
+/**
+ * AJAX: warnings for a change just made on screen (not saved yet).
+ * POST: country (optional, defaults to the store's), change ('' | 'labels' |
+ * a payout gateway id).
+ *
+ * @return void
+ */
+function wcpti_ajax_country_conflicts() {
+    check_ajax_referer( 'wcpti_country_conflicts', 'nonce' );
+    if ( !current_user_can( 'manage_woocommerce' ) ) {
+        wp_send_json_error( array(
+            'message' => 'forbidden',
+        ), 403 );
+    }
+    $country = ( isset( $_POST['country'] ) ? sanitize_text_field( wp_unslash( $_POST['country'] ) ) : '' );
+    if ( '' === $country ) {
+        $country = wcpti_store_country_current();
+    }
+    $change = ( isset( $_POST['change'] ) ? sanitize_key( wp_unslash( $_POST['change'] ) ) : '' );
+    $allowed = array_merge( array('', 'labels', 'wcpti_paypal'), array_keys( WCPTI_SINGLE_COUNTRY_PAYOUTS ) );
+    if ( !in_array( $change, $allowed, true ) ) {
+        $change = '';
+    }
+    wp_send_json_success( array(
+        'html' => wcpti_store_country_conflicts_html( wcpti_store_country_conflicts( $country, $change ) ),
+    ) );
+}
+
+add_action( 'admin_footer', 'wcpti_country_conflicts_script' );
+/**
+ * Which change a screen watches: the field id and the change it reports.
+ * Gyta settings: the Country field and "Use EasyPost". A Gyta payout method's
+ * WooCommerce settings page: its Enable checkbox.
+ *
+ * @return array<int,array{field:string,change:string,on_check:bool}>
+ */
+function wcpti_country_conflicts_watched_fields() {
+    // phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only page checks.
+    $page = ( isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '' );
+    $section = ( isset( $_GET['section'] ) ? sanitize_key( wp_unslash( $_GET['section'] ) ) : '' );
+    // phpcs:enable WordPress.Security.NonceVerification.Recommended
+    if ( 'wcpti-menu' === $page ) {
+        return array(array(
+            'field'    => 'wcpti_settings_country',
+            'change'   => '',
+            'on_check' => false,
+        ), array(
+            'field'    => 'wcpti_settings_vpfi_use_easypost',
+            'change'   => 'labels',
+            'on_check' => true,
+        ));
+    }
+    $gateways = array_merge( array('wcpti_paypal'), array_keys( WCPTI_SINGLE_COUNTRY_PAYOUTS ) );
+    if ( 'wc-settings' === $page && in_array( $section, $gateways, true ) ) {
+        return array(array(
+            'field'    => 'woocommerce_' . $section . '_enabled',
+            'change'   => $section,
+            'on_check' => true,
+        ));
+    }
+    return array();
+}
+
+/**
+ * Show the warning next to a watched field at the moment it changes, and
+ * remove it when the change is undone. Nothing shows on page load.
+ *
+ * @return void
+ */
+function wcpti_country_conflicts_script() {
+    $watched = wcpti_country_conflicts_watched_fields();
+    if ( empty( $watched ) || !current_user_can( 'manage_woocommerce' ) ) {
+        return;
+    }
+    ?>
+	<script>
+	( function () {
+		if ( ! window.fetch ) {
+			return;
+		}
+		var watched = <?php 
+    echo wp_json_encode( $watched );
+    ?>;
+		var nonce = <?php 
+    echo wp_json_encode( wp_create_nonce( 'wcpti_country_conflicts' ) );
+    ?>;
+		var countryField = document.getElementById( 'wcpti_settings_country' );
+		watched.forEach( function ( w ) {
+			var field = document.getElementById( w.field );
+			if ( ! field ) {
+				return;
+			}
+			var cell = field.closest( 'td' ) || field.parentNode;
+			field.addEventListener( 'change', function () {
+				var old = cell.querySelector( '.wcpti-country-conflicts' );
+				if ( old ) {
+					old.remove();
+				}
+				if ( w.on_check && ! field.checked ) {
+					return;
+				}
+				var body = new URLSearchParams();
+				body.append( 'action', 'wcpti_country_conflicts' );
+				body.append( 'nonce', nonce );
+				body.append( 'change', w.change );
+				body.append( 'country', countryField ? countryField.value : '' );
+				fetch( ajaxurl, { method: 'POST', credentials: 'same-origin', body: body } )
+					.then( function ( r ) { return r.json(); } )
+					.then( function ( r ) {
+						var stale = cell.querySelector( '.wcpti-country-conflicts' );
+						if ( stale ) {
+							stale.remove();
+						}
+						if ( r && r.success && r.data && r.data.html && ! ( w.on_check && ! field.checked ) ) {
+							cell.insertAdjacentHTML( 'beforeend', r.data.html );
+						}
+					} );
+			} );
+		} );
+	} )();
+	</script>
+	<?php 
+}
+
+/**
  * Settings definitions for the plugin.
  *
  * Originally a WooCommerce settings tab (based on
@@ -184,16 +483,9 @@ class WCPTI_Settings_Tab {
         $settings[] = array(
             'name'    => __( 'Country', 'gyta-buyback' ),
             'type'    => 'select',
-            'options' => array(
-                'US' => __( 'United States', 'gyta-buyback' ),
-                'AU' => __( 'Australia', 'gyta-buyback' ),
-                'AT' => __( 'Austria', 'gyta-buyback' ),
-                'CA' => __( 'Canada', 'gyta-buyback' ),
-                'DE' => __( 'Germany', 'gyta-buyback' ),
-                'ES' => __( 'Spain', 'gyta-buyback' ),
-                'MX' => __( 'Mexico', 'gyta-buyback' ),
-                'GB' => __( 'United Kingdom', 'gyta-buyback' ),
-            ),
+            'options' => wcpti_store_country_options(),
+            'default' => 'US',
+            'desc'    => __( 'Shipping labels are bought through EasyPost. Its built-in carriers ship from the United States, plus Canada Post from Canada. From any other country, connect your own carrier account (for example DHL Express) in EasyPost, or use local drop-off, which works everywhere.', 'gyta-buyback' ),
             'id'      => 'wcpti_settings_country',
         );
         $settings[] = array(

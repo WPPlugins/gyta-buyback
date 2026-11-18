@@ -1,6 +1,6 @@
 === Gyta Buyback | WooCommerce Product Trade-In and Buy Back System ===
-Contributors: gauchoplugins, brandonfire, freemius
-Author URI: https://gauchoplugins.com/
+Contributors: ionnebula, freemius
+Author URI: https://ionnebula.com/
 Plugin URI: https://gytabuyback.com/
 Donate link: https://gytabuyback.com/
 Tags: woocommerce, buyback, trade-in, tradein, easypost
@@ -8,7 +8,7 @@ Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.6.6
+Stable tag: 1.6.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -147,26 +147,6 @@ Creating labels for many orders at once is done from the **Batch Labels** admin 
 
 🆘 **Support:** [WordPress.org support forum](https://wordpress.org/support/plugin/gyta-buyback/) (free) | [gytabuyback.com](https://gytabuyback.com/) (premium)
 
----
-
-## GAUCHO PLUGINS PORTFOLIO
-
-**[Payment Page](https://wordpress.org/plugins/payment-page/)**: Start accepting payments in a beautiful payment form in less than 60 seconds
-
-**[Split Pay Plugin](https://wordpress.org/plugins/bsd-woo-stripe-connect-split-pay/)**: Split WooCommerce payments across multiple connected Stripe accounts. 
-
-**[Login for Stripe Customer Portal](https://wordpress.org/plugins/login-stripe-customer-portal/)**: Create an Account login area for your Stripe customers. 
-
-**[Gyta Buyback](https://wordpress.org/plugins/gyta-buyback/)**: Create a trade-in / buyback business using WooCommerce. 
-
-**[Version Info](https://wordpress.org/plugins/version-info/)**: Show WP, PHP, MySQL & Web Server Versions in the WP-Admin Dashboard.
-
-**[China Payments Plugin](https://wordpress.org/plugins/wp-stripe-global-payments/)**: Accept WeChat Pay and Alipay payments from Chinese customers.   
-
-**[Blocked in China](https://wordpress.org/plugins/blocked-in-china/)**: Check if your website is available in the Chinese mainland.  
-
-**[Speed in China](https://wordpress.org/plugins/speed-in-china/)**: Check your website’s speed in the Chinese mainland.
-
 == Screenshots ==
 
 1. Automatic payouts - the Ready to pay queue: select the trade-ins you want to pay and send the money in one click (PayPal Payouts or Wise).
@@ -278,13 +258,27 @@ Used only if you enable automatic payouts via PayPal and enter your own PayPal c
 * [PayPal Terms of Service](https://www.paypal.com/us/legalhub/useragreement-full)
 * [PayPal Privacy Policy](https://www.paypal.com/us/legalhub/privacy-full)
 
-= Wise (api.transferwise.com, api.sandbox.transferwise.tech) =
+= Wise (api.transferwise.com, api.wise-sandbox.com) =
 Used only if you enable automatic payouts via Wise and enter your own Wise API token. When a payout is issued, the recipient's name and bank account details, the payout amount and an order reference are sent to Wise. The sandbox host is used only while Sandbox mode is switched on.
 
 * [Wise Terms of Service](https://wise.com/terms-and-conditions)
 * [Wise Privacy Policy](https://wise.com/gb/legal/privacy-policy)
 
+= ionNebula error reports (events.ionnebula.com) =
+**Off unless you opt in.** After installing or updating, an administrator is asked once ("Yes, send error reports" or "No thanks"); the choice can be changed any time on the Gyta Buyback dashboard. If you opt in, Gyta Buyback sends at most once an hour: a random id made on your site (not its address), the Gyta Buyback edition and version, your WordPress, WooCommerce and PHP versions, the kinds of problems it hit (for example a shipping label or payout that failed) with how often and when, and a daily check-in. It never sends your site address, customer details, addresses, orders, amounts or payout details. Reports are kept for 90 days and are used only to find and fix bugs. Turning it off deletes the random id and anything not yet sent.
+
+* [ionNebula Terms](https://ionnebula.com/terms/)
+* [ionNebula Privacy Policy](https://ionnebula.com/privacy/#error-reports)
+
 == Changelog ==
+
+= 1.6.7 =
+* New: optional error reports to ionNebula, so we can find and fix problems sooner. Off until an administrator turns them on; see the privacy note on the settings page.
+* Changed: Gyta Buyback is now published by ionNebula. Security and support: support@ionnebula.com.
+* Improved: the order email explains kit orders and shipping labels that are still being retried, instead of saying something went wrong.
+* Improved: the store country setting lists every country, and warns before risky changes.
+* Fixed: Wise payouts in Sandbox mode use Wise's current sandbox.
+* Improved: Wise payouts that need approval in Wise now wait for that approval instead of failing.
 
 = 1.6.6 =
 * Updated Freemius SDK to the latest version.
@@ -292,6 +286,9 @@ Used only if you enable automatic payouts via Wise and enter your own Wise API t
 See changelog.txt for the full version history.
 
 == Upgrade Notice ==
+
+= 1.6.7 =
+Published by ionNebula. Clearer order emails, every store country, Wise payout fixes, and optional error reports (off by default).
 
 = 1.6.6 =
 Maintenance release. Updated Freemius SDK to the latest version.

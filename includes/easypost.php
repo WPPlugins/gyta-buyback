@@ -21,6 +21,53 @@ if ( ! defined( 'ABSPATH' ) ) {
 class WCPTI_EasyPost {
 
 	/**
+	 * Countries whose state rule is kept exactly as before 1.6.7: the eight the
+	 * store-country list used to offer. State required for all but GB.
+	 */
+	const LEGACY_STATE_RULE_COUNTRIES = array( 'US', 'AU', 'AT', 'CA', 'DE', 'ES', 'MX', 'GB' );
+
+	/**
+	 * Whether a customer address in this country must have a state/province.
+	 *
+	 * 1.6.7: the store country list now offers every WooCommerce country. For
+	 * the eight countries it offered before, nothing changes (state required,
+	 * except GB). For any other country, follow WooCommerce's own checkout
+	 * locale: if WooCommerce doesn't require or show a state there (the
+	 * Netherlands, for example), neither do we. Without WooCommerce's data,
+	 * keep the old rule.
+	 *
+	 * @param string $country Two-letter country code.
+	 * @return bool
+	 */
+	public static function stateRequired( $country ) {
+		$country = strtoupper( trim( (string) $country ) );
+		if ( 'GB' === $country ) {
+			return false;
+		}
+		if ( '' === $country || in_array( $country, self::LEGACY_STATE_RULE_COUNTRIES, true ) ) {
+			return true;
+		}
+		if ( ! function_exists( 'WC' ) ) {
+			return true;
+		}
+		$wc = WC();
+		if ( ! is_object( $wc ) || ! isset( $wc->countries ) || ! is_object( $wc->countries ) || ! method_exists( $wc->countries, 'get_country_locale' ) ) {
+			return true;
+		}
+		$locale = $wc->countries->get_country_locale();
+		$state  = ( is_array( $locale ) && isset( $locale[ $country ]['state'] ) && is_array( $locale[ $country ]['state'] ) )
+			? $locale[ $country ]['state']
+			: array();
+		if ( ! empty( $state['hidden'] ) ) {
+			return false;
+		}
+		if ( array_key_exists( 'required', $state ) ) {
+			return (bool) $state['required'];
+		}
+		return true;
+	}
+
+	/**
 	 * Validate a customer's address via EasyPost.
 	 *
 	 * @param array $params Billing address fields + order_id.
@@ -67,8 +114,9 @@ class WCPTI_EasyPost {
 				'message' => 'Required field missing: City',
 			);
 		}
-		// UK addresses don't require a state/province.
-		if ( 'GB' != $address['country'] && '' == $address['state'] ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual,Universal.Operators.StrictComparisons.LooseNotEqual -- billing fields may be null; loose checks intentional.
+		// UK addresses don't require a state/province; 1.6.7: nor do countries
+		// WooCommerce itself doesn't ask a state for (e.g. the Netherlands).
+		if ( self::stateRequired( (string) $address['country'] ) && '' == $address['state'] ) { // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual -- billing field may be null; loose check intentional.
 			return array(
 				'success' => false,
 				'message' => 'Required field missing: State, Province',

@@ -205,6 +205,13 @@ $wcpti_uninstall_options = array(
 	'wcpti_dismissed_wcpti_webhook_secret_final',
 	// Post-upgrade webhook signature grace window (1.6.1).
 	'wcpti_easypost_webhook_grace_until',
+	// Opt-in error reports (1.7.0, includes/class-wcpti-error-reports.php): the
+	// yes/no answer, the random report id, the unsent queue, heartbeat time.
+	'wcpti_error_reports_consent',
+	'wcpti_error_reports_install_id',
+	'wcpti_error_reports_queue',
+	'wcpti_error_reports_heartbeat',
+	'wcpti_error_reports_lock',
 );
 
 /**

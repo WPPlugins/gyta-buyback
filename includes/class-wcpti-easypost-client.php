@@ -198,13 +198,13 @@ class WCPTI_EasyPost_Client {
 				'response' => $response_json,
 			);
 		} catch ( \EasyPost\Exception\Api\ApiException $e ) {
-			WCPTI_Logger::error( 'EasyPost SDK address validation error: ' . $e->getMessage() );
+			WCPTI_Logger::error( 'EasyPost SDK address validation error: ' . $e->getMessage(), 'address_check_failed', 'sdk' );
 			return array(
 				'success' => false,
 				'message' => $e->getMessage(),
 			);
 		} catch ( \Exception $e ) {
-			WCPTI_Logger::error( 'EasyPost address validation exception: ' . $e->getMessage() );
+			WCPTI_Logger::error( 'EasyPost address validation exception: ' . $e->getMessage(), 'address_check_failed', 'exception' );
 			// Fall back to legacy.
 			return $this->validate_address_legacy( $params );
 		}
@@ -588,7 +588,7 @@ class WCPTI_EasyPost_Client {
 
 		} catch ( \EasyPost\Exception\Api\ApiException $e ) {
 			$error_msg = $e->getHttpStatus() . ': ' . $e->getMessage();
-			WCPTI_Logger::error( 'EasyPost SDK API error: ' . $error_msg );
+			WCPTI_Logger::error( 'EasyPost SDK API error: ' . $error_msg, 'label_failed', 'easypost_api_error' );
 			$order->update_meta_data( $this->mk( 'error' ), $error_msg );
 			$order->update_meta_data(
 				$this->mk( 'error_debug' ),
@@ -603,7 +603,7 @@ class WCPTI_EasyPost_Client {
 				'error'   => $error_msg,
 			);
 		} catch ( \Exception $e ) {
-			WCPTI_Logger::error( 'EasyPost SDK exception, falling back to legacy: ' . $e->getMessage() );
+			WCPTI_Logger::error( 'EasyPost SDK exception, falling back to legacy: ' . $e->getMessage(), 'label_sdk_fallback' );
 			// Graceful fallback to legacy API.
 			return $this->create_and_buy_shipment_legacy( $data, $order );
 		}
@@ -846,7 +846,7 @@ class WCPTI_EasyPost_Client {
 					'status'  => $refund->refund_status, // One of submitted, refunded, or rejected.
 				);
 			} catch ( \EasyPost\Exception\Api\ApiException $e ) {
-				WCPTI_Logger::error( 'EasyPost refund error: ' . $e->getMessage() );
+				WCPTI_Logger::error( 'EasyPost refund error: ' . $e->getMessage(), 'label_refund_failed' );
 				return array(
 					'success' => false,
 					'error'   => $e->getMessage(),
