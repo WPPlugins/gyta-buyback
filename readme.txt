@@ -3,12 +3,12 @@ Contributors: ionnebula, freemius
 Author URI: https://ionnebula.com/
 Plugin URI: https://gytabuyback.com/
 Donate link: https://gytabuyback.com/
-Tags: woocommerce, buyback, trade-in, tradein, easypost
+Tags: woocommerce, buyback, trade-in, recommerce, easypost
 Requires at least: 5.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.6.7
+Stable tag: 1.6.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ WooCommerce trade-in and buyback with reversed payments, prepaid EasyPost shippi
 
 **Gyta Buyback** turns your WooCommerce store into a professional trade-in and buyback operation. Instead of selling products *to* customers, you purchase products *from* them - with automated payments, prepaid shipping labels, and a fully streamlined workflow built right into the WordPress admin.
 
-📖 **[Full Documentation](https://gytabuyback.com/docs)** | 🌐 **[Official Website](https://gytabuyback.com/)** | 🛒 **[Upgrade to Premium](https://gytabuyback.com/)**
+📖 **[Full Documentation](https://docs.gytabuyback.com/)** | 🌐 **[Official Website](https://gytabuyback.com/)** | 🛒 **[Upgrade to Premium](https://gytabuyback.com/pricing/)** | ✅ **[Before you buy](https://gytabuyback.com/limits/)**
 
 ---
 
@@ -45,7 +45,7 @@ Gyta Buyback is purpose-built for businesses that buy products from consumers:
 * **Trade-In Programs for Any Retailer** - Add a trade-in program alongside your existing WooCommerce shop.
 * **Recycling & E-Waste Programs** - Accept items for recycling with automated logistics.
 
-📖 **[See more use cases →](https://gytabuyback.com/docs)**
+📖 **[See more use cases →](https://docs.gytabuyback.com/)**
 
 ---
 
@@ -66,7 +66,7 @@ Gyta Buyback is purpose-built for businesses that buy products from consumers:
 * **Design Templates** - Pick a look for everything your customers see (Classic, Card, or Minimal) and set an accent colour to match your brand.
 * **Getting-Started Checklist** - A guided first-run checklist with a one-click sample trade-in product, so you can see the whole flow before configuring anything.
 
-📖 **[View full feature documentation →](https://gytabuyback.com/docs)**
+📖 **[View full feature documentation →](https://docs.gytabuyback.com/)**
 
 ---
 
@@ -95,7 +95,7 @@ Upgrade to unlock powerful tools for scaling your buyback business:
 * **SMS & Reminder Notifications** - Twilio SMS updates (label ready, device received, payment sent), a shipping-kit reminder email, and one-time abandoned-quote recovery.
 * **Priority Support** - Get faster, dedicated support for your buyback operation.
 
-🚀 **[Upgrade to Premium →](https://gytabuyback.com/)** | 🆓 **Start with a 30-day free trial**
+🚀 **[Upgrade to Premium →](https://gytabuyback.com/pricing/)** | 🆓 **Start with a 30-day free trial**
 
 ---
 
@@ -110,7 +110,7 @@ A university bookstore lists textbooks with buyback prices. Students check out w
 **Example 3: Gold & Jewelry Mail-In**
 A precious metals dealer lists buyback categories. Sellers check out, receive a shipping label, and mail their items in an insured package. The dealer inspects, sets the order to "Waiting for Customer Approval" with a final offer, and pays upon approval.
 
-📖 **[More examples and guides →](https://gytabuyback.com/docs)**
+📖 **[More examples and guides →](https://docs.gytabuyback.com/)**
 
 ---
 
@@ -124,7 +124,7 @@ Gyta Buyback uses the [EasyPost](https://www.easypost.com/) shipping API to powe
 
 Labels are generated right from the WooCommerce order screen, attached to the order as metadata, and automatically included in customer notification emails - no copy-pasting required.
 
-📖 **[EasyPost setup guide →](https://gytabuyback.com/docs)**
+📖 **[EasyPost setup guide →](https://docs.gytabuyback.com/getting-started/easypost-setup/)**
 
 ---
 
@@ -141,7 +141,7 @@ For developers and power users, Gyta Buyback includes a full set of WP-CLI comma
 
 Creating labels for many orders at once is done from the **Batch Labels** admin tab rather than WP-CLI.
 
-📖 **[WP-CLI reference →](https://gytabuyback.com/docs)**
+📖 **[Troubleshooting guide →](https://docs.gytabuyback.com/support/troubleshooting/)**
 
 ---
 
@@ -186,7 +186,7 @@ Creating labels for many orders at once is done from the **Batch Labels** admin 
 4. **Create your buyback products** as normal WooCommerce products with the prices you're willing to pay.
 5. **Start accepting trade-ins!**
 
-📖 **[Full setup guide →](https://gytabuyback.com/docs)**
+📖 **[Full setup guide →](https://docs.gytabuyback.com/getting-started/installation/)**
 
 == Frequently Asked Questions ==
 
@@ -218,9 +218,21 @@ Yes. The plugin supports both network-wide and per-site activation on WordPress 
 
 Yes! You can start a 30-day free trial of the premium version directly from within the plugin. [Learn more →](https://gytabuyback.com/)
 
+= Can customers sell to me through a one-page form instead of the cart? =
+
+No. Gyta Buyback uses your store's normal WooCommerce cart and checkout: the customer picks an item, sees your offer and checks out. There is no separate one-page "sell your device" form.
+
+= Which payout methods send the money automatically? =
+
+PayPal Payouts and Wise, with Premium. Every other method (check, Zelle, Venmo, bank transfer and so on) records what you owe, and you send the money yourself. Store credit is applied in your store.
+
+= Does it work outside the United States? =
+
+Yes. Payouts and store credit work anywhere. Automatic shipping labels come from EasyPost, so your store address must be in a country EasyPost supports; without EasyPost, any country works. Translations for several languages are included.
+
 = Where can I find documentation? =
 
-Full documentation, setup guides, and developer references are available at **[gytabuyback.com/docs](https://gytabuyback.com/docs)**.
+Full documentation, setup guides, and developer references are available at **[docs.gytabuyback.com](https://docs.gytabuyback.com/)**.
 
 = Where can I get support? =
 
@@ -272,6 +284,12 @@ Used only if you enable automatic payouts via Wise and enter your own Wise API t
 
 == Changelog ==
 
+= 1.6.8 =
+* New: USPS Ground Advantage in the EasyPost preferred shipping service list.
+* Fixed: when the shop address for labels is incomplete, customers now see a plain message instead of an error, you see a warning in the settings, and waiting labels are made once the address is saved.
+* Fixed: a deprecation warning on PHP 8.5 and newer; updated the bundled HTTP library (Guzzle).
+* Compatibility: tested up to WordPress 7.2 and WooCommerce 11.3.
+
 = 1.6.7 =
 * New: optional error reports to ionNebula, so we can find and fix problems sooner. Off until an administrator turns them on; see the privacy note on the settings page.
 * Changed: Gyta Buyback is now published by ionNebula. Security and support: support@ionnebula.com.
@@ -286,6 +304,9 @@ Used only if you enable automatic payouts via Wise and enter your own Wise API t
 See changelog.txt for the full version history.
 
 == Upgrade Notice ==
+
+= 1.6.8 =
+Adds USPS Ground Advantage, handles an incomplete shop address gracefully, and supports WordPress 7.2.
 
 = 1.6.7 =
 Published by ionNebula. Clearer order emails, every store country, Wise payout fixes, and optional error reports (off by default).

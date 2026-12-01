@@ -17,9 +17,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 $easypost_service_levels = array();
 
 // ─── USPS ────────────────────────────────────────────────
-$easypost_service_levels['usps.ParcelSelect'] = 'USPS - ParcelSelect';
-$easypost_service_levels['usps.Priority']     = 'USPS - Priority';
-$easypost_service_levels['usps.Express']      = 'USPS - Express';
+$easypost_service_levels['usps.GroundAdvantage'] = 'USPS - Ground Advantage';
+$easypost_service_levels['usps.ParcelSelect']    = 'USPS - ParcelSelect';
+$easypost_service_levels['usps.Priority']        = 'USPS - Priority';
+$easypost_service_levels['usps.Express']         = 'USPS - Express';
 
 // ─── UPS ─────────────────────────────────────────────────
 $easypost_service_levels['ups.Ground']          = 'UPS - Ground';

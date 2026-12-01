@@ -191,6 +191,38 @@ class WCPTI_Admin_Notices {
 			);
 		}
 
+		// Blank shop address with EasyPost labels on: every trade-in checkout
+		// ends without a label (EasyPost needs the address the item is mailed
+		// to). Not dismissible: it stops once the address is saved. Notices run
+		// before the settings page saves its form, so on that save request judge
+		// the address being submitted, not the one about to be replaced.
+		$posted_address = null;
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- display-only; the settings page verifies its own nonce before saving.
+		if ( isset( $_POST['wcpti_save_settings'], $_POST['wcpti_settings_address_1'] ) ) {
+			$posted_address = array();
+			foreach ( array( 'wcpti_settings_address_1', 'wcpti_settings_city', 'wcpti_settings_postal_code', 'wcpti_settings_country' ) as $field ) {
+				if ( isset( $_POST[ $field ] ) ) {
+					$posted_address[ $field ] = sanitize_text_field( wp_unslash( $_POST[ $field ] ) );
+				}
+			}
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		if ( ! empty( $api_key )
+			&& 'no' !== get_option( 'wcpti_settings_vpfi_use_easypost' )
+			&& function_exists( 'wcpti_shop_address_is_blank' )
+			&& wcpti_shop_address_is_blank( $posted_address ) ) {
+			self::render_notice(
+				'wcpti_no_shop_address',
+				'warning',
+				sprintf(
+					/* translators: %s: Gyta Buyback address settings URL */
+					__( '<strong>Gyta Buyback</strong> — Your shop address for labels is incomplete, so trade-in orders get no prepaid shipping label. <a href="%s">Fill in your shop address</a>. Orders waiting for a label get it as soon as you save.', 'gyta-buyback' ),
+					esc_url( admin_url( 'admin.php?page=wcpti-menu&tab=general' ) )
+				),
+				false
+			);
+		}
+
 
 		// EasyPost test mode: handled via inline notice on the Gyta dashboard page.
 

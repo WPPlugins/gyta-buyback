@@ -48,7 +48,10 @@ $wcpti_label_url = (string) $order->get_meta( '_wcpti_easypost_postage_label_png
 // went wrong with your shipping label. Please contact us".
 $wcpti_is_kit_order = function_exists( 'wcpti_order_is_kit' ) && wcpti_order_is_kit( $order );
 $wcpti_label_retry  = false;
-if ( function_exists( 'as_next_scheduled_action' ) ) {
+if ( function_exists( 'wcpti_label_still_coming' ) ) {
+	// A queued retry, or a label waiting for the shop address (includes/easypost.php).
+	$wcpti_label_retry = wcpti_label_still_coming( $order );
+} elseif ( function_exists( 'as_next_scheduled_action' ) ) {
 	foreach ( array( false, true ) as $wcpti_retry_is_kit ) {
 		if ( false !== as_next_scheduled_action( 'wcpti_retry_label', array( (int) $order->get_id(), $wcpti_retry_is_kit ), 'gyta-buyback' ) ) {
 			$wcpti_label_retry = true;
@@ -79,12 +82,9 @@ if ( '' !== $wcpti_label_url ) {
 } elseif ( $wcpti_label_retry ) {
 	echo '<p>' . esc_html__( 'Thanks for your order. Your prepaid shipping label is still being created. We\'ll email it to you as soon as it\'s ready.', 'gyta-buyback' ) . '</p>';
 } elseif ( 'no' !== get_option( 'wcpti_settings_vpfi_use_easypost' ) ) {
-	$wcpti_label_error = $order->get_meta( '_wcpti_easypost_error' );
-	$wcpti_msg         = __( 'Thanks for your order. Something went wrong with your shipping label.', 'gyta-buyback' );
-	if ( '' !== $wcpti_label_error ) {
-		/* translators: %s: error message from the shipping provider */
-		$wcpti_msg .= ' ' . sprintf( __( 'The error was: %s', 'gyta-buyback' ), $wcpti_label_error );
-	}
+	// The stored label error (EasyPost's raw text or a note for the store
+	// owner) is not quoted to the customer.
+	$wcpti_msg  = __( 'Thanks for your order. Something went wrong with your shipping label.', 'gyta-buyback' );
 	$wcpti_msg .= ' ' . __( 'Please contact us to get a copy of your shipping label.', 'gyta-buyback' );
 	echo '<p>' . esc_html( $wcpti_msg ) . '</p>';
 }

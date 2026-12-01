@@ -5,13 +5,13 @@
  * Plugin URI: https://gytabuyback.com/
  * Description: Complete Product Trade-In and Buyback System. Upgrades WooCommerce into a trade-in system so you can run a buyback site purchasing phones, electronics, or anything else.
  * Author: ionNebula
- * Version: 1.6.7
+ * Version: 1.6.8
  * Requires at least: 5.9
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
  * Author URI: https://ionnebula.com
  * WC requires at least: 7.0
- * WC tested up to: 10.7
+ * WC tested up to: 11.3
  * WC-HPOS: true
  * Text Domain: gyta-buyback
  * Domain Path: /languages
@@ -44,7 +44,7 @@ if ( function_exists( 'wcpti_fs' ) ) {
     wcpti_fs()->set_basename( false, __FILE__ );
 } else {
     // Plugin constants.
-    define( 'WCPTI_VERSION', '1.6.7' );
+    define( 'WCPTI_VERSION', '1.6.8' );
     define( 'WCPTI_PLUGIN_FILE', __FILE__ );
     define( 'WCPTI_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
     define( 'WCPTI_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

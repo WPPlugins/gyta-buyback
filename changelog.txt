@@ -1,3 +1,9 @@
+= 1.6.8 =
+* New: USPS Ground Advantage in the EasyPost preferred shipping service list.
+* Fixed: when the shop address for labels is incomplete, customers now see a plain message instead of an error, you see a warning in the settings, and waiting labels are made once the address is saved.
+* Fixed: a deprecation warning on PHP 8.5 and newer; updated the bundled HTTP library (Guzzle).
+* Compatibility: tested up to WordPress 7.2 and WooCommerce 11.3.
+
 = 1.6.7 =
 * New: optional error reports to ionNebula, so we can find and fix problems sooner. Off until an administrator turns them on; see the privacy note on the settings page.
 * Changed: Gyta Buyback is now published by ionNebula. Security and support: support@ionnebula.com.

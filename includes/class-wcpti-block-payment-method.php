@@ -109,10 +109,10 @@ class WCPTI_Block_Payment_Method extends AbstractPaymentMethodType {
 		// Build the list of custom fields for checkout rendering.
 		$fields = array();
 		if ( property_exists( $gateway, 'payment_fields_config' ) ) {
-			// payment_fields_config is protected; use reflection to get it.
+			// payment_fields_config is protected; use reflection to get it. No setAccessible(): it does nothing
+			// since PHP 8.1 (this plugin's minimum) and is deprecated from PHP 8.5.
 			$reflection = new ReflectionProperty( get_class( $gateway ), 'payment_fields_config' );
-			$reflection->setAccessible( true );
-			$fields = $reflection->getValue( $gateway );
+			$fields     = $reflection->getValue( $gateway );
 		}
 
 		// Translate the field labels server-side, mirroring the classic path

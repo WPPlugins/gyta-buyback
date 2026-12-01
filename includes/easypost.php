@@ -201,6 +201,17 @@ class WCPTI_EasyPost {
 			return;
 		}
 
+		// Every label (inbound, return, kit) has the shop at one end. With a
+		// blank shop address EasyPost answers a raw "422 ... parameters were
+		// invalid", which reached customers on the thank-you page. Don't call
+		// it: say what to fix. The checkout's background retry still runs, so
+		// setting the address lets a pending retry make the label.
+		if ( wcpti_shop_address_is_blank() ) {
+			$order->update_meta_data( $ns_prefix . 'error', wcpti_blank_shop_address_reason() );
+			$order->save();
+			return null;
+		}
+
 		// Build both endpoints ONCE, then assign by direction. We deliberately
 		// do NOT use EasyPost's is_return flag: inbound labels have always been
 		// modeled as plain forward shipments here, and an outbound label
@@ -389,6 +400,221 @@ class WCPTI_EasyPost {
 		return null;
 	}
 }
+
+/**
+ * Whether Gyta's own shop address (where customers mail their items) is too
+ * empty for EasyPost to make a label: no street, town/city or country, or no
+ * postcode in a country where WooCommerce requires one.
+ *
+ * @param array|null $values Optional field => value overrides (e.g. a settings
+ *                           form being saved right now); otherwise the saved options.
+ * @return bool
+ */
+function wcpti_shop_address_is_blank( $values = null ) {
+	$read = static function ( $field ) use ( $values ) {
+		if ( is_array( $values ) && array_key_exists( $field, $values ) ) {
+			return trim( (string) $values[ $field ] );
+		}
+		return trim( (string) get_option( $field, '' ) );
+	};
+	foreach ( array( 'wcpti_settings_address_1', 'wcpti_settings_city', 'wcpti_settings_country' ) as $wcpti_field ) {
+		if ( '' === $read( $wcpti_field ) ) {
+			return true;
+		}
+	}
+	if ( '' === $read( 'wcpti_settings_postal_code' ) ) {
+		// Some countries have no postcodes (Hong Kong, for example); follow
+		// WooCommerce's own checkout rules for the shop's country.
+		$country  = strtoupper( $read( 'wcpti_settings_country' ) );
+		$required = true;
+		if ( function_exists( 'WC' ) && is_object( WC() ) && isset( WC()->countries ) && is_object( WC()->countries ) && method_exists( WC()->countries, 'get_country_locale' ) ) {
+			$locale = WC()->countries->get_country_locale();
+			if ( isset( $locale[ $country ]['postcode']['required'] ) && false === $locale[ $country ]['postcode']['required'] ) {
+				$required = false;
+			}
+		}
+		if ( $required ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * The reason stored on an order when no label was made because the shop
+ * address is blank. Shown to the store owner only (order screen, notes).
+ *
+ * @return string
+ */
+function wcpti_blank_shop_address_reason() {
+	return __( 'No shipping label: the shop address for labels is incomplete. Fill it in under Gyta Buyback > Settings > Address.', 'gyta-buyback' );
+}
+
+/** Order meta: this order's label waits for the shop address ('inbound' or 'kit'). */
+const WCPTI_LABEL_WAITING_FOR_ADDRESS_META = '_wcpti_label_waiting_for_address';
+
+/**
+ * Whether an order is closed for good, so no shipping label should be bought for it any more
+ * (cancelled, refunded, failed, trashed or an unfinished checkout draft). A label wait can last days;
+ * the owner may close the order meanwhile.
+ *
+ * @param WC_Order $order Order.
+ * @return bool
+ */
+function wcpti_order_needs_no_label( $order ) {
+	return in_array( (string) $order->get_status(), array( 'cancelled', 'refunded', 'failed', 'trash', 'checkout-draft' ), true );
+}
+
+/**
+ * Stop treating this order's label as on its way (it was made, the order closed, or the retries gave up).
+ *
+ * @param WC_Order $order Order.
+ */
+function wcpti_stop_waiting_for_label( $order ) {
+	if ( '' !== (string) $order->get_meta( WCPTI_LABEL_WAITING_FOR_ADDRESS_META ) ) {
+		$order->delete_meta_data( WCPTI_LABEL_WAITING_FOR_ADDRESS_META );
+		$order->save();
+	}
+}
+
+/**
+ * Whether a background label retry is queued for this order (inbound or kit).
+ *
+ * @param int $order_id Order id.
+ * @return bool
+ */
+function wcpti_label_retry_pending( $order_id ) {
+	if ( ! function_exists( 'as_next_scheduled_action' ) ) {
+		return false;
+	}
+	foreach ( array( false, true ) as $wcpti_is_kit ) {
+		if ( false !== as_next_scheduled_action( 'wcpti_retry_label', array( (int) $order_id, $wcpti_is_kit ), 'gyta-buyback' ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * Whether this order's label is still on its way: a retry is queued, or the
+ * label waits for the store owner to fill in the shop address (it is then
+ * made automatically, see wcpti_requeue_labels_waiting_for_address()).
+ *
+ * @param WC_Order $order Order.
+ * @return bool
+ */
+function wcpti_label_still_coming( $order ) {
+	return wcpti_label_retry_pending( $order->get_id() )
+		|| '' !== (string) $order->get_meta( WCPTI_LABEL_WAITING_FOR_ADDRESS_META );
+}
+
+/**
+ * What the customer is told when their order has no shipping label yet.
+ *
+ * Never includes the stored error: that is EasyPost's raw text (once
+ * "422: Unable to create shipment, one or more parameters were invalid.") or a
+ * note meant for the store owner.
+ *
+ * @param WC_Order $order Order.
+ * @return string Plain text.
+ */
+function wcpti_label_problem_customer_message( $order ) {
+	if ( wcpti_label_still_coming( $order ) ) {
+		return __( 'Your prepaid shipping label is still being created. We\'ll email it to you as soon as it\'s ready.', 'gyta-buyback' );
+	}
+	return __( 'We couldn\'t create your prepaid shipping label yet. Please contact us and we\'ll send you one.', 'gyta-buyback' );
+}
+
+/**
+ * Mark a checkout label as waiting for the shop address instead of running
+ * the timed retry chain (which would give up after 5 tries, ~5.5 hours, long
+ * before an owner may notice). The label is made as soon as the address is
+ * saved.
+ *
+ * @param WC_Order $order  Order.
+ * @param bool     $is_kit Kit (outbound) flow.
+ */
+function wcpti_wait_for_shop_address( $order, $is_kit = false ) {
+	$order->update_meta_data( WCPTI_LABEL_WAITING_FOR_ADDRESS_META, $is_kit ? 'kit' : 'inbound' );
+	$order->save();
+	$order->add_order_note( __( 'No shipping label yet: the shop address for labels is incomplete (Gyta Buyback > Settings > Address). A retry has been scheduled for when the address is saved; the customer is emailed automatically once the label exists.', 'gyta-buyback' ) );
+	if ( class_exists( 'WCPTI_Logger' ) ) {
+		WCPTI_Logger::warning( 'Label for order #' . $order->get_id() . ' waits for the shop address (blank).' );
+	}
+}
+
+/**
+ * When the shop address is saved complete, queue the label for every order
+ * that was waiting for it. Hooked to the address options' add/update.
+ */
+function wcpti_requeue_labels_waiting_for_address() {
+	// Saving the settings form updates several address options in a row; each
+	// call re-queues the same retries (unschedule + schedule), so that is harmless.
+	if ( wcpti_shop_address_is_blank() || ! function_exists( 'wc_get_orders' ) || ! function_exists( 'as_schedule_single_action' ) ) {
+		return;
+	}
+	$orders = wc_get_orders(
+		array(
+			// Every waiting order: each one leaves the list once its label is made, its order closes or its
+			// retries give up, so the list stays short; a cap would leave the rest waiting until the next save.
+			'limit'                     => -1,
+			'type'                      => 'shop_order',
+			// HPOS reads meta_query; the posts order store drops it, so the
+			// custom arg below is mapped by wcpti_waiting_for_address_cpt_query().
+			'meta_query'                => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- rare: only when the shop address is saved.
+				array(
+					'key'     => WCPTI_LABEL_WAITING_FOR_ADDRESS_META,
+					'compare' => 'EXISTS',
+				),
+			),
+			'wcpti_waiting_for_address' => true,
+		)
+	);
+	foreach ( (array) $orders as $wcpti_order ) {
+		$waiting = (string) $wcpti_order->get_meta( WCPTI_LABEL_WAITING_FOR_ADDRESS_META );
+		if ( '' === $waiting ) {
+			continue; // Never queue a label for an order that isn't waiting for one.
+		}
+		if ( wcpti_order_needs_no_label( $wcpti_order ) ) {
+			wcpti_stop_waiting_for_label( $wcpti_order ); // Closed meanwhile: never buy a paid label for it.
+			continue;
+		}
+		$is_kit = 'kit' === $waiting;
+		$args   = array( (int) $wcpti_order->get_id(), $is_kit );
+		$wcpti_order->update_meta_data( '_wcpti_label_retry_count', 0 );
+		$wcpti_order->save();
+		if ( function_exists( 'as_unschedule_action' ) ) {
+			as_unschedule_action( 'wcpti_retry_label', $args, 'gyta-buyback' );
+		}
+		as_schedule_single_action( time() + 10, 'wcpti_retry_label', $args, 'gyta-buyback' );
+	}
+}
+/**
+ * Posts order store (HPOS off): wc_get_orders() drops meta_query, so map the
+ * custom 'wcpti_waiting_for_address' arg onto the WP_Query meta_query.
+ *
+ * @param array $query      WP_Query args.
+ * @param array $query_vars wc_get_orders() args.
+ * @return array
+ */
+function wcpti_waiting_for_address_cpt_query( $query, $query_vars ) {
+	if ( ! empty( $query_vars['wcpti_waiting_for_address'] ) ) {
+		$query['meta_query']   = isset( $query['meta_query'] ) && is_array( $query['meta_query'] ) ? $query['meta_query'] : array(); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- rare: only when the shop address is saved.
+		$query['meta_query'][] = array(
+			'key'     => WCPTI_LABEL_WAITING_FOR_ADDRESS_META,
+			'compare' => 'EXISTS',
+		);
+	}
+	return $query;
+}
+add_filter( 'woocommerce_order_data_store_cpt_get_orders_query', 'wcpti_waiting_for_address_cpt_query', 10, 2 );
+
+foreach ( array( 'wcpti_settings_address_1', 'wcpti_settings_city', 'wcpti_settings_postal_code', 'wcpti_settings_country' ) as $wcpti_address_option ) {
+	add_action( 'add_option_' . $wcpti_address_option, 'wcpti_requeue_labels_waiting_for_address' );
+	add_action( 'update_option_' . $wcpti_address_option, 'wcpti_requeue_labels_waiting_for_address' );
+}
+unset( $wcpti_address_option );
+
 /**
  * Queue a background label retry when the checkout-time purchase produced
  * nothing.
@@ -410,6 +636,11 @@ function wcpti_maybe_schedule_label_retry( $order_id, $is_kit = false ) {
 	// Did the inline attempt actually produce a label?
 	$key = $is_kit ? '_wcpti_easypost_kit_postage_label_png_url' : '_wcpti_easypost_postage_label_png_url';
 	if ( '' !== (string) $order->get_meta( $key ) ) {
+		return;
+	}
+	if ( wcpti_shop_address_is_blank() ) {
+		// Retrying on a timer can't help until the owner saves the address.
+		wcpti_wait_for_shop_address( $order, $is_kit );
 		return;
 	}
 	if ( ! function_exists( 'as_schedule_single_action' ) ) {
@@ -440,7 +671,20 @@ function wcpti_retry_label_cb( $order_id, $is_kit = false ) {
 	}
 	$key = $is_kit ? '_wcpti_easypost_kit_postage_label_png_url' : '_wcpti_easypost_postage_label_png_url';
 	if ( '' !== (string) $order->get_meta( $key ) ) {
+		wcpti_stop_waiting_for_label( $order );
 		return; // a label arrived in the meantime.
+	}
+	if ( wcpti_order_needs_no_label( $order ) ) {
+		wcpti_stop_waiting_for_label( $order );
+		return; // cancelled, refunded or failed meanwhile: never buy a paid label for it.
+	}
+	if ( wcpti_shop_address_is_blank() ) {
+		// Don't burn an attempt: wait until the owner saves the address, which
+		// queues this retry again (wcpti_requeue_labels_waiting_for_address()).
+		if ( '' === (string) $order->get_meta( WCPTI_LABEL_WAITING_FOR_ADDRESS_META ) ) {
+			wcpti_wait_for_shop_address( $order, $is_kit );
+		}
+		return;
 	}
 	// CRITICAL: never buy a second label for a shipment that may already have
 	// been purchased. createLabel() persists the shipment id BEFORE the buy
@@ -494,6 +738,7 @@ function wcpti_retry_label_cb( $order_id, $is_kit = false ) {
 
 	$order = wc_get_order( $order_id );
 	if ( '' !== (string) $order->get_meta( $key ) ) {
+		wcpti_stop_waiting_for_label( $order );
 		$order->add_order_note( __( 'Shipping label created on retry.', 'gyta-buyback' ), 1 );
 		return;
 	}
@@ -504,6 +749,8 @@ function wcpti_retry_label_cb( $order_id, $is_kit = false ) {
 		as_schedule_single_action( time() + $delay, 'wcpti_retry_label', array( (int) $order_id, (bool) $is_kit ), 'gyta-buyback' );
 		return;
 	}
+	// Out of tries: the customer is now told to contact the store, not that the label is still coming.
+	wcpti_stop_waiting_for_label( $order );
 	$order->add_order_note(
 		sprintf(
 		/* translators: %d: number of attempts */

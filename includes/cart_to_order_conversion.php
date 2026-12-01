@@ -46,7 +46,14 @@ function wcpti_content_thankyou(  $order_id  ) {
     if ( '' === $wcpti_easypost_postage_label_png_url ) {
         $wcpti_easypost_error = $order->get_meta( '_wcpti_easypost_error' );
         if ( '' !== $wcpti_easypost_error ) {
-            echo "<p class='wcpti-shippingLabelErrorDisplay'>" . esc_html__( 'Error obtaining shipping label:', 'gyta-buyback' ) . ' ' . esc_html( $wcpti_easypost_error ) . '</p>';
+            // The stored error is EasyPost's raw text or a note for the store
+            // owner; the customer gets a plain message instead.
+            echo "<p class='wcpti-shippingLabelErrorDisplay'>" . esc_html( wcpti_label_problem_customer_message( $order ) ) . '</p>';
+            if ( current_user_can( 'manage_woocommerce' ) ) {
+                // phpcs:ignore WordPress.WP.Capabilities.Unknown -- WooCommerce capability.
+                /* translators: %s: why the shipping label could not be created */
+                echo "<p class='wcpti-shippingLabelErrorDetail'><em>" . esc_html( sprintf( __( 'Only store managers see this: %s', 'gyta-buyback' ), $wcpti_easypost_error ) ) . '</em></p>';
+            }
         }
     }
     if ( '' !== $wcpti_easypost_postage_label_png_url ) {
